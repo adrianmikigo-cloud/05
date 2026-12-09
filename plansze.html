@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plansze Full HD — WARSAW MAP / 04</title>
+<meta name="description" content="Plansze informacyjne 1920×1080: skille, projekty, grafiki, historia, style, wallpapery, workflow, linki i kontrola QC.">
+<style>
+  :root{--bg:#0a0c0f;--bg2:#12161b;--card:#161a20;--line:#262e38;--ink:#f0eade;--soft:#b6b4ae;
+        --mut:#7a828c;--amber:#e5a340;--teal:#4e9d95;--ok:#78c88c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  header{padding:2.6rem 1.2rem 2rem;border-bottom:1px solid var(--line);
+         background:radial-gradient(90% 120% at 85% -20%,rgba(229,163,64,.13),transparent 60%),
+                    radial-gradient(80% 100% at 0% 0%,rgba(78,157,149,.10),transparent 60%)}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 1.1rem}
+  .eyebrow{color:var(--amber);letter-spacing:.22em;text-transform:uppercase;
+           font-size:.7rem;font-weight:700;margin:0}
+  h1{margin:.5rem 0 .35rem;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.05;
+     font-family:Georgia,"Times New Roman",serif}
+  .sub{color:var(--soft);max-width:70ch;margin:.2rem 0 1.1rem}
+  .stats{display:flex;flex-wrap:wrap;gap:.55rem}
+  .chip{font-size:.76rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--line);
+        background:rgba(255,255,255,.04);color:var(--soft)}
+  .chip b{color:var(--amber)}
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.1rem 0 .2rem}
+  button{font:inherit;font-size:.82rem;padding:.45rem .95rem;border-radius:999px;cursor:pointer;
+         border:1px solid var(--line);background:transparent;color:var(--soft)}
+  button[aria-pressed="true"]{background:var(--amber);color:#1a1208;border-color:var(--amber);font-weight:700}
+  main{padding:1.1rem 0 3rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:1.3rem}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+         display:flex;flex-direction:column}
+  figure img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in;background:#0d1116}
+  figcaption{padding:.9rem 1.05rem 1.05rem}
+  h2{font-size:1.02rem;margin:0 0 .25rem}
+  h2 span{color:var(--amber)}
+  p{margin:0 0 .7rem;color:var(--soft);font-size:.88rem}
+  .row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;font-size:.78rem}
+  a.btn{color:#1a1208;background:var(--amber);border-radius:8px;padding:.4rem .75rem;
+        text-decoration:none;font-weight:700}
+  a.alt{color:var(--teal);text-decoration:none;border:1px solid var(--line);
+        border-radius:8px;padding:.38rem .7rem}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.76em;color:var(--mut)}
+  .lb{position:fixed;inset:0;background:rgba(6,8,10,.94);display:none;place-items:center;z-index:50;padding:1rem}
+  .lb[open],.lb.on{display:grid}
+  .lb img{max-width:100%;max-height:88vh;border-radius:10px;border:1px solid var(--line)}
+  .lb .cap{position:absolute;bottom:1.1rem;left:0;right:0;text-align:center;color:var(--soft);font-size:.85rem}
+  footer{border-top:1px solid var(--line);padding:1.5rem 0 2.4rem;color:var(--mut);font-size:.82rem}
+  footer a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">WARSAW MAP · 04 · Full HD</p>
+    <h1>Plansze — tabela i grafika 1920×1080</h1>
+    <p class="sub">Wszystkie plansze informacyjne projektu w jednym miejscu: skille, projekty wg daty,
+      grafiki, historia publikacji, style (z zablokowanym <b>Arcane Oil</b>), wallpapery, pipeline
+      keyframe'ów, workflow i mapa linków. Każda plansza jest generowana z danych repozytorium —
+      nie z ręcznych list.</p>
+    <div class="stats">
+      <span class="chip"><b id="n-boards">—</b> plansz</span>
+      <span class="chip">1920 × 1080</span>
+      <span class="chip" id="n-size">—</span>
+      <span class="chip">generator: <code>tools/build_info_boards.py</code></span>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+</header>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+<div class="lb" id="lb"><img alt=""><div class="cap" id="lbcap"></div></div>
+<footer><div class="wrap">
+  <p>Plansze: <code>https://adrianmikigo-cloud.github.io/04/assets/media/boards/</code> · dokumenty: <a href="STYLE_ARCANE_OIL.md">styl Arcane Oil</a> ·
+  <a href="KEYFRAME_WORKFLOW.md">keyframe workflow</a> · <a href="WORKFLOW_REGISTRY.md">rejestr workflow</a> ·
+  <a href="podglad-galezi.html">podgląd gałęzi</a> · <a href="glos.html">Voice Lab</a> · <a href="./">start</a></p>
+  <p>Regeneracja: <code>python3 tools/build_info_boards.py &amp;&amp; python3 tools/build_plansze_page.py</code></p>
+</div></footer>
+<script>
+const BOARDS = [
+ {
+  "file": "keyframes-arcane-oil-fullhd.png",
+  "title": "Kontrola QC kadrów",
+  "desc": "Siatka kontrolna partii: miniaturka każdego kadru i wynik palety (amber + teal).",
+  "cat": "qc",
+  "w": 1920,
+  "h": 714,
+  "kb": 1811
+ },
+ {
+  "file": "plansza-01-skill-fullhd.png",
+  "title": "Skille — 32 narzędzia",
+  "desc": "Rejestr S-01…S-32 z WORKFLOW_REGISTRY.md §C: build, katalogi, grafika, wideo, QC.",
+  "cat": "system",
+  "w": 1920,
+  "h": 1080,
+  "kb": 152
+ },
+ {
+  "file": "plansza-02-projekty-fullhd.png",
+  "title": "Projekty wg daty",
+  "desc": "Gałęzie repozytorium posortowane po dacie ostatniego commita, z numerami PR.",
+  "cat": "system",
+  "w": 1920,
+  "h": 1080,
+  "kb": 51
+ },
+ {
+  "file": "plansza-03-grafiki-fullhd.png",
+  "title": "Grafiki — inwentarz",
+  "desc": "Wszystkie pliki w https://adrianmikigo-cloud.github.io/04/assets/img/ wg kategorii, z przykładowymi miniaturami.",
+  "cat": "system",
+  "w": 1920,
+  "h": 1080,
+  "kb": 717
+ },
+ {
+  "file": "plansza-04-historia-fullhd.png",
+  "title": "Historia stron i publikacji",
+  "desc": "Kiedy każda strona powstała i była aktualizowana + oś czasu deployów Pages.",
+  "cat": "system",
+  "w": 1920,
+  "h": 1080,
+  "kb": 178
+ },
+ {
+  "file": "plansza-05-style-fullhd.png",
+  "title": "Style — 11 kierunków",
+  "desc": "Jeden kadr miasta w jedenastu malowaniach; S-11 Arcane Oil oznaczony jako zablokowany.",
+  "cat": "styl",
+  "w": 1920,
+  "h": 1080,
+  "kb": 926
+ },
+ {
+  "file": "plansza-06-wallpapery-fullhd.png",
+  "title": "Arcane Oil — 12 wallpaperów",
+  "desc": "Kompozycje 3840×2160 z logo z kanału alfa, seria wallpapers_arcane_oil/.",
+  "cat": "styl",
+  "w": 1920,
+  "h": 1080,
+  "kb": 2425
+ },
+ {
+  "file": "plansza-07-keyframe-fullhd.png",
+  "title": "Keyframe — pipeline Full HD",
+  "desc": "Siedem kroków W-07 od promptu do Pages oraz tabela QC palety kadrów 1920×1080.",
+  "cat": "produkcja",
+  "w": 1920,
+  "h": 1080,
+  "kb": 108
+ },
+ {
+  "file": "plansza-08-workflow-fullhd.png",
+  "title": "Workflow W-01…W-07",
+  "desc": "Oś czasu procedur: grafiki, animacje, wallpapery, scenariusz, gra, styl domu, keyframe HD.",
+  "cat": "produkcja",
+  "w": 1920,
+  "h": 1080,
+  "kb": 38
+ },
+ {
+  "file": "plansza-09-linki-fullhd.png",
+  "title": "Linki — wszystkie strony",
+  "desc": "Mapa adresów GitHub Pages: ścieżka publiczna ↔ plik w repozytorium.",
+  "cat": "system",
+  "w": 1920,
+  "h": 1080,
+  "kb": 124
+ }
+];
+const CATS = [["all", "Wszystkie"], ["system", "System"], ["styl", "Styl"], ["produkcja", "Produkcja"], ["qc", "QC"]];
+const grid = document.getElementById("grid");
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = document.getElementById("lbcap");
+const state = { cat: "all" };
+
+document.getElementById("n-boards").textContent = BOARDS.length;
+document.getElementById("n-size").textContent =
+  (BOARDS.reduce((a, b) => a + b.kb, 0) / 1024).toFixed(1) + " MB razem";
+
+const filters = document.getElementById("filters");
+CATS.forEach(([id, label]) => {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.setAttribute("aria-pressed", String(id === state.cat));
+  b.onclick = () => {
+    state.cat = id;
+    [...filters.children].forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  };
+  filters.appendChild(b);
+});
+
+function render() {
+  grid.innerHTML = "";
+  BOARDS.filter(b => state.cat === "all" || b.cat === state.cat).forEach(b => {
+    const fig = document.createElement("figure");
+    const src = "https://adrianmikigo-cloud.github.io/04/assets/media/boards/" + b.file;
+    fig.innerHTML = `
+      <img src="${src}" alt="${b.title} — plansza ${b.w}×${b.h}" loading="lazy">
+      <figcaption>
+        <h2>${b.title} <span>· ${b.w}×${b.h}</span></h2>
+        <p>${b.desc}</p>
+        <div class="row">
+          <a class="btn" href="${src}" download>Pobierz PNG</a>
+          <a class="alt" href="${src}" target="_blank" rel="noopener">Pełny rozmiar ↗</a>
+          <code>${b.kb} KB</code>
+        </div>
+      </figcaption>`;
+    fig.querySelector("img").onclick = () => {
+      lbImg.src = src; lbImg.alt = b.title;
+      lbCap.textContent = `${b.title} · ${b.w}×${b.h} · ${b.file}`;
+      lb.classList.add("on");
+    };
+    grid.appendChild(fig);
+  });
+}
+lb.onclick = () => { lb.classList.remove("on"); lbImg.removeAttribute("src"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.onclick(); });
+render();
+</script>
+</body>
+</html>

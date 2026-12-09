@@ -1,0 +1,9 @@
+# Antek — Voice 09 (voice-09)
+# męski, bardzo niski. 2 linii, 2 gotowych, 0 do nagrania.
+# Tekst pochodzi z cinematic/js/data.js — nie edytuj tego pliku ręcznie, wygeneruj ponownie:
+#   node tools/voice-cast.mjs script antek
+== undefined intro-choice -> assets/audio/dialogue/antek-intro-choice.mp3
+Mamy kilka minut, zanim ślad zniknie. Gdzie idziemy?
+
+== undefined depot-2 -> assets/audio/dialogue/antek-depot-2.mp3
+Nie powtarzajmy tego w ciemno. Najpierw zapamiętajmy cały rytm.

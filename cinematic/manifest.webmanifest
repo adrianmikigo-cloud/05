@@ -1,0 +1,23 @@
+{
+  "name": "FIVE VOICES — Ulica Pięciu Głosów",
+  "short_name": "FIVE VOICES",
+  "description": "Interaktywny film w świecie WARSAW FIVE: cztery misje, wybory, dowody i zakończenia. Sezon 01.",
+  "lang": "pl-PL",
+  "dir": "ltr",
+  "id": "/05/cinematic/",
+  "start_url": "./?utm_source=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#080b11",
+  "theme_color": "#080b11",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "https://adrianmikigo-cloud.github.io/04/cinematic/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "https://adrianmikigo-cloud.github.io/04/cinematic/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "https://adrianmikigo-cloud.github.io/04/cinematic/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "https://adrianmikigo-cloud.github.io/04/cinematic/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "label": "FIVE VOICES — ekran startowy" }
+  ]
+}

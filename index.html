@@ -3,11 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=./warsaw-map/">
-  <title>WARSAW MAP</title>
-  <link rel="canonical" href="./warsaw-map/">
+  <meta name="theme-color" content="#0b0c10">
+  <title>WARSAW FIVE — projekty</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0c10;--panel:#13151b;--line:#292d37;--ink:#f2eee7;--muted:#a6aab4;--gold:#e6b86b;--blue:#8bc7d7}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#28313a 0,transparent 50%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(1120px,calc(100% - 32px));margin:auto;padding:72px 0 56px}header{max-width:720px;margin-bottom:36px}.eyebrow{color:var(--gold);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:.98;letter-spacing:-.06em;margin:.3em 0}header p{color:var(--muted);max-width:60ch}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{display:block;padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1a1d25,var(--panel));color:inherit;text-decoration:none;transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-3px);border-color:var(--gold)}.card b{display:block;font-size:1.12rem}.card span{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}.tag{display:inline-block!important;color:var(--blue)!important;font-size:.68rem!important;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px!important}footer{margin-top:36px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:18px}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  </style>
 </head>
 <body>
-  <p>Przejdź do <a href="./warsaw-map/">WARSAW MAP</a>.</p>
+<main>
+  <header><p class="eyebrow">Warsaw Five · statyczne projekty</p><h1>Miasto.<br>Mapa. Opowieść.</h1><p>Strony i aplikacje projektu. Multimedia pozostają w repozytorium <code>04</code>; tutaj publikujemy kod i dane projektu.</p></header>
+  <nav class="grid" aria-label="Projekty">
+    <a class="card" href="warsaw-map/"><span class="tag">Atlas</span><b>WARSAW MAP</b><span>Mapa Warszawy, miejsca, trasy i panele projektu.</span></a>
+    <a class="card" href="city-reborn/"><span class="tag">Archiwum</span><b>CITY REBORN</b><span>Porównanie rekonstrukcji miasta.</span></a>
+    <a class="card" href="studio/"><span class="tag">Media</span><b>Studio</b><span>Przeglądarka katalogu multimediów z oryginalnymi zasobami w 04.</span></a>
+    <a class="card" href="cinematic/"><span class="tag">Gra</span><b>FIVE VOICES</b><span>Interaktywna opowieść kinowa.</span></a>
+    <a class="card" href="book/"><span class="tag">Księga</span><b>WARSZAWA MAPA</b><span>Interaktywna księga ilustrowana.</span></a>
+    <a class="card" href="book02/"><span class="tag">Księga + gra</span><b>Tom II / gra</b><span>Dodatkowe wydanie i interaktywna gra.</span></a>
+    <a class="card" href="library/"><span class="tag">Biblioteka</span><b>Biblioteka</b><span>Indeks zasobów projektu.</span></a>
+    <a class="card" href="keyframes/"><span class="tag">Kadry</span><b>Keyframes</b><span>Przegląd kadrów filmowych.</span></a>
+    <a class="card" href="flow/"><span class="tag">Film</span><b>FLOW</b><span>Przegląd klipów i przejść — pliki wideo pozostają w 04.</span></a>
+  </nav>
+  <section style="margin-top:28px"><p class="eyebrow">Pozostałe strony</p><nav class="grid" aria-label="Pozostałe strony">
+    <a class="card" href="catalog.html"><b>Katalog</b><span>Strona i slider katalogu.</span></a>
+    <a class="card" href="video.html"><b>Wideo</b><span>Przegląd filmów.</span></a>
+    <a class="card" href="wallpaper.html"><b>Wallpapers</b><span>Galeria tapet.</span></a>
+    <a class="card" href="plansze.html"><b>Plansze</b><span>Plansze informacyjne.</span></a>
+    <a class="card" href="glos.html"><b>Voice Lab</b><span>Panel głosów i próbek.</span></a>
+    <a class="card" href="podglad-galezi.html"><b>Podgląd gałęzi</b><span>Galeria porównawcza.</span></a>
+  </nav></section>
+  <footer>Kod i niemultimedialne dane w repozytorium <code>05</code>. Obrazy, audio i wideo nadal są serwowane z <code>04</code>.</footer>
+</main>
 </body>
 </html>

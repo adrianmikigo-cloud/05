@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keyframe'y — WARSAW FIVE · Pokaz filmowy</title>
+<meta name="description" content="112 filmowych klatek WARSAW FIVE w kinowym pokazie: crossfade, pasek filmowy, paralaksa i pełny ekran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080a; --panel:#0b1114; --line:rgba(255,255,255,.09);
+  --ink:#f2efe8; --muted:#9aa8a4; --amber:#e8a33d; --amber2:#f5c15c; --teal:#37b8a5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden}
+::selection{background:var(--amber);color:#231603}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px;position:relative}
+.kicker{letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--amber);font-weight:600}
+h2.sec{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,4.5vw,52px);line-height:1.05;margin:10px 0 8px}
+h2.sec .grad{background:linear-gradient(100deg,#fff 15%,var(--amber2) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:640px;font-size:16px}
+section.blk{padding:96px 0 30px}
+
+/* film grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,8,10,.66);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:.22em;font-size:14px}
+.logo b{color:var(--amber)}
+.navlinks{display:flex;gap:24px;font-size:13.5px;color:var(--muted);align-items:center}
+.navlinks a{text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.cta{color:#231603;background:linear-gradient(135deg,var(--amber),var(--amber2));padding:7px 15px;border-radius:999px;font-weight:600}
+@media(max-width:760px){.navlinks a:not(.cta){display:none}}
+
+/* ---------- HERO SHOW ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.slide.active{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide.active img{animation:kbA 7.5s ease-out forwards}
+.slide.kbB.active img{animation-name:kbB}
+@keyframes kbA{from{transform:scale(1.12) translate(1.5%,1%)}to{transform:scale(1.0) translate(0,0)}}
+@keyframes kbB{from{transform:scale(1.12) translate(-1.5%,-1%)}to{transform:scale(1.0) translate(0,0)}}
+.hero-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 55%,rgba(0,0,0,.82) 92%),
+             radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.5))}
+.lbar{position:absolute;left:0;right:0;height:7.5vh;background:#000;z-index:3;transform:scaleY(0);transition:transform 1.6s cubic-bezier(.7,0,.2,1)}
+.lbar.top{top:0;transform-origin:top}
+.lbar.bot{bottom:0;transform-origin:bottom}
+body.ready .lbar{transform:scaleY(1)}
+.hero-ui{position:absolute;z-index:5;left:0;right:0;bottom:calc(7.5vh + 26px)}
+.hero-ui .wrap{display:flex;flex-direction:column;gap:6px}
+.hero-count{font-family:'Sora',sans-serif;font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--amber2)}
+.hero-title{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(34px,6.5vw,76px);line-height:1.02;max-width:900px;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero-note{color:#d8ded9;max-width:600px;font-size:15.5px;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.hero-en{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.fade-swap{animation:swapIn .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes swapIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-btn{position:absolute;z-index:6;top:50%;transform:translateY(-50%);width:58px;height:58px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(5,10,12,.45);color:#fff;font-size:34px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.hero-btn:hover{background:rgba(232,163,61,.9);color:#231603;transform:translateY(-50%) scale(1.08)}
+.hero-prev{left:20px}.hero-next{right:20px}
+.segments{position:absolute;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(7.5vh + 8px);display:flex;gap:4px;width:min(760px,86vw)}
+.seg{flex:1;height:3px;background:rgba(255,255,255,.28);border:0;padding:0;cursor:pointer;border-radius:2px;overflow:hidden}
+.seg i{display:block;height:100%;width:0;background:var(--amber)}
+.seg.done i{width:100%}
+.seg.on i{animation:segfill 6.5s linear forwards}
+@keyframes segfill{from{width:0}to{width:100%}}
+.hero-hint{position:absolute;z-index:6;right:22px;bottom:calc(7.5vh + 26px);font-size:12px;color:var(--muted);
+  background:rgba(5,10,12,.5);border:1px solid rgba(255,255,255,.14);padding:5px 12px;border-radius:999px}
+@media(max-width:760px){.hero-btn{width:46px;height:46px;font-size:28px}.hero-prev{left:8px}.hero-next{right:8px}.hero-hint{display:none}.hero-note{display:none}}
+
+/* ---------- FILMSTRIP ---------- */
+.filmstrip{margin-top:34px;background:#070a0c;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  --perf:repeating-linear-gradient(90deg,#20262b 0 14px,transparent 14px 32px);
+  background-image:var(--perf),var(--perf);background-size:100% 10px;background-position:0 7px,0 calc(100% - 7px);background-repeat:repeat-x;
+  overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:none}
+.filmstrip::-webkit-scrollbar{display:none}
+.filmstrip.dragging{cursor:grabbing}
+.strip-track{display:flex;gap:14px;padding:26px 28px;width:max-content}
+.frame{flex:0 0 auto;width:308px;cursor:zoom-in}
+.frame .ph{border:1px solid #2b3238;border-radius:3px;overflow:hidden;position:relative;background:#000}
+.frame img{width:100%;aspect-ratio:21/9;object-fit:cover;transition:transform .5s}
+.frame:hover img{transform:scale(1.07)}
+.frame .no{position:absolute;top:6px;left:8px;font-family:'Sora',sans-serif;font-size:11px;font-weight:700;letter-spacing:.15em;color:#fff;text-shadow:0 1px 8px #000}
+.frame p{font-size:12.5px;color:var(--muted);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frame p b{color:var(--ink);font-weight:600}
+
+/* ---------- FEATURED ---------- */
+.feat-row{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center;margin:64px 0}
+.feat-row.rev .feat-media{order:2}
+.feat-media{overflow:hidden;border-radius:4px;border:1px solid var(--line);position:relative;cursor:zoom-in;background:#000;aspect-ratio:21/9}
+.feat-media img{position:absolute;left:0;top:-9%;width:100%;height:118%;object-fit:cover;will-change:transform}
+.feat-num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(52px,7vw,92px);line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--amber)}
+.feat-txt h3{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,42px);line-height:1.08;margin:8px 0 4px}
+.feat-en{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.feat-txt p{color:var(--muted);margin:14px 0 20px;max-width:480px}
+.open-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--ink);
+  padding:11px 22px;border-radius:999px;font:600 14px 'Inter',sans-serif;cursor:pointer;transition:all .25s}
+.open-btn:hover{background:var(--amber);color:#231603;border-color:var(--amber)}
+@media(max-width:880px){.feat-row{grid-template-columns:1fr;gap:20px}.feat-row.rev .feat-media{order:0}}
+
+/* ---------- GRID ---------- */
+.grid-all{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:34px}
+.grid-all figure{border-radius:4px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#000}
+.grid-all img{width:100%;aspect-ratio:21/9;object-fit:cover;transition:transform .5s}
+.grid-all figure:hover img{transform:scale(1.06)}
+.grid-all figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;font-size:13px;font-weight:600;
+  background:linear-gradient(transparent,rgba(0,0,0,.88));display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grid-all figcaption .no{font-family:'Sora',sans-serif;color:var(--amber2);font-size:12px;letter-spacing:.15em}
+@media(max-width:760px){.grid-all{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);margin-top:80px;padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--amber2);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* ---------- LIGHTBOX: fullscreen + strzałki + contain ---------- */
+#lightbox{position:fixed;inset:0;z-index:100;background:#02040a;display:none;overflow:hidden}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02040a;opacity:0;transition:opacity .3s ease}
+#lightbox img.loaded{opacity:1}
+.lb-btn{position:absolute;z-index:3;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(8,14,17,.55);color:#fff;font-size:34px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.lb-btn:hover{background:rgba(232,163,61,.9);color:#231603;transform:scale(1.08)}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-prev:hover,.lb-next:hover{transform:translateY(-50%) scale(1.08)}
+.lb-close{right:18px;top:18px;font-size:23px}
+.lb-count{position:absolute;z-index:3;top:20px;left:22px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--amber2);
+  background:rgba(8,14,17,.55);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.lb-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:52px 90px 22px;text-align:center;pointer-events:none;
+  background:linear-gradient(transparent,rgba(2,4,6,.92))}
+.lb-cap b{font-family:'Sora',sans-serif;font-size:19px;display:block;margin-bottom:4px}
+.lb-cap span{color:var(--muted);font-size:14px;max-width:760px;display:block;margin:0 auto}
+.lb-hint{position:absolute;z-index:3;bottom:20px;right:22px;font-size:12px;color:var(--muted);background:rgba(8,14,17,.5);
+  border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;pointer-events:none}
+@media(max-width:640px){.lb-btn{width:46px;height:46px;font-size:28px}.lb-prev{left:8px}.lb-next{right:8px}.lb-cap{padding:52px 16px 60px}.lb-hint{display:none}}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav><div class="wrap">
+  <div class="logo">04 <b>·</b> KEYFRAMES</div>
+  <div class="navlinks">
+    <a href="#pokaz">Pokaz</a><a href="#pas">Pas filmowy</a><a href="#wybrane">Wybrane klatki</a><a href="#wszystkie">Wszystkie</a>
+    <a class="cta" href="../index.html">← Strona główna</a>
+  </div>
+</div></nav>
+
+<!-- HERO: kinowy pokaz z crossfade -->
+<header class="hero" id="pokaz">
+  <div id="slides"></div>
+  <div class="hero-shade"></div>
+  <div class="lbar top"></div><div class="lbar bot"></div>
+  <button class="hero-btn hero-prev" id="heroPrev" aria-label="Poprzednia klatka" title="Poprzednia klatka">‹</button>
+  <button class="hero-btn hero-next" id="heroNext" aria-label="Następna klatka" title="Następna klatka">›</button>
+  <div class="hero-ui"><div class="wrap">
+    <div class="hero-count" id="heroCount"></div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-note" id="heroNote"></p>
+    <div class="hero-en" id="heroEn"></div>
+  </div></div>
+  <div class="segments" id="segments" aria-label="Wybór klatki"></div>
+  <div class="hero-hint">Kliknij klatkę, aby otworzyć na cały ekran</div>
+</header>
+
+<main>
+  <section class="blk" id="pas"><div class="wrap">
+    <div class="kicker reveal">Taśma filmowa</div>
+    <h2 class="sec reveal">112 klatek, <span class="grad">jeden film</span></h2>
+    <p class="lead reveal">Przewiń taśmę w bok — przeciągnij myszą lub palcem. Kliknięcie klatki otwiera ją na pełny ekran.</p>
+  </div>
+  <div class="filmstrip reveal" id="filmstrip"><div class="strip-track" id="stripTrack"></div></div>
+  </section>
+
+  <section class="blk" id="wybrane"><div class="wrap">
+    <div class="kicker reveal">Wybrane klatki</div>
+    <h2 class="sec reveal">Kadry, które <span class="grad">niosą film</span></h2>
+    <div id="featured"></div>
+  </div></section>
+
+  <section class="blk" id="wszystkie"><div class="wrap">
+    <div class="kicker reveal">Pełna kolekcja</div>
+    <h2 class="sec reveal">Wszystkie <span class="grad">klatki</span></h2>
+    <p class="lead reveal">Od świtu na zajezdni po ołówek, który porusza się sam — a dalej klatki do pierwszych dziesięciu scen według scenariusza. Strzałki w podglądzie przełączają kolejne klatki.</p>
+    <div class="grid-all" id="gridAll"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>WARSAW FIVE — keyframe'y · format 21:9 · grafiki: <code>assets/img/keyframes/</code></div>
+  <a href="../index.html">← Wróć do strony głównej</a>
+</div></footer>
+
+<div id="lightbox" role="dialog" aria-label="Podgląd klatki na pełny ekran">
+  <img alt="">
+  <div class="lb-count"></div>
+  <button class="lb-btn lb-close" aria-label="Zamknij podgląd" title="Zamknij (Esc)">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Poprzednia klatka" title="Poprzednia klatka (←)">‹</button>
+  <button class="lb-btn lb-next" aria-label="Następna klatka" title="Następna klatka (→)">›</button>
+  <div class="lb-cap"><b></b><span></span></div>
+  <div class="lb-hint">← → przełączają klatki · Esc zamyka</div>
+</div>
+
+<script>
+// Dane kadrów: assets/data/shots.json (generowane z project.json przez
+// tools/build_shots.py). Strona nie trzyma już listy w HTML — nowy kadr dodany
+// do project.json pojawia się tu bez edycji tego pliku.
+let DATA = [];
+
+function initGallery(){
+const FEATURED = [0,10,16,24,75,84,85,88,90,94,96,99];
+const pad = n => String(n).padStart(2,"0");
+const $ = s => document.querySelector(s);
+
+/* ---------- HERO SHOW ---------- */
+const slidesBox = $("#slides"), segBox = $("#segments");
+slidesBox.innerHTML = DATA.map((k,i)=>`
+  <div class="slide${i%2?' kbB':''}${i===0?' active':''}" data-i="${i}">
+    <img src="${k.file}" alt="${k.title_pl}" ${i>2?'loading="lazy"':''}>
+  </div>`).join("");
+segBox.innerHTML = DATA.map((k,i)=>`<button class="seg" data-i="${i}" aria-label="Klatka ${pad(k.n)}: ${k.title_pl}"><i></i></button>`).join("");
+
+let heroIdx = 0, heroTimer = null, heroPaused = false;
+const DURATION = 6500;
+function renderHero(){
+  document.querySelectorAll(".slide").forEach((s,i)=>s.classList.toggle("active", i===heroIdx));
+  const k = DATA[heroIdx];
+  $("#heroCount").textContent = `KLATKA ${pad(k.n)} / ${pad(DATA.length)}`;
+  const t = $("#heroTitle"), nt = $("#heroNote"), en = $("#heroEn");
+  [t,nt,en].forEach(el=>{ el.classList.remove("fade-swap"); void el.offsetWidth; el.classList.add("fade-swap"); });
+  t.textContent = k.title_pl; nt.textContent = k.note_pl; en.textContent = k.title;
+  segBox.querySelectorAll(".seg").forEach((s,i)=>{
+    s.classList.toggle("done", i<heroIdx);
+    s.classList.toggle("on", i===heroIdx);
+  });
+}
+function heroGo(i){ heroIdx = (i + DATA.length) % DATA.length; renderHero(); restartHero(); }
+function restartHero(){
+  clearInterval(heroTimer);
+  if(heroPaused || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  heroTimer = setInterval(()=>{ heroIdx = (heroIdx+1) % DATA.length; renderHero(); }, DURATION);
+}
+$("#heroPrev").addEventListener("click", ()=>heroGo(heroIdx-1));
+$("#heroNext").addEventListener("click", ()=>heroGo(heroIdx+1));
+segBox.addEventListener("click", e=>{ const b = e.target.closest(".seg"); if(b) heroGo(+b.dataset.i); });
+const heroEl = $(".hero");
+heroEl.addEventListener("mouseenter", ()=>{ heroPaused = true; clearInterval(heroTimer); });
+heroEl.addEventListener("mouseleave", ()=>{ heroPaused = false; restartHero(); });
+heroEl.addEventListener("click", e=>{
+  if(e.target.closest("button") || e.target.closest(".segments")) return;
+  openLB(heroIdx);
+});
+let hx = null;
+heroEl.addEventListener("touchstart", e=>{ hx = e.changedTouches[0].clientX; }, {passive:true});
+heroEl.addEventListener("touchend", e=>{
+  if(hx === null) return;
+  const dx = e.changedTouches[0].clientX - hx;
+  if(Math.abs(dx) > 45) heroGo(heroIdx + (dx < 0 ? 1 : -1));
+  hx = null;
+}, {passive:true});
+document.addEventListener("visibilitychange", ()=>{ document.hidden ? clearInterval(heroTimer) : restartHero(); });
+renderHero(); restartHero();
+requestAnimationFrame(()=>document.body.classList.add("ready"));
+
+/* ---------- FILMSTRIP ---------- */
+$("#stripTrack").innerHTML = DATA.map((k,i)=>`
+  <div class="frame" data-i="${i}" title="${k.title_pl}">
+    <div class="ph"><img loading="lazy" src="${k.file}" alt="${k.title_pl}"><span class="no">${pad(k.n)}</span></div>
+    <p><b>${pad(k.n)}</b> · ${k.title_pl}</p>
+  </div>`).join("");
+const strip = $("#filmstrip");
+let dragOn = false, dragX = 0, dragSL = 0, dragged = false;
+strip.addEventListener("pointerdown", e=>{ dragOn = true; dragged = false; dragX = e.clientX; dragSL = strip.scrollLeft; strip.classList.add("dragging"); });
+window.addEventListener("pointermove", e=>{
+  if(!dragOn) return;
+  const dx = e.clientX - dragX;
+  if(Math.abs(dx) > 4) dragged = true;
+  strip.scrollLeft = dragSL - dx;
+});
+window.addEventListener("pointerup", ()=>{ dragOn = false; strip.classList.remove("dragging"); });
+strip.addEventListener("click", e=>{
+  if(dragged) return;
+  const f = e.target.closest(".frame"); if(f) openLB(+f.dataset.i);
+}, true);
+
+/* ---------- FEATURED (parallax) ---------- */
+$("#featured").innerHTML = FEATURED.map((di,fi)=>{
+  const k = DATA[di];
+  return `
+  <article class="feat-row reveal${fi%2?' rev':''}">
+    <div class="feat-media" data-i="${di}" title="Podgląd na pełny ekran">
+      <img loading="lazy" src="${k.file}" alt="${k.title_pl}" data-para>
+    </div>
+    <div class="feat-txt">
+      <div class="feat-num">${pad(k.n)}</div>
+      <h3>${k.title_pl}</h3>
+      <div class="feat-en">${k.title}</div>
+      <p>${k.note_pl}</p>
+      <button class="open-btn" data-i="${di}">Otwórz klatkę na cały ekran →</button>
+    </div>
+  </article>`;
+}).join("");
+
+/* ---------- GRID ALL ---------- */
+$("#gridAll").innerHTML = DATA.map((k,i)=>`
+  <figure data-i="${i}" class="reveal" title="${k.title_pl}">
+    <img loading="lazy" src="${k.file}" alt="${k.title_pl}">
+    <figcaption><span>${k.title_pl}</span><span class="no">${pad(k.n)} / ${pad(DATA.length)}</span></figcaption>
+  </figure>`).join("");
+
+/* ---------- LIGHTBOX: fullscreen + strzałki + contain ---------- */
+const lb = $("#lightbox"), lbImg = lb.querySelector("img"),
+      lbCapT = lb.querySelector(".lb-cap b"), lbCapS = lb.querySelector(".lb-cap span"),
+      lbCount = lb.querySelector(".lb-count"),
+      btnPrev = lb.querySelector(".lb-prev"), btnNext = lb.querySelector(".lb-next"), btnClose = lb.querySelector(".lb-close");
+let lbIdx = 0;
+lbImg.addEventListener("load", ()=>lbImg.classList.add("loaded"));
+function renderLB(){
+  const k = DATA[lbIdx];
+  lbImg.classList.remove("loaded");
+  lbImg.src = k.file; lbImg.alt = k.title_pl;
+  lbCapT.textContent = `${pad(k.n)} · ${k.title_pl}`;
+  lbCapS.textContent = k.note_pl;
+  lbCount.textContent = `${lbIdx+1} / ${DATA.length}`;
+  [1,-1].forEach(d=>{ const n = DATA[(lbIdx+d+DATA.length)%DATA.length]; if(n){ const p = new Image(); p.src = n.file; } });
+}
+function openLB(i){
+  lbIdx = i; renderLB();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  heroPaused = true; clearInterval(heroTimer);
+  try{ const p = lb.requestFullscreen && lb.requestFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
+}
+function closeLB(){
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  heroPaused = false; restartHero();
+  if(document.fullscreenElement){ try{ const p = document.exitFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){} }
+}
+function stepLB(d){ lbIdx = (lbIdx + d + DATA.length) % DATA.length; renderLB(); }
+btnPrev.addEventListener("click", e=>{ e.stopPropagation(); stepLB(-1); });
+btnNext.addEventListener("click", e=>{ e.stopPropagation(); stepLB(1); });
+btnClose.addEventListener("click", e=>{ e.stopPropagation(); closeLB(); });
+lb.addEventListener("click", e=>{ if(e.target === lb || e.target === lbImg) closeLB(); });
+document.addEventListener("keydown", e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key === "ArrowRight") stepLB(1);
+  else if(e.key === "ArrowLeft") stepLB(-1);
+  else if(e.key === "Escape") closeLB();
+});
+document.addEventListener("fullscreenchange", ()=>{
+  if(!document.fullscreenElement && lb.classList.contains("open")){
+    lb.classList.remove("open"); document.body.style.overflow = ""; heroPaused = false; restartHero();
+  }
+});
+let tx = null;
+lb.addEventListener("touchstart", e=>{ tx = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e=>{
+  if(tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if(Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1);
+  tx = null;
+}, {passive:true});
+document.addEventListener("click", e=>{
+  const fm = e.target.closest(".feat-media, .open-btn, .grid-all figure");
+  if(fm && fm.dataset.i !== undefined) openLB(+fm.dataset.i);
+});
+
+}
+
+fetch("../assets/data/shots.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(d => {
+    // dane są względem korzenia repo; strona leży w /keyframes/
+    DATA = (d.shots || []).map(s => Object.assign({}, s, { file: "https://adrianmikigo-cloud.github.io/04/" + s.webp }));
+    if (!DATA.length) throw new Error("pusty shots.json");
+    initGallery();
+  })
+  .catch(err => {
+    console.error("shots.json:", err);
+    const box = document.querySelector("#gridAll");
+    if (box) box.innerHTML = '<p style="padding:24px 0;opacity:.7">Nie udało się '
+      + 'wczytać listy kadrów (' + err.message + ').</p>';
+    const c = document.querySelector("#heroCount");
+    if (c) c.textContent = "";
+  });
+
+/* ---------- REVEAL + PARALLAX ---------- */
+if("IntersectionObserver" in window){
+  const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }), {threshold:.1});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+}
+const paraImgs = [...document.querySelectorAll("img[data-para]")];
+let ticking = false;
+function parallax(){
+  const vh = window.innerHeight;
+  paraImgs.forEach(img=>{
+    const r = img.parentElement.getBoundingClientRect();
+    if(r.bottom < -100 || r.top > vh + 100) return;
+    const p = (vh - r.top) / (vh + r.height);
+    img.style.transform = `translateY(${((p - .5) * -46).toFixed(1)}px)`;
+  });
+  ticking = false;
+}
+window.addEventListener("scroll", ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(parallax); } }, {passive:true});
+parallax();
+</script>
+</body>
+</html>

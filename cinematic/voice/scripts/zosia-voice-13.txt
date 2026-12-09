@@ -1,0 +1,36 @@
+# Zosia — Voice 13 (voice-13)
+# żeński, spokojny. 11 linii, 11 gotowych, 0 do nagrania.
+# Tekst pochodzi z cinematic/js/data.js — nie edytuj tego pliku ręcznie, wygeneruj ponownie:
+#   node tools/voice-cast.mjs script zosia
+== undefined intro-2 -> assets/audio/dialogue/zosia-intro-2.mp3
+Nie rysowałam tego. Ale linia prowadzi dokładnie tam, gdzie wskazuje żeton.
+
+== undefined cipher-1 -> assets/audio/dialogue/zosia-cipher-1.mp3
+Jeśli fotografia mówi prawdę, to nie zgadujemy przyszłości. Rozpoznajemy ślad, który już tu zostawili.
+
+== undefined cipher-1#v1 -> assets/audio/dialogue/zosia-cipher-1-v1.mp3
+„Połączyliśmy przystanek z linią. To ta sama ulica — miasto zostawiło nam mapę w dwóch kawałkach.”
+
+== undefined cipher-1#v2 -> assets/audio/dialogue/zosia-cipher-1-v2.mp3
+„Data nie jest przepowiednią. To dowód, że ktoś już próbował ocalić jutro.”
+
+== undefined cipher-choice -> assets/audio/dialogue/zosia-cipher-choice.mp3
+Wybierzmy kolejność, zanim echo ucichnie.
+
+== undefined cipher-choice#v1 -> assets/audio/dialogue/zosia-cipher-choice-v1.mp3
+„Połączyliśmy dzwonek z zegarem. To nie trzy liczby — to godzina, którą miasto próbowało nam powiedzieć.”
+
+== undefined dawn-1 -> assets/audio/dialogue/zosia-dawn-1.mp3
+Tym razem linia nie zniknie. Zostawimy ją na mapie wszystkich.
+
+== undefined dawn-1#v1 -> assets/audio/dialogue/zosia-dawn-1-v1.mp3
+„Nie tylko znaleźliśmy ulicę. Wiemy, dlaczego ktoś próbował ocalić ją przed jutrem.”
+
+== undefined dawn-1#v2 -> assets/audio/dialogue/zosia-dawn-1-v2.mp3
+„Wszyscy usłyszeliśmy ten sam rytm. Tym razem żadne z nas nie musi wierzyć na słowo.”
+
+== undefined dawn-1#v5 -> assets/audio/dialogue/zosia-dawn-1-v5.mp3
+„To dzwonek zajezdni doprowadził nas tutaj. Kuba, zachowaj jego zapis.”
+
+== undefined dawn-choice -> assets/audio/dialogue/zosia-dawn-choice.mp3
+Co zostawimy po sobie, kiedy świt odsłoni mapę?

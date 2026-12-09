@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSAW MAP — Wallpaper · Arcane / Fortiche · Kolekcja</title>
+    <meta name="description" content="WARSAW MAP — galerja wallpaper w stylu Arcane / Fortiche oil-painted. Postaci × scenerie Warszawy, maksymalna rozdzielczość 1920px, z logotypom i bez." />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/wallpaper.html" />
+    <link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/site.css?v=2026120701" />
+    <style>
+      :root { --wp-accent: #d9a86a; }
+      .wp-hero {
+        padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(2.5rem, 5vw, 4rem);
+        background:
+          radial-gradient(120% 90% at 80% -10%, rgba(217,168,106,.16), transparent 55%),
+          radial-gradient(90% 70% at 0% 10%, rgba(90,130,180,.12), transparent 60%),
+          var(--bg);
+      }
+      .wp-hero .wrap { max-width: 1180px; }
+      .wp-eyebrow { color: var(--wp-accent); letter-spacing: .22em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+      .wp-title { font-size: clamp(2.1rem, 5vw, 3.6rem); margin: .6rem 0 .4rem; line-height: 1.05; }
+      .wp-sub { color: var(--fg-soft); max-width: 62ch; }
+      .wp-meta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.6rem; }
+      .wp-chip {
+        font-size: .78rem; padding: .4rem .8rem; border-radius: 999px;
+        border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); color: var(--fg-soft);
+      }
+      .wp-bar {
+        position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08);
+      }
+      .wp-bar-inner { max-width: 1180px; margin: 0 auto; padding: .9rem 1.2rem; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+      .wp-filter {
+        font-size: .85rem; padding: .5rem .95rem; border-radius: 999px; cursor: pointer;
+        border: 1px solid rgba(255,255,255,.14); background: transparent; color: var(--fg-soft);
+        transition: all .18s ease;
+      }
+      .wp-filter:hover { border-color: var(--wp-accent); color: #fff; }
+      .wp-filter[aria-pressed="true"] { background: var(--wp-accent); border-color: var(--wp-accent); color: #1a1208; font-weight: 700; }
+      .wp-count { margin-left: auto; font-size: .8rem; color: var(--fg-soft); }
+      .wp-grid {
+        max-width: 1180px; margin: 0 auto; padding: 2rem 1.2rem 5rem;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem;
+      }
+      .wp-card {
+        position: relative; border-radius: 14px; overflow: hidden; cursor: pointer;
+        border: 1px solid rgba(255,255,255,.08); background: var(--bg-soft);
+        aspect-ratio: 16 / 10; transition: transform .2s ease, border-color .2s ease;
+      }
+      .wp-card:hover { transform: translateY(-4px); border-color: var(--wp-accent); }
+      .wp-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+      .wp-card:hover img { transform: scale(1.05); }
+      .wp-card-tag {
+        position: absolute; left: 0; bottom: 0; right: 0; padding: .7rem .9rem;
+        background: linear-gradient(to top, rgba(8,9,12,.92), transparent);
+        color: #fff; font-size: .8rem; display: flex; justify-content: space-between; gap: .5rem; align-items: flex-end;
+      }
+      .wp-card-tag b { color: var(--wp-accent); font-weight: 700; }
+      .wp-card-logo { position: absolute; top: .55rem; right: .55rem; font-size: .62rem; letter-spacing: .08em;
+        background: rgba(0,0,0,.5); color: #fff; padding: .18rem .5rem; border-radius: 6px; }
+      .wp-empty { grid-column: 1/-1; text-align: center; color: var(--fg-soft); padding: 3rem; }
+      /* lightbox */
+      .wp-lb { position: fixed; inset: 0; z-index: 100; background: rgba(4,5,7,.92); backdrop-filter: blur(6px);
+        display: none; align-items: center; justify-content: center; padding: 1.5rem; }
+      .wp-lb.open { display: flex; }
+      .wp-lb img { max-width: 100%; max-height: 86vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+      .wp-lb-close { position: absolute; top: 1rem; right: 1.4rem; background: none; border: 0; color: #fff; font-size: 2rem; cursor: pointer; line-height: 1; }
+      .wp-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.08); border: 0; color: #fff;
+        font-size: 1.8rem; cursor: pointer; width: 3rem; height: 3rem; border-radius: 50%; }
+      .wp-lb-nav.prev { left: 1rem; } .wp-lb-nav.next { right: 1rem; }
+      .wp-lb-cap { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; color: var(--fg-soft); font-size: .85rem; }
+      .wp-lb-cap a { color: var(--wp-accent); }
+      footer.wp-foot { border-top: 1px solid rgba(255,255,255,.08); }
+      .wp-foot .wrap { padding: 2rem 1.2rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+      .wp-foot a { color: var(--fg-soft); text-decoration: none; }
+      .wp-foot a:hover { color: var(--wp-accent); }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+    <header class="wp-hero">
+      <div class="wrap">
+        <p class="wp-eyebrow">WARSAW MAP · WALLPAPER COLLECTION</p>
+        <h1 class="wp-title">Wallpaper · Arcane / Fortiche</h1>
+        <p class="wp-sub">Galeria wallpaper z połączeniem postacicowych i scenerii Warszawy, w jednym spójnym stylu malarskim (Arcane / Fortiche oil-painted). Maksymalna rozdzielczość 1920 px, każda kompozycja w wersji czystej i z logotypom. Kliknij obraz, aby podzielić się pełnym ujęciem.</p>
+        <div class="wp-meta">
+          <span class="wp-chip">62 kompozycji</span>
+          <span class="wp-chip">5 postacich</span>
+          <span class="wp-chip">124 obrazów</span>
+          <span class="wp-chip">1920 px · maksymalna rozdzielczość</span>
+          <span class="wp-chip">Arcane / Fortiche</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wp-bar">
+      <div class="wp-bar-inner" id="filters" role="group" aria-label="Filtry postaci">
+        <button class="wp-filter" data-char="all" aria-pressed="true">Wszystkie</button>
+        <button class="wp-filter" data-char="Zosia" aria-pressed="false">Zosia</button>
+        <button class="wp-filter" data-char="Kuba" aria-pressed="false">Kuba</button>
+        <button class="wp-filter" data-char="Mila" aria-pressed="false">Mila</button>
+        <button class="wp-filter" data-char="Antek" aria-pressed="false">Antek</button>
+        <button class="wp-filter" data-char="Nina" aria-pressed="false">Nina</button>
+        <span class="wp-count" id="wpCount"></span>
+      </div>
+    </div>
+
+    <main id="main">
+      <div class="wp-grid" id="wpGrid"></div>
+    </main>
+
+    <div class="wp-lb" id="wpLb" aria-hidden="true">
+      <button class="wp-lb-close" id="wpLbClose" aria-label="Zamknij">×</button>
+      <button class="wp-lb-nav prev" id="wpLbPrev" aria-label="Poprzedni">‹</button>
+      <img id="wpLbImg" src="" alt="" />
+      <button class="wp-lb-nav next" id="wpLbNext" aria-label="Następny">›</button>
+      <div class="wp-lb-cap" id="wpLbCap"></div>
+    </div>
+
+    <footer class="wp-foot">
+      <div class="wrap">
+        <a href="index.html">← Portfolio WARSAW MAP</a>
+        <a href="catalog.html">Katalog &amp; slider</a>
+        <a href="video.html">Kino wideo</a>
+        <a href="studio/">Cinematic Media Library</a>
+        <a href="flow/">FLOW · Trailer room</a>
+        <span style="color:var(--fg-soft);font-size:.8rem">https://adrianmikigo-cloud.github.io/04/assets/media/wallpapers/</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var BASE = "https://adrianmikigo-cloud.github.io/04/assets/media/wallpapers/";
+        // char, effect (PL), file stem
+        var DATA = [
+          ["Zosia", "Panorama", "WALLPAPER_ZOSIA_PANORAMA"],
+          ["Kuba", "Ulica", "WALLPAPER_KUBA_STREET"],
+          ["Mila", "Most", "WALLPAPER_MILA_BRIDGE"],
+          ["Antek", "Noc", "WALLPAPER_ANTEK_NIGHT"],
+          ["Nina", "Stary rynek", "WALLPAPER_NINA_OLDTOWN"],
+          ["Zosia", "Dach", "WALLPAPER_ZOSIA_ROOFTOP"],
+          ["Kuba", "Wprowadzające", "WALLPAPER_KUBA_ESTABLISH"],
+          ["Mila", "Złoty godz.", "WALLPAPER_MILA_GOLDEN"],
+          ["Antek", "Rzeka", "WALLPAPER_ANTEK_RIVERSIDE"],
+          ["Nina", "Szczegół", "WALLPAPER_NINA_DETAIL"],
+          ["Zosia", "Ulica (od tyłu)", "WALLPAPER_ZOSIA_STREET2"],
+          ["Kuba", "Dachy nocne", "WALLPAPER_KUBA_NIGHT2"],
+          ["Mila", "Panorama", "WALLPAPER_MILA_PANORAMA2"],
+          ["Antek", "Mgła", "WALLPAPER_ANTEK_FOG"],
+          ["Nina", "Most", "WALLPAPER_NINA_BRIDGE2"],
+          ["Zosia", "Złoty godz.", "WALLPAPER_ZOSIA_GOLDEN2"],
+          ["Kuba", "Storytelling", "WALLPAPER_KUBA_STORY"],
+          ["Mila", "Stary rynek", "WALLPAPER_MILA_OLDTOWN2"],
+          ["Antek", "Wprowadzające", "WALLPAPER_ANTEK_ESTABLISH2"],
+          ["Nina", "Nocna panorama", "WALLPAPER_NINA_NIGHTPAN"],
+          ["Zosia", "Promienie światła", "WALLPAPER_ZOSIA_GODRAYS"],
+          ["Kuba", "Deszcz", "WALLPAPER_KUBA_RAIN"],
+          ["Mila", "Śnieg", "WALLPAPER_MILA_SNOW"],
+          ["Antek", "Złota mżawka", "WALLPAPER_ANTEK_GOLDENMIST"],
+          ["Nina", "Rim-light", "WALLPAPER_NINA_RIMLIGHT"],
+          ["Zosia", "Blue hour", "WALLPAPER_ZOSIA_BLUEHOUR"],
+          ["Kuba", "Chmury burzowe", "WALLPAPER_KUBA_STORMCLOUD"],
+          ["Mila", "Eteryczny blask", "WALLPAPER_MILA_ETHEREAL"],
+          ["Antek", "Aurora", "WALLPAPER_ANTEK_AURORA"],
+          ["Nina", "Ciepły blask", "WALLPAPER_NINA_WARMGLOW"],
+          ["Zosia", "Mżawka ranna", "WALLPAPER_ZOSIA_DEW"],
+          ["Kuba", "Żarówka", "WALLPAPER_KUBA_EMBER"],
+          ["Mila", "Światło srebrne", "WALLPAPER_MILA_MOONLIGHT"],
+          ["Antek", "Listokrzak", "WALLPAPER_ANTEK_AUTUMN"],
+          ["Nina", "Noc gwiazd", "WALLPAPER_NINA_STARS"],
+          ["Zosia", "Promienie i pył", "WALLPAPER_ZOSIA_LIGHTBEAM2"],
+          ["Kuba", "Dym", "WALLPAPER_KUBA_STEAM"],
+          ["Mila", "Tęcza", "WALLPAPER_MILA_PRISM"],
+          ["Antek", "Neon", "WALLPAPER_ANTEK_NEON"],
+          ["Nina", "Świetliki", "WALLPAPER_NINA_FIREFLY"],
+          ["Zosia", "Flare lensowy", "WALLPAPER_ZOSIA_LENSFLARE"],
+          ["Kuba", "Błękitna porta", "WALLPAPER_KUBA_PORTAL"],
+          ["Mila", "Trail gwiazd", "WALLPAPER_MILA_STARTRAIL"],
+          ["Antek", "Bioluminescencja", "WALLPAPER_ANTEK_BIO"],
+          ["Nina", "Vintage mosiężny", "WALLPAPER_NINA_BRASS"],
+          ["Zosia", "Kosmiczna nebula", "WALLPAPER_ZOSIA_NEBULA"],
+          ["Kuba", "Podwójna tęcza", "WALLPAPER_KUBA_RAINBOW2"],
+          ["Mila", "Burza elektryczna", "WALLPAPER_MILA_LIGHTNING"],
+          ["Antek", "Lampiony", "WALLPAPER_ANTEK_LANTERNS"],
+          ["Nina", "Krystaliczny szron", "WALLPAPER_NINA_FROST"],
+          ["Zespół", "Heroes United", "WALLPAPER_TEAM_HEROES_UNITED"],
+          ["Zespół", "Cinematic Darkness", "WALLPAPER_TEAM_CINEMATIC_DARKNESS"],
+          ["Zespół", "Epic Legend", "WALLPAPER_TEAM_EPIC_LEGEND"],
+          ["Zespół", "Winter Rooftop", "WALLPAPER_TEAM_04_WINTER_ROOFTOP"],
+          ["Zespół", "Neon Underpass", "WALLPAPER_TEAM_05_NEON_UNDERPASS"],
+          ["Zespół", "Stormfront", "WALLPAPER_TEAM_06_STORMFRONT"],
+          ["Zespół", "Morning Market", "WALLPAPER_TEAM_07_MORNING_MARKET"],
+          ["Zespół", "Night Station", "WALLPAPER_TEAM_08_NIGHT_STATION"],
+          ["Zespół", "Autumn Park", "WALLPAPER_TEAM_09_AUTUMN_PARK"],
+          ["Zespół", "Tram Interior", "WALLPAPER_TEAM_10_TRAM_INTERIOR"],
+          ["Zespół", "Greenhouse", "WALLPAPER_TEAM_11_GREENHOUSE"],
+          ["Zespół", "Fairground", "WALLPAPER_TEAM_12_FAIRGROUND"]
+        ];
+
+        var grid = document.getElementById("wpGrid");
+        var count = document.getElementById("wpCount");
+        var currentChar = "all";
+        var list = []; // filtered [{char, effect, stem, idx}]
+        var lbIdx = 0;
+
+        function build() {
+          list = DATA.map(function (d, i) { return { char: d[0], effect: d[1], stem: d[2], idx: i }; })
+            .filter(function (x) { return currentChar === "all" || x.char === currentChar; });
+          render();
+        }
+
+        function render() {
+          grid.innerHTML = "";
+          list.forEach(function (x, n) {
+            var card = document.createElement("div");
+            card.className = "wp-card";
+            card.innerHTML =
+              '<img loading="lazy" src="' + BASE + x.stem + ".jpg" + '" alt="' + x.char + " — " + x.effect + '">' +
+              '<span class="wp-card-logo">' + x.char + " · " + x.effect + "</span>" +
+              '<div class="wp-card-tag"><span>' + x.char + "</span><b>" + x.effect + "</b></div>";
+            card.addEventListener("click", function () { openLb(n); });
+            grid.appendChild(card);
+          });
+          count.textContent = list.length + " / " + DATA.length + " kompozycji";
+          if (!list.length) grid.innerHTML = '<div class="wp-empty">Brak kompozycji dla tej postaci.</div>';
+        }
+
+        var lb = document.getElementById("wpLb");
+        var lbImg = document.getElementById("wpLbImg");
+        var lbCap = document.getElementById("wpLbCap");
+        function openLb(n) { lbIdx = n; showLb(); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); }
+        function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); }
+        function showLb() {
+          var x = list[lbIdx]; if (!x) return;
+          lbImg.src = BASE + x.stem + ".jpg";
+          lbImg.alt = x.char + " — " + x.effect;
+          lbCap.innerHTML = "<b style='color:var(--wp-accent)'>" + x.char + "</b> · " + x.effect +
+            ' &nbsp;·&nbsp; <a href="' + BASE + x.stem + ".jpg\" target=\"_blank\" rel=\"noopener\">open file ↗</a>" +
+            ' &nbsp;·&nbsp; <a href="' + BASE + x.stem + "_LOGO.jpg\" target=\"_blank\" rel=\"noopener\">logo variant ↗</a>";
+        }
+        document.getElementById("wpLbClose").addEventListener("click", closeLb);
+        document.getElementById("wpLbPrev").addEventListener("click", function () { lbIdx = (lbIdx - 1 + list.length) % list.length; showLb(); });
+        document.getElementById("wpLbNext").addEventListener("click", function () { lbIdx = (lbIdx + 1) % list.length; showLb(); });
+        lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("open")) return;
+          if (e.key === "Escape") closeLb();
+          if (e.key === "ArrowLeft") document.getElementById("wpLbPrev").click();
+          if (e.key === "ArrowRight") document.getElementById("wpLbNext").click();
+        });
+
+        var filters = document.getElementById("filters");
+        filters.addEventListener("click", function (e) {
+          var btn = e.target.closest(".wp-filter"); if (!btn) return;
+          currentChar = btn.getAttribute("data-char");
+          Array.prototype.forEach.call(filters.querySelectorAll(".wp-filter"), function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          build();
+        });
+
+        build();
+      })();
+    </script>
+  </body>
+</html>

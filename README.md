@@ -12,6 +12,8 @@ The project assets, data, and dependencies are not included, so the migrated scr
 
 ## WARSAW MAP
 
-The `warsaw-map/` directory contains the WARSAW MAP app source: pages, styles, scripts, and structured app data. The related `city-reborn/` project is also included, along with its non-media project data and the supporting scripts/tests for map place pages, the Warsaw media index, and City Reborn checks. Image, audio, and video files stay in `04`; this copy points to the original media hosted there.
+This repo now contains the code and non-media data for the related static site projects: `warsaw-map/`, `city-reborn/`, `studio/`, `cinematic/` (game), `book/`, `book02/` (book/game), `library/`, `keyframes/`, and `flow/`. The root also publishes the Catalog, Video, Wallpapers, Plansze, Voice Lab, and branch-preview pages. Supporting tests are under `tests/`; Warsaw Map, City Reborn, and place-page maintenance scripts are under `tools/`.
 
-GitHub Pages is configured by `.github/workflows/pages.yml`. It publishes WARSAW MAP at `/warsaw-map/` and CITY REBORN at `/city-reborn/`; the site root redirects to the map. The workflow deploys these code-only projects without copying multimedia assets.
+Image, audio, video, and font assets stay in `04`. Where applicable, copied pages reference the original media hosted there; these copies intentionally do not duplicate binary media. The static studio index and Warsaw Map JSON data are included so the code pages can load their catalogues.
+
+GitHub Pages is configured by `.github/workflows/pages.yml`. It publishes each project at its matching path under `/05/`; the site root is a directory of links to the published pages.

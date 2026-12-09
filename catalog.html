@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSAW MAP — Katalog grafik i slider · Nowe kadry</title>
+    <meta
+      name="description"
+      content="Interaktywny slider z opisami, najnowsze grafiki oraz wizualny katalog kadrów scen, aktów i keyframes serialu animowanego WARSAW MAP."
+    />
+    <meta name="theme-color" content="#0a0c0f" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/catalog.html" />
+    <link rel="alternate" hreflang="pl" href="https://adrianmikigo-cloud.github.io/04/catalog.html?lang=pl" />
+    <link rel="alternate" hreflang="en" href="https://adrianmikigo-cloud.github.io/04/catalog.html?lang=en" />
+    <link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/catalog.css?v=2026120613" />
+    <script>
+      /* appearance bootstrap — applied before first paint to avoid a flash */
+      (function () {
+        try {
+          var d = document.documentElement;
+          d.setAttribute('data-theme', localStorage.getItem('wf-theme') || 'noir');
+          d.setAttribute('data-layout', localStorage.getItem('wf-layout') || 'classic');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'noir');
+          document.documentElement.setAttribute('data-layout', 'classic');
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/themes.css?v=2026120612" />
+  <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/brand.css?v=20261206">
+</head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Przejdź do treści</a>
+
+    <!-- ================= HEADER ================= -->
+    <header class="cat-header" id="catHeader">
+      <div class="cat-header-inner">
+        <div class="brand-group">
+          <a class="brand" href="index.html" aria-label="WARSAW MAP — portfolio">
+            <img class="brand-logo" src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+          </a>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-sub" data-i18n="brand.sub">Katalog &amp; Slider</span>
+        </div>
+
+        <nav class="cat-nav" aria-label="Nawigacja katalogu" data-i18n-aria="nav.aria">
+          <a href="#slider" data-i18n="nav.slider">Slider</a>
+          <a href="#latest" data-i18n="nav.latest">Najnowsze</a>
+          <a href="#videos" data-i18n="nav.videos">Wideo</a>
+          <a href="flow/" data-i18n="nav.flow">FLOW</a>
+          <a href="#catalog" data-i18n="nav.catalog">Katalog</a>
+          <a href="video.html" data-i18n="nav.video">Kino wideo</a>
+          <a class="cat-nav-back" href="index.html#library" data-i18n="nav.library">Biblioteka scen</a>
+          <a class="cat-nav-back" href="index.html" data-i18n="nav.portfolio">← Portfolio</a>
+        </nav>
+
+        <div class="header-right">
+          <span class="header-count" id="headerCount" aria-live="polite">—</span>
+          <div class="lang-toggle" role="group" aria-label="Język / Language">
+            <button type="button" class="lang-btn" data-lang="pl" aria-pressed="true">PL</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================= SCREENING ROOM / SLIDER ================= -->
+      <section class="section section-slider" id="slider" aria-labelledby="sliderHeading">
+        <div class="wrap">
+          <div class="hero-bar">
+            <div class="hero-copy">
+              <p class="eyebrow" data-i18n="hero.eyebrow">Sala projekcyjna · automatyczny podgląd</p>
+              <h1 class="page-title" id="sliderHeading" data-i18n="hero.title">
+                Slider &amp; katalog nowych grafik
+              </h1>
+              <p class="page-sub" data-i18n="hero.sub">
+                Każdy nowy kadr wrzucony do repozytorium automatycznie pojawia się w sliderze,
+                sekcji najnowszych grafik oraz pełnym katalogu — w oryginalnych proporcjach, bez przycinania.
+              </p>
+            </div>
+            <dl class="kpi-strip" id="kpiStrip" aria-label="Statystyki zasobów">
+              <div class="kpi-item">
+                <dt data-i18n="kpi.total">Łącznie grafik</dt>
+                <dd id="kpiTotal">—</dd>
+              </div>
+              <div class="kpi-item">
+                <dt data-i18n="kpi.linked">Kadry scen</dt>
+                <dd id="kpiLinked">—</dd>
+              </div>
+              <div class="kpi-item">
+                <dt data-i18n="kpi.scenes">Sceny z paczką</dt>
+                <dd id="kpiScenes">—</dd>
+              </div>
+              <div class="kpi-item">
+                <dt data-i18n="kpi.keyframes">Keyframes</dt>
+                <dd id="kpiKeyframes">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Deck switcher -->
+          <div class="deck-bar" id="sliderDeckBar" role="group" aria-label="Zestaw w sliderze" data-i18n-aria="slider.deckAria"></div>
+
+          <!-- Main cinematic stage -->
+          <div class="slider-shell" id="sliderShell">
+            <div class="slider-stage" id="sliderStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slider grafik z opisem">
+              <div class="slider-ambient" aria-hidden="true"></div>
+
+              <div class="slider-hud-top">
+                <div class="slider-badges">
+                  <span class="pill pill-counter" id="sliderCounter">01 / 01</span>
+                  <span class="pill pill-new" id="sliderNewBadge" hidden data-i18n="badge.new">NOWE</span>
+                  <span class="pill pill-code" id="sliderCodeBadge" hidden></span>
+                </div>
+                <div class="slider-controls-top">
+                  <button type="button" class="hud-btn" id="sliderAutoBtn" aria-pressed="false">
+                    <span class="hud-dot" aria-hidden="true"></span>
+                    <span id="sliderAutoLabel" data-i18n="slider.play">Autoprzewijanie</span>
+                  </button>
+                  <button type="button" class="hud-btn" id="sliderExpandBtn" aria-label="Otwórz w pełnym ekranie">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-i18n="slider.fullscreen">Pełny ekran</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="stage-arrow stage-prev" id="sliderPrev" aria-label="Poprzedni kadr" data-i18n-aria="slider.prev">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+
+              <figure class="stage-frame" id="sliderFrame">
+                <img id="sliderImg" alt="" decoding="async" fetchpriority="high" />
+                <video id="sliderVideo" playsinline muted controls preload="metadata" hidden></video>
+              </figure>
+
+              <button type="button" class="stage-arrow stage-next" id="sliderNext" aria-label="Następny kadr" data-i18n-aria="slider.next">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+
+              <div class="slider-progress" aria-hidden="true">
+                <span class="slider-progress-bar" id="sliderProgressBar"></span>
+              </div>
+            </div>
+
+            <!-- Rich description panel -->
+            <div class="slider-meta-card" id="sliderMeta" aria-live="polite">
+              <div class="slider-meta-main">
+                <p class="slider-eyebrow" id="sliderEyebrow"></p>
+                <h2 class="slider-title" id="sliderTitle"></h2>
+                <p class="slider-note" id="sliderNote"></p>
+                <div class="slider-context" id="sliderContext" hidden>
+                  <blockquote class="slider-teaser" id="sliderTeaser" hidden></blockquote>
+                  <p class="slider-turn" id="sliderTurn" hidden></p>
+                </div>
+              </div>
+
+              <aside class="slider-meta-side">
+                <dl class="spec-grid" id="sliderSpecs"></dl>
+                <div class="cast-row" id="sliderCast" hidden></div>
+                <div class="slider-actions">
+                  <button type="button" class="btn btn-primary" id="sliderZoomBtn" data-i18n="action.zoom">Powiększ kadr</button>
+                  <a class="btn btn-ghost" id="sliderSceneLink" href="index.html#library" hidden data-i18n="action.openScene">Scena w scenariuszu →</a>
+                  <a class="btn btn-ghost" id="sliderPlayerLink" href="#" hidden data-i18n="action.openPlayer">Odtwarzacz →</a>
+                  <a class="btn btn-ghost" id="sliderCinemaLink" href="video.html" hidden data-i18n="action.openCinema">Kino wideo →</a>
+                  <a class="btn btn-subtle" id="sliderDownload" href="#" download data-i18n="action.download">Pobierz oryginał</a>
+                </div>
+              </aside>
+            </div>
+
+            <!-- Interactive filmstrip rail -->
+            <div class="slider-rail-wrap">
+              <div class="slider-rail" id="sliderRail" role="tablist" aria-label="Miniatury slidera"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LATEST GRAPHICS ================= -->
+      <section class="section section-latest" id="latest" aria-labelledby="latestHeading">
+        <div class="wrap">
+          <header class="section-head section-head-row">
+            <div>
+              <p class="eyebrow" data-i18n="latest.eyebrow">Ostatnio dodane · sortowane po dacie</p>
+              <h2 class="section-title" id="latestHeading" data-i18n="latest.title">Najnowsze grafiki</h2>
+              <p class="section-sub" id="latestSummary"></p>
+            </div>
+            <div class="latest-tools">
+              <button type="button" class="btn btn-ghost" id="latestToSliderBtn" data-i18n="latest.playAll">
+                Otwórz najnowsze w sliderze
+              </button>
+            </div>
+          </header>
+
+          <div class="spotlight-grid" id="latestSpotlight"></div>
+          <div class="latest-grid" id="latestGrid"></div>
+
+          <div class="latest-more-wrap" id="latestMoreWrap" hidden>
+            <button type="button" class="btn btn-ghost" id="latestMoreBtn"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= VIDEOS ================= -->
+      <section class="section section-videos" id="videos" aria-labelledby="videosHeading">
+        <div class="wrap">
+          <header class="section-head section-head-row">
+            <div>
+              <p class="eyebrow" data-i18n="videos.eyebrow">Odtwórz · Sezon 01</p>
+              <h2 class="section-title" id="videosHeading" data-i18n="videos.title">Wideo</h2>
+              <p class="section-sub" data-i18n="videos.sub">
+                Wszystkie filmy i testy animacji z repo — kliknij plakat, aby odtworzyć w podglądzie kinowym.
+              </p>
+              <p class="videos-summary" id="videosSummary"></p>
+            </div>
+          </header>
+
+          <div class="video-grid" id="videoGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================= FULL VISUAL CATALOG ================= -->
+      <section class="section section-catalog" id="catalog" aria-labelledby="catalogHeading">
+        <div class="wrap">
+          <header class="section-head section-head-row">
+            <div>
+              <p class="eyebrow" data-i18n="catalog.eyebrow">Przeglądarka zasobów · Sezon 01</p>
+              <h2 class="section-title" id="catalogHeading" data-i18n="catalog.title">Katalog wizualny</h2>
+              <p class="section-sub" data-i18n="catalog.sub">
+                Filtruj po źródle, akcie, odcinku lub wyszukuj po tytule, opisie i postaci.
+                Przełączaj między siatką, widokiem redakcyjnym, kinem i storyboardem scen.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary" id="filterToSliderBtn" data-i18n="catalog.toSlider">
+              Wrzuć filtr do slidera ↑
+            </button>
+          </header>
+
+          <!-- Automatic season coverage bar -->
+          <div class="season-progress" id="seasonProgress" aria-label="Pokrycie scen w aktach"></div>
+
+          <!-- Filter & view toolbar -->
+          <div class="toolbar" id="catalogToolbar">
+            <div class="toolbar-row toolbar-sources" id="sourceTabs" role="tablist" aria-label="Źródło grafik"></div>
+
+            <div class="toolbar-row toolbar-controls">
+              <div class="pill-group" id="actPills" role="group" aria-label="Filtruj po akcie"></div>
+
+              <div class="search-sort-group">
+                <label class="search-box">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.7 10.7 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <input type="search" id="catalogSearch" autocomplete="off" placeholder="Szukaj tytułu, sceny, kodu…" data-i18n-placeholder="catalog.searchPlaceholder" />
+                  <button type="button" class="search-clear" id="catalogSearchClear" hidden aria-label="Wyczyść wyszukiwanie">×</button>
+                </label>
+
+                <select class="sort-select" id="catalogSort" aria-label="Sortowanie" data-i18n-aria="catalog.sortAria">
+                  <option value="newest" data-i18n="sort.newest">Najnowsze pierwsze</option>
+                  <option value="story" data-i18n="sort.story">Chronologicznie (Odc. → Scena)</option>
+                  <option value="title" data-i18n="sort.title">Tytuł A–Z</option>
+                </select>
+
+                <div class="view-switch" id="viewSwitch" role="group" aria-label="Tryb widoku" data-i18n-aria="catalog.viewAria">
+                  <button type="button" class="view-btn" data-view="grid" aria-pressed="true" title="Siatka">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1"/><rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1"/><rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1"/><rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1"/></svg>
+                    <span data-i18n="view.grid">Siatka</span>
+                  </button>
+                  <button type="button" class="view-btn" data-view="editorial" aria-pressed="false" title="Redakcyjny">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="7" height="5" rx="1"/><path d="M10.5 3.5h4M10.5 6h3M1.5 10.5h4M1.5 13h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><rect x="7.5" y="9.2" width="7" height="5" rx="1"/></svg>
+                    <span data-i18n="view.editorial">Z opisem</span>
+                  </button>
+                  <button type="button" class="view-btn" data-view="cinema" aria-pressed="false" title="Kino">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.2" y="2.2" width="13.6" height="5.2" rx="1"/><rect x="1.2" y="9.2" width="13.6" height="5.2" rx="1"/></svg>
+                    <span data-i18n="view.cinema">Kino</span>
+                  </button>
+                  <button type="button" class="view-btn" data-view="storyboard" aria-pressed="false" title="Storyboard">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.5" y="5.5" width="3.5" height="3" rx=".6"/><rect x="6.2" y="5.5" width="3.5" height="3" rx=".6"/><rect x="11" y="5.5" width="3.5" height="3" rx=".6"/><path d="M1.5 11.2h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="1.5" y="13" width="3.5" height="2" rx=".4"/><rect x="6.2" y="13" width="3.5" height="2" rx=".4"/></svg>
+                    <span data-i18n="view.storyboard">Storyboard</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="toolbar-row toolbar-episodes" id="epPills" role="group" aria-label="Filtruj po odcinku"></div>
+
+            <div class="toolbar-status">
+              <p class="status-text" id="catalogStatus"></p>
+              <button type="button" class="text-btn" id="catalogResetBtn" hidden data-i18n="catalog.reset">Resetuj filtry</button>
+            </div>
+          </div>
+
+          <!-- Dynamic catalog container -->
+          <div class="catalog-results view-grid" id="catalogResults"></div>
+          <div class="catalog-empty" id="catalogEmpty" hidden>
+            <p data-i18n="catalog.empty">Brak grafik pasujących do wybranych filtrów.</p>
+            <button type="button" class="btn btn-ghost" id="catalogEmptyReset" data-i18n="catalog.reset">Resetuj filtry</button>
+          </div>
+
+          <!-- Zero-code drop hint -->
+          <aside class="drop-banner">
+            <div>
+              <p class="eyebrow" data-i18n="drop.eyebrow">Automatyczna publikacja · WORKFLOW.md</p>
+              <h3 class="drop-title" data-i18n="drop.title">Jak dodawać kolejne grafiki do tego katalogu?</h3>
+              <p class="drop-copy" data-i18n="drop.copy">
+                Wrzuć pliki PNG/WebP/JPG do folderu odpowiedniej sceny według konwencji poniżej,
+                dodaj opcjonalny <code>captions.json</code> (PL/EN) i odpal <code>python3 tools/build_media.py</code> —
+                GitHub Pages automatycznie odświeża manifest przy każdym deployu.
+              </p>
+              <code class="drop-path">https://adrianmikigo-cloud.github.io/04/assets/media/acts/act-&lt;A&gt;/ep&lt;EE&gt;-sc&lt;SS&gt;-&lt;scene-id&gt;/a&lt;AA&gt;-e&lt;EE&gt;-s&lt;SS&gt;-&lt;KK&gt;-&lt;slug&gt;.png</code>
+            </div>
+            <div class="drop-actions">
+              <a class="btn btn-ghost" href="WORKFLOW.md" data-i18n="drop.workflow">Otwórz WORKFLOW.md</a>
+              <a class="btn btn-subtle" href="index.html#library" data-i18n="drop.library">Pełna biblioteka scen</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="cat-footer">
+      <div class="wrap cat-footer-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-logo" src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+        </a>
+        <nav class="footer-links" aria-label="Stopka">
+          <a href="index.html" data-i18n="footer.home">Portfolio główne</a>
+          <a href="index.html#acts" data-i18n="footer.acts">Akty</a>
+          <a href="index.html#library" data-i18n="footer.library">Biblioteka scenariusza</a>
+          <a href="index.html#gallery" data-i18n="footer.gallery">Pełna galeria</a>
+          <a href="video.html">Kino wideo / Video</a>
+          <a href="flow/">FLOW — klipy produkcyjne</a>
+          <a href="studio/">Cinematic Media Library</a>
+          <a href="flow/">FLOW — Cinematic Trailer Showcase</a>
+          <a href="book/">Księga ilustrowana</a>
+          <a href="WORKFLOW.md">WORKFLOW.md</a>
+        </nav>
+        <p class="footer-copy">© 2026 Adrian Miki Studio · WARSAW MAP</p>
+      </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div class="lightbox" id="catLightbox" role="dialog" aria-modal="true" aria-label="Podgląd grafiki" hidden>
+      <div class="lb-topbar">
+        <div class="lb-meta-head">
+          <span class="lb-counter" id="lbCounter">1 / 1</span>
+          <h2 class="lb-title" id="lbTitle"></h2>
+        </div>
+        <div class="lb-tools">
+          <button type="button" class="lb-btn" id="lbToSlider" data-i18n="action.inSlider">W sliderze</button>
+          <a class="lb-btn" id="lbDownload" href="#" download data-i18n="action.download">Pobierz</a>
+          <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Zamknij podgląd">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lb-body">
+        <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Poprzednie zdjęcie">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <figure class="lb-stage">
+          <img id="lbImage" alt="" decoding="async" />
+          <video id="lbVideo" playsinline muted controls preload="metadata" hidden></video>
+        </figure>
+
+        <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Następne zdjęcie">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <aside class="lb-side" id="lbSide">
+          <p class="lb-eyebrow" id="lbEyebrow"></p>
+          <p class="lb-note" id="lbNote"></p>
+          <blockquote class="lb-teaser" id="lbTeaser" hidden></blockquote>
+          <dl class="spec-grid lb-specs" id="lbSpecs"></dl>
+          <div class="cast-row" id="lbCast" hidden></div>
+          <a class="btn btn-ghost" id="lbPlayerLink" href="#" hidden data-i18n="action.openPlayer">Odtwarzacz →</a>
+          <a class="btn btn-ghost" id="lbCinemaLink" href="video.html" hidden data-i18n="action.openCinema">Kino wideo →</a>
+          <a class="btn btn-primary lb-scene-btn" id="lbSceneLink" href="index.html#library" hidden data-i18n="action.openScene">Scena w scenariuszu →</a>
+        </aside>
+      </div>
+    </div>
+
+    <script type="module" src="https://adrianmikigo-cloud.github.io/04/assets/js/catalog.js?v=2026120701"></script>
+    <script src="https://adrianmikigo-cloud.github.io/04/assets/js/switcher.js?v=2026120612"></script>
+  </body>
+</html>

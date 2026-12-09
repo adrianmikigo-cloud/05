@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "note": "Jedno miejsce, w którym mieszka obsada. Linii nie ma tu ani jednej — tekst czytamy zawsze z js/data.js, żeby scena i nagranie nie mogły się rozjechać. Tu są tylko aktorzy, role i to, kto kogo gra.",
+  "actors": [
+    {
+      "id": "voice-00",
+      "label": "Voice 00",
+      "register": "męski, neutralny",
+      "sample": "00-voice-00-napiecie.mp3",
+      "takes": [
+        "00-voice-00-prolog.mp3"
+      ],
+      "session": "2026-12-08",
+      "note": "Pierwszy lektor gry. Czytał 10 scen, dopóki nie wszedł voice-11; zostaje w historii jako ślad decyzji."
+    },
+    {
+      "id": "voice-01",
+      "label": "Voice 01",
+      "register": "męski",
+      "sample": "01-voice-01-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-02",
+      "label": "Voice 02",
+      "register": "męski",
+      "sample": "02-voice-02-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-03",
+      "label": "Voice 03",
+      "register": "męski",
+      "sample": "03-voice-03-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-04",
+      "label": "Voice 04",
+      "register": "męski",
+      "sample": "04-voice-04-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-05",
+      "label": "Voice 05",
+      "register": "męski",
+      "sample": "05-voice-05-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-06",
+      "label": "Voice 06",
+      "register": "męski",
+      "sample": "06-voice-06-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-07",
+      "label": "Voice 07",
+      "register": "męski",
+      "sample": "07-voice-07-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-08",
+      "label": "Voice 08",
+      "register": "męski",
+      "sample": "08-voice-08-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-09",
+      "label": "Voice 09",
+      "register": "męski, bardzo niski",
+      "sample": "09-voice-09-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-08",
+      "note": ""
+    },
+    {
+      "id": "voice-10",
+      "label": "Voice 10",
+      "register": "męski",
+      "sample": "10-voice-10-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-09",
+      "note": "Druga runda przesłuchań."
+    },
+    {
+      "id": "voice-11",
+      "label": "Voice 11",
+      "register": "męski, niski, spokojny",
+      "sample": "11-voice-11-napiecie.mp3",
+      "takes": [
+        "11-voice-11-scena-01.mp3"
+      ],
+      "session": "2026-12-09",
+      "note": "Wybrany w przesłuchaniu na lektora. Czyta wszystkie 12 scen."
+    },
+    {
+      "id": "voice-12",
+      "label": "Voice 12",
+      "register": "męski",
+      "sample": "12-voice-12-napiecie.mp3",
+      "takes": [],
+      "session": "2026-12-09",
+      "note": "Druga runda przesłuchań."
+    },
+    {
+      "id": "voice-13",
+      "label": "Voice 13",
+      "register": "żeński, spokojny",
+      "sample": "assets/audio/dialogue/zosia-intro-2.mp3",
+      "takes": [],
+      "session": "2026-12-09",
+      "note": "Zosia. Przesłuchanie pominięte — pierwsze nagrane kwestie są próbką."
+    },
+    {
+      "id": "voice-14",
+      "label": "Voice 14",
+      "register": "żeński, starszy",
+      "sample": "assets/audio/dialogue/halina-archive-1.mp3",
+      "takes": [],
+      "session": "2026-12-09",
+      "note": "Halina. Przesłuchanie pominięte — pierwsze nagrane kwestie są próbką."
+    }
+  ],
+  "roles": [
+    {
+      "id": "narrator",
+      "name": "Lektor",
+      "kind": "scene-text",
+      "description": "Czyta tekst sceny — całą narrację, bez dialogów postaci.",
+      "assigned": "voice-11",
+      "shortlist": [
+        "voice-11",
+        "voice-09",
+        "voice-00"
+      ],
+      "wired": true
+    },
+    {
+      "id": "zosia",
+      "name": "Zosia",
+      "kind": "dialogue",
+      "speaker": "ZOSIA",
+      "description": "Rysuje ulice, które zniknęły. Mówi krótko i rzeczowo, dopiero na końcu puszcza emocje.",
+      "assigned": "voice-13",
+      "shortlist": [],
+      "wired": false
+    },
+    {
+      "id": "antek",
+      "name": "Antek",
+      "kind": "dialogue",
+      "speaker": "ANTEK",
+      "description": "Technik z zajezdni. Pyta, zanim dotknie.",
+      "assigned": "voice-09",
+      "shortlist": [],
+      "wired": false
+    },
+    {
+      "id": "halina",
+      "name": "Halina",
+      "kind": "dialogue",
+      "speaker": "HALINA",
+      "description": "Archiwistka, która rozpoznaje własną twarz na zdjęciu z jutra.",
+      "assigned": "voice-14",
+      "shortlist": [],
+      "wired": false
+    },
+    {
+      "id": "kuba",
+      "name": "Kuba",
+      "kind": "dialogue",
+      "speaker": "KUBA",
+      "description": "Dostrzega to, co inni pomijają — odcisk na pulpicie, drzwi w ścianie.",
+      "assigned": "voice-12",
+      "shortlist": [],
+      "wired": false
+    }
+  ],
+  "productions": {
+    "narrator": {
+      "dir": "assets/audio/narration",
+      "files": {
+        "intro-1": "scene-01-intro-1.mp3",
+        "intro-2": "scene-02-intro-2.mp3",
+        "intro-choice": "scene-03-intro-choice.mp3",
+        "archive-1": "scene-04-archive-1.mp3",
+        "archive-2": "scene-05-archive-2.mp3",
+        "depot-1": "scene-06-depot-1.mp3",
+        "depot-2": "scene-07-depot-2.mp3",
+        "depot-choice": "scene-08-depot-choice.mp3",
+        "cipher-1": "scene-09-cipher-1.mp3",
+        "cipher-choice": "scene-10-cipher-choice.mp3",
+        "dawn-1": "scene-11-dawn-1.mp3",
+        "dawn-choice": "scene-12-dawn-choice.mp3"
+      }
+    },
+    "zosia": {
+      "dir": "assets/audio/dialogue",
+      "files": {
+        "intro-2": "zosia-intro-2.mp3",
+        "cipher-1": "zosia-cipher-1.mp3",
+        "cipher-choice": "zosia-cipher-choice.mp3",
+        "dawn-1": "zosia-dawn-1.mp3",
+        "dawn-choice": "zosia-dawn-choice.mp3",
+        "cipher-1#v1": "zosia-cipher-1-v1.mp3",
+        "cipher-1#v2": "zosia-cipher-1-v2.mp3",
+        "cipher-choice#v1": "zosia-cipher-choice-v1.mp3",
+        "dawn-1#v1": "zosia-dawn-1-v1.mp3",
+        "dawn-1#v2": "zosia-dawn-1-v2.mp3",
+        "dawn-1#v5": "zosia-dawn-1-v5.mp3"
+      }
+    },
+    "halina": {
+      "dir": "assets/audio/dialogue",
+      "files": {
+        "archive-1": "halina-archive-1.mp3",
+        "archive-2": "halina-archive-2.mp3",
+        "dawn-1#v3": "halina-dawn-1-v3.mp3",
+        "dawn-choice#v1": "halina-dawn-choice-v1.mp3",
+        "archive-1#v1": "halina-archive-1-v1.mp3",
+        "archive-1#v2": "halina-archive-1-v2.mp3",
+        "archive-2#v1": "halina-archive-2-v1.mp3"
+      }
+    },
+    "kuba": {
+      "dir": "assets/audio/dialogue",
+      "files": {
+        "depot-1": "kuba-depot-1.mp3",
+        "dawn-1#v4": "kuba-dawn-1-v4.mp3",
+        "dawn-choice#v2": "kuba-dawn-choice-v2.mp3"
+      }
+    },
+    "antek": {
+      "dir": "assets/audio/dialogue",
+      "files": {
+        "intro-choice": "antek-intro-choice.mp3",
+        "depot-2": "antek-depot-2.mp3"
+      }
+    }
+  }
+}

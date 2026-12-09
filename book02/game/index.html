@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070b0d">
+  <meta name="description" content="Nocna, interaktywna opowieść Warsaw Map.">
+  <title>Ulica, której nie ma — gra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kalam:wght@300;400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css?v=13">
+</head>
+<body>
+  <main class="game" id="game" aria-labelledby="title">
+    <img class="stage-background" id="stageBackgroundA" alt="" aria-hidden="true"><img class="stage-background" id="stageBackgroundB" alt="" aria-hidden="true">
+    <div class="shade" aria-hidden="true"></div>
+    <header class="top"><div><p class="eyebrow">WARSAW MAP · OPOWIEŚĆ INTERAKTYWNA</p><h1 id="title">Ulica, której nie ma</h1><p class="scene" id="scene"></p></div></header>
+    <section class="story" aria-live="polite"><p id="caption"></p></section>
+    <section class="choices" id="choices" aria-label="Wybierz dalszy ciąg" hidden></section>
+    <aside class="shot-card" id="shotCard" hidden><button class="shot-close" id="shotClose" aria-label="Zamknij">×</button><img id="shotImage" alt=""><h2 id="shotTitle"></h2><p id="shotCopy"></p><button id="inspect">Zbadaj wskazówkę</button><p id="feedback" role="status"></p><div class="shot-navigation"><button id="shotPrevious" type="button" aria-label="Poprzednie ujęcie">‹</button><div id="thumbnails" class="thumbnails"></div><button id="shotNext" type="button" aria-label="Następne ujęcie">›</button></div></aside>
+    <div class="bottom-dock"><button class="shot-toggle" id="shotToggle" type="button">⌕ Zbadaj ujęcie</button><button class="icon fullscreen-control" id="fullscreen" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button><details class="journal"><summary>Dziennik wyprawy <span>postęp · ekwipunek</span></summary><div class="journal-content"><div class="progress"><i id="progress"></i></div><div class="stats"><span><b id="time">06</b> min do świtu</span><span><b id="clues">0</b> wskazówki</span><span><b id="trust">1</b> więź drużyny</span></div><div class="ambience-control"><label for="ambience">Dźwięki w tle</label><select id="ambience"><option value="off">Wyłączone</option><option value="piano">Spokojne pianino</option><option value="night">Odgłosy nocy</option><option value="both">Pianino i noc</option></select></div><div class="audio-controls"><label for="rate">Tempo narracji</label><select id="rate"><option value="0.82">Wolno</option><option value="0.9" selected>Spokojnie</option><option value="1">Naturalnie</option></select><button id="mute" aria-pressed="false">Wycisz</button></div><div id="inventory" class="inventory"></div><div class="journal-actions"><button id="back" type="button">← Cofnij wybór</button><button id="restart" type="button">Rozpocznij od nowa</button></div></div></details></div>
+    <audio id="audio" preload="auto"></audio>
+    <span class="sr-only" id="status" role="status" aria-live="polite"></span>
+  </main>
+  <script src="game.js?v=11"></script>
+</body>
+</html>

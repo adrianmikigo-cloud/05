@@ -497,7 +497,7 @@
           (routesHTML ? '<p class="muted">Gotowe trasy atlasu. Linie na mapie nie wyznaczają drogi.</p><ul>' + routesHTML + '</ul>' : '<p class="muted">To miejsce nie występuje w gotowych trasach atlasu. Możesz dodać je do własnej trasy.</p>') +
         '</section>' +
         '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="https://adrianmikigo-cloud.github.io/05/city-reborn/">CITY REBORN</a>.</p>' +
-        '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="https://adrianmikigo-cloud.github.io/04/flow/">Otwórz FLOW →</a></section>' +
+        '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="https://adrianmikigo-cloud.github.io/05/flow/">Otwórz FLOW →</a></section>' +
         (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
         '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map(sourceHTML).join(" · ") + "</p>" +
       "</div>" +
@@ -948,13 +948,13 @@
     const track = $("#stripTrack");
     if (!track) return;
     try {
-      const res = await fetch("https://adrianmikigo-cloud.github.io/04/assets/data/shots.json", { cache: "force-cache" });
+      const res = await fetch("../assets/data/shots.json", { cache: "force-cache" });
       if (!res.ok) throw 0;
       const data = await res.json();
       shots = (data.shots || []).filter((s) => s.webp);
       track.innerHTML = shots.slice(0, 14).map((s) =>
-        '<a href="https://adrianmikigo-cloud.github.io/04/keyframes/index.html" title="' + esc(s.title_pl || s.title) + '">' +
-        '<img src="../' + s.webp + '" alt="' + esc(s.title_pl || s.title) + '" loading="lazy">' +
+        '<a href="https://adrianmikigo-cloud.github.io/05/keyframes/index.html" title="' + esc(s.title_pl || s.title) + '">' +
+        '<img src="https://adrianmikigo-cloud.github.io/04/' + s.webp + '" alt="' + esc(s.title_pl || s.title) + '" loading="lazy">' +
         "<span>" + esc((s.title_pl || s.title || "").slice(0, 34)) + "</span></a>").join("");
       buildKPI();
     } catch (e) {

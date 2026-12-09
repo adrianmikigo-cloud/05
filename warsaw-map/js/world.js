@@ -33,7 +33,7 @@
       const [, world, heroData] = await Promise.all([
         WM.store.init(),
         getJSON("data/world.json"),
-        getJSON("https://adrianmikigo-cloud.github.io/04/assets/data/heroes.json"),
+        getJSON("../assets/data/heroes.json"),
       ]);
       data = world;
       heroes = (heroData && heroData.characters) || [];
@@ -119,7 +119,7 @@
     if (!box) return;
     const spreads = window.BOOK_SPREADS || [];
     if (!spreads.length) {
-      box.innerHTML = '<p class="lede">Księga niedostępna — otwórz <a href="https://adrianmikigo-cloud.github.io/04/book/">book/</a>.</p>';
+      box.innerHTML = '<p class="lede">Księga niedostępna — otwórz <a href="https://adrianmikigo-cloud.github.io/05/book/">book/</a>.</p>';
       return;
     }
     let lastGroup = null;
@@ -129,7 +129,7 @@
         : "";
       lastGroup = s.group;
       return open +
-        '<a class="book-card" href="https://adrianmikigo-cloud.github.io/04/book/index.html#s=' + i + '" title="' + esc(s.title) + '">' +
+        '<a class="book-card" href="https://adrianmikigo-cloud.github.io/05/book/index.html#s=' + i + '" title="' + esc(s.title) + '">' +
           '<img src="' + esc(s.thumb || "") + '" alt="" loading="lazy">' +
           "<b>" + esc(s.pages || "") + "</b>" +
           "<span>" + esc(s.short || s.title) + "</span>" +

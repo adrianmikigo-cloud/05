@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "site": "WARSAW MAP",
+  "note": "Dane postaci strony Bohaterowie. Cechy (traits) i paleta z etykietami są rozszerzeniem PL względem assets/data/project.json — nie edytuj ręcznie, jeśli zmieniasz project.json.",
+  "count": 5,
+  "characters": [
+    {
+      "id": "char-01-zosia",
+      "slug": "zosia",
+      "num": "01",
+      "name": "Zosia Wiśniewska",
+      "age": 15,
+      "role": "Artystka z farbą na dłoniach",
+      "traits": [
+        "Rude loki i musztardowy beanie",
+        "Ołówek za uchem, piegi i plamki farby",
+        "Naszyjnik z półksiężyca",
+        "Pasiasty T-shirt i katana jeansowa z przypinkami",
+        "Jeansy z farbą, szkicownik zawsze pod ręką"
+      ],
+      "palette": [
+        [
+          "#C98A2B",
+          "Musztarda"
+        ],
+        [
+          "#9C4A22",
+          "Rudość"
+        ],
+        [
+          "#3E5C76",
+          "Denim"
+        ],
+        [
+          "#E8DCC3",
+          "Krem"
+        ]
+      ],
+      "inkPoses": 13
+    },
+    {
+      "id": "char-02-kuba",
+      "slug": "kuba",
+      "num": "02",
+      "name": "Kuba Nowak",
+      "age": 16,
+      "role": "Mechanik z warsztatu",
+      "traits": [
+        "Buzzcut i blizna prawej brwi",
+        "Gogle na czole, słuchawki na szyi",
+        "Bomber z kożuszkiem i bluza z kapturem",
+        "Smar na dłoniach, klucz płaski przy pasie",
+        "Cargo i ciemne buty robocze"
+      ],
+      "palette": [
+        [
+          "#6B7048",
+          "Oliwka"
+        ],
+        [
+          "#2B2F33",
+          "Grafit"
+        ],
+        [
+          "#8A5A33",
+          "Kożuszek"
+        ],
+        [
+          "#4A4238",
+          "Cargo"
+        ]
+      ],
+      "inkPoses": 13
+    },
+    {
+      "id": "char-03-mila",
+      "slug": "mila",
+      "num": "03",
+      "name": "Mila Kowalczyk",
+      "age": 15,
+      "role": "Coach-asystentka drużyny",
+      "traits": [
+        "Warkocze bokserskie z czerwonymi gumkami",
+        "Kremowo-karmazynowy dres z paskami",
+        "Gwizdek na szyi i stoper w dłoni",
+        "Rękawiczki bez palców",
+        "Biało-czerwone buty sportowe"
+      ],
+      "palette": [
+        [
+          "#EFE6D2",
+          "Krem"
+        ],
+        [
+          "#A31621",
+          "Karmazyn"
+        ],
+        [
+          "#5C3A21",
+          "Warkocze"
+        ],
+        [
+          "#FFFFFF",
+          "Sport"
+        ]
+      ],
+      "inkPoses": 13
+    },
+    {
+      "id": "char-04-antek",
+      "slug": "antek",
+      "num": "04",
+      "name": "Antek Zieliński",
+      "age": 13,
+      "role": "Kartograf i planista",
+      "traits": [
+        "Okrągłe okulary i żółty ołówek za uchem",
+        "Granatowa parka z kożuszkiem",
+        "Zielony sweter, beżowe spodnie",
+        "Plecak z tubami map",
+        "Plan miasta zawsze przy sobie"
+      ],
+      "palette": [
+        [
+          "#22384F",
+          "Granat"
+        ],
+        [
+          "#2E6B46",
+          "Zieleń"
+        ],
+        [
+          "#C9B18A",
+          "Beż"
+        ],
+        [
+          "#E8C33C",
+          "Ołówek"
+        ]
+      ],
+      "inkPoses": 13
+    },
+    {
+      "id": "char-05-nina",
+      "slug": "nina",
+      "num": "05",
+      "name": "Nina Sokołowska",
+      "age": 16,
+      "role": "Melomanka z magnetofonem",
+      "traits": [
+        "Afro ze srebrnymi spinkami, złote kółka",
+        "Pomarańczowe słuchawki, czarny golf",
+        "Długi płaszcz w panterkę z futrzanym kołnierzem",
+        "Musztardowe sztruksy",
+        "Magnetofon kasetowy na pasku"
+      ],
+      "palette": [
+        [
+          "#C68B4E",
+          "Panterka"
+        ],
+        [
+          "#D9A441",
+          "Musztarda"
+        ],
+        [
+          "#1B1B1B",
+          "Czerń"
+        ],
+        [
+          "#E8710A",
+          "Pomarańcz"
+        ]
+      ],
+      "inkPoses": 12
+    }
+  ]
+}

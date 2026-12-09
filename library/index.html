@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — Biblioteka · wszystkie kadry, sceny i filmy</title>
+<meta name="description" content="Jedna biblioteka projektu WARSAW MAP: 112 kadrów kluczowych, sceny aktu I–III, filmy i loga — z filtrami i wyszukiwarką.">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<style>
+  :root{
+    --bg:#0a0c0f; --bg-soft:#0f1216; --surface:#14181d; --surface-2:#1a1f26;
+    --ink:#f2efe9; --ink-soft:#c9c4bb; --ink-mute:#8e8981; --ink-faint:#615d57;
+    --amber:#e5a340; --rust:#c4552f; --teal:#2f7f78;
+    --line:rgba(242,239,233,.09); --line-strong:rgba(242,239,233,.16);
+    --amber-soft:rgba(229,163,64,.14); --teal-soft:rgba(47,127,120,.15);
+    --font-display:"Bebas Neue","Oswald","Haettenschweiler","Arial Narrow",sans-serif;
+    --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --wrap:1240px; --gutter:clamp(1.15rem,4vw,3rem); --radius:14px;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 480px at 78% -12%, rgba(229,163,64,.10), transparent 62%),
+      radial-gradient(700px 420px at 8% 4%, rgba(47,127,120,.10), transparent 60%);
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--gutter)}
+
+  /* --- top bar --- */
+  .top{position:sticky;top:0;z-index:30;background:rgba(10,12,15,.86);
+       backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1rem;height:62px}
+  .brand{font-family:var(--font-display);font-size:1.35rem;letter-spacing:.06em;
+         display:flex;align-items:center;gap:.55rem}
+  .brand b{color:var(--amber);font-weight:400}
+  .brand img{height:34px;width:auto;object-fit:contain}
+  .top .links{margin-left:auto;display:flex;gap:1.1rem;font-size:.86rem;color:var(--ink-mute)}
+  .top .links a:hover{color:var(--ink)}
+
+  /* --- hero --- */
+  .hero{padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(1.6rem,3vw,2.4rem)}
+  .kicker{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.22em;
+          text-transform:uppercase;color:var(--amber);margin:0 0 .8rem}
+  h1{font-family:var(--font-display);font-weight:400;line-height:.92;
+     font-size:clamp(2.6rem,7vw,5.2rem);margin:0;letter-spacing:.01em}
+  h1 span{color:var(--amber)}
+  .lede{max-width:62ch;color:var(--ink-soft);margin:1rem 0 0;font-size:clamp(.95rem,1.4vw,1.05rem)}
+
+  .stats{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+  .stat{border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;
+        font-size:.82rem;color:var(--ink-soft);background:var(--bg-soft)}
+  .stat b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+  /* --- filters --- */
+  .filters{position:sticky;top:62px;z-index:20;background:rgba(10,12,15,.94);
+           backdrop-filter:blur(12px);border-block:1px solid var(--line);
+           padding:.75rem 0}
+  .filters .wrap{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+  .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;
+       overflow:hidden;background:var(--bg-soft)}
+  .seg button{appearance:none;border:0;background:transparent;color:var(--ink-mute);
+      font:inherit;font-size:.84rem;padding:.46rem .85rem;cursor:pointer;
+      transition:background .18s,color .18s}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button[aria-pressed="true"]{background:var(--amber-soft);color:var(--ink)}
+  .seg button:hover{color:var(--ink)}
+  .search{margin-left:auto;position:relative;min-width:min(260px,42vw)}
+  .search input{width:100%;font:inherit;font-size:.86rem;color:var(--ink);
+      background:var(--bg-soft);border:1px solid var(--line-strong);
+      border-radius:999px;padding:.5rem .95rem .5rem 2.15rem;outline:0}
+  .search input:focus{border-color:var(--amber)}
+  .search svg{position:absolute;left:.72rem;top:50%;transform:translateY(-50%);
+      width:14px;height:14px;stroke:var(--ink-faint);fill:none;stroke-width:2}
+
+  /* --- grid --- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));
+        gap:1rem;padding:clamp(1.4rem,3vw,2.2rem) 0 clamp(3rem,6vw,5rem)}
+  .card{position:relative;border:1px solid var(--line);border-radius:var(--radius);
+        overflow:hidden;background:var(--surface);display:flex;flex-direction:column;
+        transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,box-shadow .22s}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong);
+              box-shadow:0 18px 40px -28px rgba(0,0,0,.9)}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface-2)}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .card:hover .thumb img{transform:scale(1.045)}
+  .badge{position:absolute;top:.6rem;left:.6rem;font-family:var(--font-mono);
+         font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+         padding:.26rem .5rem;border-radius:5px;background:rgba(10,12,15,.78);
+         border:1px solid var(--line);color:var(--ink-soft);backdrop-filter:blur(6px)}
+  .badge.k-keyframe{color:var(--amber);border-color:rgba(229,163,64,.35)}
+  .badge.k-scene{color:#7fd3c9;border-color:rgba(47,127,120,.45)}
+  .badge.k-film{color:#f0b7a4;border-color:rgba(196,85,47,.4)}
+  .badge.k-logo{color:var(--ink-soft)}
+  .body{padding:.78rem .85rem .9rem;display:flex;flex-direction:column;gap:.32rem;flex:1}
+  .t{font-size:.92rem;font-weight:600;line-height:1.32;color:var(--ink)}
+  .m{font-size:.76rem;color:var(--ink-mute);font-variant-numeric:tabular-nums}
+  .go{margin-top:auto;padding-top:.5rem;font-size:.74rem;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--ink-faint)}
+  .card:hover .go{color:var(--amber)}
+
+  .empty{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--ink-mute)}
+  .empty b{display:block;font-family:var(--font-display);font-size:1.6rem;
+           font-weight:400;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:.4rem}
+  .status{padding:2.4rem 0 4rem;text-align:center;color:var(--ink-mute);font-size:.9rem}
+  .status.err{color:#f0b7a4}
+
+  footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--ink-faint);font-size:.8rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between}
+  @media (max-width:720px){
+    .search{margin-left:0;width:100%}
+    .top .links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      BIBLIOTEKA <b>·</b> 04
+    </a>
+    <nav class="links">
+      <a href="../index.html">Start</a>
+      <a href="../keyframes/index.html">Kadry</a>
+      <a href="../video.html">Wideo</a>
+      <a href="../wallpaper.html">Wallpapery</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Jedna biblioteka · cały projekt</p>
+    <h1>Wszystko, co <span>namalowaliśmy</span></h1>
+    <p class="lede">
+      Kadry kluczowe, sceny aktów, filmy i loga w jednym miejscu. Filtruj po typie i akcie,
+      szukaj po tytule — a każda karta prowadzi do modułu, który ją wyświetla w pełnej skali.
+    </p>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="seg" id="segKind" role="group" aria-label="Typ">
+      <button data-kind="all" aria-pressed="true">Wszystko</button>
+      <button data-kind="keyframe" aria-pressed="false">Kadry</button>
+      <button data-kind="scene" aria-pressed="false">Sceny</button>
+      <button data-kind="film" aria-pressed="false">Filmy</button>
+      <button data-kind="logo" aria-pressed="false">Loga</button>
+    </div>
+    <div class="seg" id="segAct" role="group" aria-label="Akt">
+      <button data-act="all" aria-pressed="true">Wszystkie akty</button>
+      <button data-act="1" aria-pressed="false">Akt I</button>
+      <button data-act="2" aria-pressed="false">Akt II</button>
+      <button data-act="3" aria-pressed="false">Akt III</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Szukaj kadru, sceny, filmu…" autocomplete="off">
+    </label>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="status" id="status">Wczytywanie biblioteki…</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>WARSAW MAP · Biblioteka projektu</span>
+    <span>Źródła: project.json · media-manifest.json · video-manifest.json</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const grid   = document.getElementById("grid");
+  const status = document.getElementById("status");
+  const stats  = document.getElementById("stats");
+  const qEl    = document.getElementById("q");
+
+  const KIND_LABEL = { keyframe:"Kadr", scene:"Scena", film:"Film", logo:"Logo" };
+  // Gdzie dany typ jest pokazywany w pełnej skali
+  const KIND_HREF = {
+    keyframe: "../keyframes/index.html",
+    scene:    "../index.html#acts",
+    film:     "../video.html",
+    logo:     "../studio/index.html"
+  };
+
+  let all = [];
+  let state = { kind:"all", act:"all", q:"" };
+
+  function json(url){
+    return fetch(url).then(r => {
+      if (!r.ok) throw new Error(url + " → HTTP " + r.status);
+      return r.json();
+    });
+  }
+
+  function push(item){
+    if (!item || !item.img) return;
+    all.push(item);
+  }
+
+  function load(){
+    status.className = "status";
+    status.textContent = "Wczytywanie biblioteki…";
+
+    return Promise.all([
+      json("../assets/data/shots.json").catch(e => { console.warn(e); return null; }),
+      json("https://adrianmikigo-cloud.github.io/04/assets/data/media-manifest.json").catch(e => { console.warn(e); return null; }),
+      json("https://adrianmikigo-cloud.github.io/04/assets/data/video-manifest.json").catch(e => { console.warn(e); return null; })
+    ]).then(([shots, media, video]) => {
+      // 1. kadry kluczowe (112) — z project.json przez build_shots.py
+      (shots ? shots.shots : []).forEach(s => push({
+        kind:"keyframe", act:0,
+        img:"https://adrianmikigo-cloud.github.io/04/" + s.webp,
+        title:s.title_pl || s.title || ("Kadr " + s.n),
+        sub:"Kadr kluczowy " + String(s.n).padStart(2,"0") + " / " + (shots.count||0),
+        href:KIND_HREF.keyframe
+      }));
+
+      // 2. sceny aktów — z manifestu multimedialnego
+      if (media && media.acts){
+        Object.keys(media.acts).forEach(actNo => {
+          const act = media.acts[actNo];
+          (act.images || []).forEach(im => {
+            if (!im.src || /logo/i.test(im.title || "")) return;
+            push({
+              kind:"scene", act:+actNo || 0,
+              // Light WebP when the manifest has one; im.src stays the master.
+              img:"https://adrianmikigo-cloud.github.io/04/" + (im.big || im.thumb || im.src),
+              title:im.title_pl || im.title || im.src.split("/").pop(),
+              sub:"Akt " + actNo + (im.scene ? " · scena " + im.scene : ""),
+              href:KIND_HREF.scene
+            });
+          });
+        });
+      }
+
+      // 3. filmy — z manifestu wideo
+      if (video && Array.isArray(video.films)){
+        video.films.forEach(f => {
+          if (f.role && f.role !== "primary") return;
+          push({
+            kind:"film", act:+f.act || 0,
+            img:f.poster ? ("https://adrianmikigo-cloud.github.io/04/" + f.poster) : null,
+            title:f.title_pl || f.title || (f.src||"").split("/").pop(),
+            sub:f.duration ? ("Film · " + Math.round(f.duration) + " s") : "Film",
+            href:KIND_HREF.film
+          });
+        });
+      }
+
+      // 4. loga (do 24) — z manifestu
+      if (media && Array.isArray(media.logos)){
+        media.logos.slice(0, 24).forEach(l => {
+          if (!l.src) return;
+          push({
+            kind:"logo", act:0,
+            img:"https://adrianmikigo-cloud.github.io/04/" + l.src,
+            title:l.title_pl || l.title || l.src.split("/").pop(),
+            sub:"Logo",
+            href:KIND_HREF.logo
+          });
+        });
+      }
+
+      // kolejność: najnowsze kadry najpierw, potem sceny, filmy, loga
+      const order = { keyframe:0, scene:1, film:2, logo:3 };
+      all.sort((a,b) => (order[a.kind]-order[b.kind]) || (b.act-a.act) || a.title.localeCompare(b.title, "pl"));
+
+      renderStats();
+      render();
+    });
+  }
+
+  function renderStats(){
+    const count = k => all.filter(i => i.kind === k).length;
+    stats.innerHTML = [
+      ["Kadrów", count("keyframe")],
+      ["Scen", count("scene")],
+      ["Filmów", count("film")],
+      ["Log", count("logo")]
+    ].map(([label, n]) => `<span class="stat">${label} <b>${n}</b></span>`).join("");
+  }
+
+  function matches(it){
+    if (state.kind !== "all" && it.kind !== state.kind) return false;
+    if (state.act !== "all" && String(it.act) !== state.act) return false;
+    if (state.q){
+      const hay = (it.title + " " + it.sub).toLowerCase();
+      if (!hay.includes(state.q)) return false;
+    }
+    return true;
+  }
+
+  function render(){
+    const items = all.filter(matches);
+    if (!items.length){
+      grid.innerHTML = "";
+      status.className = "status";
+      status.textContent = all.length
+        ? "Brak wyników dla tych filtrów."
+        : "Biblioteka jest pusta — sprawdź, czy manifesty są zbudowane (python3 tools/build_all.py).";
+      return;
+    }
+    status.textContent = "";
+    status.className = "status";
+    grid.innerHTML = items.slice(0, 400).map(it => `
+      <a class="card" href="${it.href}">
+        <div class="thumb">
+          <img loading="lazy" src="${it.img}" alt="${escapeHtml(it.title)}">
+          <span class="badge k-${it.kind}">${KIND_LABEL[it.kind]}</span>
+        </div>
+        <div class="body">
+          <span class="t">${escapeHtml(it.title)}</span>
+          <span class="m">${escapeHtml(it.sub)}</span>
+          <span class="go">Otwórz w module →</span>
+        </div>
+      </a>`).join("");
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+  // --- sterowanie filtrami ---
+  function wireSeg(el, key){
+    el.addEventListener("click", e => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      el.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      state[key] = btn.dataset[key];
+      render();
+    });
+  }
+  wireSeg(document.getElementById("segKind"), "kind");
+  wireSeg(document.getElementById("segAct"), "act");
+
+  let t = null;
+  qEl.addEventListener("input", () => {
+    clearTimeout(t);
+    t = setTimeout(() => { state.q = qEl.value.trim().toLowerCase(); render(); }, 120);
+  });
+
+  load().catch(err => {
+    status.className = "status err";
+    status.textContent = "Nie udało się wczytać biblioteki: " + err.message;
+  });
+})();
+</script>
+</body>
+</html>

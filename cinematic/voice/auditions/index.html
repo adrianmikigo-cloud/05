@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIVE VOICES — przesłuchania lektora</title>
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  body {
+    margin: 0; padding: 40px 24px 80px;
+    background: radial-gradient(120% 90% at 50% 0%, #131a26 0%, #080b11 60%);
+    color: #efe6d4; font-family: Georgia, 'Times New Roman', serif; line-height: 1.55;
+  }
+  .wrap { max-width: 760px; margin: 0 auto }
+  .eyebrow { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #c9a961 }
+  h1 { font-size: 30px; font-weight: 400; margin: 10px 0 6px }
+  p.lede { color: #b9ae99; margin: 0 0 26px; font-size: 15px }
+  .excerpt { border-left: 2px solid #c9a96155; padding: 8px 0 8px 14px; margin: 0 0 30px; color: #d8cdb8; font-style: italic; font-size: 14.5px }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
+  li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px;
+       padding: 12px 14px; border: 1px solid #ffffff12; border-radius: 10px; background: #0d121b }
+  li.playing { border-color: #c9a96188; background: #121a26 }
+  .num { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; color: #8f8674; letter-spacing: .1em }
+  .meta { min-width: 0 }
+  .name { font-size: 16px }
+  .tag { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #9c927f }
+  .time { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; color: #7d7462; font-variant-numeric: tabular-nums }
+  button { font: inherit; cursor: pointer; border-radius: 999px; border: 1px solid #c9a96166; background: #141b26;
+           color: #efe6d4; padding: 8px 16px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase }
+  button:hover { border-color: #c9a961; background: #1b2330 }
+  button:focus-visible { outline: 2px solid #c9a961; outline-offset: 3px }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 0 }
+  audio { display: none }
+  .note { margin-top: 34px; padding-top: 18px; border-top: 1px solid #ffffff10; font-size: 13px; color: #928975 }
+  .note strong { color: #d8cdb8; font-weight: 400 }
+  @media (max-width: 520px) { li { grid-template-columns: 26px 1fr } li button { grid-column: 2; justify-self: start } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">FIVE VOICES · PRZESŁUCHANIA · SEZON 01</p>
+  <h1>Próbki głosu lektora</h1>
+  <p class="lede">Ten sam fragment, ten sam tekst, różne głosy — żeby porównanie było uczciwe. Odsłuchajcie po kolei, potem wskażcie numer.</p>
+  <blockquote class="excerpt">„Zamek nie ustąpił. Z drugiej strony coś odpowiedziało: trzy uderzenia, pauza, dwa, pauza i cztery. Zosia szepnęła, żeby nie odwracać kodu.”</blockquote>
+  <ol id="list"></ol>
+  <div class="bar">
+    <button id="playAll" type="button">Odtwórz wszystkie</button>
+    <button id="stop" type="button">Zatrzymaj</button>
+  </div>
+  <p class="note"><strong>System obsady:</strong> kto ostatecznie czyta daną rolę i czego jeszcze brakuje — <a href="../casting.html" style="color:#c9a961">strona obsady</a>.</p>
+  <p class="note"><strong>Uwaga techniczna:</strong> każda próbka powstała w osobnej sesji narzędzia głosowego — identyfikator głosu nie przenosi się między sesjami. Wybrany głos trzeba będzie zarejestrować ponownie przy nagrywaniu pełnej narracji.</p>
+</div>
+<audio id="player" preload="metadata"></audio>
+<script>
+const samples = [
+  ['00-voice-00-napiecie.mp3', 'voice-00', 'pierwszy wybór reżysera'],
+  ['00-voice-00-prolog.mp3', 'voice-00', 'ten sam głos, wersja prologowa'],
+  ['01-voice-01-napiecie.mp3', 'voice-01', 'męski, spokojny'],
+  ['02-voice-02-napiecie.mp3', 'voice-02', 'męski, niższy'],
+  ['03-voice-03-napiecie.mp3', 'voice-03', 'męski, reporterski'],
+  ['04-voice-04-napiecie.mp3', 'voice-04', 'męski, miękki'],
+  ['05-voice-05-napiecie.mp3', 'voice-05', 'męski, chropowaty'],
+  ['06-voice-06-napiecie.mp3', 'voice-06', 'męski, dojrzały'],
+  ['07-voice-07-napiecie.mp3', 'voice-07', 'męski, filmowy'],
+  ['08-voice-08-napiecie.mp3', 'voice-08', 'męski, głęboki'],
+  ['09-voice-09-napiecie.mp3', 'voice-09', 'męski, bardzo niski'],
+  ['10-voice-10-napiecie.mp3', 'voice-10', 'męski, nowa runda'],
+  ['11-voice-11-napiecie.mp3', 'voice-11', 'męski, nowa runda — wybór reżysera'],
+  ['12-voice-12-napiecie.mp3', 'voice-12', 'męski, nowa runda'],
+  ['11-voice-11-scena-01.mp3', 'voice-11', 'ten sam głos, prawdziwe zdanie sceny 1'],
+];
+const player = document.getElementById('player');
+const list = document.getElementById('list');
+let current = -1;
+let playlistMode = false;
+
+samples.forEach(([file, voice, tag], index) => {
+  const id = `s${index}`;
+  const item = document.createElement('li');
+  item.innerHTML = `<span class="num">${String(index).padStart(2, '0')}</span>
+    <span class="meta"><span class="name">${voice}</span><br><span class="tag">${tag}</span></span>
+    <button type="button" data-index="${index}" id="b${index}">Odsłuchaj <span class="time" id="t${index}"></span></button>`;
+  item.dataset.index = String(index);
+  list.append(item);
+  const probe = new Audio();
+  probe.preload = 'metadata';
+  probe.src = 'https://adrianmikigo-cloud.github.io/05/cinematic/voice/auditions/' + file;
+  probe.addEventListener('loadedmetadata', () => {
+    const time = document.getElementById(`t${index}`);
+    if (time && Number.isFinite(probe.duration)) time.textContent = `· ${probe.duration.toFixed(1)} s`;
+  });
+});
+
+const buttons = () => [...document.querySelectorAll('li button')];
+const clear = () => document.querySelectorAll('li').forEach(node => node.classList.remove('playing'));
+
+function play(index, fromPlaylist = false) {
+  current = index;
+  playlistMode = fromPlaylist ? playlistMode : false;
+  player.src = 'https://adrianmikigo-cloud.github.io/05/cinematic/voice/auditions/' + samples[index][0];
+  player.play().catch(() => {});
+  clear();
+  list.children[index]?.classList.add('playing');
+}
+
+player.addEventListener('ended', () => {
+  if (playlistMode && current + 1 < samples.length) play(current + 1, true);
+});
+
+list.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const index = Number(button.dataset.index);
+  current === index && !player.paused ? (player.pause(), clear()) : play(index);
+});
+
+document.getElementById('playAll').onclick = () => { playlistMode = true; play(0, true); };
+document.getElementById('stop').onclick = () => { playlistMode = false; player.pause(); clear(); };
+document.addEventListener('keydown', event => {
+  const number = Number(event.key);
+  if (Number.isInteger(number) && number >= 0 && number < samples.length) play(number);
+  if (event.key === ' ') { event.preventDefault(); player.paused ? player.play() : player.pause(); }
+});
+</script>
+</body>
+</html>

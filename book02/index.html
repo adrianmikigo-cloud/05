@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pl" data-theme="night" data-mode="book" data-font="md">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSZAWA MAPA — Interaktywna Księga Ilustrowana · Tom I</title>
+    <meta
+      name="description"
+      content="Interaktywna książka ilustrowana online na podstawie serialu animowanego WARSAW MAP (WARSZAWA MAPA). Rozszerzony scenariusz, 36 rozkładówek, pełnostronicowe plansze, efekty 3D i szkicownik Zosi."
+    />
+    <meta name="theme-color" content="#07090d" />
+    <meta property="og:type" content="book" />
+    <meta property="og:title" content="WARSZAWA MAPA — Siedemdziesiąt Lat Tuszu · Księga Ilustrowana" />
+    <meta
+      property="og:description"
+      content="Pięcioro nastolatków, nocny tramwaj z 1948 roku i miasto, które pamięta wbrew mapom. 72 strony interaktywnej opowieści z ilustracjami, żywymi kadrami i efektami."
+    />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/img-webp/cover/key-art-warsaw-dusk.webp" />
+    <link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Editorial typography with Polish latin-ext & instant fallback if offline -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Oswald:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/book.css?v=20261207-13" />
+    <link rel="stylesheet" href="css/game.css?v=20261207-13" />
+  <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/brand.css?v=20261206">
+</head>
+  <body>
+    <a class="skip-link" href="#readerStage">Przejdź do księgi</a>
+
+    <!-- PixiJS v8 / 2D Canvas atmospheric mood backdrop -->
+    <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+    <div class="grain-veil" aria-hidden="true"></div>
+
+    <!-- ================= TOP BAR ================= -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <a class="back-pill" href="../index.html" title="Powrót do portfolio WARSAW MAP">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3.2 5.5 8l5 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Portfolio</span>
+        </a>
+        <div class="book-badge" id="brandHome" role="button" tabindex="0" title="Wróć na okładkę">
+          <img class="book-logo" src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+          <div class="badge-text">
+            <strong>WARSAW MAP</strong>
+            <small id="topChapterLabel">Okładka · Tom I</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-center" aria-live="polite">
+        <span class="spread-act-pill" id="topActPill">WYDANIE KOLEKCJONERSKIE</span>
+        <span class="spread-counter" id="topCounter">Okładka · 1 / 42</span>
+      </div>
+
+      <div class="topbar-right">
+        <button class="tool-btn game-launch-btn" id="btnGame" title="Uruchom grę na pełnym ekranie">
+          <span aria-hidden="true">✦</span><span class="tool-lbl">Gra</span>
+        </button>
+        <button class="tool-btn" id="btnToc" aria-expanded="false" aria-controls="tocDrawer" title="Spis treści (T)">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4.5h12M3 9h9M3 13.5h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="tool-lbl">Spis</span>
+        </button>
+
+        <button class="tool-btn" id="btnMode" title="Tryby czytania: Księga 3D / Przewijanie / Slider (S)">
+          <svg viewBox="0 0 18 18" aria-hidden="true" id="iconModeBook"><path d="M2.5 4c2.2 0 4.8.6 6.5 1.8C10.7 4.6 13.3 4 15.5 4v9.8c-2.2 0-4.8.6-6.5 1.7-1.7-1.1-4.3-1.7-6.5-1.7V4zM9 5.8v9.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span class="tool-lbl" id="lblMode">Księga 3D</span>
+        </button>
+
+        <button class="tool-btn" id="btnTheme" title="Motyw: Nocny Tusz / Ciepły Pergamin">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2v1.8M9 14.2V16M2 9h1.8M14.2 9H16M4.1 4.1l1.2 1.2M12.7 12.7l1.2 1.2M13.9 4.1l-1.2 1.2M5.3 12.7l-1.2 1.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <span class="tool-lbl" id="lblTheme">Tusz</span>
+        </button>
+
+        <button class="tool-btn" id="btnFont" title="Rozmiar pisma (S / M / L)">
+          <span class="font-glyph" aria-hidden="true">Aa</span>
+        </button>
+
+        <button class="tool-btn" id="btnSound" aria-pressed="false" title="Dźwięk kartek i nocna Warszawa (M)">
+          <svg viewBox="0 0 18 18" aria-hidden="true" id="iconSoundOff"><path d="M3.5 7v4h3l4 3.2V3.8L6.5 7h-3zM13.2 7l3 4M16.2 7l-3 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 18 18" aria-hidden="true" id="iconSoundOn" hidden><path d="M3.5 7v4h3l4 3.2V3.8L6.5 7h-3zM13 6.5a3.7 3.7 0 0 1 0 5M14.9 4.4a6.5 6.5 0 0 1 0 9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tool-lbl" id="lblSound">Cisza</span>
+        </button>
+
+        <button class="tool-btn tool-btn--icon" id="btnFx" aria-pressed="true" title="Efekty cząsteczek PixiJS (wł./wył.)">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2l1.4 4.6L15 8l-4.6 1.4L9 14l-1.4-4.6L3 8l4.6-1.4L9 2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </button>
+
+        <button class="tool-btn tool-btn--icon" id="btnFullscreen" title="Pełny ekran (F)">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.5V3h3.5M11.5 3H15v3.5M15 11.5V15h-3.5M6.5 15H3v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Thin golden reading progress line -->
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- ================= MAIN STAGE ================= -->
+    <main class="reader-stage" id="readerStage">
+      <!-- Side navigation buttons (Book 3D mode) -->
+      <button class="edge-nav edge-nav--prev" id="btnPrev" aria-label="Poprzednia rozkładówka (Strzałka w lewo)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- BOOK 3D VIEWPORT -->
+      <div class="book-viewport" id="bookViewport">
+        <div class="book-desk-shadow" id="bookDeskShadow" aria-hidden="true"></div>
+
+        <div class="book-shell is-cover" id="bookShell" aria-label="Otwarta księga WARSZAWA MAPA">
+          <!-- Stacked paper block edges (visible when book is open) -->
+          <div class="paper-stack paper-stack--left" aria-hidden="true"></div>
+          <div class="paper-stack paper-stack--right" aria-hidden="true"></div>
+
+          <!-- Active open spread slot -->
+          <div class="spread-layer" id="spreadCurrent"></div>
+
+          <!-- Central spine shadow (when open) -->
+          <div class="spine-crease" id="spineCrease" aria-hidden="true"></div>
+
+          <!-- 3D GSAP animated turning leaf overlay -->
+          <div class="flip-stage" id="flipStage" aria-hidden="true">
+            <div class="flip-underlay" id="flipUnderlay"></div>
+            <div class="flip-shadow-cast" id="flipShadowCast"></div>
+            <div class="flip-leaf" id="flipLeaf">
+              <div class="flip-face flip-face--front" id="flipFront">
+                <div class="flip-face-inner" id="flipFrontInner"></div>
+                <div class="flip-sheen" id="flipSheenFront"></div>
+              </div>
+              <div class="flip-face flip-face--back" id="flipBack">
+                <div class="flip-face-inner" id="flipBackInner"></div>
+                <div class="flip-sheen" id="flipSheenBack"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive hoverable page-corner curls -->
+          <button class="corner-curl corner-curl--prev" id="curlPrev" aria-label="Przewróć stronę wstecz" title="Poprzednia strona">
+            <span class="curl-fold" aria-hidden="true"></span>
+          </button>
+          <button class="corner-curl corner-curl--next" id="curlNext" aria-label="Przewróć stronę dalej" title="Następna strona">
+            <span class="curl-fold" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <!-- Subtle keyboard/swipe hint (fades after first turn) -->
+        <p class="stage-hint" id="stageHint">
+          Kliknij róg strony, przeciągnij lub użyj klawiszy <kbd>←</kbd> <kbd>→</kbd> · kliknij obraz, aby powiększyć
+        </p>
+      </div>
+
+      <button class="edge-nav edge-nav--next" id="btnNext" aria-label="Następna rozkładówka (Strzałka w prawo)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <!-- SCROLL / EDITORIAL MODE CONTAINER -->
+      <div class="scroll-book" id="scrollBook" hidden aria-label="Księga w trybie przewijania"></div>
+    </main>
+
+    <!-- ================= BOTTOM FILMSTRIP & SCRUBBER ================= -->
+    <footer class="bottom-dock" id="bottomDock">
+      <div class="dock-meta">
+        <button class="dock-btn" id="btnFirst" title="Okładka (Home)">⏮</button>
+        <button class="dock-btn" id="btnPrevSm" title="Poprzednia">‹</button>
+        <div class="dock-scrubber">
+          <input
+            type="range"
+            id="spreadRange"
+            min="0"
+            max="41"
+            value="0"
+            aria-label="Przejdź do rozkładówki"
+          />
+          <div class="dock-ticks" id="dockTicks" aria-hidden="true"></div>
+        </div>
+        <button class="dock-btn" id="btnNextSm" title="Następna">›</button>
+        <button class="dock-btn" id="btnStripToggle" aria-expanded="false" aria-controls="thumbStrip" title="Miniatury wszystkich rozkładówek">
+          <span>Miniatury</span>
+        </button>
+        <span class="dock-pages" id="dockPages">Okładka</span>
+      </div>
+
+      <div class="thumb-strip" id="thumbStrip" hidden role="list" aria-label="Miniatury rozkładówek"></div>
+    </footer>
+
+    <!-- ================= TABLE OF CONTENTS DRAWER ================= -->
+    <div class="drawer-backdrop" id="tocBackdrop" hidden></div>
+    <aside class="toc-drawer" id="tocDrawer" role="dialog" aria-modal="true" aria-label="Spis treści księgi" hidden>
+      <div class="toc-head">
+        <div>
+          <p class="toc-kicker">WARSZAWA MAPA · TOM I</p>
+          <h2>Spis treści</h2>
+          <p class="toc-sub">42 rozkładówki · 84 strony · 3 akty · 12 odcinków</p>
+        </div>
+        <button class="toc-close" id="btnTocClose" aria-label="Zamknij spis treści">✕</button>
+      </div>
+
+      <div class="toc-resume" id="tocResume" hidden>
+        <span>Ostatnia zakładka:</span>
+        <button id="btnResumeBookmark"></button>
+      </div>
+
+      <nav class="toc-list" id="tocList" aria-label="Rozdziały"></nav>
+
+      <div class="toc-foot">
+        <a href="../index.html">← Portfolio serialu</a>
+        <a href="../video.html">▶ Kino wideo / Video</a>
+        <a href="../catalog.html?source=characters&deck=characters">Katalog &amp; Tusz 3D →</a>
+      </div>
+    </aside>
+
+    <!-- ================= INTERACTIVE STORY GAME ================= -->
+    <section class="story-game" id="storyGame" role="dialog" aria-modal="true" aria-labelledby="gameTitle" aria-describedby="gameText" hidden>
+      <div class="story-game-backdrop" data-game-close></div>
+      <article class="story-game-panel">
+        <img class="story-game-background-frame is-active" id="gameFrameA" alt="" aria-hidden="true" />
+        <img class="story-game-background-frame" id="gameFrameB" alt="" aria-hidden="true" />
+        <header class="story-game-header">
+          <div><p class="story-game-kicker">WARSAW MAP · OPOWIEŚĆ INTERAKTYWNA</p><h2 id="gameTitle">Ulica, której nie ma</h2></div>
+          <button class="story-game-close" id="gameClose" type="button" aria-label="Zamknij grę">×</button>
+        </header>
+        <div class="story-game-scene-row">
+          <p class="story-game-scene" id="gameScene"></p>
+          <div class="story-game-shot-actions"><button type="button" id="gameShotInspect">⌕ Zbadaj kadr</button><button type="button" id="gameShotZoom">Powiększ</button></div>
+        </div>
+        <p id="gameShotFeedback" class="story-game-shot-feedback" role="status" aria-live="polite"></p>
+        <section class="story-game-shots" id="gameShotsPanel" aria-label="Storyboard sceny">
+          <div class="story-game-shot-view">
+            <button type="button" id="gameShotPrev" aria-label="Poprzedni kadr">‹</button>
+            <figure><img id="gameShotImage" alt="" decoding="async" /><figcaption id="gameShotCaption"></figcaption></figure>
+            <button type="button" id="gameShotNext" aria-label="Następny kadr">›</button>
+          </div>
+          <div class="story-game-shot-tools"><span id="gameShotCounter"></span></div>
+          <div class="story-game-shot-strip" id="gameShotStrip" aria-label="Wybierz kadr"></div>
+        </section>
+        <div class="story-game-copy" id="gameText" aria-live="polite"></div>
+        <div class="story-game-choices" id="gameChoices"></div>
+        <div class="story-game-audio">
+          <span class="story-game-audio-label">GŁOS OPOWIEŚCI</span>
+          <audio id="gameAudio" preload="none" aria-label="Automatyczna narracja sceny"></audio>
+          <label for="gameRate">Tempo / ton</label>
+          <select id="gameRate" aria-label="Tempo i wysokość głosu">
+            <option value="0.82">Niski, wolniejszy</option>
+            <option value="0.9" selected>Niski, spokojny</option>
+            <option value="1">Naturalny</option>
+          </select>
+          <button type="button" id="gameAmbience" aria-pressed="false">Włącz klimat nocy</button>
+        </div>
+        <footer class="story-game-footer"><span id="gameStatus">Twoje wybory zmienią bieg opowieści.</span><div class="story-game-footer-actions"><button type="button" id="gameBack" disabled>← Wróć</button><button type="button" id="gameReadSpread">Otwórz rozkładówkę w sliderze</button><button type="button" id="gameRestart">Od nowa</button></div></footer>
+        <details class="story-game-drawer">
+          <summary><span class="drawer-indicator" aria-hidden="true"></span> Dziennik wyprawy <span class="drawer-summary-meta">postęp · wskazówki · ekwipunek</span></summary>
+          <div class="story-game-drawer-content">
+            <div class="story-game-progress" aria-label="Postęp opowieści"><span id="gameProgress"></span></div>
+            <div class="story-game-hud" aria-label="Stan wyprawy"><span><strong id="gameTime">06</strong> min do świtu</span><span><strong id="gameClues">0</strong> wskazówki</span><span><strong id="gameTrust">1</strong> więź drużyny</span></div>
+            <div class="story-game-inventory" id="gameInventory" aria-label="Ekwipunek"></div>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- ================= HOTSPOT NOTE POPOVER ================= -->
+    <div class="note-popover" id="notePopover" role="dialog" aria-live="polite" hidden>
+      <button class="note-close" id="noteClose" aria-label="Zamknij notatkę">✕</button>
+      <p class="note-tag" id="noteTag"></p>
+      <h4 class="note-title" id="noteTitle"></h4>
+      <p class="note-body" id="noteBody"></p>
+    </div>
+
+    <!-- ================= FULL-RES IMAGE LIGHTBOX ================= -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Powiększenie ilustracji" hidden>
+      <div class="lb-bar">
+        <div class="lb-meta">
+          <strong id="lbTitle"></strong>
+          <span id="lbCaption"></span>
+        </div>
+        <div class="lb-actions">
+          <a class="lb-btn" id="lbDownload" href="#" download>Pobierz oryginał</a>
+          <button class="lb-btn lb-btn--close" id="lbClose" aria-label="Zamknij podgląd">✕</button>
+        </div>
+      </div>
+      <figure class="lb-stage">
+        <img id="lbImg" alt="" decoding="async" />
+      </figure>
+    </div>
+
+    <!-- Floating toast notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Vendored libraries from repository (zero external CDN scripts required!) -->
+    <script src="https://adrianmikigo-cloud.github.io/04/assets/lib/gsap/gsap.min.js"></script>
+    <script src="https://adrianmikigo-cloud.github.io/04/assets/lib/pixi/pixi.min.js"></script>
+    <script src="js/chapters.js?v=20261207-13"></script>
+    <script src="js/book.js?v=20261207-13"></script>
+  </body>
+</html>

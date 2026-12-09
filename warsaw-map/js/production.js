@@ -31,8 +31,8 @@
       const [db, media, shotsJson, heroes] = await Promise.all([
         WM.store.init(),
         getJSON("data/media.json"),
-        getJSON("https://adrianmikigo-cloud.github.io/04/assets/data/shots.json"),
-        getJSON("https://adrianmikigo-cloud.github.io/04/assets/data/heroes.json"),
+        getJSON("../assets/data/shots.json"),
+        getJSON("../assets/data/heroes.json"),
       ]);
       MEDIA = media.items || [];
       build(db, shotsJson.shots || [], heroes.characters || []);
@@ -205,7 +205,7 @@
       '<div class="drawer-actions">' +
         (s.place ? '<a href="index.html?place=' + encodeURIComponent(s.place.id) + '">Otwórz miejsce w atlasie ↗</a>' : "") +
         '<a href="gallery.html#loc=' + encodeURIComponent(s.placeId || "") + '">Galeria ↗</a>' +
-        '<a href="https://adrianmikigo-cloud.github.io/04/keyframes/index.html">Moduł kadrów ↗</a>' +
+        '<a href="https://adrianmikigo-cloud.github.io/05/keyframes/index.html">Moduł kadrów ↗</a>' +
         '<button type="button" id="drawerAssignClear">Usuń przypisanie</button>' +
       "</div>";
 
