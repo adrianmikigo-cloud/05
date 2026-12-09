@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="midnight">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria — WARSAW MAP</title>
+<meta name="description" content="Centrum multimediów WARSAW MAP: 218 plików — kadry, ujęcia, zdjęcia Warszawy, postacie, filmy, zwiastuny i rekonstrukcje. Osiem trybów prezentacji.">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body class="mode-masonry">
+
+<header class="g-head">
+  <a class="g-brand" href="index.html">
+    <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+    <span>
+      <span class="n">WARSAW <b>MAP</b></span>
+      <span class="s">Centrum multimediów</span>
+    </span>
+  </a>
+  <a class="g-back" href="index.html">← Mapa</a>
+
+  <div class="g-search">
+    <input id="q" type="search" placeholder="Szukaj: zajezdnia, Zosia, stadion…"
+           aria-label="Szukaj w galerii" autocomplete="off">
+  </div>
+
+  <div class="g-controls">
+    <div class="seg" id="modes" role="group" aria-label="Tryb prezentacji"></div>
+    <div class="swatches" id="themes" role="group" aria-label="Motyw kolorystyczny"></div>
+  </div>
+</header>
+
+<div class="g-sub">
+  <div id="chips" role="group" aria-label="Kategorie multimediów" style="display:flex;gap:.35rem;flex-wrap:wrap"></div>
+  <span class="spacer"></span>
+  <span class="chip" id="locBadge" hidden style="cursor:default"></span>
+  <span class="g-count"><b id="countNow">0</b> / <span id="countAll">0</span></span>
+</div>
+
+<main class="g-main" id="main"></main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Podgląd pliku">
+  <div class="stage"></div>
+  <aside class="side"></aside>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+/* ============================================================================
+   WARSAW MAP — panel administracyjny (Faza 7)
+   Ten sam system tokenów co atlas (css/tokens.css): 8 motywów działa od razu.
+   ========================================================================== */
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font-body);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.admin{min-height:100vh;display:flex;flex-direction:column}
+
+/* ── pasek górny ─────────────────────────────────────────────────────────── */
+.admin-bar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:1rem;
+  padding:.7rem .9rem;background:var(--glass);border-bottom:1px solid var(--line-2);
+  backdrop-filter:var(--blur);
+}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:inherit}
+.brand img{height:26px;width:auto;display:block}
+.brand-name{display:block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em}
+.brand-name b{color:var(--accent)}
+.brand-sub{display:block;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.admin-nav{display:flex;gap:.8rem;margin-left:.4rem}
+.admin-nav a{color:var(--ink-2);text-decoration:none;font-size:.76rem}
+.admin-nav a:hover{color:var(--accent)}
+.admin-tools{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
+
+.btn{
+  appearance:none;border:1px solid var(--line-2);background:var(--panel-2);color:var(--ink);
+  font-family:var(--font-body);font-size:.72rem;padding:.42rem .72rem;border-radius:var(--radius-s);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem;
+  transition:border-color .18s,color .18s,background .18s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent);color:var(--accent-ink);filter:brightness(1.06)}
+.btn-quiet{background:transparent;color:var(--ink-3)}
+.btn-quiet:hover{color:var(--bad);border-color:var(--bad)}
+
+/* ── pasek stanu ─────────────────────────────────────────────────────────── */
+.admin-status{
+  padding:.45rem .9rem;font-size:.68rem;color:var(--ink-3);
+  border-bottom:1px solid var(--line);background:var(--bg-2);
+}
+.admin-status b{color:var(--accent);font-family:var(--font-mono);letter-spacing:.1em}
+.admin-status .ok{color:var(--good)}
+.admin-status .bad{color:var(--bad)}
+
+/* ── siatka ──────────────────────────────────────────────────────────────── */
+.admin-grid{
+  flex:1;display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);
+  min-height:0;
+}
+.admin-list{
+  border-right:1px solid var(--line);background:var(--bg-2);
+  display:flex;flex-direction:column;min-height:0;
+}
+.admin-search{
+  display:flex;align-items:center;gap:.45rem;margin:.7rem .7rem .4rem;
+  padding:.4rem .55rem;border:1px solid var(--line-2);border-radius:var(--radius-s);
+  background:var(--panel);color:var(--ink-3);
+}
+.admin-search input{
+  flex:1;background:none;border:0;outline:0;color:var(--ink);font-family:var(--font-body);
+  font-size:.76rem;
+}
+.admin-filters{display:flex;gap:.3rem;padding:0 .7rem .55rem;flex-wrap:wrap}
+.admin-filters button{
+  appearance:none;border:1px solid var(--line-2);background:var(--panel);color:var(--ink-3);
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:.3rem .5rem;border-radius:999px;cursor:pointer;
+}
+.admin-filters button b{color:var(--ink-2);font-weight:500}
+.admin-filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.admin-filters button[aria-pressed="true"] b{color:var(--accent-ink)}
+
+.admin-rows{overflow:auto;flex:1;padding:.1rem .45rem .6rem;display:flex;flex-direction:column;gap:2px}
+.admin-rows .row{
+  display:flex;align-items:stretch;border-radius:var(--radius-s);overflow:hidden;
+  border:1px solid transparent;
+}
+.admin-rows .row:hover{background:var(--panel)}
+.admin-rows .row.is-active{background:var(--panel-2);border-color:var(--line-2)}
+.row-main{
+  flex:1;display:flex;align-items:center;gap:.55rem;padding:.45rem .5rem;
+  background:none;border:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;
+  min-width:0;
+}
+.row-glyph{
+  flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:6px;
+  background:var(--panel-2);border:1px solid var(--line);color:var(--accent);font-size:.7rem;
+}
+.row-text{min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.row-text b{font-size:.74rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-text small{font-size:.6rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-flags{display:flex;gap:.2rem;flex:0 0 auto}
+.flag{
+  font-style:normal;font-family:var(--font-mono);font-size:.52rem;letter-spacing:.08em;
+  text-transform:uppercase;padding:.12rem .3rem;border-radius:999px;
+  background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);
+}
+.flag-fiction{background:color-mix(in srgb,var(--accent-2) 30%,transparent);color:var(--ink-2)}
+.row-move{display:flex;flex-direction:column;justify-content:center;padding-right:.25rem;gap:1px}
+.row-move button{
+  appearance:none;border:0;background:none;color:var(--ink-4);cursor:pointer;
+  font-size:.5rem;line-height:1;padding:.1rem;
+}
+.row-move button:hover{color:var(--accent)}
+.admin-hint{padding:.4rem .7rem .7rem;font-size:.6rem;color:var(--ink-4);margin:0}
+
+/* ── edytor ──────────────────────────────────────────────────────────────── */
+.admin-editor{overflow:auto;padding:1rem 1.1rem 2rem;min-height:0}
+.admin-empty{
+  max-width:520px;margin:12vh auto 0;text-align:center;color:var(--ink-3);
+}
+.admin-empty h2{font-family:var(--font-display);font-size:1.5rem;letter-spacing:.04em;color:var(--ink-2);margin:.6rem 0 .4rem}
+.admin-empty p{font-size:.78rem;line-height:1.6}
+.admin-empty code{font-family:var(--font-mono);font-size:.7rem;color:var(--accent)}
+.empty-glyph{font-size:2rem;color:var(--accent);opacity:.7}
+
+#adminForm{max-width:980px;margin:0 auto}
+.ed-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  padding-bottom:.8rem;border-bottom:1px solid var(--line);margin-bottom:1rem;
+}
+.ed-id{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.ed-title h2{margin:.15rem 0 .1rem;font-family:var(--font-display);font-size:1.7rem;letter-spacing:.03em;font-weight:400}
+.ed-sub{margin:0;font-size:.7rem;color:var(--ink-3)}
+.ed-side{display:flex;align-items:center;gap:.6rem}
+.badge{
+  font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.25rem .5rem;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-3);
+}
+.badge.is-edited{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ed-thumb{width:84px;height:56px;object-fit:cover;border-radius:var(--radius-s);border:1px solid var(--line-2)}
+
+.ed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem .9rem}
+.field{display:flex;flex-direction:column;gap:.28rem;min-width:0}
+.field-wide{grid-column:1 / -1}
+.field > span{
+  font-family:var(--font-mono);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);
+}
+.field > span b{color:var(--accent)}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--panel);border:1px solid var(--line-2);border-radius:var(--radius-s);
+  color:var(--ink);font-family:var(--font-body);font-size:.78rem;padding:.5rem .6rem;
+  outline:0;transition:border-color .18s;
+}
+.field textarea{resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field select option{background:var(--panel);color:var(--ink)}
+
+.ed-production{
+  margin-top:1rem;padding:.7rem .8rem;border:1px dashed var(--line-2);border-radius:var(--radius-s);
+  font-size:.68rem;color:var(--ink-3);
+}
+.ed-production b{color:var(--ink-2);font-weight:500}
+
+.ed-errors{
+  margin-top:.9rem;padding:.7rem .8rem;border:1px solid color-mix(in srgb,var(--bad) 50%,transparent);
+  border-radius:var(--radius-s);background:color-mix(in srgb,var(--bad) 10%,transparent);
+}
+.ed-errors ul{margin:0;padding-left:1.1rem}
+.ed-errors li{font-size:.72rem;color:var(--bad)}
+.ed-errors p{margin:0 0 .3rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bad)}
+
+.ed-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.ed-actions .btn-primary{padding:.55rem 1rem;font-size:.78rem}
+
+/* ── stopka ──────────────────────────────────────────────────────────────── */
+.admin-foot{
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  padding:.55rem .9rem;border-top:1px solid var(--line);background:var(--bg-2);
+  font-size:.6rem;color:var(--ink-4);
+}
+.admin-foot code{font-family:var(--font-mono);color:var(--ink-3)}
+
+/* ── mobile ──────────────────────────────────────────────────────────────── */
+@media (max-width:900px){
+  .admin-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .admin-list{border-right:0;border-bottom:1px solid var(--line);max-height:42vh}
+  .admin-bar{flex-wrap:wrap}
+  .admin-tools{width:100%;margin-left:0}
+  .ed-grid{grid-template-columns:1fr}
+  .admin-editor{padding:.8rem .8rem 2rem}
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "./schema.json#routes",
+  "schemaVersion": 1,
+  "note_pl": "Trasy łączą miejsca z locations.json; linie na mapie nie wyznaczają drogi. Pole camera to sugestia dla produkcji. durationMin jest orientacyjnym założeniem redakcyjnym, nie czasem nawigacji.",
+  "routes": [
+    {
+      "id": "trakt-krolewski",
+      "name_pl": "Trakt królewski",
+      "name": "Royal Route",
+      "tag_pl": "3 godziny · 7 przystanków · zamek → Łazienki",
+      "tag": "3 hours · 7 stops · castle → Łazienki",
+      "durationMin": 180,
+      "difficulty": "easy",
+      "theme_pl": "Od Zamku Królewskiego do Łazienek: trakt, po którym chodziły koronacje, a dziś — grupa z odcinka 1.",
+      "stops": [
+        { "order": 1, "locationId": "zamek-krolewski", "note_pl": "Start na placu Zamkowym — dziedziniec i wieża zegarowa.", "dwellMin": 25, "camera": "Najazd od dołu, 35 mm, wolny dolly na dziedziniec." },
+        { "order": 2, "locationId": "rynek", "note_pl": "Rynek i Syrenka — grupa spotyka się po raz pierwszy w pełnym składzie.", "dwellMin": 30, "camera": "Orbita 180° wokół studni, wysokość 1,6 m." },
+        { "order": 3, "locationId": "kolumna-zygmunta", "note_pl": "Kolumna Zygmunta — mapa rozjeżdża się w cztery kierunki.", "dwellMin": 15, "camera": "Tilt z podstawy na figurę, 50 mm." },
+        { "order": 4, "locationId": "krakowskie-przedmiescie", "note_pl": "Krakowskie Przedmieście — kościoły i pałace w jednym kadrze.", "dwellMin": 25, "camera": "Podróż wzdłuż elewacji, lateral tracking." },
+        { "order": 5, "locationId": "nowy-swiat", "note_pl": "Nowy Świat — sceny z ołówkiem Zosi.", "dwellMin": 25, "camera": "Handheld, 28 mm, marsz w stronę placu Zbawiciela." },
+        { "order": 6, "locationId": "plac-zbawiciela", "note_pl": "Plac Zbawiciela — tramwaj numer 4 zatrzymuje się bez pasażerów.", "dwellMin": 20, "camera": "Statyw, długa ogniskowa, przelot tramwaju w tle." },
+        { "order": 7, "locationId": "lazienki", "note_pl": "Finał w Łazienkach — mapa domyka się nad stawem.", "dwellMin": 40, "camera": "Lot dronem nad stawem, 24 mm, opadająca wysokość." }
+      ]
+    },
+    {
+      "id": "praga-i-wisla",
+      "name_pl": "Praga i Wisła",
+      "name": "Praga & the Vistula",
+      "tag_pl": "2,5 godziny · 7 przystanków · most → bulwary",
+      "tag": "2.5 hours · 7 stops · bridge → boulevards",
+      "durationMin": 150,
+      "difficulty": "easy",
+      "theme_pl": "Prawy brzeg: neony, Ząbkowska i Stadion Narodowy, potem powrót przez most Poniatowskiego.",
+      "stops": [
+        { "order": 1, "locationId": "most-slasko-dabrowski", "note_pl": "Przejście przez most — miasto zmienia stronę mapy.", "dwellMin": 15, "camera": "Dolly wzdłuż pomostu, 35 mm, rzeka w kadrze." },
+        { "order": 2, "locationId": "zabkowska", "note_pl": "Ulica Ząbkowska — ulica Kuby.", "dwellMin": 25, "camera": "Tracking wzdłuż bruku, 40 mm." },
+        { "order": 3, "locationId": "koneser", "note_pl": "Koneser — dziedziniec fabryczny i neony.", "dwellMin": 20, "camera": "Orbita wokół dziedzińca, wysokość 2 m." },
+        { "order": 4, "locationId": "neonowe-podworze", "note_pl": "Neonowe podwórko (fikcja) — pierwszy znak mapy.", "dwellMin": 15, "camera": "Wjazd w bramę, 24 mm, światło neonów." },
+        { "order": 5, "locationId": "stadion", "note_pl": "Stadion Narodowy — finałowy koncert.", "dwellMin": 25, "camera": "Zbliżenie na dach, 200 mm, kompresja perspektywy." },
+        { "order": 6, "locationId": "most-poniatowskiego", "note_pl": "Most Poniatowskiego — pościg tramwaju.", "dwellMin": 15, "camera": "Lot nad przęsłami, dron, 24 mm." },
+        { "order": 7, "locationId": "bulwary", "note_pl": "Bulwary Wiślane — zachód i spotkanie grupy.", "dwellMin": 30, "camera": "Panorama 180°, 18 mm, złota godzina." }
+      ]
+    },
+    {
+      "id": "sladami-mapy",
+      "name_pl": "Śladami mapy (fikcja)",
+      "name": "In the Map's Footsteps (fiction)",
+      "tag_pl": "4 godziny · 6 przystanków · uniwersum produkcji",
+      "tag": "4 hours · 6 stops · production universe",
+      "durationMin": 240,
+      "difficulty": "medium",
+      "theme_pl": "Trasa wyłącznie po miejscach fikcyjnych: zajezdnia, warsztat, archiwum i pokój map.",
+      "stops": [
+        { "order": 1, "locationId": "zajezdnia", "note_pl": "Zajezdnia — początek nocy.", "dwellMin": 30, "camera": "Najazd między torami, 28 mm, ciemność i reflektory." },
+        { "order": 2, "locationId": "warsztat-kuby", "note_pl": "Warsztat Kuby — baza grupy.", "dwellMin": 30, "camera": "Interior, 35 mm, praktyczne światło lampy." },
+        { "order": 3, "locationId": "archiwum-pomiarow", "note_pl": "Archiwum pomiarów — teczki sprzed 1939.", "dwellMin": 35, "camera": "Makrodetal na teczkach, 50 mm, shallow DOF." },
+        { "order": 4, "locationId": "pokoj-map", "note_pl": "Pokój map — narada.", "dwellMin": 40, "camera": "Orbita wokół stołu, 24 mm." },
+        { "order": 5, "locationId": "sciana-map", "note_pl": "Ściana z mapą — znak na budowie.", "dwellMin": 20, "camera": "Tilt z dołu na ścianę, 35 mm." },
+        { "order": 6, "locationId": "taras-widokowy", "note_pl": "Taras widokowy — miasto nocą.", "dwellMin": 25, "camera": "Panorama, 18 mm, długa ekspozycja." }
+      ]
+    },
+    {
+      "id": "nad-wisla",
+      "name_pl": "Nad Wisłą: dwa brzegi",
+      "name": "Along the Vistula: two banks",
+      "tag_pl": "5 przystanków · prezentacja wirtualna",
+      "tag": "5 stops · virtual presentation",
+      "durationMin": 60,
+      "difficulty": "easy",
+      "theme_pl": "Wirtualna opowieść o rzece jako granicy i połączeniu: bulwary, biblioteka, mosty i prawy brzeg. Punkty przybliżone oznaczono w kartach.",
+      "stops": [
+        {
+          "order": 1,
+          "locationId": "bulwary",
+          "note_pl": "Bulwary Wiślane — zaczynamy nad rzeką. Punkt pokazuje orientacyjny rejon bulwarów.",
+          "dwellMin": 10,
+          "camera": "Panorama wzdłuż rzeki, miękkie światło, 35 mm."
+        },
+        {
+          "order": 2,
+          "locationId": "biblioteka-uw",
+          "note_pl": "Biblioteka Uniwersytecka — zielony dach i widok w stronę Wisły.",
+          "dwellMin": 10,
+          "camera": "Powolne zbliżenie na elewację biblioteki, 35 mm."
+        },
+        {
+          "order": 3,
+          "locationId": "most-slasko-dabrowski",
+          "note_pl": "Most Śląsko-Dąbrowski — przejście między brzegami.",
+          "dwellMin": 10,
+          "camera": "Spokojny ruch kamery wzdłuż mostu, 35 mm."
+        },
+        {
+          "order": 4,
+          "locationId": "plaza-nad-wisla",
+          "note_pl": "Plaża nad Wisłą — orientacyjny punkt na prawym brzegu.",
+          "dwellMin": 10,
+          "camera": "Niski kadr z perspektywy brzegu, 40 mm."
+        },
+        {
+          "order": 5,
+          "locationId": "most-poniatowskiego",
+          "note_pl": "Most Poniatowskiego — finał spojrzenia w stronę śródmieścia.",
+          "dwellMin": 10,
+          "camera": "Szeroki plan mostu o zmierzchu, 35 mm."
+        }
+      ]
+    },
+    {
+      "id": "praga-swiat-bohaterow",
+      "name_pl": "Praga: świat bohaterów",
+      "name": "Praga: the characters’ world",
+      "tag_pl": "5 przystanków · prezentacja wirtualna",
+      "tag": "5 stops · virtual presentation",
+      "durationMin": 60,
+      "difficulty": "easy",
+      "theme_pl": "Fikcyjna opowieść WARSAW FIVE łączy rzeczywiste punkty Pragi z wyobrażonymi miejscami bohaterów. Fikcyjne przystanki nie są celami wycieczki.",
+      "stops": [
+        {
+          "order": 1,
+          "locationId": "zabkowska",
+          "note_pl": "Ząbkowska — rzeczywista ulica, pokazana jako orientacyjny rejon opowieści.",
+          "dwellMin": 10,
+          "camera": "Śledzenie wzdłuż ulicy, 35 mm."
+        },
+        {
+          "order": 2,
+          "locationId": "koneser",
+          "note_pl": "Koneser — rzeczywista przestrzeń przemysłowa jako tło historii.",
+          "dwellMin": 10,
+          "camera": "Wolny najazd na dziedziniec, 35 mm."
+        },
+        {
+          "order": 3,
+          "locationId": "warsztat-kuby",
+          "note_pl": "Warsztat Kuby — fikcyjna baza bohatera.",
+          "dwellMin": 10,
+          "camera": "Wnętrze, detal narzędzi, miękkie światło, 50 mm."
+        },
+        {
+          "order": 4,
+          "locationId": "neonowe-podworze",
+          "note_pl": "Neonowe podwórko — fikcyjny znak świata WARSAW FIVE.",
+          "dwellMin": 10,
+          "camera": "Wjazd w bramę, kolorowe światło, 35 mm."
+        },
+        {
+          "order": 5,
+          "locationId": "piekarnia",
+          "note_pl": "Piekarnia — fikcyjne miejsce spotkań.",
+          "dwellMin": 10,
+          "camera": "Ciepły detal wnętrza, powolny ruch kamery, 50 mm."
+        }
+      ]
+    }
+  ]
+}

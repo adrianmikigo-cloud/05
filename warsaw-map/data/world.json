@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "source": "cinematic/js/data.js (FIVE VOICES · Sezon 01)",
+  "note_pl": "Migawka świata gry: misje, miejsca i obsada. Odwzorowanie z cinematic/js/data.js — przy zmianie danych źródłowych zaktualizuj ten plik.",
+  "title": "Ulica Pięciu Głosów",
+  "missions": [
+    {
+      "id": "prologue",
+      "number": "01",
+      "title": "Ulica, której nie ma",
+      "chapter": "NOCNA LINIA",
+      "location": "Śródmieście · 01:17",
+      "cast": [
+        "zosia",
+        "antek",
+        "nina"
+      ],
+      "description": "Na szkicowniku Zosi pojawia się nowa ulica. Mosiężny żeton wskazuje dwie drogi — archiwum albo starą zajezdnię."
+    },
+    {
+      "id": "archive",
+      "number": "02A",
+      "title": "Archiwum, które nie śpi",
+      "chapter": "CZYTELNIA PO GODZINACH",
+      "location": "Miodowa · 01:42",
+      "cast": [
+        "zosia",
+        "nina",
+        "halina"
+      ],
+      "description": "Halina zna symbol z żetonu. Czy pokaże wam dokumenty, jeśli obdarzycie ją zaufaniem?"
+    },
+    {
+      "id": "depot",
+      "number": "02B",
+      "title": "Zajezdnia pod mgłą",
+      "chapter": "DZWONEK W TUNELU",
+      "location": "Stara zajezdnia · 02:06",
+      "cast": [
+        "zosia",
+        "kuba",
+        "antek"
+      ],
+      "description": "W zajezdni czeka tramwaj, który nie powinien już jeździć. Trop zależy od tego, jak odpowiecie na jego sygnał."
+    },
+    {
+      "id": "cipher",
+      "number": "03",
+      "title": "Szyfr pod brukiem",
+      "chapter": "RYTM STAREJ CZWÓRKI",
+      "location": "Podziemny tunel · 03:24",
+      "cast": [
+        "zosia",
+        "kuba",
+        "antek",
+        "nina"
+      ],
+      "description": "Dwa tropy prowadzą do jednego zamkniętego przejścia. Zebrane wskazówki zmienią podpowiedź — i to, jak zespół zareaguje na pomyłkę."
+    },
+    {
+      "id": "dawn",
+      "number": "04",
+      "title": "Ulica Pięciu Głosów",
+      "chapter": "PRZED ŚWITEM",
+      "location": "Most nad Wisłą · 04:51",
+      "cast": [
+        "zosia",
+        "kuba",
+        "antek",
+        "nina",
+        "mila"
+      ],
+      "description": "Finał zależy od zebranych dowodów, relacji i decyzji przy szyfrze. Ulica zostanie odnaleziona — ale nie przez wszystkich w ten sam sposób."
+    }
+  ],
+  "places": [
+    {
+      "id": "srodmiescie",
+      "name": "Śródmieście",
+      "sub": "Przystanek widmo",
+      "note": "Mokry przystanek, którego nie pokazuje żaden telefon.",
+      "mission": "prologue",
+      "scene": "intro-1",
+      "map": {
+        "id": "metro-centrum",
+        "label": "Stacja metra Centrum",
+        "precision": "approx"
+      },
+      "districtKey": "srodmiescie"
+    },
+    {
+      "id": "most",
+      "name": "Most nad Wisłą",
+      "sub": "Dwa tropy",
+      "note": "Żeton wskazuje archiwum albo zajezdnię.",
+      "mission": "prologue",
+      "scene": "intro-choice",
+      "map": {
+        "id": "most-slasko-dabrowski",
+        "label": "Most Śląsko-Dąbrowski",
+        "precision": "exact"
+      },
+      "districtKey": "srodmiescie"
+    },
+    {
+      "id": "miodowa",
+      "name": "Miodowa",
+      "sub": "Archiwum po godzinach",
+      "note": "Czytelnia, w której pachnie kurzem i mokrym papierem.",
+      "mission": "archive",
+      "scene": "archive-1",
+      "map": {
+        "id": "pokoj-map",
+        "label": "Pokój map",
+        "precision": "fiction"
+      },
+      "districtKey": "stare-miasto"
+    },
+    {
+      "id": "zajezdnia",
+      "name": "Stara zajezdnia",
+      "sub": "Dzwonek w tunelu",
+      "note": "Tramwaj, który nie powinien już jeździć.",
+      "mission": "depot",
+      "scene": "depot-1",
+      "map": {
+        "id": "zajezdnia",
+        "label": "Zajezdnia tramwajowa",
+        "precision": "fiction"
+      },
+      "districtKey": "wola"
+    },
+    {
+      "id": "tunel",
+      "name": "Tunel pod brukiem",
+      "sub": "Rytm 3–2–4",
+      "note": "Echo powtarza numer ukrytej linii.",
+      "mission": "cipher",
+      "scene": "cipher-1",
+      "map": {
+        "id": "archiwum-pomiarow",
+        "label": "Archiwum pomiarów",
+        "precision": "fiction"
+      },
+      "districtKey": "praga"
+    },
+    {
+      "id": "powisle",
+      "name": "Powiśle",
+      "sub": "Pierwsze światło",
+      "note": "Brzeg Wisły, na którym mapa zmienia się w ulicę.",
+      "mission": "dawn",
+      "scene": "dawn-choice",
+      "map": {
+        "id": "bulwary",
+        "label": "Bulwary Wiślane",
+        "precision": "approx"
+      },
+      "districtKey": "srodmiescie"
+    }
+  ],
+  "cast": [
+    {
+      "id": "zosia",
+      "name": "Zosia",
+      "image": "characters/portraits/zosia-wisniewska-portrait.webp"
+    },
+    {
+      "id": "kuba",
+      "name": "Kuba",
+      "image": "characters/portraits/kuba-nowak-portrait.webp"
+    },
+    {
+      "id": "antek",
+      "name": "Antek",
+      "image": "characters/portraits/antek-zielinski-portrait.webp"
+    },
+    {
+      "id": "nina",
+      "name": "Nina",
+      "image": "characters/portraits/nina-sokolowska-portrait.webp"
+    },
+    {
+      "id": "mila",
+      "name": "Mila",
+      "image": "characters/portraits/mila-kowalczyk-portrait.webp"
+    },
+    {
+      "id": "halina",
+      "name": "Halina",
+      "image": "characters/portraits/halina-wroblewska-portrait.webp"
+    }
+  ]
+}

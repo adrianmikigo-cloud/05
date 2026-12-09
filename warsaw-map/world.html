@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="midnight" data-layout="world">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — świat gry i księga</title>
+<meta name="description" content="GAME WORLD i BOOK/COMIC w świecie WARSAW FIVE: pięć misji gry filmowej FIVE VOICES, sześć miejsc na mapie Warszawy i 42 rozkładówki interaktywnej księgi.">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/world.css">
+</head>
+<body>
+<div class="world" id="world">
+
+  <header class="world-bar">
+    <a class="brand" href="index.html" title="Wróć do atlasu">
+      <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      <span>
+        <span class="brand-name">WARSAW <b>MAP</b></span>
+        <span class="brand-sub">Świat gry i księga</span>
+      </span>
+    </a>
+    <nav class="world-nav" aria-label="Nawigacja">
+      <a href="index.html">← Atlas</a>
+      <a href="production.html">Produkcja</a>
+      <a href="admin.html">Admin</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/cinematic/">Graj ↗</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/book/">Czytaj ↗</a>
+    </nav>
+  </header>
+
+  <section class="world-hero">
+    <p class="eyebrow">WARSAW FIVE · GAME WORLD · BOOK</p>
+    <h1 id="worldTitle">Ulica Pięciu Głosów</h1>
+    <p class="lede" id="worldLede">Pięć misji, sześć miejsc na mapie Warszawy i 42 rozkładówki.
+      Gra filmowa i księga korzystają z tego samego atlasu co serial.</p>
+    <div class="world-kpi" id="worldKpi"></div>
+    <div class="world-actions">
+      <a class="btn btn-primary" href="https://adrianmikigo-cloud.github.io/04/cinematic/">Zagraj w FIVE VOICES ↗</a>
+      <a class="btn" href="https://adrianmikigo-cloud.github.io/04/book/">Otwórz księgę ↗</a>
+    </div>
+  </section>
+
+  <main class="world-main">
+    <section class="world-block world-missions" aria-labelledby="hMissions">
+      <div class="block-head">
+        <h2 id="hMissions">Misje</h2>
+        <p>Sezon 01 · gra filmowa FIVE VOICES</p>
+      </div>
+      <div class="mission-list" id="missionList"></div>
+    </section>
+
+    <section class="world-block world-places" aria-labelledby="hPlaces">
+      <div class="block-head">
+        <h2 id="hPlaces">Miejsca w atlasie</h2>
+        <p>Te same współrzędne, którymi posługuje się mapa</p>
+      </div>
+      <div class="place-list" id="placeList"></div>
+    </section>
+
+    <section class="world-block world-cast" aria-labelledby="hCast">
+      <div class="block-head">
+        <h2 id="hCast">Obsada</h2>
+        <p>Zatwierdzone portrety · bez nowych postaci</p>
+      </div>
+      <div class="cast-list" id="castList"></div>
+    </section>
+
+    <section class="world-block world-book" aria-labelledby="hBook">
+      <div class="block-head">
+        <h2 id="hBook">Księga</h2>
+        <p>42 rozkładówki · „Siedemdziesiąt lat tuszu”</p>
+      </div>
+      <div class="book-strip" id="bookStrip"></div>
+    </section>
+  </main>
+
+  <footer class="world-foot">
+    <span>Źródło: <code>cinematic/js/data.js</code> · <code>book/js/chapters.js</code></span>
+    <span>Atlas: <a href="index.html">WARSAW MAP</a></span>
+  </footer>
+</div>
+
+<script src="https://adrianmikigo-cloud.github.io/04/book/js/chapters.js"></script>
+<script src="js/store.js"></script>
+<script src="js/world.js"></script>
+</body>
+</html>

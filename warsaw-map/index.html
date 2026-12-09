@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="midnight" data-layout="map-full" data-grade="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — interaktywny atlas Warszawy</title>
+<meta name="description" content="Interaktywna mapa Warszawy: Miejsca, kategorie, trasy i CINEMATIC TOUR. Wspólna baza danych dla filmu, gry i książki.">
+<meta property="og:title" content="WARSAW MAP — interaktywny atlas Warszawy">
+<meta property="og:description" content="Mapa jest fundamentem: miejsca, sceny, postacie i trasy w jednej bazie.">
+<link rel="canonical" href="https://adrianmikigo-cloud.github.io/05/warsaw-map/">
+<meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-vistula-boulevards-golden-hour.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="app" id="app" data-layout="map-full">
+
+  <!-- PASEK GÓRNY -->
+  <header class="topbar">
+    <a class="brand" href="../index.html" title="Strona główna portfolio">
+      <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      <span>
+        <span class="brand-name">WARSAW <b>MAP</b></span>
+        <span class="brand-sub">Interaktywny atlas</span>
+      </span>
+    </a>
+
+    <div class="search" role="search">
+      <span class="ico" aria-hidden="true">⌕</span>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Szukaj: Ząbkowska, Praga, pałac, muzeum…"
+             aria-label="Szukaj miejsc w Warszawie" aria-controls="searchResults">
+      <kbd>/</kbd>
+      <div class="search-results" id="searchResults" role="listbox" aria-label="Wyniki wyszukiwania"></div>
+    </div>
+
+    <nav class="topnav" aria-label="Sekcje">
+      <a href="miejsce/">Miejsca</a>
+      <a href="gallery.html">Galeria</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/library/">Biblioteka</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/keyframes/index.html">Kadry</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/flow/index.html">Flow</a>
+      <a href="production.html" title="Panel produkcji: kadry, sceny, postacie">Produkcja</a>
+      <a href="world.html" title="Świat gry i księga">Świat</a>
+      <a href="admin.html" title="Panel administracyjny">Admin</a>
+    </nav>
+
+    <div class="controls">
+      <div class="seg" id="layoutSwitch" role="group" aria-label="Układ strony"></div>
+      <div class="swatches" id="themeSwitch" role="group" aria-label="Motyw kolorystyczny"></div>
+    </div>
+  </header>
+
+  <!-- SZYNA KATEGORII -->
+  <aside class="rail" aria-label="Kategorie i dzielnice"></aside>
+
+  <!-- MAPA -->
+  <main class="stage">
+    <div class="map-pane">
+      <div id="map" role="application" aria-label="Mapa Warszawy"></div>
+
+      <div class="map-tools" aria-label="Narzędzia mapy">
+        <button type="button" id="customRouteOpen" class="custom-route-open">Moja trasa <span id="customRouteCount">0</span></button>
+        <div class="base-switch" id="baseSwitch" role="group" aria-label="Podkład mapy">
+          <button type="button" data-base="satellite" aria-pressed="true">Satelita</button>
+          <button type="button" data-base="vector" aria-pressed="false">Wektor</button>
+          <button type="button" data-base="night" aria-pressed="false">Noc</button>
+          <button type="button" data-base="relief" aria-pressed="false" title="Cieniowana mapa topograficzna 2D, nie model 3D">Relief</button>
+          <button type="button" data-base="arcane" aria-pressed="false" title="Artystyczny filtr kolorów 2D">Arcane</button>
+          <button type="button" data-base="oil" aria-pressed="false" title="Malarska stylizacja zdjęć 2D">Oil</button>
+          <button type="button" data-base="oil-cartoon" aria-pressed="false" title="Kolorowa kreskówkowa stylizacja zdjęć Oil">Oil Toon</button>
+          <button type="button" data-base="retro" aria-pressed="false" title="Współczesna mapa stylizowana na stary papier">Retro</button>
+          <button type="button" data-base="relief-arcane" aria-pressed="false" title="Relief w stylu Arcane">R. Arcane</button>
+          <button type="button" data-base="relief-oil" aria-pressed="false" title="Relief w stylu Oil">R. Oil</button>
+          <button type="button" data-base="relief-noir" aria-pressed="false" title="Relief czarno-biały">R. Noir</button>
+          <button type="button" data-base="relief-copper" aria-pressed="false" title="Relief w odcieniach miedzi">R. Miedź</button>
+          <button type="button" data-base="relief-ocean" aria-pressed="false" title="Relief w odcieniach oceanu">R. Ocean</button>
+          <button type="button" data-base="relief-pastel" aria-pressed="false" title="Relief pastelowy">R. Pastel</button>
+        </div>
+        <button id="overlayToggle" type="button" aria-pressed="true" title="Ukryj lub pokaż oznaczenia atlasu">Oznaczenia</button>
+        <button id="resultsOpen" type="button" hidden aria-label="Pokaż listę miejsc" title="Pokaż listę miejsc">☰</button>
+        <button id="descentStop" type="button" hidden title="Zatrzymaj powolny zjazd" aria-label="Zatrzymaj powolny zjazd">■</button>
+        <button id="zoomIn" type="button" title="Przybliż">＋</button>
+        <button id="zoomOut" type="button" title="Oddal">−</button>
+        <button id="fitBtn" type="button" title="Dopasuj mapę do wszystkich miejsc">⤢</button>
+        <button id="tourBtn" type="button" title="CINEMATIC TOUR — pełnoekranowy przejazd po trasie">▶</button>
+        <button id="gradeBtn" type="button" aria-pressed="true" title="Kolor kinowy podkładu: włącz / wyłącz">◐</button>
+        <button id="shotBtn" type="button" title="Zapisz PNG samej mapy — bez menu i paneli" aria-label="Zapisz zrzut samej mapy jako PNG">⤓</button>
+        <select id="routeSel" aria-label="Trasa na mapie" title="Trasa na mapie">
+          <option value="">Trasa: brak</option>
+        </select>
+        <button id="routeInfoOpen" type="button" title="Pokaż przystanki wybranej trasy" aria-label="Pokaż przystanki wybranej trasy" hidden>☷</button>
+        <span id="gpxNote" class="gpx-note" hidden>Punkty GPX nie wyznaczają drogi. Fikcja i rejon nie są celami nawigacji.</span>
+        <button id="gpxBtn" type="button" title="Pobierz wybraną trasę jako GPX" aria-label="Pobierz wybraną trasę jako GPX" disabled>GPX</button>
+        <button id="fictionBtn" type="button" title="Pokaż / ukryj miejsca fikcyjne" aria-pressed="true">✧</button>
+      </div>
+
+      <section class="route-info" id="routeInfo" aria-label="Opis wybranej trasy" hidden>
+        <button type="button" id="routeInfoClose" aria-label="Ukryj opis trasy">×</button>
+        <h2 id="routeInfoTitle"></h2><p id="routeInfoTheme"></p>
+        <p class="route-info-warning">Wirtualna prezentacja punktów; linie nie są nawigacją po drogach.</p>
+        <h3>Przystanki</h3><ol id="routeInfoStops" aria-label="Przystanki wybranej trasy"></ol>
+      </section>
+      <div class="map-note" id="mapNote" role="status"></div>
+      <div class="legend" id="legend" aria-label="Legenda kategorii"></div>
+
+      <!-- LISTA MIEJSC -->
+      <section class="results" id="results" aria-label="Lista miejsc"></section>
+
+      <!-- PAS KADRÓW -->
+      <section class="strip" aria-label="Kadry produkcji">
+        <div class="strip-head">
+          <h4>Kadry produkcji</h4>
+          <a href="https://adrianmikigo-cloud.github.io/04/keyframes/index.html">Wszystkie →</a>
+        </div>
+        <div class="strip-track" id="stripTrack"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- KPI -->
+  <div class="kpi" aria-label="Statystyki"></div>
+
+  <!-- PRODUKCJA -->
+  <aside class="production" aria-label="Kolejka produkcji"></aside>
+
+  <!-- TABY (kontrol center) -->
+  <aside class="tabs" aria-label="Panele"></aside>
+
+  <!-- OŚ CZASU -->
+  <div class="timeline" aria-label="Oś czasu trasy"></div>
+
+  <!-- HERO (magazine) -->
+  <section class="hero" aria-label="Wprowadzenie">
+    <img src="https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-vistula-boulevards-golden-hour.webp" alt="">
+    <div class="veil"></div>
+    <div class="hero-inner">
+      <p class="kicker">Atlas · produkcja · gra · książka</p>
+      <h1>Warszawa jako jeden wielki interaktywny świat.</h1>
+      <p>Miejsca, kategorie i trasy na jednej mapie. Każde miejsce ma kartę z historią, architekturą,
+         scenami produkcyjnymi i powiązaniami — ta sama baza zasila film, grę i książkę.</p>
+    </div>
+  </section>
+
+  <!-- SIATKA (magazine) -->
+  <section class="grid" aria-label="Skórzysty indeks miejsc"></section>
+
+  <!-- KARTA MIEJSCA -->
+  <aside class="detail" id="detail" aria-label="Karta miejsca" aria-live="polite"></aside>
+
+  <!-- STOPKA -->
+  <footer class="foot">
+    <span><b>WARSAW MAP</b> · <span class="foot-count">0 miejsc</span></span>
+    <span>Układ: <b id="layoutName">—</b> · Motyw: <b id="themeName">—</b></span>
+    <span class="right">
+      <a href="https://adrianmikigo-cloud.github.io/04/PROMPTY.md">Prompty</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/WORKFLOW_REGISTRY.md">Rejestr narzędzi</a>
+      <a href="README.md">README</a>
+    </span>
+  </footer>
+</div>
+
+<section id="customRoute" class="custom-route" aria-label="Moja trasa" hidden>
+  <header><h2>Moja trasa</h2><button type="button" id="customRouteClose" aria-label="Zamknij moją trasę">×</button></header>
+  <p>Dodawaj miejsca z ich kart i ustaw kolejność przystanków. Trasa zapisuje się w tej przeglądarce.</p>
+  <p class="custom-route-note">Linie łączą punkty wprost, nie są drogą do przejścia. Fikcja i lokalizacje przybliżone nie są dokładnymi celami nawigacji.</p>
+  <div id="sharedRoutePreview" class="shared-route-preview" hidden>
+    <h3>Otrzymana trasa</h3><p id="sharedRouteMessage"></p><ol id="sharedRouteStops"></ol>
+    <div class="custom-route-actions"><button type="button" id="sharedRouteAccept">Zastąp moją trasę</button><button type="button" id="sharedRouteDismiss">Odrzuć</button></div>
+  </div>
+  <ol id="customRouteStops"></ol>
+  <details class="route-library" id="routeLibrary">
+    <summary>Biblioteka tras</summary>
+    <p>Zapisz kopię bieżącej trasy. Wczytanie zastępuje tylko bieżący szkic po potwierdzeniu.</p>
+    <form id="routeLibraryForm"><label for="routeLibraryName">Nazwa trasy</label><div><input id="routeLibraryName" maxlength="80" required placeholder="Np. spacer nad Wisłą"><button type="submit">Zapisz kopię</button></div></form>
+    <p id="routeLibraryStatus" role="status" aria-live="polite"></p>
+    <ul id="routeLibraryList"></ul>
+  </details>
+  <label id="customRouteShareBox" class="custom-route-share" hidden>Link do trasy <input id="customRouteShareURL" readonly></label>
+  <div class="custom-route-actions"><button type="button" id="customRouteMap">Pokaż na mapie</button><button type="button" id="customRouteTour">▶ Cinematic Tour</button><button type="button" id="customRouteGPX">Pobierz GPX</button><button type="button" id="customRouteShare">Udostępnij</button><button type="button" id="customRouteClear">Wyczyść</button></div>
+</section>
+
+<!-- PREZENTACJA PEŁNOEKRANOWA -->
+<div class="present" id="present" role="dialog" aria-modal="true" aria-label="Prezentacja miejsca">
+  <div class="bg"></div>
+  <div class="inner"></div>
+  <div class="bar">
+    <span class="n">ESC — zamknij</span>
+    <span class="sp"></span>
+    <button type="button" id="presentClose">Zamknij</button>
+  </div>
+</div>
+
+<!-- CINEMATIC TOUR -->
+<div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Cinematic Tour">
+  <div class="mapwrap">
+    <div id="tour-map"></div>
+    <div class="caption">
+      <p class="step" id="tourStep">Przystanek 1</p>
+      <h2 id="tourTitle">—</h2>
+      <p id="tourNote"></p>
+      <p id="tourPrecision"></p>
+    </div>
+  </div>
+  <div class="bar">
+    <span class="route-name" id="tourRoute">—</span>
+    <span class="progress"><i id="tourProgress"></i></span>
+    <span class="sp"></span>
+    <button type="button" id="tourPrev">← Wstecz</button>
+    <button type="button" id="tourPlay">Pauza</button>
+    <button type="button" id="tourNext" class="primary">Dalej →</button>
+    <button type="button" id="tourClose">Zamknij</button>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="js/store.js"></script>
+<script src="js/map.js"></script>
+<script src="js/map-export.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

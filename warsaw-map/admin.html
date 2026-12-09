@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="midnight" data-layout="admin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — panel administracyjny</title>
+<meta name="description" content="Panel administracyjny WARSAW MAP: edycja miejsc, walidacja kontraktu danych, eksport i import nakładki JSON. Działa na GitHub Pages, bez backendu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin" id="admin">
+
+  <header class="admin-bar">
+    <a class="brand" href="index.html" title="Wróć do atlasu">
+      <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      <span>
+        <span class="brand-name">WARSAW <b>MAP</b></span>
+        <span class="brand-sub">Panel administracyjny</span>
+      </span>
+    </a>
+    <nav class="admin-nav" aria-label="Nawigacja">
+      <a href="index.html">← Atlas</a>
+      <a href="production.html">Produkcja</a>
+      <a href="world.html">Świat</a>
+      <a href="gallery.html">Galeria</a>
+    </nav>
+    <div class="admin-tools">
+      <button id="importBtn" class="btn" type="button" title="Wczytaj plik nakładki JSON">Importuj JSON</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <button id="exportBtn" class="btn" type="button" title="Pobierz nakładkę jako JSON">Eksportuj JSON</button>
+      <button id="resetBtn" class="btn btn-quiet" type="button" title="Usuń wszystkie zmiany z przeglądarki">Resetuj</button>
+    </div>
+  </header>
+
+  <div class="admin-status" id="adminStatus" role="status">Wczytywanie danych…</div>
+
+  <main class="admin-grid">
+    <aside class="admin-list" aria-label="Lista miejsc">
+      <label class="admin-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="adminQ" type="search" placeholder="Szukaj miejsca…" autocomplete="off" aria-label="Szukaj miejsca">
+      </label>
+      <div class="admin-filters" id="adminFilters" role="group" aria-label="Filtr listy">
+        <button type="button" data-filter="all" aria-pressed="true">Wszystkie <b id="cAll">0</b></button>
+        <button type="button" data-filter="edited" aria-pressed="false">Zmienione <b id="cEdited">0</b></button>
+        <button type="button" data-filter="fiction" aria-pressed="false">Fikcja <b id="cFiction">0</b></button>
+      </div>
+      <div class="admin-rows" id="adminRows"></div>
+      <p class="admin-hint">▲ ▼ zmienia kolejność miejsc na liście i na mapie.</p>
+    </aside>
+
+    <section class="admin-editor" aria-label="Edytor miejsca">
+      <div class="admin-empty" id="adminEmpty">
+        <span class="empty-glyph" aria-hidden="true">◈</span>
+        <h2>Wybierz miejsce z listy</h2>
+        <p>Edycja zapisuje się w przeglądarce jako nakładka na <code>data/locations.json</code>.
+           Atlas korzysta z niej od razu — bez backendu i bez klucza API.</p>
+      </div>
+
+      <form id="adminForm" hidden novalidate>
+        <header class="ed-head">
+          <div class="ed-title">
+            <span class="ed-id" id="edId">—</span>
+            <h2 id="edTitle">—</h2>
+            <p class="ed-sub" id="edSub">—</p>
+          </div>
+          <div class="ed-side">
+            <span class="badge" id="edState">bez zmian</span>
+            <img class="ed-thumb" id="edThumb" alt="" hidden>
+          </div>
+        </header>
+
+        <div class="ed-grid">
+          <label class="field field-wide"><span>Nazwa PL <b>*</b></span>
+            <input id="f-name_pl" type="text" required></label>
+
+          <label class="field field-wide"><span>Nazwa EN <b>*</b></span>
+            <input id="f-name" type="text" required></label>
+
+          <label class="field"><span>Kategoria <b>*</b></span>
+            <select id="f-category" required></select></label>
+
+          <label class="field"><span>Dzielnica <b>*</b></span>
+            <select id="f-district" required></select></label>
+
+          <label class="field field-wide"><span>Adres <b>*</b></span>
+            <input id="f-address_pl" type="text" required></label>
+
+          <label class="field"><span>Szerokość (lat) <b>*</b></span>
+            <input id="f-lat" type="number" step="0.0001" required></label>
+
+          <label class="field"><span>Długość (lng) <b>*</b></span>
+            <input id="f-lng" type="number" step="0.0001" required></label>
+
+          <label class="field"><span>Precyzja</span>
+            <select id="f-precision">
+              <option value="exact">exact — potwierdzone współrzędne</option>
+              <option value="approx">approx — przybliżone</option>
+              <option value="fiction">fiction — miejsce fikcyjne</option>
+            </select></label>
+
+          <label class="field field-wide"><span>Obraz (ścieżka względna)</span>
+            <input id="f-image" type="text" placeholder="https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/…webp"></label>
+
+          <label class="field field-wide"><span>Opis <b>*</b></span>
+            <textarea id="f-summary_pl" rows="3" required></textarea></label>
+
+          <label class="field field-wide"><span>Historia — jedna pozycja na linię <b>*</b></span>
+            <textarea id="f-history_pl" rows="4" required></textarea></label>
+
+          <label class="field field-wide"><span>Architektura <b>*</b></span>
+            <textarea id="f-architecture_pl" rows="3" required></textarea></label>
+
+          <label class="field field-wide"><span>Powiązane miejsca (id, przecinki)</span>
+            <input id="f-related" type="text" placeholder="pkin, zamkowy"></label>
+        </div>
+
+        <div class="ed-production" id="edProduction"></div>
+
+        <div class="ed-errors" id="edErrors" role="alert" hidden></div>
+
+        <footer class="ed-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Zapisz zmiany</button>
+          <button type="button" class="btn" id="revertBtn">Cofnij to miejsce</button>
+          <a class="btn" id="previewLink" href="index.html" target="_blank" rel="noopener">Podgląd na mapie ↗</a>
+        </footer>
+      </form>
+    </section>
+  </main>
+
+  <footer class="admin-foot">
+    <span>Nakładka: <code>warsaw-map.edits.v1</code> w localStorage</span>
+    <span>Eksportowany JSON scal ręcznie z <code>data/locations.json</code> i sprawdź <code>python3 tools/check_warsaw_map.py</code>.</span>
+  </footer>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

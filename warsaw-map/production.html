@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="midnight" data-layout="production">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — panel produkcji</title>
+<meta name="description" content="Panel produkcji WARSAW MAP: 112 kadrów (KEYFRAME), sceny i postacie (ACTION) powiązane z miejscami Warszawy. Przypisywanie kadrów do miejsc bez backendu.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/production.css">
+</head>
+<body>
+<div class="prod" id="prod">
+
+  <header class="prod-bar">
+    <a class="brand" href="index.html" title="Wróć do atlasu">
+      <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      <span>
+        <span class="brand-name">WARSAW <b>MAP</b></span>
+        <span class="brand-sub">Panel produkcji</span>
+      </span>
+    </a>
+    <nav class="prod-nav" aria-label="Nawigacja">
+      <a href="index.html">← Atlas</a>
+      <a href="world.html">Świat</a>
+      <a href="gallery.html">Galeria</a>
+      <a href="admin.html">Admin</a>
+      <a href="https://adrianmikigo-cloud.github.io/04/keyframes/index.html">Kadry ↗</a>
+    </nav>
+  </header>
+
+  <section class="prod-kpi" id="prodKpi" aria-label="Statystyki produkcji"></section>
+
+  <div class="prod-tabs" role="tablist" aria-label="Widok produkcji">
+    <button type="button" role="tab" data-tab="frames" aria-selected="true">Kadry <b id="kFrames">0</b></button>
+    <button type="button" role="tab" data-tab="scenes" aria-selected="false">Sceny <b id="kScenes">0</b></button>
+    <button type="button" role="tab" data-tab="cast" aria-selected="false">Postacie <b id="kCast">0</b></button>
+  </div>
+
+  <div class="prod-controls" id="prodControls">
+    <label class="prod-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="prodQ" type="search" placeholder="Szukaj kadru, miejsca, notatki…" autocomplete="off" aria-label="Szukaj w produkcji">
+    </label>
+    <div class="prod-filters" id="prodFilters" role="group" aria-label="Filtr kadrów">
+      <button type="button" data-filter="all" aria-pressed="true">Wszystkie</button>
+      <button type="button" data-filter="linked" aria-pressed="false">Z miejscem</button>
+      <button type="button" data-filter="unlinked" aria-pressed="false">Bez miejsca</button>
+      <button type="button" data-filter="nomaster" aria-pressed="false">Bez mastera</button>
+    </div>
+    <p class="prod-count" id="prodCount" role="status"></p>
+  </div>
+
+  <main class="prod-main">
+    <section class="prod-grid" id="prodGrid" aria-label="Kadry"></section>
+    <section class="prod-scenes" id="prodScenes" hidden aria-label="Sceny"></section>
+    <section class="prod-cast" id="prodCast" hidden aria-label="Postacie"></section>
+  </main>
+
+  <aside class="prod-drawer" id="prodDrawer" hidden aria-label="Szczegóły kadru">
+    <div class="drawer-head">
+      <span class="drawer-id" id="drawerId">KADR</span>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Zamknij szczegóły">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="prod-toast" id="prodToast" role="status"></div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/production.js"></script>
+</body>
+</html>

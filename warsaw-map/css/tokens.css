@@ -1,0 +1,122 @@
+/* ============================================================================
+   WARSAW MAP — tokeny
+   8 motywów kolorystycznych. Każdy motyw definiuje ten sam zestaw zmiennych,
+   więc przełącznik działa w całej aplikacji bez zmian w komponentach.
+   html[data-theme="…"] ustawia skórę; html[data-layout="…"] ustawia układ.
+   ========================================================================== */
+
+:root{
+  --font-display:"Bebas Neue","Oswald","Haettenschweiler","Arial Narrow",Impact,sans-serif;
+  --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+
+  --radius-s:6px;
+  --radius:12px;
+  --radius-l:20px;
+  --shadow-1:0 1px 2px rgba(0,0,0,.28),0 8px 24px -12px rgba(0,0,0,.6);
+  --shadow-2:0 2px 6px rgba(0,0,0,.35),0 24px 60px -24px rgba(0,0,0,.75);
+  --blur:blur(14px) saturate(140%);
+  --speed:.32s;
+  --ease:cubic-bezier(.22,.61,.36,1);
+
+  /* wartości bazowe — nadpisywane przez motyw */
+  --bg:#08090c; --bg-2:#0d0f13; --panel:#12151a; --panel-2:#181c22;
+  --ink:#f4f1ea; --ink-2:#c7c1b6; --ink-3:#8d877d; --ink-4:#5f5b54;
+  --line:rgba(244,241,234,.10); --line-2:rgba(244,241,234,.20);
+  --accent:#d4a44c; --accent-2:#8a6a2a; --accent-ink:#0b0c0f;
+  --good:#4fbf9a; --warn:#e0a13c; --bad:#d95b43;
+  --map-bg:#0a0d10;
+  --scrim:rgba(8,9,12,.72);
+  --glass:rgba(18,21,26,.78);
+}
+
+/* 1 ── Midnight Black & Gold ─────────────────────────────────────────────── */
+html[data-theme="midnight"]{
+  --bg:#07080b; --bg-2:#0b0d11; --panel:#11141a; --panel-2:#171b22;
+  --ink:#f4f1ea; --ink-2:#c9c3b8; --ink-3:#8b867c; --ink-4:#5b574f;
+  --line:rgba(244,241,234,.09); --line-2:rgba(244,241,234,.18);
+  --accent:#d4a44c; --accent-2:#8a6a2a; --accent-ink:#0a0a0c;
+  --map-bg:#0a0d10; --scrim:rgba(6,7,10,.74); --glass:rgba(15,18,24,.80);
+  --glow:0 0 0 1px rgba(212,164,76,.22),0 18px 50px -20px rgba(212,164,76,.45);
+}
+
+/* 2 ── Warsaw Sunset ─────────────────────────────────────────────────────── */
+html[data-theme="sunset"]{
+  --bg:#1a1013; --bg-2:#221519; --panel:#2a191d; --panel-2:#331f24;
+  --ink:#fff4ec; --ink-2:#e9cbbf; --ink-3:#b58f86; --ink-4:#7d5f59;
+  --line:rgba(255,244,236,.11); --line-2:rgba(255,244,236,.22);
+  --accent:#f08a5d; --accent-2:#a94e2c; --accent-ink:#1c0f10;
+  --map-bg:#1c1014; --scrim:rgba(26,16,19,.74); --glass:rgba(42,25,29,.82);
+  --glow:0 0 0 1px rgba(240,138,93,.24),0 18px 50px -20px rgba(240,138,93,.5);
+}
+
+/* 3 ── Cinematic Dark ────────────────────────────────────────────────────── */
+html[data-theme="cinema"]{
+  --bg:#0a0c0e; --bg-2:#0e1114; --panel:#14181c; --panel-2:#1b2026;
+  --ink:#eef1f3; --ink-2:#b9c2c7; --ink-3:#7e8a90; --ink-4:#545d63;
+  --line:rgba(238,241,243,.09); --line-2:rgba(238,241,243,.18);
+  --accent:#9fc7d8; --accent-2:#4d7c8c; --accent-ink:#06090b;
+  --map-bg:#0b0e11; --scrim:rgba(10,12,14,.76); --glass:rgba(20,24,28,.82);
+  --glow:0 0 0 1px rgba(159,199,216,.20),0 18px 50px -22px rgba(159,199,216,.4);
+}
+
+/* 4 ── Warm Architecture (jasny) ─────────────────────────────────────────── */
+html[data-theme="warm"]{
+  --bg:#f3ece1; --bg-2:#ebe2d4; --panel:#fbf7f0; --panel-2:#f6f0e6;
+  --ink:#2a211b; --ink-2:#5a4a3d; --ink-3:#8a7563; --ink-4:#b0a08d;
+  --line:rgba(42,33,27,.12); --line-2:rgba(42,33,27,.24);
+  --accent:#b4552f; --accent-2:#8d3f20; --accent-ink:#fff8f1;
+  --map-bg:#e8dfd2; --scrim:rgba(243,236,225,.78); --glass:rgba(251,247,240,.86);
+  --shadow-1:0 1px 2px rgba(60,40,25,.10),0 10px 30px -18px rgba(60,40,25,.35);
+  --shadow-2:0 2px 8px rgba(60,40,25,.12),0 30px 70px -30px rgba(60,40,25,.35);
+  --glow:0 0 0 1px rgba(180,85,47,.22),0 18px 50px -24px rgba(180,85,47,.4);
+}
+
+/* 5 ── Steel Blue ────────────────────────────────────────────────────────── */
+html[data-theme="steel"]{
+  --bg:#0d141b; --bg-2:#111a22; --panel:#16202a; --panel-2:#1c2732;
+  --ink:#e8eef4; --ink-2:#b3c2d0; --ink-3:#7c8d9c; --ink-4:#526270;
+  --line:rgba(232,238,244,.10); --line-2:rgba(232,238,244,.20);
+  --accent:#7fb8d8; --accent-2:#3f7fa0; --accent-ink:#061016;
+  --map-bg:#0e141a; --scrim:rgba(13,20,27,.76); --glass:rgba(22,32,42,.82);
+  --glow:0 0 0 1px rgba(127,184,216,.22),0 18px 50px -22px rgba(127,184,216,.42);
+}
+
+/* 6 ── Burgundy & Copper ─────────────────────────────────────────────────── */
+html[data-theme="burgundy"]{
+  --bg:#150c0e; --bg-2:#1c1113; --panel:#241619; --panel-2:#2c1c20;
+  --ink:#f6ece6; --ink-2:#d8bfb5; --ink-3:#a3837a; --ink-4:#6f5750;
+  --line:rgba(246,236,230,.10); --line-2:rgba(246,236,230,.20);
+  --accent:#c47a4a; --accent-2:#8a4f28; --accent-ink:#160b0c;
+  --map-bg:#170e10; --scrim:rgba(21,12,14,.76); --glass:rgba(36,22,25,.82);
+  --glow:0 0 0 1px rgba(196,122,74,.24),0 18px 50px -22px rgba(196,122,74,.46);
+}
+
+/* 7 ── Ivory & Charcoal (jasny) ──────────────────────────────────────────── */
+html[data-theme="ivory"]{
+  --bg:#f4f1ea; --bg-2:#ece7dd; --panel:#fffdf8; --panel-2:#f8f4ec;
+  --ink:#26251f; --ink-2:#4b4940; --ink-3:#7a776c; --ink-4:#a6a294;
+  --line:rgba(38,37,31,.12); --line-2:rgba(38,37,31,.24);
+  --accent:#8a7a5c; --accent-2:#6a5c42; --accent-ink:#fffdf8;
+  --map-bg:#e6e1d7; --scrim:rgba(244,241,234,.80); --glass:rgba(255,253,248,.88);
+  --shadow-1:0 1px 2px rgba(40,38,30,.08),0 10px 30px -20px rgba(40,38,30,.30);
+  --shadow-2:0 2px 8px rgba(40,38,30,.10),0 30px 70px -32px rgba(40,38,30,.32);
+  --glow:0 0 0 1px rgba(138,122,92,.22),0 18px 50px -26px rgba(138,122,92,.38);
+}
+
+/* 8 ── Neon City ─────────────────────────────────────────────────────────── */
+html[data-theme="neon"]{
+  --bg:#06080d; --bg-2:#0a0e15; --panel:#0e131c; --panel-2:#141b26;
+  --ink:#eef6ff; --ink-2:#a9c3d8; --ink-3:#6f8ba3; --ink-4:#44586b;
+  --line:rgba(238,246,255,.11); --line-2:rgba(238,246,255,.22);
+  --accent:#22d3ee; --accent-2:#ff2d95; --accent-ink:#04070b;
+  --map-bg:#070b11; --scrim:rgba(6,8,13,.78); --glass:rgba(14,19,28,.80);
+  --glow:0 0 0 1px rgba(34,211,238,.28),0 0 28px -6px rgba(34,211,238,.55),
+         0 0 60px -18px rgba(255,45,149,.35);
+}
+
+/* Kompatybilność: brak atrybutu = motyw domyślny */
+html:not([data-theme]){ color-scheme:dark; }
+html[data-theme="warm"], html[data-theme="ivory"]{ color-scheme:light; }
+html[data-theme="midnight"], html[data-theme="sunset"], html[data-theme="cinema"],
+html[data-theme="steel"], html[data-theme="burgundy"], html[data-theme="neon"]{ color-scheme:dark; }

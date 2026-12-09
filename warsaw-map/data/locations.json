@@ -1,0 +1,2016 @@
+{
+  "$schema": "./schema.json",
+  "schemaVersion": 1,
+  "city": {
+    "id": "warsaw",
+    "name_pl": "Warszawa",
+    "name": "Warsaw",
+    "country": "PL",
+    "center": {
+      "lat": 52.2297,
+      "lng": 21.0122
+    },
+    "bounds": {
+      "southWest": [
+        52.0979,
+        20.8515
+      ],
+      "northEast": [
+        52.368,
+        21.271
+      ]
+    },
+    "zoom": {
+      "min": 10,
+      "default": 12,
+      "max": 18
+    }
+  },
+  "categories": [
+    {
+      "id": "palaces",
+      "name_pl": "Pałace i zabytki",
+      "name": "Palaces & landmarks",
+      "glyph": "♜",
+      "color": "#c9a227"
+    },
+    {
+      "id": "tenements",
+      "name_pl": "Kamienice i architektura",
+      "name": "Tenements & architecture",
+      "glyph": "▤",
+      "color": "#b0703f"
+    },
+    {
+      "id": "oldtown",
+      "name_pl": "Stare Miasto",
+      "name": "Old Town",
+      "glyph": "◈",
+      "color": "#a8563a"
+    },
+    {
+      "id": "praga",
+      "name_pl": "Praga",
+      "name": "Praga district",
+      "glyph": "⌂",
+      "color": "#5e8a6b"
+    },
+    {
+      "id": "streets",
+      "name_pl": "Ulice i podwórka",
+      "name": "Streets & courtyards",
+      "glyph": "↟",
+      "color": "#7d8a5a"
+    },
+    {
+      "id": "parks",
+      "name_pl": "Parki i ogrody",
+      "name": "Parks & gardens",
+      "glyph": "✿",
+      "color": "#4f8f5b"
+    },
+    {
+      "id": "river",
+      "name_pl": "Mosty i Wisła",
+      "name": "Bridges & Vistula",
+      "glyph": "≈",
+      "color": "#3f7fa6"
+    },
+    {
+      "id": "museums",
+      "name_pl": "Muzea i galerie",
+      "name": "Museums & galleries",
+      "glyph": "▦",
+      "color": "#7a6aa0"
+    },
+    {
+      "id": "transport",
+      "name_pl": "Dworce i transport",
+      "name": "Stations & transport",
+      "glyph": "⬌",
+      "color": "#4d7d8a"
+    },
+    {
+      "id": "history",
+      "name_pl": "Miejsca historyczne",
+      "name": "Historic sites",
+      "glyph": "✦",
+      "color": "#9b6a4a"
+    },
+    {
+      "id": "filming",
+      "name_pl": "Lokacje filmowe",
+      "name": "Filming locations",
+      "glyph": "◉",
+      "color": "#b4453a"
+    },
+    {
+      "id": "fiction",
+      "name_pl": "Miejsca fikcyjne (gra)",
+      "name": "Fictional places (game)",
+      "glyph": "✧",
+      "color": "#8b5fb0"
+    }
+  ],
+  "note_pl": "Współrzędne pochodzą z publicznych źródeł (OSM/Wikipedia). Pole precision=exact oznacza punkt budynku, approx — rejon ulicy/placu, fiction — miejsce z uniwersum produkcji, bez odpowiednika w mieście.",
+  "note": "Coordinates come from public sources (OSM/Wikipedia). precision=exact marks the building point, approx a street or square area, fiction a production-universe place with no real counterpart.",
+  "locations": [
+    {
+      "id": "pkin",
+      "name_pl": "Pałac Kultury i Nauki",
+      "name": "Palace of Culture and Science",
+      "category": "palaces",
+      "address_pl": "pl. Defilad 1, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2319,
+      "lng": 21.0067,
+      "precision": "exact",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-palace-of-culture-dusk.webp",
+      "summary_pl": "237 metrów stali i betonu, podarunek ZSRR z 1955 roku. Najwyższy budynek Polski i najczęstszy punkt odniesienia w produkcji — zegar na wieży patrzy w cztery strony, a w szkicowniku Zosi w pięć.",
+      "history_pl": [
+        "1948–1955: budowa wg projektu Lwa Rudniewa, ~3500 pracowników, 42 piętra.",
+        "1955: oddanie jako „Pałac Kultury i Nauki im. Józefa Stalina”.",
+        "Od 2007: wpisany do rejestru zabytków; taras na 30. piętrze (114 m).",
+        "W produkcji: kotwica mapy — punkt, od którego grupa zaczyna każdy odcinek."
+      ],
+      "architecture_pl": "Socrealistyczny „wieżowiec gotycki”: siedem wieżyczek hełmowych, iglica, piaskowiec i granit. Wnętrza z marmurem i mozaikami; hol główny z posągami.",
+      "production": {
+        "scenes": [
+          "tram-chase"
+        ],
+        "characters": [
+          "char-01-zosia",
+          "char-02-kuba"
+        ],
+        "shots": [
+          "the-depot-at-dawn"
+        ]
+      },
+      "related": [
+        "metro-centrum",
+        "dworzec-centralny",
+        "hala-koszyki"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "zamek-krolewski",
+      "name_pl": "Zamek Królewski w Warszawie",
+      "name": "Royal Castle",
+      "category": "oldtown",
+      "address_pl": "pl. Zamkowy 4, 00-277 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2473,
+      "lng": 21.0138,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Rezydencja królów Polski na skarpie wiślanej, wysadzona w 1944 i odbudowana z rubble w latach 1971–1984. Dziś symbol odbudowy miasta.",
+      "history_pl": [
+        "XIV w.: pierwszy zamek książąt mazowieckich.",
+        "1598–1619: przebudowa dla Zygmunta III Wazy.",
+        "1939: splądrowany, 1944: wysadzony przez Niemców.",
+        "1971–1984: odbudowa z odzyskanych elementów i ikonografii; 1984: otwarcie."
+      ],
+      "architecture_pl": "Barokowo-klasycystyczna bryła z dziedzińcem i wieżą zegarową (Zygmuntowska), elewacja z piaskowca i ochry.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "rynek",
+        "kolumna-zygmunta",
+        "barbakan"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "rynek",
+      "name_pl": "Rynek Starego Miasta",
+      "name": "Old Town Market Square",
+      "category": "oldtown",
+      "address_pl": "Rynek Starego Miasta, 00-272 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2498,
+      "lng": 21.0122,
+      "precision": "exact",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-old-town-square-winter.webp",
+      "summary_pl": "Kwiatowski rynek z 1827 roku, Syrenka pośrodku i cztery kamienice-bryły odbudowane po 1945. W produkcji — pierwszy plac, na którym piątka spotyka się po raz pierwszy w pełnym składzie.",
+      "history_pl": [
+        "XIII–XIV w.: wytyczenie rynku jako centrum miasta książęcego.",
+        "1855: pomnik Syrenki (proj. Konstanty Hegel).",
+        "1944: zniszczony w 85%; 1945–1963: odbudowa wg obrazów Bellotta i planów sprzed wojny.",
+        "1980: wpis na listę UNESCO jako część historycznego centrum Warszawy."
+      ],
+      "architecture_pl": "Zabudowa burżuazyjna z podcieniami, wąskie fronty kamienic, kolorowe tynki, dachy kalenicowe.",
+      "production": {
+        "scenes": [
+          "old-town-meeting"
+        ],
+        "characters": [
+          "char-01-zosia",
+          "char-03-mila"
+        ],
+        "shots": []
+      },
+      "related": [
+        "zamek-krolewski",
+        "barbakan",
+        "katedra-sw-jana"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "kolumna-zygmunta",
+      "name_pl": "Kolumna Zygmunta III Wazy",
+      "name": "Sigismund's Column",
+      "category": "history",
+      "address_pl": "pl. Zamkowy, 00-277 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2479,
+      "lng": 21.0128,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Kolumna z 1644 roku — najstarszy pomnik świecki Warszawy i pierwszy punkt, w którym mapa Zosi „rozjeżdża się” w cztery kierunki.",
+      "history_pl": [
+        "1643–1644: fundacja Władysława IV, rzeźba Clementego Mollego.",
+        "1944: kolumna przewrócona; 1948–1949: rekonstrukcja z oryginalnych granitowych błoni.",
+        "1979: figura trafiła do zamku, na kolumnie kopia."
+      ],
+      "architecture_pl": "Kolumna z czerwonego marmuru, barokowy posąg króla w zbroi, cztery lwy u podstawy.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "zamek-krolewski",
+        "rynek"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "barbakan",
+      "name_pl": "Barbakan Warszawski",
+      "name": "Warsaw Barbican",
+      "category": "oldtown",
+      "address_pl": "ul. Podwale 16-20, 00-252 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2506,
+      "lng": 21.0114,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Półkolista warownia z 1548 roku, wmurowana w mur obronny. Jedyne miejsce w Warszawie, gdzie ulica wchodzi w fortyfikację, a nie obok niej.",
+      "history_pl": [
+        "1548: budowa wg Jana Baptysty Wenecjanina.",
+        "XIX w.: częściowa rozbiórka; 1936–1938: rekonstrukcja wg Stanisława Żaryna.",
+        "1944: zniszczony; 1950–1954: odbudowa."
+      ],
+      "architecture_pl": "Ceglany barbakan z czterema bastejami, mur z pięciu warstw cegły, ślady po kulach armatnich z 1656 i 1939.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "rynek",
+        "zamek-krolewski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "katedra-sw-jana",
+      "name_pl": "Archikatedra św. Jana Chrzciciela",
+      "name": "St John's Archcathedral",
+      "category": "history",
+      "address_pl": "ul. Świętojańska 8, 00-268 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2486,
+      "lng": 21.0134,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Gotycka katedra na Starym Mieście — miejsce koronacji, ślubów i pogrzebów książąt mazowieckich. W produkcji: ciemny przedsionek, w którym Hania słyszy pierwsze echo mapy.",
+      "history_pl": [
+        "1360–1406: budowa gotycka, fundacja Janusza I Starszego.",
+        "XVII–XIX w.: przebudowy barokowe i klasycystyczne.",
+        "1944: wysadzona; 1948–1956: odbudowa w duchu gotyku wg Jana Zachwatowicza.",
+        "Krypta: groby ostatnich książąt mazowieckich i prezydenta Gabriela Narutowicza."
+      ],
+      "architecture_pl": "Ceglany gotyk z trójnawowym korpuseem, sklepienia gwiaździste, renesansowe kaplice boczne.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "rynek",
+        "zamek-krolewski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "lazienki",
+      "name_pl": "Łazienki Królewskie",
+      "name": "Łazienki Królewskie (Royal Baths Park)",
+      "category": "parks",
+      "address_pl": "ul. Agrykola 1, 00-467 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2153,
+      "lng": 21.0355,
+      "precision": "exact",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-lazienki-park-winter.webp",
+      "summary_pl": "76 hektarów ogrodów i Pałac na Wyspie — letnia rezydencja ostatniego króla Polski. W produkcji: miejsce, w którym grupa odnajduje pierwszy fragment mapy pod lodem.",
+      "history_pl": [
+        "XVII w.: pawilony kąpielowe Stanisława Lubomirskiego.",
+        "1772–1793: przebudowa dla Stanisława Augusta Poniatowskiego (Pałac na Wyspie).",
+        "1918–1939: dostęp publiczny; 1939–1945: zniszczenia i dewastacja.",
+        "Od 1960: muzeum i ogród publiczny, od 1995: Pomnik Historii."
+      ],
+      "architecture_pl": "Klasycystyczny Pałac na Wyspie z fasadą kolumnową, Teatr na Wyspie, Biała Dom, Amfiteatr z Pomnikiem Fryderyka Chopina.",
+      "production": {
+        "scenes": [
+          "lazienki-ice"
+        ],
+        "characters": [
+          "char-01-zosia",
+          "char-05-nina"
+        ],
+        "shots": []
+      },
+      "related": [
+        "belweder",
+        "zamek-ujazdowski",
+        "ogrod-saski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "belweder",
+      "name_pl": "Belweder",
+      "name": "Belweder Palace",
+      "category": "palaces",
+      "address_pl": "ul. Belwederska 22, 00-581 Warszawa",
+      "district": "Mokotów",
+      "lat": 52.21,
+      "lng": 21.0345,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Neorenesansowy pałacyk na skarpie, siedziba prezydentów RP. W produkcji — miejsce, z którego „ktoś patrzy na mapę” w kluczowej scenie.",
+      "history_pl": [
+        "1660: pierwsza rezydencja; 1818–1822: przebudowa w stylu klasycystycznym.",
+        "1918–1939: siedziba Naczelnika Państwa i Prezydenta.",
+        "1990–1995: siedziba prezydenta Lecha Wałęsy."
+      ],
+      "architecture_pl": "Biały klasycystyczny korpus z portykiem i kopułą, park na skarpie wiślanej.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "lazienki",
+        "zamek-ujazdowski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "zamek-ujazdowski",
+      "name_pl": "Zamek Ujazdowski (Centrum Sztuki Współczesnej)",
+      "name": "Ujazdów Castle (Centre for Contemporary Art)",
+      "category": "museums",
+      "address_pl": "ul. Jazdów 2, 00-467 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2172,
+      "lng": 21.0303,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Zamek z 1624 roku, po wojnie odbudowany jako centrum sztuki współczesnej. W produkcji — scena, w której Kuba spotyka kuratorkę, która zna jego ojca.",
+      "history_pl": [
+        "XIII w.: gród jazdowski; 1624: zamek dla Zygmunta III wg Jakuba Trezziego.",
+        "XIX w.: szpital wojskowy; 1944: zniszczony.",
+        "1975–1981: odbudowa wg Piotra Biegańskiego; 1985: Centrum Sztuki Współczesnej."
+      ],
+      "architecture_pl": "Barokowy zamek na skarpie, dziedziniec, wnętrza wystawiennicze, park Jazdów.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "lazienki",
+        "belweder"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "wilanow",
+      "name_pl": "Pałac w Wilanowie",
+      "name": "Wilanów Palace",
+      "category": "palaces",
+      "address_pl": "ul. Stanisława Kostki Potockiego 10/16, 02-958 Warszawa",
+      "district": "Wilanów",
+      "lat": 52.1652,
+      "lng": 21.1394,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Barokowa rezydencja Jana III Sobieskiego, „polski Wersal”. W produkcji — miejsce finału sezonu: mapa domyka się w ogrodzie.",
+      "history_pl": [
+        "1681–1696: budowa dla Jana III Sobieskiego (Augustyn Locci).",
+        "XVIII–XIX w.: rozbudowa i przebudowy dla rodów Lubomirskich i Potockich.",
+        "1805: jedno z pierwszych muzeów na ziemiach polskich.",
+        "1944: zagrabione zbiory; po 1945: rekonstrukcja wnętrz."
+      ],
+      "architecture_pl": "Barokowy korpus z pawilonami i ogrodem włosko-francuskim, freski i stiuki.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "natolin",
+        "lazienki"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "muzeum-powstania",
+      "name_pl": "Muzeum Powstania Warszawskiego",
+      "name": "Warsaw Uprising Museum",
+      "category": "museums",
+      "address_pl": "ul. Grzybowska 79, 00-844 Warszawa",
+      "district": "Wola",
+      "lat": 52.2323,
+      "lng": 20.9947,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Muzeum w dawnej elektrowni tramwajowej, opowiadające 63 dni powstania 1944. W produkcji — miejsce, w którym grupa znajduje archiwalną mapę z zaznaczonym „brakującym” odcinkiem.",
+      "history_pl": [
+        "1908: elektrownia tramwajowa; 1944: budynek wypalony.",
+        "2004: otwarcie muzeum w 60. rocznicę wybuchu powstania.",
+        "Ekspozycja: replika Liberatora, ściana z bijącym sercem, archiwum relacji."
+      ],
+      "architecture_pl": "Industrialna cegła i stal, betonowe wnętrza, szklane łączniki, metalowa ściana z odgłosem bicia serca.",
+      "production": {
+        "scenes": [
+          "archive-search"
+        ],
+        "characters": [
+          "char-04-antek"
+        ],
+        "shots": []
+      },
+      "related": [
+        "hala-koszyki",
+        "polin",
+        "powazki"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "polin",
+      "name_pl": "POLIN Muzeum Historii Żydów Polskich",
+      "name": "POLIN Museum of the History of Polish Jews",
+      "category": "museums",
+      "address_pl": "ul. Anielewicza 6, 00-157 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2494,
+      "lng": 20.9957,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Muzeum tysiąca lat historii na terenie dawnego getta. W produkcji — scena, w której Zosia odnajduje podpisaną kartkę sprzed 1943 roku.",
+      "history_pl": [
+        "2007–2013: budowa ( Lahdelma & Mahlamäki; projekt ekspozycji Event Communications).",
+        "2014: otwarcie wystawy stałej; 2016: Europejskie Muzeum Roku.",
+        "Pomnik Bohaterów Getta (1948, Nathan Rapaport) przed muzeum."
+      ],
+      "architecture_pl": "Skrzywione szklane fasady symbolizujące rozdartą morze, wnętrze z multimedialną ekspozycją i rekonstrukcją getta.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "muzeum-powstania",
+        "powazki"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ],
+      "neighborhood_pl": "Muranów"
+    },
+    {
+      "id": "muzeum-narodowe",
+      "name_pl": "Muzeum Narodowe w Warszawie",
+      "name": "National Museum in Warsaw",
+      "category": "museums",
+      "address_pl": "al. Jerozolimskie 3, 00-495 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.231,
+      "lng": 21.0247,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Największe muzeum sztuki w Polsce, założone w 1862. W produkcji — Sala Matejki, w której grupa szuka obrazu, którego nie ma w katalogu.",
+      "history_pl": [
+        "1862: Muzeum Sztuk Pięknych; 1916: Muzeum Narodowe.",
+        "1938: gmach projektowany Tadeuszem Tołwińskim.",
+        "1944: zbiory wywiezione i zniszczone; po 1945: odzyskiwanie i rekonstrukcja."
+      ],
+      "architecture_pl": "Modernistyczny gmach z kolumnadą, Galeria Faras, kolekcja malarstwa polskiego i europejskiego.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "filharmonia",
+        "teatr-wielki"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "teatr-wielki",
+      "name_pl": "Teatr Wielki Opera Narodowa",
+      "name": "Grand Theatre and National Opera",
+      "category": "tenements",
+      "address_pl": "pl. Teatralny 1, 00-950 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2464,
+      "lng": 21.0116,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Jeden z największych teatrów w Europie, otwarty w 1833. W produkcji — scena koncertu, w którym Hania po raz pierwszy gra publicznie.",
+      "history_pl": [
+        "1825–1833: budowa wg Antonia Corazziego.",
+        "1939–1944: zniszczony; 1949–1965: odbudowa i rozbudowa.",
+        "1965–1985: druga scena (Teatr Ateneum)."
+      ],
+      "architecture_pl": "Klasycystyczna fasada z kolumnadą i czterokońcowym rydwanem (Apollo), wnętrza z marmuru i złoceń.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "filharmonia",
+        "zamek-krolewski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "filharmonia",
+      "name_pl": "Filharmonia Narodowa",
+      "name": "Warsaw Philharmonic",
+      "category": "tenements",
+      "address_pl": "ul. Jasna 5, 00-950 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2347,
+      "lng": 21.0206,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Sala koncertowa z 1901 roku, scene Konkursów Chopinowskich. W produkcji — miejsce, w którym grupa słyszy motyw, który powraca w mapie.",
+      "history_pl": [
+        "1901: otwarcie (proj. Karol Kozłowski).",
+        "1939: zbombardowana; 1955: odbudowa (Eugeniusz Szparkowski).",
+        "Od 1927: siedziba Konkursu Chopinowskiego."
+      ],
+      "architecture_pl": "Secesyjno-eklektyczna fasada, sala z 2000 miejscami i organami, rzeźby Apollina i Muz.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "teatr-wielki",
+        "muzeum-narodowe"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "dworzec-centralny",
+      "name_pl": "Dworzec Centralny",
+      "name": "Warsaw Central Station",
+      "category": "transport",
+      "address_pl": "al. Jerozolimskie 54, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2297,
+      "lng": 21.0033,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Główny dworzec kolejowy Polski, 1975, projekt Armanda Boisa i Piotra Sierakowskiego. W produkcji — miejsce, w którym grupa rozdziela się, by spotkać się w zajezdni.",
+      "history_pl": [
+        "1972–1975: budowa; 1975: otwarcie z parkingiem na 400 aut.",
+        "2010–2012: przebudowa peronów i pasaży.",
+        "Punktem odniesienia dla całego transportu publicznego Warszawy."
+      ],
+      "architecture_pl": "Betonowe i aluminiowe zadaszenie, pasaż handlowy, bezpośrednie połączenie z metrem i tramwajami.",
+      "production": {
+        "scenes": [
+          "station-split"
+        ],
+        "characters": [
+          "char-04-antek",
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "metro-centrum",
+        "pkin"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "metro-centrum",
+      "name_pl": "Stacja metra Centrum",
+      "name": "Centrum Metro Station",
+      "category": "transport",
+      "address_pl": "al. Jerozolimskie, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2306,
+      "lng": 21.0022,
+      "precision": "approx",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-centrum-metro-station-night.webp",
+      "summary_pl": "Najgłębsza stacja linii M1, z peronem w kształcie wyspy. W produkcji — nocna scena ucieczki, w której mapa w telefonie pokazuje inny tunel.",
+      "history_pl": [
+        "1995: otwarcie pierwszego odcinka M1; 2001: rozbudowa do Ursynowa.",
+        "Stacja na linii M1; M2 przebiega pod Świętokrzyską, nie pod Centrum.",
+        "2009: remont i przedłużenie peronów."
+      ],
+      "architecture_pl": "Głęboki tunel z peronem wyspowym, biała posadzka, kremowe płyty ścienne, stropy z aluminiowych listew.",
+      "production": {
+        "scenes": [
+          "metro-run"
+        ],
+        "characters": [
+          "char-01-zosia"
+        ],
+        "shots": []
+      },
+      "related": [
+        "dworzec-centralny",
+        "pkin"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "most-poniatowskiego",
+      "name_pl": "Most Poniatowskiego",
+      "name": "Poniatowski Bridge",
+      "category": "river",
+      "address_pl": "Most Poniatowskiego, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2186,
+      "lng": 21.0418,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Osiłek mostów Warszawy z 1914 roku, przebudowany po 1945. W produkcji — scena pościgu, w której tramwaj numer 4 przejeżdża przez most bez torów.",
+      "history_pl": [
+        "1904–1914: budowa (proj. Mieczysława Marszewskiego).",
+        "1944: wysadzony; 1946: odbudowa tymczasowa, 1963: przebudowa.",
+        "2004–2008: remont z nowym pomostem."
+      ],
+      "architecture_pl": "Stalowe przęsła łukowe, filary w rzece, wieże ciśnień po obu stronach.",
+      "production": {
+        "scenes": [
+          "tram-chase"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "most-slasko-dabrowski",
+        "bulwary",
+        "stadion"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "most-slasko-dabrowski",
+      "name_pl": "Most Śląsko-Dąbrowski",
+      "name": "Śląsko-Dąbrowski Bridge",
+      "category": "river",
+      "address_pl": "Most Śląsko-Dąbrowski, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.246,
+      "lng": 21.0266,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Most łączący Śródmieście z Pragą, oddany w 1859, przebudowany w 1964. W produkcji — punkt, w którym miasto „zmienia stronę” mapy.",
+      "history_pl": [
+        "1859: most Kierbedzia (najstarszy most stalowy w Królestwie Polskim).",
+        "1944: zniszczony; 1949–1964: odbudowa i poszerzenie.",
+        "2007: remont z nowymi pomostami."
+      ],
+      "architecture_pl": "Stalowe przęsła z podwieszonym pomostem, granitowe filary, dekoracyjne latarnie.",
+      "production": {
+        "scenes": [
+          "bridge-crossing"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "most-poniatowskiego",
+        "bulwary",
+        "zabkowska"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "bulwary",
+      "name_pl": "Bulwary Wiślane",
+      "name": "Vistula Boulevards",
+      "category": "river",
+      "address_pl": "Bulwary Wiślane, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.235,
+      "lng": 21.028,
+      "precision": "approx",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-vistula-boulevards-golden-hour.webp",
+      "summary_pl": "Promenada na obu brzegach Wisły, otwarta w 2013. W produkcji — scena spotkania o zachodzie, w którym grupa po raz pierwszy widzi mapę w całej okazałości.",
+      "history_pl": [
+        "2005–2013: rewitalizacja bulwarów po obu stronach rzeki.",
+        "2013: otwarcie Bulwarów Wiślanych.",
+        "Od tego czasu: plaże, bary, kajaki i zimowe sztuczne."
+      ],
+      "architecture_pl": "Betono-drewniane pomosty, bulwary z kostki, plaże, molo i przystanie kajakowe.",
+      "production": {
+        "scenes": [
+          "sunset-meeting"
+        ],
+        "characters": [
+          "char-03-mila"
+        ],
+        "shots": []
+      },
+      "related": [
+        "most-poniatowskiego",
+        "plaza-nad-wisla",
+        "elektrownia-powisle"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ],
+      "neighborhood_pl": "Powiśle"
+    },
+    {
+      "id": "stadion",
+      "name_pl": "Stadion Narodowy",
+      "name": "National Stadium",
+      "category": "praga",
+      "address_pl": "al. Księcia Józefa Poniatowskiego 1, 03-901 Warszawa",
+      "district": "Praga-Południe",
+      "lat": 52.2395,
+      "lng": 21.0454,
+      "precision": "exact",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-national-stadium-night.webp",
+      "summary_pl": "Stadion na 58 500 widzów, wybudowany na EURO 2012 na terenie Stadionu Dziesięciolecia. W produkcji — scena finałowa, w której mapa rozświetla trybuny.",
+      "history_pl": [
+        "1955: Stadion Dziesięciolecia; 1983: katastrofa rzeźb.",
+        "2008–2011: budowa Stadionu Narodowego (gmp).",
+        "2012: EURO 2012; 2014: ligowe mecze Legii."
+      ],
+      "architecture_pl": "Rozsuwany dach z PVC, biała membrana z czerwonymi siedzeniami, 58 500 miejsc.",
+      "production": {
+        "scenes": [
+          "stadium-finale"
+        ],
+        "characters": [
+          "char-05-nina"
+        ],
+        "shots": []
+      },
+      "related": [
+        "most-poniatowskiego",
+        "zabkowska",
+        "koneser"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "zabkowska",
+      "name_pl": "Ulica Ząbkowska",
+      "name": "Ząbkowska Street",
+      "category": "praga",
+      "address_pl": "ul. Ząbkowska, 03-650 Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.2478,
+      "lng": 21.0477,
+      "precision": "approx",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-praga-rooftops-night.webp",
+      "summary_pl": "Kamienny Bruk Pragi, z kamienicami z XIX i początku XX wieku. W produkcji — ulica Kuby, miejsce pierwszego pościgu i pierwszego argumenu.",
+      "history_pl": [
+        "XVIII w.: droga do Ząbkowa; 1864: regulacja i nazwa.",
+        "1944: Praga ocalała; po 1989: stopniowa rewitalizacja.",
+        "2010–2020: festiwy i murale, neonowe podwórka."
+      ],
+      "architecture_pl": "Brukowana ulica z kamienicami czynszowymi, bramy i podwórka, neony z lat 60.",
+      "production": {
+        "scenes": [
+          "praga-chase"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "koneser",
+        "neonowe-podworze",
+        "most-slasko-dabrowski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "koneser",
+      "name_pl": "Praga Centrum Koneser",
+      "name": "Koneser Centre",
+      "category": "praga",
+      "address_pl": "ul. Ząbkowska 8, 03-650 Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.2486,
+      "lng": 21.0479,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Dawna fabryka wódek Koneser (1897), dziś centrum kulturalne z muzeum wódki. W produkcji — warsztat Kuby i miejsce, w którym grupa odczytuje neony.",
+      "history_pl": [
+        "1897: fabryka „Koneser” (Hieronim Łączyński).",
+        "1920–1930: rozbudowa; 1944: ocalała w 80%.",
+        "2010–2017: rewitalizacja na Praga Centrum."
+      ],
+      "architecture_pl": "Ceglane budynki fabryczne, wieża ciśnień, dziedziniec z restauracjami i Muzeum Wódki.",
+      "production": {
+        "scenes": [
+          "neon-reading"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "zabkowska",
+        "neonowe-podworze",
+        "stadion"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "ogrod-saski",
+      "name_pl": "Ogród Saski",
+      "name": "Saxon Garden",
+      "category": "parks",
+      "address_pl": "ul. Królewska, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.236,
+      "lng": 21.0029,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Najstarszy park publiczny Warszawy (1727), z Grobem Nieznanego Żołnierza. W produkcji — scena, w której grupa spotyka się na ławce po raz pierwszy po burzy.",
+      "history_pl": [
+        "1713–1740: ogród barokowy dla Augusta II Mocnego.",
+        "1727: otwarty dla publiczności.",
+        "1925: Grób Nieznanego Żołnierza; 1944: zniszczony; 1946: odbudowa."
+      ],
+      "architecture_pl": "Aleje kasztanowe, fontanna z pomnikiem, letnia scena, Grób Nieznanego Żołnierza z wiecznym ogniem.",
+      "production": {
+        "scenes": [
+          "park-meeting"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "teatr-wielki",
+        "pkin",
+        "krakowskie-przedmiescie"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "krakowskie-przedmiescie",
+      "name_pl": "Krakowskie Przedmieście",
+      "name": "Krakowskie Przedmieście",
+      "category": "streets",
+      "address_pl": "Krakowskie Przedmieście, 00-071 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2377,
+      "lng": 21.0183,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Trakt królewski łączący Zamek z Nowym Światem: kościoły, pałace, Uniwersytet. W produkcji — scena spaceru, w którym Hania rozpoznaje w mapie własny rysunek.",
+      "history_pl": [
+        "XVII w.: droga do Krakowa; XVIII w.: zabudowa rezydencjonalna.",
+        "1818–1826: Uniwersytet Warszawski (proj. Jakub Kubicki).",
+        "1944: zniszczone; 1945–1960: odbudowa."
+      ],
+      "architecture_pl": "Klasycystyczne pałace, kościoły (Św. Anny, Wizytek), kolumna Zygmunta, pomnik Mickiewicza.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "nowy-swiat",
+        "zamek-krolewski",
+        "ogrod-saski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "nowy-swiat",
+      "name_pl": "Ulica Nowy Świat",
+      "name": "Nowy Świat Street",
+      "category": "streets",
+      "address_pl": "ul. Nowy Świat, 00-029 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.231,
+      "lng": 21.0232,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Dawna droga do folwarku, dziś reprezentacyjna ulica z kawiarniami. W produkcji — scena, w której Zosia kupuje ołówek, który później rysuje sam.",
+      "history_pl": [
+        "XVII w.: droga do folwarku Nowy Świat; XIX w.: zabudowa.",
+        "1944: zniszczona; 1945–1950: odbudowa z zachowaniem historycznej linii.",
+        "Dziś: deptak, kawiarnie i księgarnie."
+      ],
+      "architecture_pl": "Kamienice z XIX/XX w., podcienia, witryny sklepów, bruk.",
+      "production": {
+        "scenes": [
+          "pencil-shop"
+        ],
+        "characters": [
+          "char-01-zosia"
+        ],
+        "shots": []
+      },
+      "related": [
+        "krakowskie-przedmiescie",
+        "plac-zbawiciela"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "plac-zbawiciela",
+      "name_pl": "Plac Zbawiciela",
+      "name": "Saviour Square",
+      "category": "streets",
+      "address_pl": "pl. Zbawiciela, 00-358 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2194,
+      "lng": 21.0222,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Rondo z kościołem Najświętszego Zbawiciela (1903), jeden z symboli Warszawy. W produkcji — miejsce, w którym tramwaj numer 4 zatrzymuje się bez pasażerów.",
+      "history_pl": [
+        "1901–1903: budowa kościoła (Józef Dziekoński).",
+        "1944: zniszczony; 1948–1952: odbudowa.",
+        "Dziś: rondo z ruchliwym tramwajowym węzłem."
+      ],
+      "architecture_pl": "Neoromański kościół z dwuwieżową fasadą, rondo z zielenią i przystankami.",
+      "production": {
+        "scenes": [
+          "tram-stop"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "nowy-swiat",
+        "krakowskie-przedmiescie"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "powazki",
+      "name_pl": "Cmentarz Powązkowski",
+      "name": "Powązki Cemetery",
+      "category": "history",
+      "address_pl": "ul. Powązkowska 14/16, 01-797 Warszawa",
+      "district": "Wola",
+      "lat": 52.247,
+      "lng": 20.9584,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Najstarsza nekropolia Warszawy (1790), z Grobem Nieznanego Żołnierza na Cmentarzu Wojskowym. W produkcji — scena, w której grupa odnajduje grób rysownika, który stworzył mapę.",
+      "history_pl": [
+        "1790: założenie; 1792: poświęcenie.",
+        "XIX–XX w.: powstanie Alei Zasłużonych i kwater wojennych.",
+        "1944: zniszczenia; po 1945: renowacje i Muzeum Powązki."
+      ],
+      "architecture_pl": "Klasycystyczne nagrobki, kaplice, aleje kasztanowe, kwatera Powstańców Warszawskich.",
+      "production": {
+        "scenes": [
+          "grave-search"
+        ],
+        "characters": [
+          "char-03-mila"
+        ],
+        "shots": []
+      },
+      "related": [
+        "muzeum-powstania",
+        "polin",
+        "cytadela"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "cytadela",
+      "name_pl": "Cytadela Warszawska",
+      "name": "Warsaw Citadel",
+      "category": "history",
+      "address_pl": "ul. Konińska 2, 01-610 Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.2483,
+      "lng": 20.9843,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Twierdza z 1832–1836, zbudowana po powstaniu listopadowym, z X Pawilonem Więziennym. W produkcji — miejsce, w którym grupa odnajduje archiwalne plany fortyfikacji.",
+      "history_pl": [
+        "1832–1836: budowa wg Iwana Dehna; 1834: X Pawilon.",
+        "XIX w.: więzienie polityczne (Roman Dmowski, Józef Piłsudski).",
+        "1963: Muzeum X Pawilonu."
+      ],
+      "architecture_pl": "Ceglano-ziemne fortyfikacje, bramy, fosy, kazamaty, X Pawilon z celami.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "powazki",
+        "muzeum-powstania"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "hala-koszyki",
+      "name_pl": "Hala Koszyki",
+      "name": "Koszyki Hall",
+      "category": "tenements",
+      "address_pl": "ul. Koszykowa 63, 00-001 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2269,
+      "lng": 21.0001,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Odnowiona hala targowa z 1906 roku, dziś pasaż gastronomiczny. W produkcji — scena, w której grupa jada razem po raz pierwszy i planuje trasę.",
+      "history_pl": [
+        "1906: hala targowa (proj. Jan Heurich).",
+        "2009–2016: rewitalizacja i otwarcie jako pasaż.",
+        "Dziś: restauracje, bary, sklepiki, wystawy."
+      ],
+      "architecture_pl": "Stalowa konstrukcja z 1906, szklane dachy, ceglane ściany, neony i witryny.",
+      "production": {
+        "scenes": [
+          "dinner-plan"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "pkin",
+        "muzeum-powstania",
+        "plac-grzybowski"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "elektrownia-powisle",
+      "name_pl": "Elektrownia Powiśle",
+      "name": "Powiśle Power Plant",
+      "category": "tenements",
+      "address_pl": "ul. Dobra 42, 00-312 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.235,
+      "lng": 21.0276,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Dawna elektrownia z 1904–1911, po wojnie odstawiona, dziś centrum biurowo-usługowe. W produkcji — miejsce, w którym mapa reaguje na prąd.",
+      "history_pl": [
+        "1904–1911: budowa; 1911: uruchomienie.",
+        "1944: zniszczona; 1948–1952: odbudowa.",
+        "2013–2017: rewitalizacja na kompleks Powiśle."
+      ],
+      "architecture_pl": "Ceglane budynki z 1904, stalowe dźwigary, kominy, wnętrza loftowe.",
+      "production": {
+        "scenes": [
+          "power-surge"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "bulwary",
+        "biblioteka-uw",
+        "most-poniatowskiego"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ],
+      "neighborhood_pl": "Powiśle"
+    },
+    {
+      "id": "biblioteka-uw",
+      "name_pl": "Biblioteka Uniwersytecka w Warszawie",
+      "name": "University of Warsaw Library",
+      "category": "parks",
+      "address_pl": "ul. Dobra 56/66, 00-312 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2406,
+      "lng": 21.0305,
+      "precision": "exact",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-library-rooftop-garden.webp",
+      "summary_pl": "Biblioteka z dachowym ogrodem, jednym z największych w Europie. W produkcji — scena, w której grupa znajduje w katalogu kartę, której nie ma w systemie.",
+      "history_pl": [
+        "1816: założenie; 1994–1999: nowy gmach (Marek Budzyński).",
+        "2002: dachowy ogród otwarty dla publiczności.",
+        "Kolekcje: rękopisy, stare druki, zbiory muzyczne."
+      ],
+      "architecture_pl": "Nowy gmach z zielonym dachem i szklaną fasadą, wieża widokowa, dziedziniec z kolumnami.",
+      "production": {
+        "scenes": [
+          "catalog-search"
+        ],
+        "characters": [
+          "char-04-antek"
+        ],
+        "shots": []
+      },
+      "related": [
+        "elektrownia-powisle",
+        "bulwary",
+        "most-poniatowskiego"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ],
+      "neighborhood_pl": "Powiśle"
+    },
+    {
+      "id": "las-kabacki",
+      "name_pl": "Las Kabacki",
+      "name": "Kabaty Forest",
+      "category": "parks",
+      "address_pl": "ul. Descent, 05-080 Warszawa",
+      "district": "Ursynów",
+      "lat": 52.1519,
+      "lng": 21.071,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Największy kompleks leśny w granicach Warszawy (ok. 1400 ha). W produkcji — miejsce, w którym grupa ucieka przed deszczem i znajduje schron w leśniczówce.",
+      "history_pl": [
+        "XVI w.: lasy królewskie; 1938: utworzenie rezerwatu.",
+        "1980: Las Kabacki jako Rezerwat Przyrody.",
+        "Dziś: ścieżki edukacyjne, pomniki przyrody."
+      ],
+      "architecture_pl": "Bory mieszane, dęby, ścieżki i leśniczówka z XIX w.",
+      "production": {
+        "scenes": [
+          "forest-rain"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "natolin",
+        "wilanow"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "lotnisko-chopina",
+      "name_pl": "Lotnisko Chopina",
+      "name": "Chopin Airport",
+      "category": "transport",
+      "address_pl": "Żwirki i Wigury 1, 00-001 Warszawa",
+      "district": "Włochy",
+      "lat": 52.1672,
+      "lng": 20.9679,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Port lotniczy z 1934 roku, obsługujący ok. 18 mln pasażerów rocznie. W produkcji — miejsce, w którym grupa żegna się z Barthkiem przed jego wylotem.",
+      "history_pl": [
+        "1934: otwarcie lotniska Okęcie.",
+        "1945–1989: lotnisko wojskowo-cywilne.",
+        "2012: nowy terminal; 2019: 18,9 mln pasażerów."
+      ],
+      "architecture_pl": "Terminale ze stali i szkła, betonowe płyty, wieża kontroli z 1990.",
+      "production": {
+        "scenes": [
+          "airport-farewell"
+        ],
+        "characters": [
+          "char-05-nina"
+        ],
+        "shots": []
+      },
+      "related": [
+        "dworzec-centralny",
+        "metro-centrum"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "natolin",
+      "name_pl": "Pałac w Natolinie",
+      "name": "Natolin Palace",
+      "category": "palaces",
+      "address_pl": "ul. Natolińska 2, 00-000 Warszawa",
+      "district": "Ursynów",
+      "lat": 52.1553,
+      "lng": 21.0667,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Klasycystyczna rezydencja z 1780, otoczona parkiem. W produkcji — miejsce finałowego ujęcia sezonu, w którym mapa domyka się na tle stawu.",
+      "history_pl": [
+        "1780: pawilon dla Augusta Czartoryskiego; 1806–1821: przebudowa.",
+        "1944: zniszczony; 1946–1957: odbudowa.",
+        "Dziś: rezydencja reprezentacyjna i park."
+      ],
+      "architecture_pl": "Klasycystyczny pawilon z portykiem, park krajobrazowy ze stawem i mostem.",
+      "production": {
+        "scenes": [
+          "season-finale"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "wilanow",
+        "las-kabacki"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "zoo",
+      "name_pl": "Ogród Zoologiczny w Warszawie",
+      "name": "Warsaw Zoo",
+      "category": "parks",
+      "address_pl": "ul. Ratuszowa 1/3, 03-461 Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.2467,
+      "lng": 21.0444,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Ogród zoologiczny z 1928, położony w Praskim Parku. W produkcji — scena, w której zwierzęta reagują na mapę, zanim zrobią to ludzie.",
+      "history_pl": [
+        "1928: otwarcie zoo (proj. Stefan Kwiatkowski).",
+        "1944: zniszczone; 1946–1952: odbudowa.",
+        "Dziś: 12 000 zwierząt, ptaszarnia i dom małp."
+      ],
+      "architecture_pl": "Pawilony z lat 20., ptaszarnia, strzelnica, stawy i zieleń praskiego parku.",
+      "production": {
+        "scenes": [
+          "zoo-sign"
+        ],
+        "characters": [
+          "char-05-nina"
+        ],
+        "shots": []
+      },
+      "related": [
+        "stadion",
+        "koneser",
+        "zabkowska"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "plac-grzybowski",
+      "name_pl": "Plac Grzybowski",
+      "name": "Grzybowski Square",
+      "category": "streets",
+      "address_pl": "pl. Grzybowski, 00-111 Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.2317,
+      "lng": 20.9947,
+      "precision": "exact",
+      "image": null,
+      "summary_pl": "Plac przy ulicy Próżnej, z wieżą ciśnień i kościołem Wszystkich Świętych. W produkcji — miejsce, w którym grupa po raz pierwszy widzi mapę namalowaną na ścianie.",
+      "history_pl": [
+        "XVII w.: plac jurydyki Leszno; 1780: kościół Wszystkich Świętych.",
+        "1944: zniszczony; po 1945: odbudowa kamienic przy Próżnej.",
+        "2010: rewitalizacja placu."
+      ],
+      "architecture_pl": "Klasycystyczny kościół, wieża ciśnień, kamienice z XIX w., zieleń i fontanna.",
+      "production": {
+        "scenes": [
+          "wall-map"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "hala-koszyki",
+        "muzeum-powstania",
+        "pkin"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "rakowiecka",
+      "name_pl": "Ulica Rakowiecka",
+      "name": "Rakowiecka Street",
+      "category": "streets",
+      "address_pl": "ul. Rakowiecka, 02-521 Warszawa",
+      "district": "Mokotów",
+      "lat": 52.213,
+      "lng": 21.029,
+      "precision": "approx",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-rakowiecka-night.webp",
+      "summary_pl": "Ulica na Mokotowie, łącząca Rakowiec z Służewem. W produkcji — miejsce, w którym Kuba mieszka i w którym mapa sama wychodzi z mieszkania.",
+      "history_pl": [
+        "XVI w.: wieś Rakowiec; 1916: włączenie do Warszawy.",
+        "1920–1935: zabudowa willowa i czynszowa.",
+        "Dziś: kamienice, sklepy i kino."
+      ],
+      "architecture_pl": "Kamienice z lat 20. i 30., willa z ogrodami, bruk i aleje.",
+      "production": {
+        "scenes": [
+          "kuba-home"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "lazienki",
+        "belweder"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "plaza-nad-wisla",
+      "name_pl": "Plaża nad Wisłą",
+      "name": "Vistula Beach",
+      "category": "river",
+      "address_pl": "Wybrzeże Gdańskie, 00-001 Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.247,
+      "lng": 21.029,
+      "precision": "approx",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-vistula-beach-dusk.webp",
+      "summary_pl": "Sztuczna plaża na prawym brzegu Wisły przy moście Śląsko-Dąbrowskim. W produkcji — scena, w której grupa odpoczywa i odkrywa, że mapa reaguje na wodę.",
+      "history_pl": [
+        "2009: pierwsza plaża przy moście Śląsko-Dąbrowskim.",
+        "2013: rozbudowa z barmańskimi leżakami.",
+        "Dziś: plaże sezonowe, kajaki, bulwary."
+      ],
+      "architecture_pl": "Piasek, leżaki, drewniane pomosty, widok na most i skyline Śródmieścia.",
+      "production": {
+        "scenes": [
+          "beach-rest"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "bulwary",
+        "most-slasko-dabrowski",
+        "zoo"
+      ],
+      "sources": [
+        "osm",
+        "wikipedia"
+      ]
+    },
+    {
+      "id": "zajezdnia",
+      "name_pl": "Zajezdnia tramwajowa (fikcja)",
+      "name": "Tram Depot (fiction)",
+      "category": "fiction",
+      "address_pl": "teren zajezdni, Wola (fikcja)",
+      "district": "Wola",
+      "lat": 52.244,
+      "lng": 20.981,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-tram-depot-night.webp",
+      "summary_pl": "Fikcyjna zajezdnia z odcinka 1 — miejsce, w którym tramwaj numer 4 wraca po nocnej trasie. Nie ma odpowiednika w rzeczywistości.",
+      "history_pl": [
+        "Uniwersum produkcji: zajezdnia z odcinka „Nocny tramwaj”.",
+        "Funkcja: schowek i warsztat, w którym Kuba naprawia sygnalizację.",
+        "Status: fikcja — nie jest to zabytek ani realny obiekt."
+      ],
+      "architecture_pl": "Hala zajezdni z lat 50., torowiska, kolumny i biura, szklane dachy.",
+      "production": {
+        "scenes": [
+          "tram-chase",
+          "depot-dawn"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": [
+          "the-depot-at-dawn"
+        ]
+      },
+      "related": [
+        "pkin",
+        "dworzec-centralny",
+        "warsztat-kuby"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "warsztat-kuby",
+      "name_pl": "Warsztat Kuby (fikcja)",
+      "name": "Kuba's Workshop (fiction)",
+      "category": "fiction",
+      "address_pl": "Praga-Północ (fikcja)",
+      "district": "Praga-Północ",
+      "lat": 52.2485,
+      "lng": 21.049,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-kuba-workshop-praga-night.webp",
+      "summary_pl": "Warsztat na Pradze, w którym Kuba mieszka i naprawia wszystko, co da się naprawić. Fikcja produkcyjna.",
+      "history_pl": [
+        "Uniwersum produkcji: warsztat Kuby z odcinka „Dachy Pragi”.",
+        "Funkcja: baza grupy i miejsce pierwszych odkryć.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Drewniane pudła, narzędzia na ścianach, lampa na łańcuchu, okno na podwórko.",
+      "production": {
+        "scenes": [
+          "praga-chase"
+        ],
+        "characters": [
+          "char-02-kuba"
+        ],
+        "shots": []
+      },
+      "related": [
+        "zajezdnia",
+        "koneser",
+        "zabkowska"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "neonowe-podworze",
+      "name_pl": "Neonowe podwórko (fikcja)",
+      "name": "Neon Courtyard (fiction)",
+      "category": "fiction",
+      "address_pl": "Praga-Północ (fikcja)",
+      "district": "Praga-Północ",
+      "lat": 52.248,
+      "lng": 21.05,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-neon-courtyard-praga.webp",
+      "summary_pl": "Podwórko z neonami, w którym mapa po raz pierwszy reaguje na światło. Fikcja produkcyjna.",
+      "history_pl": [
+        "Uniwersum produkcji: podwórko z odcinka „Neon”.",
+        "Funkcja: punkt, w którym grupa odnajduje pierwszy znak.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Ceglane ściany z neonami, pranie na linkach, brama, asfaltowe podwórko.",
+      "production": {
+        "scenes": [
+          "neon-reading"
+        ],
+        "characters": [
+          "char-01-zosia"
+        ],
+        "shots": []
+      },
+      "related": [
+        "warsztat-kuby",
+        "koneser",
+        "zabkowska"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "pokoj-map",
+      "name_pl": "Pokój map (fikcja)",
+      "name": "Map Room (fiction)",
+      "category": "fiction",
+      "address_pl": "Śródmieście (fikcja)",
+      "district": "Śródmieście",
+      "lat": 52.233,
+      "lng": 21.01,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-map-room-night.webp",
+      "summary_pl": "Piwnica z mapą Warszawy na całej ścianie — centralne miejsce produkcji. Fikcja.",
+      "history_pl": [
+        "Uniwersum produkcji: pokój map z odcinka „Pokój map”.",
+        "Funkcja: archiwum i miejsce narad grupy.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Ceglane sklepienie, stół z mapami, lampy, tablice z pinami.",
+      "production": {
+        "scenes": [
+          "map-room"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "zajezdnia",
+        "warsztat-kuby",
+        "pkin"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "sciana-map",
+      "name_pl": "Ściana z mapą (fikcja)",
+      "name": "Map Wall (fiction)",
+      "category": "fiction",
+      "address_pl": "Wola (fikcja)",
+      "district": "Wola",
+      "lat": 52.234,
+      "lng": 20.99,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-construction-wall-map.webp",
+      "summary_pl": "Ściana budowy z mapą, która pojawia się tylko nocą. Fikcja produkcyjna.",
+      "history_pl": [
+        "Uniwersum produkcji: ściana z odcinka „Ściana”.",
+        "Funkcja: pierwszy publiczny znak mapy.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Dywany budowlane, beton, rysunki kredą, rusztowania.",
+      "production": {
+        "scenes": [
+          "wall-map"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "plac-grzybowski",
+        "muzeum-powstania",
+        "pokoj-map"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "archiwum-pomiarow",
+      "name_pl": "Archiwum pomiarów (fikcja)",
+      "name": "Survey Archive (fiction)",
+      "category": "fiction",
+      "address_pl": "Praga-Północ (fikcja)",
+      "district": "Praga-Północ",
+      "lat": 52.247,
+      "lng": 21.045,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-archive-map-wall.webp",
+      "summary_pl": "Archiwum, w którym przechowywane są pomiary miasta sprzed 1939. Fikcja.",
+      "history_pl": [
+        "Uniwersum produkcji: archiwum z odcinka „Pomiar”.",
+        "Funkcja: źródło danych do mapy.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Regały z teczkami, mapy w rolkach, gołębie, kurzu i papieru.",
+      "production": {
+        "scenes": [
+          "archive-search"
+        ],
+        "characters": [
+          "char-04-antek"
+        ],
+        "shots": []
+      },
+      "related": [
+        "pokoj-map",
+        "zajezdnia"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "piekarnia",
+      "name_pl": "Piekarnia (fikcja)",
+      "name": "Bakery (fiction)",
+      "category": "fiction",
+      "address_pl": "Praga-Północ (fikcja)",
+      "district": "Praga-Północ",
+      "lat": 52.249,
+      "lng": 21.0455,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-bakery-interior-dawn.webp",
+      "summary_pl": "Piekarnia na Pradze, otwarta o 4:00 — miejsce spotkań grupy przed świtem. Fikcja.",
+      "history_pl": [
+        "Uniwersum produkcji: piekarnia z odcinka „Świt”.",
+        "Funkcja: punkt zborny i źródło plotek.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Ceglane wnętrze, piece, blaty z mąką, zapach chleba.",
+      "production": {
+        "scenes": [
+          "bakery-dawn"
+        ],
+        "characters": [
+          "char-03-mila"
+        ],
+        "shots": []
+      },
+      "related": [
+        "warsztat-kuby",
+        "zabkowska"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "taras-widokowy",
+      "name_pl": "Taras widokowy (fikcja)",
+      "name": "Observation Deck (fiction)",
+      "category": "fiction",
+      "address_pl": "Śródmieście (fikcja)",
+      "district": "Śródmieście",
+      "lat": 52.2325,
+      "lng": 21.008,
+      "precision": "fiction",
+      "image": "https://adrianmikigo-cloud.github.io/04/assets/img-webp/locations/location-rooftop-observation-deck-night.webp",
+      "summary_pl": "Taras na dachu, z którego grupa patrzy na miasto nocą. Fikcja produkcyjna.",
+      "history_pl": [
+        "Uniwersum produkcji: taras z odcinka „Miasto nocą”.",
+        "Funkcja: miejsce refleksji i planowania.",
+        "Status: fikcja — bez odpowiednika w mieście."
+      ],
+      "architecture_pl": "Beton, szyby, latarnie, widok na PKiN i Wisłę.",
+      "production": {
+        "scenes": [
+          "rooftop-night"
+        ],
+        "characters": [],
+        "shots": []
+      },
+      "related": [
+        "pkin",
+        "pokoj-map"
+      ],
+      "sources": [
+        "project"
+      ]
+    },
+    {
+      "id": "las-bielanski",
+      "name_pl": "Las Bielański",
+      "name": "Bielany Forest",
+      "category": "parks",
+      "address_pl": "Rejon: Las Bielański, Warszawa",
+      "district": "Bielany",
+      "lat": 52.28929,
+      "lng": 20.966716,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Rezerwat leśny na skarpie wiślanej.",
+      "history_pl": [
+        "Rezerwat chroni fragment dawnej Puszczy Mazowieckiej."
+      ],
+      "architecture_pl": "Leśne ścieżki i naturalna skarpa wiślana. W rezerwacie poruszaj się po wyznaczonych szlakach.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://www.lasymiejskie.waw.pl/lasy-miejskie/lasy-warszawy/las-bielany",
+        "https://mazowsze.szlaki.pttk.pl/337-pttk-mazowsze-rezerwat-las-bielanski"
+      ]
+    },
+    {
+      "id": "brodno-park",
+      "name_pl": "Park Bródnowski",
+      "name": "Bródno Park",
+      "category": "parks",
+      "address_pl": "Rejon: Park Bródnowski, Warszawa",
+      "district": "Targówek",
+      "lat": 52.290556,
+      "lng": 21.036389,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Park miejski na Bródnie, z przestrzenią rekreacyjną i dziełami sztuki.",
+      "history_pl": [
+        "W parku działa Park Rzeźby na Bródnie."
+      ],
+      "architecture_pl": "Aleje, zieleń i współczesne instalacje plenerowe.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://artmuseum.pl/park-rzezby-na-brodnie",
+        "https://pl.wikipedia.org/wiki/Park_Br%C3%B3dnowski_w_Warszawie"
+      ]
+    },
+    {
+      "id": "akademia-sztuki-wojennej",
+      "name_pl": "Akademia Sztuki Wojennej",
+      "name": "War Studies University",
+      "category": "history",
+      "address_pl": "al. gen. Antoniego Chruściela „Montera” 103, Warszawa",
+      "district": "Rembertów",
+      "lat": 52.268611,
+      "lng": 21.174722,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Kampus wojskowej uczelni w Rembertowie.",
+      "history_pl": [
+        "Rembertów jest związany z historią polskiego szkolnictwa wojskowego."
+      ],
+      "architecture_pl": "Rozległy kampus; dostęp do części terenu może być ograniczony.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://www.wojsko-polskie.pl/aszwoj/wydzial-wojskowy-kontakt/",
+        "https://pl.wikipedia.org/wiki/Akademia_Sztuki_Wojennej"
+      ]
+    },
+    {
+      "id": "stacja-falenica",
+      "name_pl": "Stacja Warszawa Falenica",
+      "name": "Warszawa Falenica railway station",
+      "category": "transport",
+      "address_pl": "ul. Patriotów 40, Warszawa",
+      "district": "Wawer",
+      "lat": 52.1620569,
+      "lng": 21.2108664,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Stacja kolejowa w Falenicy, na linii otwockiej.",
+      "history_pl": [
+        "Kolej wpłynęła na rozwój miejscowości położonych wzdłuż linii otwockiej."
+      ],
+      "architecture_pl": "Perony kolejowe i otaczająca je zabudowa Falenicy.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://portalpasazera.pl/KatalogStacji?stacja=warszawa+falenica",
+        "https://pl.m.wikipedia.org/wiki/Warszawa_Falenica"
+      ]
+    },
+    {
+      "id": "park-czechowicki",
+      "name_pl": "Park Czechowicki",
+      "name": "Czechowicki Park",
+      "category": "parks",
+      "address_pl": "Rejon: Park Czechowicki, Warszawa",
+      "district": "Ursus",
+      "lat": 52.19208,
+      "lng": 20.88443,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Park w Ursusie, w pobliżu dawnej osady Czechowice.",
+      "history_pl": [
+        "Park znajduje się między ulicami Spisaka, Żurawicką, Malinową i Drzymały."
+      ],
+      "architecture_pl": "Teren zieleni z alejkami spacerowymi.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://ursus.um.warszawa.pl/parki1",
+        "https://hymek.pl/podroze-i-wycieczki/na-ludowa-nute-czyli-rodzinny-dzien-dziecka-w-parku-czechowickim/"
+      ]
+    },
+    {
+      "id": "fort-bema",
+      "name_pl": "Fort Bema",
+      "name": "Fort Bema",
+      "category": "history",
+      "address_pl": "Rejon: Fort Bema, Warszawa",
+      "district": "Bemowo",
+      "lat": 52.256389,
+      "lng": 20.938889,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Dawny fort Twierdzy Warszawa otoczony zielenią.",
+      "history_pl": [
+        "Fort powstał jako element rosyjskiej Twierdzy Warszawa."
+      ],
+      "architecture_pl": "Ceglane fortyfikacje, wały ziemne i fosa.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://zielona.um.warszawa.pl/tereny-zielone/parki/fort-bema",
+        "https://pl.wikipedia.org/wiki/Fort_P_Twierdzy_Warszawa"
+      ]
+    },
+    {
+      "id": "most-sklodowskiej-curie",
+      "name_pl": "Most Marii Skłodowskiej-Curie",
+      "name": "Maria Skłodowska-Curie Bridge",
+      "category": "river",
+      "address_pl": "Rejon: Most Marii Skłodowskiej-Curie, Warszawa",
+      "district": "Białołęka",
+      "lat": 52.306778,
+      "lng": 20.951611,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Przeprawa przez Wisłę łącząca Białołękę z Bielanami.",
+      "history_pl": [
+        "Część drogową otwarto w 2012 roku, a przeprawę tramwajową w 2013 roku."
+      ],
+      "architecture_pl": "Współczesna przeprawa drogowa z trasą tramwajową.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://mwfc.pl/lokacja/most-polnocny-im-marii-sklodowskiej-curie-w-warszawie/",
+        "https://en.wikipedia.org/wiki/Maria_Sk%C5%82odowska-Curie_Bridge,_Warsaw"
+      ]
+    },
+    {
+      "id": "filtry-lindleya",
+      "name_pl": "Filtry Lindleya",
+      "name": "Lindley Filters",
+      "category": "history",
+      "address_pl": "Rejon: Filtry Lindleya, Warszawa",
+      "district": "Ochota",
+      "lat": 52.22028,
+      "lng": 20.995,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Zabytkowy kompleks Stacji Filtrów warszawskich wodociągów.",
+      "history_pl": [
+        "Pierwsze filtry uruchomiono w 1886 roku. Projekt wodociągów przygotował William Lindley; budową kierował jego syn William Heerlein Lindley."
+      ],
+      "architecture_pl": "Ceglany kompleks infrastruktury wodociągowej; dostęp do obiektu jest ograniczony.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://um.warszawa.pl/-/warszawskie-filtry-pomnikiem-historii",
+        "https://en.wikipedia.org/wiki/Filter_Plant_Complex"
+      ]
+    },
+    {
+      "id": "wesola-stacja",
+      "name_pl": "Stacja Warszawa Wesoła",
+      "name": "Warszawa Wesoła railway station",
+      "category": "transport",
+      "address_pl": "Rejon: Stacja Warszawa Wesoła, Warszawa",
+      "district": "Wesoła",
+      "lat": 52.2539683,
+      "lng": 21.2261019,
+      "precision": "approx",
+      "image": null,
+      "summary_pl": "Przystanek kolejowy w centrum Wesołej.",
+      "history_pl": [
+        "Kolej stanowi ważne połączenie Wesołej z centrum Warszawy."
+      ],
+      "architecture_pl": "Perony kolejowe w otoczeniu zabudowy dzielnicy.",
+      "production": {
+        "scenes": [],
+        "characters": [],
+        "shots": []
+      },
+      "related": [],
+      "sources": [
+        "https://portalpasazera.pl/KatalogStacji?stacja=WARSZAWA+WESO%C5%81A",
+        "https://pl.wikipedia.org/wiki/Warszawa_Weso%C5%82a_(przystanek_kolejowy)"
+      ]
+    }
+  ]
+}

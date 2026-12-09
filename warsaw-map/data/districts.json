@@ -1,0 +1,367 @@
+{
+  "$schema": "./schema.json#districts",
+  "schemaVersion": 1,
+  "note_pl": "18 dzielnic Warszawy. Pole center to punkt kotwiczenia kamery; boundingBox to przybliżony zasięg dzielnicy (nie granica administracyjna). Liczba miejsc (count) jest liczona w aplikacji z locations.json, nie zapisana na sztywno.",
+  "districts": [
+    {
+      "id": "srodmiescie",
+      "name_pl": "Śródmieście",
+      "name": "Downtown",
+      "center": [
+        52.2297,
+        21.0122
+      ],
+      "bbox": [
+        [
+          52.205,
+          20.98
+        ],
+        [
+          52.256,
+          21.05
+        ]
+      ],
+      "color": "#c9a227"
+    },
+    {
+      "id": "mokotow",
+      "name_pl": "Mokotów",
+      "name": "Mokotów",
+      "center": [
+        52.193,
+        21.03
+      ],
+      "bbox": [
+        [
+          52.155,
+          20.99
+        ],
+        [
+          52.22,
+          21.07
+        ]
+      ],
+      "color": "#5e8a6b"
+    },
+    {
+      "id": "wola",
+      "name_pl": "Wola",
+      "name": "Wola",
+      "center": [
+        52.235,
+        20.965
+      ],
+      "bbox": [
+        [
+          52.21,
+          20.93
+        ],
+        [
+          52.26,
+          21.01
+        ]
+      ],
+      "color": "#b0703f"
+    },
+    {
+      "id": "bielany",
+      "name_pl": "Bielany",
+      "name": "Bielany",
+      "center": [
+        52.279,
+        20.99
+      ],
+      "bbox": [
+        [
+          52.255,
+          20.95
+        ],
+        [
+          52.3,
+          21.03
+        ]
+      ],
+      "color": "#4f8f5b"
+    },
+    {
+      "id": "zoliborz",
+      "name_pl": "Żoliborz",
+      "name": "Żoliborz",
+      "center": [
+        52.255,
+        20.985
+      ],
+      "bbox": [
+        [
+          52.24,
+          20.95
+        ],
+        [
+          52.275,
+          21.02
+        ]
+      ],
+      "color": "#4f8f5b"
+    },
+    {
+      "id": "praga-polnoc",
+      "name_pl": "Praga-Północ",
+      "name": "Praga-Północ",
+      "center": [
+        52.252,
+        21.045
+      ],
+      "bbox": [
+        [
+          52.235,
+          21.02
+        ],
+        [
+          52.27,
+          21.08
+        ]
+      ],
+      "color": "#7a6aa0"
+    },
+    {
+      "id": "praga-poludnie",
+      "name_pl": "Praga-Południe",
+      "name": "Praga-Południe",
+      "center": [
+        52.23,
+        21.06
+      ],
+      "bbox": [
+        [
+          52.2,
+          21.03
+        ],
+        [
+          52.26,
+          21.1
+        ]
+      ],
+      "color": "#8b5fb0"
+    },
+    {
+      "id": "targowek",
+      "name_pl": "Targówek",
+      "name": "Targówek",
+      "center": [
+        52.27,
+        21.06
+      ],
+      "bbox": [
+        [
+          52.25,
+          21.03
+        ],
+        [
+          52.295,
+          21.11
+        ]
+      ],
+      "color": "#4d7d8a"
+    },
+    {
+      "id": "rembertow",
+      "name_pl": "Rembertów",
+      "name": "Rembertów",
+      "center": [
+        52.25,
+        21.15
+      ],
+      "bbox": [
+        [
+          52.23,
+          21.11
+        ],
+        [
+          52.27,
+          21.19
+        ]
+      ],
+      "color": "#7d8a5a"
+    },
+    {
+      "id": "wawer",
+      "name_pl": "Wawer",
+      "name": "Wawer",
+      "center": [
+        52.19,
+        21.15
+      ],
+      "bbox": [
+        [
+          52.16,
+          21.09
+        ],
+        [
+          52.23,
+          21.23
+        ]
+      ],
+      "color": "#3f7fa6"
+    },
+    {
+      "id": "wilanow",
+      "name_pl": "Wilanów",
+      "name": "Wilanów",
+      "center": [
+        52.165,
+        21.14
+      ],
+      "bbox": [
+        [
+          52.14,
+          21.09
+        ],
+        [
+          52.19,
+          21.2
+        ]
+      ],
+      "color": "#a8563a"
+    },
+    {
+      "id": "ursynow",
+      "name_pl": "Ursynów",
+      "name": "Ursynów",
+      "center": [
+        52.15,
+        21.05
+      ],
+      "bbox": [
+        [
+          52.12,
+          21.0
+        ],
+        [
+          52.18,
+          21.1
+        ]
+      ],
+      "color": "#4f8f5b"
+    },
+    {
+      "id": "wlochy",
+      "name_pl": "Włochy",
+      "name": "Włochy",
+      "center": [
+        52.19,
+        20.93
+      ],
+      "bbox": [
+        [
+          52.17,
+          20.9
+        ],
+        [
+          52.21,
+          20.97
+        ]
+      ],
+      "color": "#9b6a4a"
+    },
+    {
+      "id": "ursus",
+      "name_pl": "Ursus",
+      "name": "Ursus",
+      "center": [
+        52.2,
+        20.88
+      ],
+      "bbox": [
+        [
+          52.18,
+          20.83
+        ],
+        [
+          52.22,
+          20.93
+        ]
+      ],
+      "color": "#b4453a"
+    },
+    {
+      "id": "bemowo",
+      "name_pl": "Bemowo",
+      "name": "Bemowo",
+      "center": [
+        52.25,
+        20.92
+      ],
+      "bbox": [
+        [
+          52.23,
+          20.88
+        ],
+        [
+          52.27,
+          20.96
+        ]
+      ],
+      "color": "#7a6aa0"
+    },
+    {
+      "id": "bialoleka",
+      "name_pl": "Białołęka",
+      "name": "Białołęka",
+      "center": [
+        52.29,
+        21.08
+      ],
+      "bbox": [
+        [
+          52.26,
+          21.02
+        ],
+        [
+          52.33,
+          21.15
+        ]
+      ],
+      "color": "#5e8a6b"
+    },
+    {
+      "id": "ochota",
+      "name_pl": "Ochota",
+      "name": "Ochota",
+      "center": [
+        52.215,
+        21.0
+      ],
+      "bbox": [
+        [
+          52.195,
+          20.97
+        ],
+        [
+          52.235,
+          21.02
+        ]
+      ],
+      "color": "#3f7fa6"
+    },
+    {
+      "id": "wesola",
+      "name_pl": "Wesoła",
+      "name": "Wesoła",
+      "center": [
+        52.25,
+        21.2
+      ],
+      "bbox": [
+        [
+          52.22,
+          21.15
+        ],
+        [
+          52.28,
+          21.25
+        ]
+      ],
+      "color": "#7d8a5a"
+    }
+  ]
+}

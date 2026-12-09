@@ -1,0 +1,381 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "./schema.json",
+  "title": "WARSAW MAP — dane aplikacji",
+  "description": "Wspólny kontrakt danych dla mapy, kart miejsc, tras, produkcji i panelu admina. Każdy plik w data/ odwołuje się do tego schematu przez $schema.",
+  "definitions": {
+    "latLng": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+      },
+      "description": "[lat, lng] — szerokość, długość geograficzna"
+    },
+    "category": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_pl",
+        "name",
+        "glyph",
+        "color"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z-]+$"
+        },
+        "name_pl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "glyph": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "production": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_pl",
+        "name",
+        "category",
+        "address_pl",
+        "district",
+        "lat",
+        "lng",
+        "precision",
+        "summary_pl",
+        "history_pl",
+        "architecture_pl",
+        "related"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name_pl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "address_pl": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "district": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": 52.0,
+          "maximum": 52.5
+        },
+        "lng": {
+          "type": "number",
+          "minimum": 20.5,
+          "maximum": 21.5
+        },
+        "precision": {
+          "enum": [
+            "exact",
+            "approx",
+            "fiction"
+          ]
+        },
+        "image": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ścieżka webp względem warsaw-map/; null = brak zdjęcia (karta pokazuje stan pusty, nie atrapę)."
+        },
+        "summary_pl": {
+          "type": "string"
+        },
+        "history_pl": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "architecture_pl": {
+          "type": "string"
+        },
+        "production": {
+          "$ref": "#/definitions/production"
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "osm",
+              "wikipedia",
+              "project"
+            ]
+          }
+        },
+        "neighborhood_pl": {
+          "type": "string",
+          "description": "Opcjonalna nazwa osiedla/strefy wewnątrz dzielnicy (np. Powiśle, Muranów)."
+        }
+      }
+    },
+    "district": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_pl",
+        "name",
+        "center",
+        "bbox",
+        "color"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name_pl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/definitions/latLng"
+        },
+        "bbox": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/definitions/latLng"
+          }
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "stop": {
+      "type": "object",
+      "required": [
+        "order",
+        "locationId",
+        "note_pl",
+        "dwellMin",
+        "camera"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locationId": {
+          "type": "string"
+        },
+        "note_pl": {
+          "type": "string"
+        },
+        "dwellMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "camera": {
+          "type": "string",
+          "description": "Ruch kamery dla CINEMATIC TOUR"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_pl",
+        "name",
+        "tag_pl",
+        "tag",
+        "durationMin",
+        "difficulty",
+        "theme_pl",
+        "stops"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name_pl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tag_pl": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string"
+        },
+        "durationMin": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "difficulty": {
+          "enum": [
+            "easy",
+            "medium",
+            "hard"
+          ]
+        },
+        "theme_pl": {
+          "type": "string"
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/definitions/stop"
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "city": {
+      "type": "object",
+      "required": [
+        "id",
+        "name_pl",
+        "name",
+        "country",
+        "center",
+        "bounds",
+        "zoom"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name_pl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "center": {
+          "$ref": "#/definitions/latLng"
+        },
+        "bounds": {
+          "type": "object",
+          "properties": {
+            "southWest": {
+              "$ref": "#/definitions/latLng"
+            },
+            "northEast": {
+              "$ref": "#/definitions/latLng"
+            }
+          }
+        },
+        "zoom": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer"
+            },
+            "default": {
+              "type": "integer"
+            },
+            "max": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/category"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/location"
+      }
+    },
+    "districts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/district"
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/route"
+      }
+    }
+  }
+}
