@@ -15,6 +15,14 @@ on:
       - 'library/**'
       - 'keyframes/**'
       - 'flow/**'
+      - 'ANIMATION_TEST/**'
+      - 'anim/demo/**'
+      - 'demo/**'
+      - 'flow-test/**'
+      - 'heroes/**'
+      - 'story-studio/**'
+      - 'universal-website-modifier/**'
+      - 'wallpapers_arcane_oil/**'
       - 'assets/data/heroes.json'
       - 'assets/data/shots.json'
       - 'assets/studio/studio-index.json'
@@ -63,7 +71,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p "$PAGES_ARTIFACT"
-          for site in warsaw-map city-reborn studio cinematic book book02 library keyframes flow; do
+          for site in warsaw-map city-reborn studio cinematic book book02 library keyframes flow ANIMATION_TEST anim/demo demo flow-test heroes story-studio universal-website-modifier wallpapers_arcane_oil; do
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "$site"/. "$PAGES_ARTIFACT/$site/"
           done

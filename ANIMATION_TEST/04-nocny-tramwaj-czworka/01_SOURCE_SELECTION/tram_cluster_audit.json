@@ -1,0 +1,423 @@
+{
+  "test": "04-nocny-tramwaj-czworka",
+  "date_utc": "2026-12-06",
+  "cluster": "LOC-04 Nocny tramwaj „4” / Zajezdnia / Przystanek (odc. 1, 4, 11)",
+  "repo_media_files_total": 751,
+  "repo_graphic_files_total": 750,
+  "repo_video_files_total": 1,
+  "repo_webp_derivatives_total": 528,
+  "repo_masters_total_png_and_ref_jpg": 221,
+  "test01_masters_total": 178,
+  "new_masters_since_test01_count": 43,
+  "new_masters_since_test01": [
+    "assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png",
+    "assets/img/keyframes/keyframe-12-the-midnight-bakery.png",
+    "assets/img/keyframes/keyframe-13-the-underpass-echo.png",
+    "assets/img/keyframes/keyframe-14-the-ghost-stop.png",
+    "assets/img/keyframes/keyframe-15-laps-before-six.png",
+    "assets/img/keyframes/keyframe-16-the-archive-ladders.png",
+    "assets/img/keyframes/keyframe-17-the-greenhouse-roof.png",
+    "assets/img/keyframes/keyframe-18-the-bricked-archway.png",
+    "assets/img/keyframes/keyframe-19-the-winter-peacock.png",
+    "assets/img/keyframes/keyframe-20-the-catwalk-above-the-city.png",
+    "assets/img/keyframes/keyframe-21-metro-last-train-gone.png",
+    "assets/img/keyframes/keyframe-22-the-extra-station.png",
+    "assets/img/keyframes/keyframe-23-gates-closing-at-centrum.png",
+    "assets/img/keyframes/keyframe-24-steps-into-the-patelnia.png",
+    "assets/img/keyframes/keyframe-25-the-pencil-moves-alone.png",
+    "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-boarding-the-four.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-02-pulling-the-cord.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-03-counting-the-turns.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-04-cab-of-wanda.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-02-four-weights-on-paper.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-03-who-finished-the-street.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-04-anteks-handwriting.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-05-jadwiga-in-the-doorway.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-01-entering-grandfathers-workshop.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-02-jadwiga-at-the-threshold.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-03-seventy-years-of-ink.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-04-dated-next-week.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-01-the-biscuit-tin.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-02-photograph-and-red-ink.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-03-answers-about-bread.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-04-naming-the-missing-street.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-01-at-the-records-counter.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-02-the-unlocked-drawer.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-03-fifty-eight-years-copied.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-04-the-same-clerks-stamp.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-05-the-drawer-left-open.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-01-after-closing-hall.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-02-counting-the-labels.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-03-the-empty-drawer.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-04-recording-the-silence.png"
+  ],
+  "tram_cluster_files_audited": 15,
+  "tram_plates_1600x672_count": 14,
+  "exact_duplicate_groups_tram": [
+    [
+      "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+      "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png"
+    ]
+  ],
+  "near_duplicate_pairs_dhash_le_32": [
+    {
+      "a": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+      "b": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+      "dhash_distance": 0
+    }
+  ],
+  "shared_plate_pairs_sift": [
+    {
+      "a": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+      "b": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+      "good_matches": 1352,
+      "inliers": 1352,
+      "inlier_ratio": 1.0,
+      "scale_x_800px": 1.0,
+      "scale_y_800px": 1.0,
+      "anisotropy": 0.0,
+      "tx_800px": 0.0,
+      "ty_800px": -0.0,
+      "accepted_shared_plate": true,
+      "H_800px": [
+        [
+          1.0,
+          -4.33378044293909e-17,
+          1.7073718618335718e-14
+        ],
+        [
+          3.526036979380136e-17,
+          1.0000000000000002,
+          -2.4346176464933598e-14
+        ],
+        [
+          1.442655411575461e-19,
+          7.937508236482538e-20,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "sift_candidates_top": [
+    {
+      "a": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+      "b": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+      "good_matches": 1352,
+      "inliers": 1352,
+      "inlier_ratio": 1.0,
+      "scale_x_800px": 1.0,
+      "scale_y_800px": 1.0,
+      "anisotropy": 0.0,
+      "tx_800px": 0.0,
+      "ty_800px": -0.0,
+      "accepted_shared_plate": true,
+      "H_800px": [
+        [
+          1.0,
+          -4.33378044293909e-17,
+          1.7073718618335718e-14
+        ],
+        [
+          3.526036979380136e-17,
+          1.0000000000000002,
+          -2.4346176464933598e-14
+        ],
+        [
+          1.442655411575461e-19,
+          7.937508236482538e-20,
+          1.0
+        ]
+      ]
+    },
+    {
+      "a": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-02-pulling-the-cord.png",
+      "b": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-03-counting-the-turns.png",
+      "good_matches": 82,
+      "inliers": 28,
+      "inlier_ratio": 0.341,
+      "scale_x_800px": 0.9624,
+      "scale_y_800px": 1.0015,
+      "anisotropy": 0.039,
+      "tx_800px": -65.65,
+      "ty_800px": -13.89,
+      "accepted_shared_plate": false,
+      "H_800px": [
+        [
+          0.9621460343429061,
+          -0.4573098402942252,
+          -65.65208257985202
+        ],
+        [
+          0.022601483631252264,
+          0.8909970720454713,
+          -13.887490529260226
+        ],
+        [
+          1.992843264787312e-05,
+          -0.0006113617194813482,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-boarding-the-four.png",
+      "group": "interior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2718681,
+      "sha256": "d14fcb2e436233e69914a9055fb4ac76142220e7a32a7bb3ea392f299b138591",
+      "dhash256": "f8b8ec14c716c7c4cf20cd0bc589c2a8e3e2f325e325e765c674c3a0e3a0f320",
+      "mean_rgb": [
+        63.1,
+        70.2,
+        60.2
+      ],
+      "mean_value_0_255": 80.5,
+      "warm_amber_ratio": 0.123,
+      "sift_keypoints": 1690
+    },
+    {
+      "path": "assets/media/acts/act-1/act1-ep01-tram-interior.png",
+      "group": "interior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2806652,
+      "sha256": "67fcbf3635e3f4463304e4e15879971925497d319a47f23c1ee6fd78b9d9356b",
+      "dhash256": "bcc2ecc4ccc4ac84d8ccda8cfe8d4a25ca248a8aa790ad8a2f093f090f052f1d",
+      "mean_rgb": [
+        81.4,
+        63.5,
+        43.6
+      ],
+      "mean_value_0_255": 91.2,
+      "warm_amber_ratio": 0.329,
+      "sift_keypoints": 2540
+    },
+    {
+      "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-02-pulling-the-cord.png",
+      "group": "interior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2712694,
+      "sha256": "c47e6e35041c2aaf9da179e6c8baa91e80f477ccce022287dc2a1121cd1721ed",
+      "dhash256": "d5c5f552bb52d2d4d26cd76cd69dd615d631d934931077b1fc32b4436613e299",
+      "mean_rgb": [
+        60.9,
+        60.5,
+        43.3
+      ],
+      "mean_value_0_255": 82.0,
+      "warm_amber_ratio": 0.239,
+      "sift_keypoints": 2444
+    },
+    {
+      "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-03-counting-the-turns.png",
+      "group": "interior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2753716,
+      "sha256": "346cfb9610cd737a96ca0ef7d880b220f156a0b452ca11ec628c4836f1e5f586",
+      "dhash256": "df14ed4ce938eb30f8f0ea98ed30ed20eee0ec20dc84bc92ccddce4c8a5c1a06",
+      "mean_rgb": [
+        70.8,
+        61.2,
+        45.5
+      ],
+      "mean_value_0_255": 81.1,
+      "warm_amber_ratio": 0.212,
+      "sift_keypoints": 1678
+    },
+    {
+      "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-04-cab-of-wanda.png",
+      "group": "interior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2546990,
+      "sha256": "7541d25484dc4f71ad929209c6ed3bd7da6669556ecc938104c3a2d39aa960d4",
+      "dhash256": "471d6f614f614f114f5169716a617e617a6148e15be15b4159c95bc19bd958cd",
+      "mean_rgb": [
+        42.1,
+        61.6,
+        57.0
+      ],
+      "mean_value_0_255": 66.6,
+      "warm_amber_ratio": 0.062,
+      "sift_keypoints": 891
+    },
+    {
+      "path": "assets/img/scenes/scene-33-the-tape-and-the-driver.png",
+      "group": "interior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2622900,
+      "sha256": "aaec2b33990ec54490fb6eac1041469477ee5ebaf44ae3d443483f6aea5ac32b",
+      "dhash256": "e7c485cde18ce5ecc5acc1acc948c944c954e921683423d5a0b030f07372a776",
+      "mean_rgb": [
+        44.9,
+        52.6,
+        52.6
+      ],
+      "mean_value_0_255": 69.9,
+      "warm_amber_ratio": 0.087,
+      "sift_keypoints": 2752
+    },
+    {
+      "path": "assets/img/scenes/scene-16-the-rainy-crossing.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2683669,
+      "sha256": "98863f8635d89c956d04ea0105533b7a872473a162cab9bf2c02201733cf14f5",
+      "dhash256": "e4e0e5e0e9a0c5a2e4f2a0f138f03ef51fa427841fc49bc0dde0d8e2eaf0ebe0",
+      "mean_rgb": [
+        59.9,
+        47.3,
+        34.1
+      ],
+      "mean_value_0_255": 66.8,
+      "warm_amber_ratio": 0.212,
+      "sift_keypoints": 2540
+    },
+    {
+      "path": "assets/img/scenes/scene-01-the-night-tram.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2257953,
+      "sha256": "bdd4ff86f4f8822f1efa9c29a2ed22822739ab0970aa0a980bf1ac858ef9112e",
+      "dhash256": "f000f820e0a1f07d78d9f599d5c9d1cdd0655c2034e05ce8c4e7c430d0c8b0a2",
+      "mean_rgb": [
+        33.4,
+        43.1,
+        38.0
+      ],
+      "mean_value_0_255": 55.5,
+      "warm_amber_ratio": 0.083,
+      "sift_keypoints": 1479
+    },
+    {
+      "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2273424,
+      "sha256": "6746d1af9bf7319452cb69e2394144795a2ff16774a50c46210278ffc507f1cc",
+      "dhash256": "f808f0a0f0f0fc71c970c978cd78767839f118ecb8e8e998ca182c300c704cf0",
+      "mean_rgb": [
+        27.1,
+        55.2,
+        59.3
+      ],
+      "mean_value_0_255": 62.8,
+      "warm_amber_ratio": 0.019,
+      "sift_keypoints": 1352
+    },
+    {
+      "path": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2273424,
+      "sha256": "6746d1af9bf7319452cb69e2394144795a2ff16774a50c46210278ffc507f1cc",
+      "dhash256": "f808f0a0f0f0fc71c970c978cd78767839f118ecb8e8e998ca182c300c704cf0",
+      "mean_rgb": [
+        27.1,
+        55.2,
+        59.3
+      ],
+      "mean_value_0_255": 62.8,
+      "warm_amber_ratio": 0.019,
+      "sift_keypoints": 1352
+    },
+    {
+      "path": "assets/img/keyframes/keyframe-14-the-ghost-stop.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2565541,
+      "sha256": "98bd72b4f473146f1281c9fc0a2f3a634075a3cba56d83aee7fff4015cfc5299",
+      "dhash256": "7a20b9b1b920b940b9c0f990e8d0e850ea30ea60ee70ea30ea30e8e0e8e0f2e0",
+      "mean_rgb": [
+        48.8,
+        63.8,
+        58.9
+      ],
+      "mean_value_0_255": 69.4,
+      "warm_amber_ratio": 0.061,
+      "sift_keypoints": 1398
+    },
+    {
+      "path": "assets/img/locations/location-tram-depot-night.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2381147,
+      "sha256": "bb678264a15a4973c9677084db4b12f32ed18a9ca6df1478667a9eb474078ac8",
+      "dhash256": "69f9e8e2c8ec68ca9cc68cc2bc86bee7b6e2b2e1b33cb692ccd094cc78e2f563",
+      "mean_rgb": [
+        23.3,
+        36.5,
+        37.0
+      ],
+      "mean_value_0_255": 40.1,
+      "warm_amber_ratio": 0.014,
+      "sift_keypoints": 2285
+    },
+    {
+      "path": "assets/img/keyframes/keyframe-01-the-depot-at-dawn.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2740412,
+      "sha256": "27ca828086782016cf76252066f1c4c890638ab4e9f672b2235c32d89d24fc7f",
+      "dhash256": "f80f740df20dd309d819db0dd92d9d09d709b34d9ead3e8539697124c7090e14",
+      "mean_rgb": [
+        86.1,
+        96.8,
+        92.3
+      ],
+      "mean_value_0_255": 103.9,
+      "warm_amber_ratio": 0.039,
+      "sift_keypoints": 2452
+    },
+    {
+      "path": "assets/img/scenes/scene-27-the-last-tram.png",
+      "group": "exterior",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2640380,
+      "sha256": "84ecb264b4c6720465aeecb612af4b066092628eadf9aa8ee67b97aaa9e868c6",
+      "dhash256": "c4fbe6c9e2e1b671b661f761e762e7026770626263c3a3a2b365c7ead6e5c671",
+      "mean_rgb": [
+        50.6,
+        51.1,
+        48.9
+      ],
+      "mean_value_0_255": 69.1,
+      "warm_amber_ratio": 0.132,
+      "sift_keypoints": 2171
+    },
+    {
+      "path": "assets/img/vehicles/vehicle-warsaw-tram-1948.png",
+      "group": "design_sheet",
+      "width": 1408,
+      "height": 768,
+      "bytes": 2111177,
+      "sha256": "400c8f4094f09a14dd43251f9ebc9743ebc9517727a0393173680015f0a4af90",
+      "dhash256": "ff00ff10ffe0ffa0fc68f14ce960ef60e098e178e178d1789966c0eff01f7868",
+      "mean_rgb": [
+        65.1,
+        65.1,
+        56.0
+      ],
+      "mean_value_0_255": 77.6,
+      "warm_amber_ratio": 0.092,
+      "sift_keypoints": 754
+    }
+  ]
+}

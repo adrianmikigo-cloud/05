@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+layers/
+previews/
+audio/*.wav
+*.raw

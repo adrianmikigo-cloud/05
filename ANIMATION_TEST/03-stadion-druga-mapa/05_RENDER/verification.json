@@ -1,0 +1,106 @@
+{
+  "verified_at_utc": "2026-12-06",
+  "test": "03-stadion-druga-mapa",
+  "passed": true,
+  "final_mp4": {
+    "path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24.mp4",
+    "exists": true,
+    "bytes": 30698940,
+    "sha256": "f1418458a58f815bddd503ba8f655a8736f59beba01323e1f1f375ec15c89a9f",
+    "container": "MP4 (isom, +faststart)",
+    "ffmpeg_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 8507 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 257 kb/s (default)"
+    ],
+    "video_codec": "H.264 / AVC High@L4.1 (libx264, CRF 16, preset slow, yuv420p, BT.709, GOP 48)",
+    "audio_codec": "AAC-LC 48000 Hz stereo 256 kb/s",
+    "resolution": "1920x1080",
+    "active_picture": "1920x806 (2.381:1, skala 1.2x z 1600x672) + letterbox 137 px góra/dół",
+    "fps": 24.0,
+    "duration_seconds": 28.0,
+    "decoded_frame_count_opencv": 672,
+    "ffmpeg_full_decode_exit_code": 0,
+    "ffmpeg_decode_stderr": "",
+    "letterbox_137px_preencode_value_0_255": 0,
+    "letterbox_outer_rows_max_pixel_value_0_255": 0,
+    "letterbox_macroblock_edge_max_pixel_value_0_255": 54,
+    "letterbox_note": "Przed enkodowaniem wszystkie 137 wierszy góra/dół mają wartość 0. Ponieważ 137 nie jest wielokrotnością 16, brzegowe wiersze 136 i 943 współdzielą makroblok H.264 z aktywnym obrazem (deblocking). Pasy zewnętrzne oddalone o >16 px od krawędzi obrazu mają max ≤ 1 (czern Y=16 limited range).",
+    "assets_diff_vs_base_and_worktree_empty": true,
+    "assets_guard_base_ref": "origin/main",
+    "consecutive_frame_mae_0_255": {
+      "min": 0.0,
+      "median": 1.7023,
+      "max": 34.7414
+    },
+    "identical_consecutive_frames": [
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666
+    ],
+    "identical_consecutive_frames_note": "Jedyne identyczne sąsiednie klatki przypadają na zamierzony hold karty końcowej (po f660). We wszystkich ujęciach S1–S8 przed wygaszeniem obrazu każda kolejna klatka ulega zmianie.",
+    "near_black_frames_mean_lt_8_count": 29,
+    "decoded_vs_lossless_preencode_png_mae_0_255": {
+      "18": 1.898,
+      "150": 1.915,
+      "296": 1.659,
+      "372": 1.773,
+      "466": 1.664,
+      "548": 1.688,
+      "624": 1.816
+    },
+    "decoded_vs_lossless_preencode_png_mae_max": 1.915,
+    "color_pipeline_note": "Porównanie 7 zdekodowanych klatek H.264/yuv420p BT.709 z bezstratnymi PNG zapisanymi przed enkodowaniem (nie z JPEG): MAE < 3/255 potwierdza poprawną macierz koloru BT.709 i brak przesunięcia nasycenia.",
+    "audio_loudness": {
+      "integrated_lufs": -15.3,
+      "true_peak_dbtp": -1.8,
+      "lra_lu": 7.4,
+      "target": "I ≈ -16..-14 LUFS, TP ≤ -1.5 dBTP, LRA 5–8 LU"
+    },
+    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.3 LUFS\n    Threshold: -25.4 LUFS\n\n  Loudness range:\n    LRA:         7.4 LU\n    Threshold: -35.4 LUFS\n    LRA low:   -19.9 LUFS\n    LRA high:  -12.5 LUFS\n\n  True peak:\n    Peak:       -1.8 dBFS\n[out#0/null @ 0x5603d57c8d40] video:0KiB audio:5250KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:28.00 bitrate=N/A speed= 150x elapsed=0:00:00.18",
+    "source_containment": "Wszystkie 672 klatek sprawdzone asercją tx±800/z ⊆ [0,1600], ty±336/z ⊆ [0,672] dla p=1,0 (z monotoniczności wynika zawieranie dla każdej głębi p∈[0,1]).",
+    "rest_composite_error_0_255": {
+      "S2": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S3": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S4": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S5": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S6": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S7": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S8": {
+        "mae": 0.0,
+        "max": 0.0
+      }
+    },
+    "roi_vs_full_frame_warp_max_diff_0_255": 0.0,
+    "watermark": false
+  },
+  "silent_mp4": {
+    "path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24_silent.mp4",
+    "exists": true,
+    "bytes": 29785396,
+    "sha256": "7f794bc9b25db3d1fe5f0a0a495d621481f0bab05da4fa77ea0bf5ac4c7339d2",
+    "note": "Kopia strumienia wideo (-c:v copy -an) bez rekompresji i bez ścieżki audio."
+  },
+  "masters_sha256_verified": 8
+}

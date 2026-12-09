@@ -1,0 +1,117 @@
+{
+  "title": "WARSAW FIVE — Druga mapa / Stadion Narodowy (Animation Test 03)",
+  "date_utc": "2026-12-06",
+  "read_only_source_policy": "Oryginały w assets/img/** i assets/media/** nie były modyfikowane; kopie w used_masters/ mają identyczne sumy SHA-256 (git diff -- assets/ pusty).",
+  "generative_ai_used": false,
+  "generative_ai_note": "Brak nowych ilustracji AI, brak AI Image-to-Video i brak TTS. Wszystkie piksele plansz i postaci pochodzą z 8 masterów projektu; zastosowano wyłącznie transformacje afiniczne multiplane, maski alfa fringe-cel, sztywny puppet ramienia, proceduralne efekty świetlne 2D i typografię karty końcowej.",
+  "masters": [
+    {
+      "shot": "S1",
+      "original_path": "assets/img/locations/location-national-stadium-night.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/location-national-stadium-night.png",
+      "resolution": "1600x672",
+      "sha256": "79f5f3522b79c7367d356e151af5ebd237b7e5f16bbddad8c01fa37405a4d6a0",
+      "original_modified": false
+    },
+    {
+      "shot": "S2",
+      "original_path": "assets/img/scenes/scene-17-the-stadium-gate.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-17-the-stadium-gate.png",
+      "resolution": "1600x672",
+      "sha256": "9573246284c2aabb2f7a1eb3a816c2320bfd8d5c72f74e3f295e7f60efa21fb8",
+      "original_modified": false
+    },
+    {
+      "shot": "S3",
+      "original_path": "assets/media/acts/act-2/act2-ep09-stadium-tunnel.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/act2-ep09-stadium-tunnel.png",
+      "resolution": "1600x672",
+      "sha256": "6d6a20ada8e99cb2665042fe3886016d9ceaa17a6d844395460c1eea03802a3a",
+      "original_modified": false
+    },
+    {
+      "shot": "S4",
+      "original_path": "assets/img/scenes/scene-10-under-the-stadium.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-10-under-the-stadium.png",
+      "resolution": "1600x672",
+      "sha256": "4dbe6117b73bded33178a006589005edb2367b39f4f93d807faf7976a95dc5c2",
+      "original_modified": false
+    },
+    {
+      "shot": "S5",
+      "original_path": "assets/img/scenes/scene-11-the-empty-seats.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-11-the-empty-seats.png",
+      "resolution": "1600x672",
+      "sha256": "5b66e487f6b4d3681d102ee953a133696310330b000dd0c4f9c51dd8b46f141e",
+      "original_modified": false
+    },
+    {
+      "shot": "S6",
+      "original_path": "assets/img/scenes/scene-12-the-second-map.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-12-the-second-map.png",
+      "resolution": "1600x672",
+      "sha256": "c98a77b01a148370551b08636f814c04bf787a75f2d8047306ca1cddfeba6c8e",
+      "original_modified": false
+    },
+    {
+      "shot": "S7",
+      "original_path": "assets/media/acts/act-3/act3-ep10-second-map-floor.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/act3-ep10-second-map-floor.png",
+      "resolution": "1600x672",
+      "sha256": "5551dd5c1077a94795cd4679dce9fadd8b41114e2f64addce521bbde35703f91",
+      "original_modified": false
+    },
+    {
+      "shot": "S8",
+      "original_path": "assets/media/acts/act-3/act3-group-stadium-dawn.png",
+      "copied_path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/act3-group-stadium-dawn.png",
+      "resolution": "1600x672",
+      "sha256": "91a2a2c31af9182aeb83efd78d7640779adfb183bae0f8a1a27d63d95e40fbf4",
+      "original_modified": false
+    }
+  ],
+  "audio": {
+    "master_wav": "ANIMATION_TEST/03-stadion-druga-mapa/04_WORKING_FILES/audio/warsaw_five_stadion_score_and_foley_48k24.wav",
+    "format": "WAV PCM 48000 Hz, stereo, 24-bit, 28.000 s (regenerowany przez build_soundtrack.py; poza Git)",
+    "sha256": "8f99fd6b6608f6e12afffee8acbc3005255c87caa35bf57ae4d26f48540ac6fc",
+    "origin": "Muzyka i foley zsyntezowane proceduralnie w NumPy/SciPy (build_soundtrack.py, seed 1998); zero zewnętrznych sampli, zero syntezy mowy."
+  },
+  "font": {
+    "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf (+ DejaVuSans-Bold.ttf w storyboardzie)",
+    "usage": "Wyłącznie karta końcowa i opisy plansz QA/storyboardu; brak napisów na planszach ilustracji."
+  },
+  "working_scripts": [
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/04_WORKING_FILES/build_stadium_audit.py",
+      "sha256": "724df6e45b72da41e48336efcee7916f988a419456e2d9b36620a9d0df03672d"
+    },
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/04_WORKING_FILES/prepare_layers_stadium.py",
+      "sha256": "2d0b424732087d49e2b1006b583201c9510b9bd303d1d2cd891f4516ded64cc8"
+    },
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/04_WORKING_FILES/build_soundtrack.py",
+      "sha256": "8b6f134b73b9620fb6a879bda3bffb103ba7df2252a9e23a254fc6d577c14b5e"
+    },
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/04_WORKING_FILES/render_animation.py",
+      "sha256": "6505a211ec1a5f5e3f0c6ce7b9cfa37848b73f2cdc95d21c5d826db7f306201a"
+    },
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/04_WORKING_FILES/package_deliverables.py",
+      "sha256": "b07be8b1cdf7ace5768c67bcd64eb031d651449389459badd12f92bb0979ced5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24.mp4",
+      "sha256": "f1418458a58f815bddd503ba8f655a8736f59beba01323e1f1f375ec15c89a9f",
+      "bytes": 30698940
+    },
+    {
+      "path": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/warsaw_five_stadion_druga_mapa_1080p24_silent.mp4",
+      "sha256": "7f794bc9b25db3d1fe5f0a0a495d621481f0bab05da4fa77ea0bf5ac4c7339d2",
+      "bytes": 29785396
+    }
+  ]
+}

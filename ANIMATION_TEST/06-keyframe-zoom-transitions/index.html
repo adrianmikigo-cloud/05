@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSAW MAP — Keyframe Cinema · Pokaz zoomów, przejść bocznych i tekstu pisanego · Test 06 (47 s)</title>
+    <meta
+      name="description"
+      content="Test 06 WARSAW MAP (47 s): efekt filmowy z istniejących keyframe'ów postaci (Arcane/Fortiche) — Ken Burns zoom-in/out i pany boczne (przesuniecia lustracyjne) w każdym kadrze oraz wchodzący tekst pisany (czcionka Kalam). 10 kadrów keyframe-46..55, bez nowych ilustracji AI."
+    />
+    <meta name="theme-color" content="#0a0c0f" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/06-keyframe-zoom-transitions/" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:title" content="WARSAW MAP — Keyframe Cinema · Test animacji 06 (Zoom, Przejścia boczne, Tekst pisany)" />
+    <meta
+      property="og:description"
+      content="47 s · 1280×540 · 24 fps · 10 keyframe'ów Arcane/Fortiche. Ken Burns zoom + pany boczne + tekst pisany (Kalam) wchodzący z fade-in. Bez nowych ilustracji AI."
+    />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/06-keyframe-zoom-transitions/" />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/poster_keyframe_cinema.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="540" />
+    <meta property="og:video" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/warsaw_five_keyframe_cinema_1280p24.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1280" />
+    <meta property="og:video:height" content="540" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #0a0c0f;
+        --bg-soft: #0f1216;
+        --surface: #14181d;
+        --surface-2: #1a1f26;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --ink: #f2efe9;
+        --ink-soft: #c9c4bb;
+        --ink-mute: #8e8981;
+        --amber: #e5a340;
+        --teal: #4e9d95;
+        --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+        color-scheme: dark;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 520px at 50% -10%, rgba(229, 163, 64, 0.10), transparent 65%),
+          radial-gradient(800px 500px at 90% 30%, rgba(78, 157, 149, 0.07), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        line-height: 1.6;
+      }
+      a { color: var(--amber); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { width: min(1180px, calc(100% - 2.5rem)); margin-inline: auto; }
+      header.topbar {
+        position: sticky; top: 0; z-index: 10;
+        backdrop-filter: blur(14px);
+        background: rgba(10, 12, 15, 0.82);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 62px; }
+      .brand { color: var(--ink); font-weight: 800; letter-spacing: 0.18em; font-size: 0.86rem; text-transform: uppercase; }
+      .brand span { color: var(--amber); }
+      .top-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.9rem; font-size: 0.86rem; }
+      .back-link { color: var(--ink-soft); }
+      .lang { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+      .lang button {
+        background: transparent; color: var(--ink-mute); border: 0; padding: 0.28rem 0.65rem;
+        font: 600 0.74rem var(--font-mono); cursor: pointer; letter-spacing: 0.06em;
+      }
+      .lang button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
+      main { padding: clamp(1.8rem, 4vw, 3.5rem) 0 4.5rem; }
+      .eyebrow {
+        margin: 0 0 0.55rem; color: var(--amber); font: 600 0.76rem var(--font-mono);
+        letter-spacing: 0.1em; text-transform: uppercase;
+      }
+      h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 0.9rem; line-height: 1.15; }
+      .lead { color: var(--ink-soft); max-width: 70ch; margin: 0 0 1.4rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; margin: 0 0 1.8rem; }
+      .chips li {
+        border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.7rem;
+        font: 600 0.76rem var(--font-mono); color: var(--ink-soft); background: var(--surface);
+      }
+      .player-shell {
+        background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px;
+        overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+      }
+      .player-shell video { display: block; width: 100%; aspect-ratio: 1280 / 540; background: #000; }
+      .player-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.8rem 1rem; border-top: 1px solid var(--line); }
+      .player-note { color: var(--ink-mute); max-width: 56ch; font-size: 0.84rem; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid var(--line-strong);
+        border-radius: 8px; padding: 0.45rem 0.85rem; font: 600 0.82rem var(--font-body); color: var(--ink-soft);
+        cursor: pointer; background: transparent; text-decoration: none;
+      }
+      .btn:hover { color: var(--ink); border-color: var(--amber); text-decoration: none; }
+      .btn-primary { background: var(--amber); color: #1a1208; border-color: var(--amber); }
+      .btn-primary:hover { color: #1a1208; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 1.3rem 1.4rem; margin-bottom: 1.4rem;
+      }
+      .card h2 { margin: 0 0 0.8rem; font-size: 1.12rem; }
+      .card p { margin: 0 0 0.6rem; color: var(--ink-soft); }
+      .shots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.6rem; }
+      .shots button {
+        width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 10px;
+        background: var(--bg-soft); color: var(--ink); padding: 0.6rem 0.8rem; cursor: pointer;
+        display: flex; flex-direction: column; gap: 0.2rem; font: inherit;
+      }
+      .shots button:hover { border-color: var(--amber); }
+      .shots .tc { font: 600 0.72rem var(--font-mono); color: var(--ink-mute); }
+      .shots .sid { font: 700 0.74rem var(--font-mono); color: var(--amber); }
+      .shots .desc { font-size: 0.84rem; color: var(--ink-soft); }
+      .shots button[data-kind="cam"] { background: rgba(78, 157, 149, 0.04); }
+      .shots button[data-kind="cam"] .sid { color: var(--teal); }
+      .docs-list { list-style: none; padding: 0; margin: 0; }
+      .docs-list li { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px solid var(--line); }
+      .docs-list li:last-child { border-bottom: 0; }
+      .docs-list span { color: var(--ink-soft); min-width: 220px; }
+      .docs-list strong { color: var(--ink); font-weight: 600; }
+      .docs-list a { word-break: break-word; }
+      .docs-list small { display: block; color: var(--ink-mute); font-size: 0.78rem; margin-top: 0.1rem; }
+      .links-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 2rem; }
+      .links-list li { padding: 0.35rem 0; break-inside: avoid; }
+      footer { padding: 2rem 0 3rem; color: var(--ink-mute); font-size: 0.8rem; border-top: 1px solid var(--line); }
+      @media (max-width: 640px) { .links-list { columns: 1; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="../../catalog.html">WARSAW<span>MAP</span></a>
+        <div class="top-actions">
+          <a class="back-link" href="../" data-i18n="hub">← Wszystkie testy animacji</a>
+          <a class="back-link" href="../../#teasers" data-i18n="back">Strona projektu</a>
+          <span class="lang">
+            <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </span>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="eyebrow" data-i18n="eyebrow">Test animacji 06 · Keyframe Cinema · Zoom, przejścia boczne i tekst pisany</p>
+      <h1 data-i18n="title">Keyframe Cinema — 47 sekund filmowych zoomów i wstępującego tekstu</h1>
+      <p class="lead" data-i18n="lead"></p>
+      <ul class="chips">
+        <li data-i18n="chipNoAi">0 nowych ilustracji AI</li>
+        <li data-i18n="chipWm">Bez znaku wodnego</li>
+        <li data-i18n="chipCam">4 typy ruchu kamery (zoom-in / zoom-out / pan prawy / pan lewy)</li>
+        <li data-i18n="chipFont">Tekst pisany — czcionka Kalam</li>
+      </ul>
+
+      <div class="player-shell">
+        <video
+          id="player"
+          controls
+          playsinline
+          preload="metadata"
+          poster="05_RENDER/poster_keyframe_cinema.jpg"
+        >
+          <source src="05_RENDER/warsaw_five_keyframe_cinema_1280p24.mp4" type="video/mp4" />
+        </video>
+        <div class="player-bar">
+          <span class="player-note" data-i18n="soundNote">Film bez głośnej trasy audio — efekt plastyczny opiera się wyłącznie na ruchu kamery i wchodzącym tekście. Dźwięk można wyciszyć bez problemu.</span>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <button class="btn" type="button" id="fsBtn" data-i18n="fullscreen">Pełny ekran</button>
+            <a class="btn btn-primary" href="05_RENDER/warsaw_five_keyframe_cinema_1280p24.mp4" download data-i18n="download">Pobierz MP4 (7,7 MB)</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="card" style="margin-top:1.4rem" aria-labelledby="discH">
+        <h2 id="discH" data-i18n="discTitle">Założenie pokazu: efekt filmowy z istniejących keyframe'ów (oryginały nieedytowane)</h2>
+        <p data-i18n="discBody"></p>
+      </section>
+
+      <section class="card" aria-labelledby="shotsH">
+        <h2 id="shotsH" data-i18n="shotsTitle">Kadry i ruch kamery — kliknij, aby przewinąć</h2>
+        <ul class="shots" id="shotList">
+          <li><button type="button" data-t="0.00" data-kind="cam"><span class="tc">0,00–4,75 s</span><span class="sid">K1</span><span class="desc" data-i18n="s1"></span></button></li>
+          <li><button type="button" data-t="4.75" data-kind="cam"><span class="tc">4,75–9,50 s</span><span class="sid">K2</span><span class="desc" data-i18n="s2"></span></button></li>
+          <li><button type="button" data-t="9.50" data-kind="cam"><span class="tc">9,50–14,25 s</span><span class="sid">K3</span><span class="desc" data-i18n="s3"></span></button></li>
+          <li><button type="button" data-t="14.25" data-kind="cam"><span class="tc">14,25–19,00 s</span><span class="sid">K4</span><span class="desc" data-i18n="s4"></span></button></li>
+          <li><button type="button" data-t="19.00" data-kind="cam"><span class="tc">19,00–23,75 s</span><span class="sid">K5</span><span class="desc" data-i18n="s5"></span></button></li>
+          <li><button type="button" data-t="23.75" data-kind="cam"><span class="tc">23,75–28,50 s</span><span class="sid">K6</span><span class="desc" data-i18n="s6"></span></button></li>
+          <li><button type="button" data-t="28.50" data-kind="cam"><span class="tc">28,50–33,25 s</span><span class="sid">K7</span><span class="desc" data-i18n="s7"></span></button></li>
+          <li><button type="button" data-t="33.25" data-kind="cam"><span class="tc">33,25–38,00 s</span><span class="sid">K8</span><span class="desc" data-i18n="s8"></span></button></li>
+          <li><button type="button" data-t="38.00" data-kind="cam"><span class="tc">38,00–42,75 s</span><span class="sid">K9</span><span class="desc" data-i18n="s9"></span></button></li>
+          <li><button type="button" data-t="42.75" data-kind="cam"><span class="tc">42,75–47,50 s</span><span class="sid">K10</span><span class="desc" data-i18n="s10"></span></button></li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="docsH">
+        <h2 id="docsH" data-i18n="docsTitle">Dokumentacja i weryfikacja</h2>
+        <ul class="docs-list">
+          <li><span data-i18n="fDecoded">Zdekodowanie pełne (FFmpeg null-decode)</span><strong data-i18n="fDecodedVal">exit 0 · przeszło przez cały plik</strong></li>
+          <li><span data-i18n="fStreams">Kodowanie / rozdzielczość</span><strong>1280×540 · 24 fps · H.264 High + AAC-LC · BT.709 · faststart</strong></li>
+          <li><span data-i18n="fSize">Rozmiar finalnego MP4</span><strong>7,7 MB · 47,5 s</strong></li>
+          <li><span data-i18n="fFont">Czcionka tekstu</span><strong>Kalam-Regular.ttf (pisma, pełne polskie pokrycie)</strong></li>
+          <li><span data-i18n="fPlates">Użyte keyframe'y (SHA-256 = oryginały)</span><strong>10 / 10 × 1600×672 (keyframe-46..55)</strong></li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="linksH">
+        <h2 id="linksH" data-i18n="linksTitle">Dokumenty i źródła</h2>
+        <ul class="links-list">
+          <li><a href="05_RENDER/verification.json" data-i18n="dVer">Surowe wyniki weryfikacji (JSON)</a></li>
+          <li><a href="../../catalog.html" data-i18n="dCatalog">Karta FILM w katalogu (auto-media akt 1)</a></li>
+          <li><a href="../" data-i18n="dTest01">Test 01 — Pokój map (odc. 6–7)</a></li>
+          <li><a href="../02-unmapped-bridge/" data-i18n="dTest02">Test 02 — The Unmapped Bridge (odc. 1, 6,0 s)</a></li>
+          <li><a href="../03-stadion-druga-mapa/" data-i18n="dTest03">Test 03 — Stadion Narodowy / Druga mapa</a></li>
+          <li><a href="../04-nocny-tramwaj-czworka/" data-i18n="dTest04">Test 04 — Nocny tramwaj „Czwórka”</a></li>
+          <li><a href="../05-warszawa-w-swietle/" data-i18n="dTest05">Test 05 — Warszawa w świetle (zoom & przejścia)</a></li>
+          <li><a href="../../ANIMATION_WORKFLOW.md" data-i18n="dPlaybook">Playbook kolejnych animacji (ANIMATION_WORKFLOW.md)</a></li>
+          <li><a href="../../PROMPTY.md" data-i18n="dPrompts">Rejestr ważnych promptów (PROMPTY.md)</a></li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap" data-i18n="footer">WARSAW MAP · Animation Test 06 · 2026-12-07 · Oryginalne keyframe'y w assets/** pozostały niezmienione.</div>
+    </footer>
+    <script>
+      (function () {
+        const STR = {
+          pl: {
+            hub: "← Wszystkie testy animacji",
+            back: "Strona projektu",
+            eyebrow: "Test animacji 06 · Keyframe Cinema · Zoom, przejścia boczne i tekst pisany",
+            title: "Keyframe Cinema — 47 sekund filmowych zoomów i wstępującego tekstu",
+            lead: "Efekt filmowy zbudowany wyłącznie z istniejących keyframe'ów postaci w stylu Arcane/Fortiche (keyframe-46..55). W każdym z 10 kadrów kamera wykonuje charakterystyczny ruch — zoom-in, zoom-out lub przesunięcie boczne (pan prawy/lewy) — a tytuł kadru wchodzi pisanym tekstem z czcionki Kalam: fade-in i lekki slide-up, utalentowany przed końcem ujęcia. Bez nowych ilustracji, bez znaku wodnego.",
+            chipNoAi: "0 nowych ilustracji AI",
+            chipWm: "Bez znaku wodnego",
+            chipCam: "4 typy ruchu kamery (zoom-in / zoom-out / pan prawy / pan lewy)",
+            chipFont: "Tekst pisany — czcionka Kalam",
+            soundNote: "Film bez głośnej trasy audio — efekt plastyczny opiera się wyłącznie na ruchu kamery i wchodzącym tekście. Dźwięk można wyciszyć bez problemu.",
+            fullscreen: "Pełny ekran",
+            download: "Pobierz MP4 (7,7 MB)",
+            discTitle: "Założenie pokazu: efekt filmowy z istniejących keyframe'ów (oryginały nieedytowane)",
+            discBody: "10 keyframe'ów postaci (1600×672, Arcane/Fortiche) dobranych pod kinematografię ruchu kamery. Kamerę obsługuje zoompan: zróżnicowany zoom (1.0–1.14) i przesunięcia boczne wzdłuż kadru. Tekst tytułowy wchodzi pisanym pismem (Kalam) z fade-in 0.7 s i slide-up 18 px, utalentowany 0.5 s przed zmianą kadru. Segmenty składane klatkami twardymi — ruch kamery w każdym ujęciu nośnik efektu.",
+            shotsTitle: "Kadry i ruch kamery — kliknij, aby przewinąć",
+            s1: "Zosia rysuje most o zmroku — najazd (zoom-in)",
+            s2: "Kuba czekający pod lampą — przesunięcie w prawo (pan)",
+            s3: "Mila liczy zakręty na dachu — cofnięcie (zoom-out)",
+            s4: "Antek nagrywa noc przy rzece — przesunięcie w lewo (pan)",
+            s5: "Nina rozwija mapę w sali — najazd (zoom-in)",
+            s6: "Pięciu w podwórku o zmroku — przesunięcie w prawo (pan)",
+            s7: "Zosia i Kuba na mostu o zmroku — cofnięcie (zoom-out)",
+            s8: "Mila i Antek w nocnym tramwaju — przesunięcie w lewo (pan)",
+            s9: "Nina i Zosia na dachu o świcie — najazd (zoom-in)",
+            s10: "Pięciu przy bramami stadionu — przesunięcie w prawo (pan)",
+            docsTitle: "Dokumentacja i weryfikacja",
+            fDecoded: "Zdekodowanie pełne (FFmpeg null-decode)",
+            fDecodedVal: "exit 0 · przeszło przez cały plik",
+            fStreams: "Kodowanie / rozdzielczość",
+            fSize: "Rozmiar finalnego MP4",
+            fFont: "Czcionka tekstu",
+            fPlates: "Użyte keyframe'y (SHA-256 = oryginały)",
+            linksTitle: "Dokumenty i źródła",
+            dVer: "Surowe wyniki weryfikacji (JSON)",
+            dCatalog: "Karta FILM w katalogu (auto-media akt 1)",
+            dTest01: "Test 01 — Pokój map (odc. 6–7)",
+            dTest02: "Test 02 — The Unmapped Bridge (odc. 1, 6,0 s)",
+            dTest03: "Test 03 — Stadion Narodowy / Druga mapa",
+            dTest04: "Test 04 — Nocny tramwaj „Czwórka”",
+            dTest05: "Test 05 — Warszawa w świetle (zoom & przejścia)",
+            dPlaybook: "Playbook kolejnych animacji (ANIMATION_WORKFLOW.md)",
+            dPrompts: "Rejestr ważnych promptów (PROMPTY.md)",
+            footer: "WARSAW MAP · Animation Test 06 · 2026-12-07 · Oryginalne keyframe'y w assets/** pozostały niezmienione."
+          },
+          en: {
+            hub: "← All animation tests",
+            back: "Project site",
+            eyebrow: "Animation Test 06 · Keyframe Cinema · Zoom, lateral moves & handwritten text",
+            title: "Keyframe Cinema — 47 seconds of filmic zooms and rising text",
+            lead: "A cinematic effect built exclusively from existing character keyframes in Arcane/Fortiche style (keyframe-46..55). In each of the 10 shots the camera performs a signature move — zoom-in, zoom-out or a lateral pan (right/left) — and the shot title rises in as handwritten text (Kalam font): fade-in and a slight slide-up, fading out before the shot ends. No new illustrations, no watermark.",
+            chipNoAi: "0 new AI illustrations",
+            chipWm: "No watermark",
+            chipCam: "4 camera move types (zoom-in / zoom-out / pan right / pan left)",
+            chipFont: "Handwritten text — Kalam font",
+            soundNote: "The film carries a silent audio track — the visual effect rests entirely on camera movement and rising text. You can mute freely.",
+            fullscreen: "Fullscreen",
+            download: "Download MP4 (7.7 MB)",
+            discTitle: "Showcase premise: cinematic effect from existing keyframes (originals untouched)",
+            discBody: "10 character keyframes (1600×672, Arcane/Fortiche) selected for cinematic camera movement. The camera is driven by zoompan: varied zoom (1.0–1.14) and lateral pans across the frame. The title text rises in handwritten type (Kalam) with a 0.7 s fade-in and 18 px slide-up, fading out 0.5 s before the shot changes. Segments are joined with hard cuts — camera movement in each shot carries the effect.",
+            shotsTitle: "Shots & camera moves — click to seek",
+            s1: "Zosia draws the bridge at dusk — push in (zoom-in)",
+            s2: "Kuba waits under the streetlamp — pan right",
+            s3: "Mila counts the rooftop turns — pull back (zoom-out)",
+            s4: "Antek records the river night — pan left",
+            s5: "Nina unfurls the map in the hall — push in (zoom-in)",
+            s6: "Five in the courtyard at dusk — pan right",
+            s7: "Zosia & Kuba on the bridge at dusk — pull back (zoom-out)",
+            s8: "Mila & Antek on the night tram — pan left",
+            s9: "Nina & Zosia on the rooftop at dawn — push in (zoom-in)",
+            s10: "Five at the stadium gates — pan right",
+            docsTitle: "Documentation & verification",
+            fDecoded: "Full decode (FFmpeg null-decode)",
+            fDecodedVal: "exit 0 · passed through the whole file",
+            fStreams: "Encoding / resolution",
+            fSize: "Final MP4 size",
+            fFont: "Text font",
+            fPlates: "Keyframes used (SHA-256 = originals)",
+            linksTitle: "Documents & sources",
+            dVer: "Raw verification results (JSON)",
+            dCatalog: "FILM card in the catalog (Act 1 auto-media)",
+            dTest01: "Test 01 — The Map Room (Ep. 6–7)",
+            dTest02: "Test 02 — The Unmapped Bridge (Ep. 1, 6.0 s)",
+            dTest03: "Test 03 — National Stadium / The Second Map",
+            dTest04: "Test 04 — Night Tram Four",
+            dTest05: "Test 05 — Warsaw in Light (zoom & transitions)",
+            dPlaybook: "Animation workflow playbook (ANIMATION_WORKFLOW.md)",
+            dPrompts: "Prompt registry (PROMPTY.md)",
+            footer: "WARSAW MAP · Animation Test 06 · 2026-12-07 · Original keyframes in assets/** left unchanged."
+          }
+        };
+
+        function applyLang(lang) {
+          const dict = STR[lang] || STR.pl;
+          document.documentElement.lang = lang === "en" ? "en" : "pl";
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const k = el.getAttribute("data-i18n");
+            if (dict[k] != null) el.textContent = dict[k];
+          });
+          document.querySelectorAll(".lang button").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+          });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+          applyLang("pl");
+          document.querySelectorAll(".lang button").forEach((b) => {
+            b.addEventListener("click", () => applyLang(b.dataset.lang));
+          });
+
+          const video = document.getElementById("player");
+          const shotBtns = Array.from(document.querySelectorAll("#shotList button"));
+          shotBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              video.currentTime = parseFloat(btn.dataset.t);
+              video.play().catch(() => {});
+              video.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+          });
+          video.addEventListener("timeupdate", () => {
+            shotBtns.forEach((b) => {
+              const t = parseFloat(b.dataset.t);
+              b.style.borderColor = Math.abs(video.currentTime - t) < 0.8 ? "var(--amber)" : "";
+            });
+          });
+
+          document.getElementById("fsBtn").addEventListener("click", () => {
+            if (document.fullscreenElement) {
+              document.exitFullscreen();
+            } else if (video.requestFullscreen) {
+              video.requestFullscreen();
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSAW MAP — Warszawa w świetle · Pokaz zoomów i przejść · Test 05 (28 s)</title>
+    <meta
+      name="description"
+      content="Test 05 WARSAW MAP (28 s): przekrojowy pokaz wizualny bez fabuły — czyste najazdy i cofnięcia kamery oraz 9 przejść (zoom-through, luma-wipe, match-zoom PKiN, whip-pan, counter-zoom, mgła, mapa→woda, horyzont, zachód→świt) z 10 nowych plansz 1600×672 w rytmie 90 BPM."
+    />
+    <meta name="theme-color" content="#0a0c0f" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:title" content="WARSAW MAP — Warszawa w świetle · Test animacji 05 (Zoom & Przejścia)" />
+    <meta
+      property="og:description"
+      content="28 s · 1920×1080 · 24 fps · 90 BPM. 10 świeżych plansz, same zoomy i 9 dopracowanych przejść — od metra Centrum po świt na dachu. Bez fabuły, bez klatek AI."
+    />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/" />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/poster_warszawa_w_swietle.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:video" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1920" />
+    <meta property="og:video:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg: #0a0c0f;
+        --bg-soft: #0f1216;
+        --surface: #14181d;
+        --surface-2: #1a1f26;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --ink: #f2efe9;
+        --ink-soft: #c9c4bb;
+        --ink-mute: #8e8981;
+        --amber: #e5a340;
+        --teal: #4e9d95;
+        --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+        color-scheme: dark;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1100px 520px at 50% -10%, rgba(229, 163, 64, 0.10), transparent 65%),
+          radial-gradient(800px 500px at 90% 30%, rgba(78, 157, 149, 0.07), transparent 70%),
+          var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        line-height: 1.6;
+      }
+      a { color: var(--amber); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { width: min(1180px, calc(100% - 2.5rem)); margin-inline: auto; }
+      header.topbar {
+        position: sticky; top: 0; z-index: 10;
+        backdrop-filter: blur(14px);
+        background: rgba(10, 12, 15, 0.82);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 62px; }
+      .brand { color: var(--ink); font-weight: 800; letter-spacing: 0.18em; font-size: 0.86rem; text-transform: uppercase; }
+      .brand span { color: var(--amber); }
+      .top-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.9rem; font-size: 0.86rem; }
+      .back-link { color: var(--ink-soft); }
+      .lang { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
+      .lang button {
+        background: transparent; color: var(--ink-mute); border: 0; padding: 0.28rem 0.65rem;
+        font: 600 0.74rem var(--font-mono); cursor: pointer; letter-spacing: 0.06em;
+      }
+      .lang button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
+      main { padding: clamp(1.8rem, 4vw, 3.5rem) 0 4.5rem; }
+      .eyebrow {
+        margin: 0 0 0.55rem; color: var(--amber); font: 600 0.76rem var(--font-mono);
+        letter-spacing: 0.16em; text-transform: uppercase;
+      }
+      h1 { margin: 0; font-size: clamp(1.9rem, 4.4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; }
+      .lead { max-width: 76ch; margin: 0.85rem 0 1.35rem; color: var(--ink-soft); font-size: clamp(0.98rem, 1.4vw, 1.08rem); }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+      .chips li {
+        padding: 0.3rem 0.68rem; border: 1px solid var(--line-strong); border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03); color: var(--ink-soft); font: 500 0.76rem var(--font-mono);
+      }
+      .player-shell {
+        border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden;
+        background: #000; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      }
+      video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+      .player-bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem;
+        padding: 0.85rem 1rem; background: var(--bg-soft); border-top: 1px solid var(--line); font-size: 0.86rem;
+      }
+      .player-note { color: var(--ink-mute); max-width: 56ch; }
+      .btns { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.9rem;
+        border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+        border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.04); color: var(--ink);
+        text-decoration: none !important; transition: background 0.18s ease, border-color 0.18s ease;
+      }
+      .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.3); }
+      .btn-primary { background: var(--amber); border-color: var(--amber); color: #14100a; }
+      .btn-primary:hover { background: #f0b458; border-color: #f0b458; }
+      .disclosure {
+        margin-top: 1.2rem; padding: 0.95rem 1.15rem; border-radius: 12px;
+        border: 1px solid rgba(78, 157, 149, 0.30); background: rgba(78, 157, 149, 0.06);
+        font-size: 0.88rem; color: var(--ink-soft);
+      }
+      .disclosure strong { color: var(--ink); display: block; margin-bottom: 0.25rem; }
+      .grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 1.4rem; margin-top: 1.4rem; }
+      @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008));
+        border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.35rem;
+      }
+      .card h2 { margin: 0 0 0.9rem; font-size: 1.12rem; letter-spacing: 0.01em; }
+      .shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.28rem; }
+      .shots button {
+        width: 100%; display: grid; grid-template-columns: 5.8rem 2.8rem 1fr; gap: 0.65rem; align-items: baseline;
+        text-align: left; padding: 0.48rem 0.65rem; border-radius: 8px; border: 1px solid transparent;
+        background: transparent; color: var(--ink-soft); font: inherit; font-size: 0.88rem; cursor: pointer;
+      }
+      .shots button[data-kind="tr"] { background: rgba(229, 163, 64, 0.025); }
+      .shots button:hover, .shots button.active { background: rgba(229, 163, 64, 0.09); border-color: rgba(229, 163, 64, 0.24); color: var(--ink); }
+      .tc { font: 600 0.78rem var(--font-mono); color: var(--amber); }
+      .sid { font: 700 0.78rem var(--font-mono); color: var(--teal); }
+      .shots button[data-kind="tr"] .sid { color: var(--amber); }
+      .docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; font-size: 0.9rem; }
+      .docs small { display: block; color: var(--ink-mute); font-size: 0.8rem; }
+      .fact-list { margin: 0 0 1.2rem; padding: 0; list-style: none; font-size: 0.88rem; color: var(--ink-soft); }
+      .fact-list li { padding: 0.42rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; }
+      .fact-list strong { color: var(--ink); font-weight: 600; text-align: right; }
+      .sha { font: 500 0.74rem var(--font-mono); color: var(--ink-mute); word-break: break-all; margin: -0.4rem 0 1.2rem; }
+      .sb { margin-top: 1.4rem; }
+      .sb a { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .sb img { display: block; width: 100%; height: auto; }
+      .sb-cap { margin: 0.6rem 0 0; color: var(--ink-mute); font-size: 0.84rem; }
+      footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; color: var(--ink-mute); font-size: 0.82rem; }
+    </style>
+  <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/brand.css?v=20261206">
+</head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="../../"><img class="brand-logo" src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP"></a>
+        <div class="top-actions">
+          <a class="back-link" href="../../video.html">▶ Kino wideo / Video</a>
+          <a class="back-link" href="../" data-i18n="hub">← Wszystkie testy animacji</a>
+          <a class="back-link" href="../../#teasers" data-i18n="back">Strona projektu</a>
+          <div class="lang" role="group" aria-label="Language / Język">
+            <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="eyebrow" data-i18n="eyebrow">Test animacji 05 · Pokaz wizualny · Same zoomy i przejścia · 90 BPM</p>
+      <h1 data-i18n="title">Warszawa w świetle — 28 sekund zoomów i przejść</h1>
+      <p class="lead" data-i18n="lead">
+        Przekrojowy pokaz plastyczny bez fabuły: od turkusowego metra o 00:47, przez ruchome schody, schody „Patelni”,
+        tarczę zegara PKiN, neon na Pradze, okno piekarni, zasypane dachy i mgłę nad Wisłą, aż po ognisty zachód
+        i brzoskwiniowy świt na dachu. 10 zupełnie nowych plansz projektu, płynne ruchy kamery i 9 przejść w rytmie 90 BPM.
+      </p>
+
+      <ul class="chips" aria-label="Specyfikacja">
+        <li>28,00 s · 672 kl.</li>
+        <li>1920×1080 (obraz 2,38:1)</li>
+        <li>24 fps · 90 BPM</li>
+        <li>H.264 High BT.709 (VUI) + AAC 256k</li>
+        <li>−15,2 LUFS · −1,9 dBTP</li>
+        <li>10 nowych plansz · 9 przejść</li>
+        <li data-i18n="chipNoAi">0 nowych ilustracji AI</li>
+        <li data-i18n="chipWm">Bez znaku wodnego</li>
+      </ul>
+
+      <div class="player-shell">
+        <video
+          id="film"
+          controls
+          playsinline
+          preload="metadata"
+          poster="05_RENDER/poster_warszawa_w_swietle.jpg"
+        >
+          <source src="05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4" type="video/mp4" />
+          Twoja przeglądarka nie obsługuje odtwarzacza HTML5 wideo.
+          <a href="05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4">Pobierz plik MP4</a>.
+        </video>
+        <div class="player-bar">
+          <span class="player-note" data-i18n="soundNote">Włącz dźwięk — każde przejście trwa dokładnie 1 beat (16 kl. w 90 BPM): puls na 1. nucie taktu, szczyt whooshu / dzwonu / rozbłysku na ósemce.</span>
+          <div class="btns">
+            <button class="btn" type="button" id="fsBtn" data-i18n="fullscreen">Pełny ekran</button>
+            <a class="btn" href="05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4" download>Pełna wersja z dźwiękiem</a>
+            <a class="btn btn-primary" href="05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4" download data-i18n="download">Pobierz MP4 (21,8 MB)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclosure" role="note">
+        <strong data-i18n="discTitle">Założenie pokazu: efekt wizualny ponad fabułę (oryginały nieedytowane)</strong>
+        <span data-i18n="discBody">Plansze dobrano wyłącznie pod kompozycję, światło, kolor i kierunek ruchu kamery — 0/10 plansz powtórzonych z Testów 01–04. Celowo nie wymuszono ciągłości fabularnej ani kostiumowej (pory dnia, pogoda i zestaw postaci różnią się między kadrami zgodnie z oryginałami). Brak puppetów i nakładek cząsteczkowych: porusza się wyłącznie kamera i geometria przejść.</span>
+      </div>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="shotsH">
+          <h2 id="shotsH" data-i18n="shotsTitle">Zoomy i przejścia — kliknij, aby przewinąć</h2>
+          <ul class="shots" id="shotList">
+            <li><button type="button" data-t="0.00" data-kind="shot"><span class="tc">0,00–2,67 s</span><span class="sid">S1</span><span data-i18n="s1">Metro Centrum, 00:47 — najazd w turkusowy tunel</span></button></li>
+            <li><button type="button" data-t="2.55" data-kind="tr"><span class="tc">2,67–3,38 s</span><span class="sid">T1→2</span><span data-i18n="t12">Zoom-through tunelem + radial blur → ruchome schody</span></button></li>
+            <li><button type="button" data-t="3.40" data-kind="shot"><span class="tc">3,38–5,33 s</span><span class="sid">S2</span><span data-i18n="s2">Ruchome schody — najazd wzdłuż złotej taśmy sufitu</span></button></li>
+            <li><button type="button" data-t="5.22" data-kind="tr"><span class="tc">5,33–6,04 s</span><span class="sid">T2→3</span><span data-i18n="t23">Luma-wipe światłem: taśma sufitu → niebo „Patelni”</span></button></li>
+            <li><button type="button" data-t="6.05" data-kind="shot"><span class="tc">6,04–8,00 s</span><span class="sid">S3</span><span data-i18n="s3">Schody „Patelni” — diagonalny najazd ku iglicy PKiN</span></button></li>
+            <li><button type="button" data-t="7.88" data-kind="tr"><span class="tc">8,00–8,71 s</span><span class="sid">T3→4</span><span data-i18n="t34">Match-zoom PKiN: znak „M” z ulicy → tarcza zegara z lotu ptaka</span></button></li>
+            <li><button type="button" data-t="8.72" data-kind="shot"><span class="tc">8,71–10,67 s</span><span class="sid">S4</span><span data-i18n="s4">Tarcza zegara PKiN — cofnięcie nad morzem świateł</span></button></li>
+            <li><button type="button" data-t="10.55" data-kind="tr"><span class="tc">10,67–11,38 s</span><span class="sid">T4→5</span><span data-i18n="t45">Whip-pan L→R z rozmyciem 47 px: bursztyn → magenta</span></button></li>
+            <li><button type="button" data-t="11.40" data-kind="shot"><span class="tc">11,38–13,33 s</span><span class="sid">S5</span><span data-i18n="s5">Neonowe podwórko Pragi — najazd w magenta i cyjan</span></button></li>
+            <li><button type="button" data-t="13.22" data-kind="tr"><span class="tc">13,33–14,04 s</span><span class="sid">T5→6</span><span data-i18n="t56">Counter-zoom: najazd w neon ↔ cofnięcie od okna piekarni</span></button></li>
+            <li><button type="button" data-t="14.05" data-kind="shot"><span class="tc">14,04–16,00 s</span><span class="sid">S6</span><span data-i18n="s6">Piekarnia przed świtem — cofnięcie w turkusową ulicę</span></button></li>
+            <li><button type="button" data-t="15.88" data-kind="tr"><span class="tc">16,00–16,71 s</span><span class="sid">T6→7</span><span data-i18n="t67">Zasłona chłodnej mgły od dołu kadru → zasypane dachy</span></button></li>
+            <li><button type="button" data-t="16.72" data-kind="shot"><span class="tc">16,71–18,67 s</span><span class="sid">S7</span><span data-i18n="s7">Pierwszy śnieg — cofnięcie od złotej mapy nad dachy</span></button></li>
+            <li><button type="button" data-t="18.55" data-kind="tr"><span class="tc">18,67–19,38 s</span><span class="sid">T7→8</span><span data-i18n="t78">Match kompozycji: mapa na stole → złote ulice pod wodą</span></button></li>
+            <li><button type="button" data-t="19.40" data-kind="shot"><span class="tc">19,38–21,33 s</span><span class="sid">S8</span><span data-i18n="s8">Mgła nad Wisłą — powolny najazd nad taflę i stadion</span></button></li>
+            <li><button type="button" data-t="21.22" data-kind="tr"><span class="tc">21,33–22,04 s</span><span class="sid">T8→9</span><span data-i18n="t89">Match na horyzoncie: pastelowa mgła → ognisty zachód</span></button></li>
+            <li><button type="button" data-t="22.05" data-kind="shot"><span class="tc">22,04–24,00 s</span><span class="sid">S9</span><span data-i18n="s9">Las anten — najazd w sylwetki, ptaki i zachodzące niebo</span></button></li>
+            <li><button type="button" data-t="23.88" data-kind="tr"><span class="tc">24,00–24,71 s</span><span class="sid">T9→10</span><span data-i18n="t910">Zoom handoff na słońcu: zachód → brzoskwiniowy świt</span></button></li>
+            <li><button type="button" data-t="24.72" data-kind="shot"><span class="tc">24,71–28,00 s</span><span class="sid">S10</span><span data-i18n="s10">Dach o świcie — pełne cofnięcie nad panoramę i karta końcowa</span></button></li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="docsH">
+          <h2 id="docsH" data-i18n="docsTitle">Dokumentacja i weryfikacja</h2>
+          <ul class="fact-list">
+            <li><span data-i18n="fDecoded">Zdekodowane klatki (OpenCV / FFmpeg)</span><strong>672 / 672 · exit 0</strong></li>
+            <li><span data-i18n="fVui">SPS VUI w bitstreamie (trace_headers)</span><strong>High@L4.1 · BT.709 1/1/1</strong></li>
+            <li><span data-i18n="fColor">MAE koloru vs 10 bezstratnych PNG</span><strong>1,753–2,289 / 255</strong></li>
+            <li><span data-i18n="fEdges">Brak czarnych brzegów w przejściach</span><strong>153 / 153 kl. PASS</strong></li>
+            <li><span data-i18n="fAudio">Głośność finalnego AAC (ebur128)</span><strong>−15,2 LUFS · −1,9 dBTP</strong></li>
+            <li><span data-i18n="fSources">Przeanalizowane pliki w repo (mastery)</span><strong>843 (292) · 40 kandydatów</strong></li>
+            <li><span data-i18n="fMasters">Użyte mastery (SHA-256 = oryginały)</span><strong>10 / 10 × 1600×672</strong></li>
+          </ul>
+          <p class="sha">SHA-256: 87a9420ab157a9d9a8fc72c375501db10a2a3144b33c19e21e2e7f16e2a48b84</p>
+          <ul class="docs">
+            <li><a href="06_REPORT/RAPORT_KONCOWY.md" data-i18n="dReport">Raport końcowy (8 punktów, PL)</a><small data-i18n="dReportSub">Narzędzia, dobór wizualny, matematyka przejść, twarde testy i plan Testu 06</small></li>
+            <li><a href="03_STORYBOARD/STORYBOARD_I_PLAN_MONTAZU.md" data-i18n="dBoard">Plan zoomów, kotwic i 9 przejść co do klatki</a></li>
+            <li><a href="01_SOURCE_SELECTION/UZASADNIENIE_WYBORU.md" data-i18n="dSel">Uzasadnienie wyboru 10 plansz pod efekt wizualny</a></li>
+            <li><a href="../../catalog.html" data-i18n="dCatalog">Karta FILM w katalogu (auto-media akt 1)</a></li>
+            <li><a href="02_CONTACT_SHEETS/contact_sheet_01_wybrane_10_plansz.jpg" data-i18n="dContact1">Plansza kontaktowa 01 — 10 wybranych plansz</a></li>
+            <li><a href="02_CONTACT_SHEETS/contact_sheet_02_pula_30_kandydatow.jpg" data-i18n="dContact2">Plansza kontaktowa 02 — 30 pozostałych kandydatów</a></li>
+            <li><a href="05_RENDER/PROVENANCE.md" data-i18n="dProv">Pochodzenie materiału (Provenance)</a></li>
+            <li><a href="05_RENDER/verification.json" data-i18n="dVer">Surowe wyniki weryfikacji (JSON)</a></li>
+            <li><a href="../" data-i18n="dTest01">Test 01 — Pokój map (odc. 6–7)</a></li>
+            <li><a href="../02-unmapped-bridge/" data-i18n="dTest02">Test 02 — The Unmapped Bridge (odc. 1, 6,0 s)</a></li>
+            <li><a href="../03-stadion-druga-mapa/" data-i18n="dTest03">Test 03 — Stadion Narodowy / Druga mapa (odc. 5, 8–10)</a></li>
+            <li><a href="../04-nocny-tramwaj-czworka/" data-i18n="dTest04">Test 04 — Nocny tramwaj „Czwórka” (odc. 1, sc. 01)</a></li>
+            <li><a href="../../ANIMATION_WORKFLOW.md" data-i18n="dPlaybook">Playbook kolejnych animacji (ANIMATION_WORKFLOW.md)</a></li>
+            <li><a href="../../PROMPTY.md" data-i18n="dPrompts">Rejestr ważnych promptów (PROMPTY.md)</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="sb" aria-labelledby="sbH">
+        <h2 id="sbH" style="font-size:1.12rem;margin:0 0 0.8rem" data-i18n="sbTitle">Storyboard z faktycznego renderu (19 klatek: 10 ujęć + 9 przejść)</h2>
+        <a href="03_STORYBOARD/storyboard_sheet.jpg" target="_blank" rel="noopener">
+          <img src="03_STORYBOARD/storyboard_sheet.jpg" alt="Storyboard 19 klatek z renderu Testu 05 — Warszawa w świetle" loading="lazy" />
+        </a>
+        <p class="sb-cap" data-i18n="sbCap">Kliknij planszę, aby otworzyć w pełnej rozdzielczości. Pojedyncze klatki 1920×1080: 03_STORYBOARD/frames/.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap" data-i18n="footer">
+        WARSAW MAP · Animation Test 05 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione.
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const STR = {
+          pl: {
+            hub: "← Wszystkie testy animacji",
+            back: "Strona projektu",
+            eyebrow: "Test animacji 05 · Pokaz wizualny · Same zoomy i przejścia · 90 BPM",
+            title: "Warszawa w świetle — 28 sekund zoomów i przejść",
+            lead: "Przekrojowy pokaz plastyczny bez fabuły: od turkusowego metra o 00:47, przez ruchome schody, schody „Patelni”, tarczę zegara PKiN, neon na Pradze, okno piekarni, zasypane dachy i mgłę nad Wisłą, aż po ognisty zachód i brzoskwiniowy świt na dachu. 10 zupełnie nowych plansz projektu, płynne ruchy kamery i 9 przejść w rytmie 90 BPM.",
+            chipNoAi: "0 nowych ilustracji AI",
+            chipWm: "Bez znaku wodnego",
+            soundNote: "Włącz dźwięk — każde przejście trwa dokładnie 1 beat (16 kl. w 90 BPM): puls na 1. nucie taktu, szczyt whooshu / dzwonu / rozbłysku na ósemce.",
+            fullscreen: "Pełny ekran",
+            silent: "Pełna wersja z dźwiękiem",
+            download: "Pobierz MP4 (21,8 MB)",
+            discTitle: "Założenie pokazu: efekt wizualny ponad fabułę (oryginały nieedytowane)",
+            discBody: "Plansze dobrano wyłącznie pod kompozycję, światło, kolor i kierunek ruchu kamery — 0/10 plansz powtórzonych z Testów 01–04. Celowo nie wymuszono ciągłości fabularnej ani kostiumowej (pory dnia, pogoda i zestaw postaci różnią się między kadrami zgodnie z oryginałami). Brak puppetów i nakładek cząsteczkowych: porusza się wyłącznie kamera i geometria przejść.",
+            shotsTitle: "Zoomy i przejścia — kliknij, aby przewinąć",
+            s1: "Metro Centrum, 00:47 — najazd w turkusowy tunel",
+            t12: "Zoom-through tunelem + radial blur → ruchome schody",
+            s2: "Ruchome schody — najazd wzdłuż złotej taśmy sufitu",
+            t23: "Luma-wipe światłem: taśma sufitu → niebo „Patelni”",
+            s3: "Schody „Patelni” — diagonalny najazd ku iglicy PKiN",
+            t34: "Match-zoom PKiN: znak „M” z ulicy → tarcza zegara z lotu ptaka",
+            s4: "Tarcza zegara PKiN — cofnięcie nad morzem świateł",
+            t45: "Whip-pan L→R z rozmyciem 47 px: bursztyn → magenta",
+            s5: "Neonowe podwórko Pragi — najazd w magenta i cyjan",
+            t56: "Counter-zoom: najazd w neon ↔ cofnięcie od okna piekarni",
+            s6: "Piekarnia przed świtem — cofnięcie w turkusową ulicę",
+            t67: "Zasłona chłodnej mgły od dołu kadru → zasypane dachy",
+            s7: "Pierwszy śnieg — cofnięcie od złotej mapy nad dachy",
+            t78: "Match kompozycji: mapa na stole → złote ulice pod wodą",
+            s8: "Mgła nad Wisłą — powolny najazd nad taflę i stadion",
+            t89: "Match na horyzoncie: pastelowa mgła → ognisty zachód",
+            s9: "Las anten — najazd w sylwetki, ptaki i zachodzące niebo",
+            t910: "Zoom handoff na słońcu: zachód → brzoskwiniowy świt",
+            s10: "Dach o świcie — pełne cofnięcie nad panoramę i karta końcowa",
+            docsTitle: "Dokumentacja i weryfikacja",
+            fDecoded: "Zdekodowane klatki (OpenCV / FFmpeg)",
+            fVui: "SPS VUI w bitstreamie (trace_headers)",
+            fColor: "MAE koloru vs 10 bezstratnych PNG",
+            fEdges: "Brak czarnych brzegów w przejściach",
+            fAudio: "Głośność finalnego AAC (ebur128)",
+            fSources: "Przeanalizowane pliki w repo (mastery)",
+            fMasters: "Użyte mastery (SHA-256 = oryginały)",
+            dReport: "Raport końcowy (8 punktów, PL)",
+            dReportSub: "Narzędzia, dobór wizualny, matematyka przejść, twarde testy i plan Testu 06",
+            dBoard: "Plan zoomów, kotwic i 9 przejść co do klatki",
+            dSel: "Uzasadnienie wyboru 10 plansz pod efekt wizualny",
+            dCatalog: "Karta FILM w katalogu (auto-media akt 1)",
+            dContact1: "Plansza kontaktowa 01 — 10 wybranych plansz",
+            dContact2: "Plansza kontaktowa 02 — 30 pozostałych kandydatów",
+            dProv: "Pochodzenie materiału (Provenance)",
+            dVer: "Surowe wyniki weryfikacji (JSON)",
+            dTest01: "Test 01 — Pokój map (odc. 6–7)",
+            dTest02: "Test 02 — The Unmapped Bridge (odc. 1, 6,0 s)",
+            dTest03: "Test 03 — Stadion Narodowy / Druga mapa (odc. 5, 8–10)",
+            dTest04: "Test 04 — Nocny tramwaj „Czwórka” (odc. 1, sc. 01)",
+            dPlaybook: "Playbook kolejnych animacji (ANIMATION_WORKFLOW.md)",
+            dPrompts: "Rejestr ważnych promptów (PROMPTY.md)",
+            sbTitle: "Storyboard z faktycznego renderu (19 klatek: 10 ujęć + 9 przejść)",
+            sbCap: "Kliknij planszę, aby otworzyć w pełnej rozdzielczości. Pojedyncze klatki 1920×1080: 03_STORYBOARD/frames/.",
+            footer: "WARSAW MAP · Animation Test 05 · 2026-12-06 · Oryginalne ilustracje w assets/** pozostały niezmienione."
+          },
+          en: {
+            hub: "← All animation tests",
+            back: "Project site",
+            eyebrow: "Animation Test 05 · Visual Showcase · Pure Zooms & Transitions · 90 BPM",
+            title: "Warsaw in Light — 28 seconds of zooms & transitions",
+            lead: "A plot-free visual reel: from the teal metro at 00:47 through the escalators, Patelnia stairs, the PKiN clock face, Praga neon alley, the bakery window, snowy rooftops and Vistula mist, to a fiery sunset and peach-gold dawn. 10 brand-new project plates, smootherstep camera moves and 9 choreographed transitions locked to 90 BPM.",
+            chipNoAi: "0 new AI illustrations",
+            chipWm: "No watermark",
+            soundNote: "Turn the sound on — every transition lasts exactly 1 beat (16 frames at 90 BPM): pulse on the bar downbeat, whoosh / bell / bloom peak on the eighth note.",
+            fullscreen: "Fullscreen",
+            silent: "Full version with sound",
+            download: "Download MP4 (21.8 MB)",
+            discTitle: "Showcase premise: visual impact over plot (originals untouched)",
+            discBody: "Plates were chosen purely for composition, light, color and camera direction — 0/10 plates repeated from Tests 01–04. Narrative and costume continuity are intentionally not enforced (time of day, weather and cast vary across original plates). No puppets or particle overlays: only the camera and transition geometry move.",
+            shotsTitle: "Zooms & transitions — click to seek",
+            s1: "Centrum Metro, 00:47 — push into the teal tunnel",
+            t12: "Tunnel zoom-through + radial blur → escalators",
+            s2: "Escalators — push along the golden ceiling strip",
+            t23: "Luma-wipe: ceiling light strip → Patelnia night sky",
+            s3: "Patelnia stairs — diagonal push toward the PKiN spire",
+            t34: "PKiN match-zoom: street M sign → aerial clock face",
+            s4: "PKiN clock face — pull back over the sea of city lights",
+            t45: "Whip-pan L→R with 47 px blur: amber → magenta",
+            s5: "Praga neon courtyard — push into magenta & cyan",
+            t56: "Counter-zoom: push into neon ↔ pull back from bakery window",
+            s6: "Pre-dawn bakery — pull back into the teal street",
+            t67: "Bottom-up cool mist veil → snow-covered rooftops",
+            s7: "First snow — pull back from the golden map over the roofs",
+            t78: "Composition match: paper map → golden streets underwater",
+            s8: "Fog on the Vistula — slow push over the water & stadium",
+            t89: "Horizon match: pastel mist → fiery sunset",
+            s9: "Antenna forest — push into silhouettes, birds & sunset sky",
+            t910: "Sun zoom handoff: sunset → peach-gold sunrise",
+            s10: "Rooftop at dawn — full pull back over the skyline & end card",
+            docsTitle: "Documentation & verification",
+            fDecoded: "Decoded frames (OpenCV / FFmpeg)",
+            fVui: "Bitstream SPS VUI (trace_headers)",
+            fColor: "Color MAE vs 10 lossless PNGs",
+            fEdges: "No black borders in transitions",
+            fAudio: "Final AAC loudness (ebur128)",
+            fSources: "Repo media audited (masters)",
+            fMasters: "Masters used (SHA-256 = originals)",
+            dReport: "Final report (8 points, Polish)",
+            dReportSub: "Tooling, visual selection, transition math, hard checks & Test 06 plan",
+            dBoard: "Frame-accurate zoom, anchor & 9-transition plan",
+            dSel: "Visual rationale for the 10 selected plates",
+            dCatalog: "FILM card in the catalog (Act 1 auto-media)",
+            dContact1: "Contact sheet 01 — the 10 selected plates",
+            dContact2: "Contact sheet 02 — 30 other candidates",
+            dProv: "Asset provenance",
+            dVer: "Raw verification results (JSON)",
+            dTest01: "Test 01 — The Map Room (Ep. 6–7)",
+            dTest02: "Test 02 — The Unmapped Bridge (Ep. 1, 6.0 s)",
+            dTest03: "Test 03 — National Stadium / The Second Map (Ep. 5, 8–10)",
+            dTest04: "Test 04 — Night Tram Four (Ep. 1, Sc. 01)",
+            dPlaybook: "Animation workflow playbook (ANIMATION_WORKFLOW.md)",
+            dPrompts: "Important prompts registry (PROMPTY.md)",
+            sbTitle: "Storyboard from the actual render (19 frames: 10 shots + 9 transitions)",
+            sbCap: "Click to open full resolution. Individual 1920×1080 frames: 03_STORYBOARD/frames/.",
+            footer: "WARSAW MAP · Animation Test 05 · 2026-12-06 · Original artwork in assets/** left untouched."
+          }
+        };
+        function detectLang() {
+          const q = new URLSearchParams(location.search).get("lang");
+          if (q === "pl" || q === "en") return q;
+          try {
+            const saved = localStorage.getItem("wf-lang");
+            if (saved === "pl" || saved === "en") return saved;
+          } catch (_) {}
+          return (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+        }
+        let lang = detectLang();
+        function applyLang(next) {
+          lang = next;
+          try { localStorage.setItem("wf-lang", lang); } catch (_) {}
+          document.documentElement.lang = lang;
+          document.title = lang === "pl"
+            ? "WARSAW MAP — Warszawa w świetle · Pokaz zoomów i przejść · Test 05 (28 s)"
+            : "WARSAW MAP — Warsaw in Light · Zoom & Transitions Showcase · Test 05 (28 s)";
+          document.querySelectorAll("[data-i18n]").forEach((el) => {
+            const k = el.getAttribute("data-i18n");
+            if (STR[lang][k]) el.textContent = STR[lang][k];
+          });
+          document.querySelectorAll(".lang button").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+          });
+        }
+        document.querySelectorAll(".lang button").forEach((b) => {
+          b.addEventListener("click", () => applyLang(b.dataset.lang));
+        });
+        applyLang(lang);
+
+        const video = document.getElementById("film");
+        const shotBtns = Array.from(document.querySelectorAll("#shotList button"));
+        shotBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            video.currentTime = parseFloat(btn.dataset.t) + 0.02;
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === "function") playPromise.catch(() => {});
+            if (typeof video.scrollIntoView === "function") video.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+        video.addEventListener("timeupdate", () => {
+          const t = video.currentTime;
+          let active = shotBtns[0];
+          for (const b of shotBtns) if (t >= parseFloat(b.dataset.t)) active = b;
+          shotBtns.forEach((b) => b.classList.toggle("active", b === active));
+        });
+        document.getElementById("fsBtn").addEventListener("click", () => {
+          if (video.requestFullscreen) video.requestFullscreen().catch(() => {});
+          else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        });
+      })();
+    </script>
+  </body>
+</html>

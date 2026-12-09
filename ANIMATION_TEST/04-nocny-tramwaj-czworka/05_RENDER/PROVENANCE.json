@@ -1,0 +1,136 @@
+{
+  "title": "WARSAW FIVE — Nocny tramwaj / Czwórka (Animation Test 04, Ep. 1 Sc. 01)",
+  "date_utc": "2026-12-06",
+  "read_only_source_policy": "Oryginały w assets/img/** i assets/media/** nie były modyfikowane; wszystkie 8 kopii w used_masters/ ma identyczne sumy SHA-256 z audytem. Jedynymi zmianami w assets/ są nowe pliki publikacji katalogowej wg WORKFLOW.md §8a (kopia MP4 + poster JPG + captions.json) oraz regenerowany assets/data/media-manifest.json.",
+  "generative_ai_used": false,
+  "generative_ai_note": "Brak nowych ilustracji AI, brak AI Image-to-Video i brak TTS. Wszystkie piksele plansz i postaci pochodzą z 8 masterów projektu; zastosowano wyłącznie transformacje afiniczne multiplane, 27 masek alfa fringe-cel, sztywny puppet ramienia Kuby (-3,2°), proceduralne efekty świetlne/deszczu/mgły 2D i typografię karty końcowej.",
+  "continuity_disclosures": [
+    "S1 (`scene-16-the-rainy-crossing`) jest kanonicznie planszą odc. 4, sc. 16 — użyta jako nocny establishing Miodowej z wagonem 678 i szyldem „4” przed wejściem do wnętrza odc. 1.",
+    "S7 (`scene-01-the-night-tram`) ma źródłowy wariant malowania burty żółto-czerwony, odmienny od kremowo-czerwonego wagonu z 1948 r. w S1/S2/S8 — nie przemalowywano oryginału.",
+    "S4 pokazuje Zosię i Kubę, S5 Milę i Antka, S6 wyłącznie Wandę — pozostali bohaterowie znajdują się poza kadrem tych kątów wagonu.",
+    "S3 i S4/S5 to różne kąty tego samego wnętrza (audyt SIFT odrzucił wspólną płaszczyznę S4↔S5); zastosowano wycieracze światłem latarni zamiast fałszywego morfingu."
+  ],
+  "masters": [
+    {
+      "shot": "S1",
+      "original_path": "assets/img/scenes/scene-16-the-rainy-crossing.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/scene-16-the-rainy-crossing.png",
+      "resolution": "1600x672",
+      "sha256": "98863f8635d89c956d04ea0105533b7a872473a162cab9bf2c02201733cf14f5",
+      "original_modified": false,
+      "continuity_source_notes": "UJAWNIENIE KANONICZNE: plansza `scene-16` pochodzi z odc. 4, sc. 16 („Deszczowa przeprawa”). W Teście 04 pełni wyłącznie funkcję nocnego establishing Miodowej przed wejściem do „czwórki” (odc. 1): ten sam wagon 678 z tablicą „4”, identyczna pora i deszcz. Wagon 678 ma kremowo-czerwone malowanie 1948 r."
+    },
+    {
+      "shot": "S2",
+      "original_path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-boarding-the-four.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-01-boarding-the-four.png",
+      "resolution": "1600x672",
+      "sha256": "d14fcb2e436233e69914a9055fb4ac76142220e7a32a7bb3ea392f299b138591",
+      "original_modified": false,
+      "continuity_source_notes": "Kolejność wsiadania i kostiumy wszystkich 5 postaci zgodne z `WORKFLOW.md` §4 oraz podpisem sceny 01. Wagon ma malowanie kremowo-czerwone, zgodne z S1, S3–S6 i S8."
+    },
+    {
+      "shot": "S3",
+      "original_path": "assets/media/acts/act-1/act1-ep01-tram-interior.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/act1-ep01-tram-interior.png",
+      "resolution": "1600x672",
+      "sha256": "67fcbf3635e3f4463304e4e15879971925497d319a47f23c1ee6fd78b9d9356b",
+      "original_modified": false,
+      "continuity_source_notes": "Spójne stroje wszystkich 5 postaci; Nina trzyma srebrno-czarny magnetofon kasetowy przy uchu (klik PLAY w foley 7,00 s). Pałac Kultury widoczny przez prawe okno i naszkicowany na mapie — kotwica przestrzenna między wnętrzem a miastem."
+    },
+    {
+      "shot": "S4",
+      "original_path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-02-pulling-the-cord.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-02-pulling-the-cord.png",
+      "resolution": "1600x672",
+      "sha256": "c47e6e35041c2aaf9da179e6c8baa91e80f477ccce022287dc2a1121cd1721ed",
+      "original_modified": false,
+      "continuity_source_notes": "Inny kąt tego samego wagonu (audyt SIFT `pulling-the-cord` ↔ `counting-the-turns`: 28 dobrych par / 82 inliery, tx=-65,65, ty=-13,89 → osobna plansza, nie ta sama płaszczyzna). Mila, Antek i Nina są poza tym kadrem."
+    },
+    {
+      "shot": "S5",
+      "original_path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-03-counting-the-turns.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-03-counting-the-turns.png",
+      "resolution": "1600x672",
+      "sha256": "346cfb9610cd737a96ca0ef7d880b220f156a0b452ca11ec628c4836f1e5f586",
+      "original_modified": false,
+      "continuity_source_notes": "Zbliżenie na Mili i Antka; Zosia, Kuba i Nina poza kadrem. Drążek przed dłonią Mili jako osobny cel p=1,0 zapobiega poślizgowi dłoni."
+    },
+    {
+      "shot": "S6",
+      "original_path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-04-cab-of-wanda.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-04-cab-of-wanda.png",
+      "resolution": "1600x672",
+      "sha256": "7541d25484dc4f71ad929209c6ed3bd7da6669556ecc938104c3a2d39aa960d4",
+      "original_modified": false,
+      "continuity_source_notes": "Zgodność rekwizytów (nastawnik, zegary, wycieraczka) i pory nocnej; ząbek nastawnika w foley 16,30 s."
+    },
+    {
+      "shot": "S7",
+      "original_path": "assets/img/scenes/scene-01-the-night-tram.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/scene-01-the-night-tram.png",
+      "resolution": "1600x672",
+      "sha256": "bdd4ff86f4f8822f1efa9c29a2ed22822739ab0970aa0a980bf1ac858ef9112e",
+      "original_modified": false,
+      "continuity_source_notes": "UJAWNIENIE ROZBIEŻNOŚCI ŹRÓDŁOWEJ: burtę wagonu na `scene-01` pomalowano w wariancie **żółto-czerwonym** (kremowo-czerwona góra + żółta burta nad czerwonym pasem), podczas gdy S1/S2/S3–S6/S8 trzymają malowanie kremowo-czerwone z 1948 r. Oryginału nie przemalowywano; wariant ujawniono w raporcie i PROVENANCE."
+    },
+    {
+      "shot": "S8",
+      "original_path": "assets/img/keyframes/keyframe-14-the-ghost-stop.png",
+      "copied_path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/keyframe-14-the-ghost-stop.png",
+      "resolution": "1600x672",
+      "sha256": "98bd72b4f473146f1281c9fc0a2f3a634075a3cba56d83aee7fff4015cfc5299",
+      "original_modified": false,
+      "continuity_source_notes": "Malowanie wagonu wraca do kremowo-czerwonego z tablicą „4”. Wiata jest namalowaną w źródle konstrukcją-widmem z cienkich linii (nie dodawano nowych obiektów). Tramwaj mija przystanek bez hamowania — zgodnie ze scenariuszem."
+    }
+  ],
+  "audio": {
+    "master_wav": "ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/audio/warsaw_five_tram_score_and_foley_48k24.wav",
+    "format": "WAV PCM 48000 Hz, stereo, 24-bit, 28.000 s (regenerowany przez build_soundtrack.py; poza Git)",
+    "sha256": "d21ddaf7bf4609d9550f331911455569bcd46221b21004cd74c02532505cf84d",
+    "origin": "Muzyka i foley zsyntezowane proceduralnie w NumPy/SciPy (build_soundtrack.py, seed 678); zero zewnętrznych sampli, zero syntezy mowy."
+  },
+  "font": {
+    "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf (+ DejaVuSans-Bold.ttf w storyboardzie)",
+    "usage": "Wyłącznie karta końcowa i opisy plansz QA/storyboardu; brak napisów na planszach ilustracji."
+  },
+  "working_scripts": [
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/build_tram_audit.py",
+      "sha256": "c63e0351e4c8525c814efb69ddda70aee0fcf80593a386b696716a4fd07e4483"
+    },
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/prepare_layers_tram.py",
+      "sha256": "8dcb057c6d15aedc0e5dc98e4468a53b86306d47fe14428e86697bc4a9d4b888"
+    },
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/build_soundtrack.py",
+      "sha256": "7fb77f074e6b919a3e645e04a5646771530e76f054275c489fd795bb85be2407"
+    },
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/render_animation.py",
+      "sha256": "bf3999234d70ff926ad1fa9f8be51243beabc2915ac2f9b847e9db7df2630d14"
+    },
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/04_WORKING_FILES/package_deliverables.py",
+      "sha256": "81c8e77d48e31dede69c467fee5e8a0634ebcfb8c04e1b647815dcd77dbf5073"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4",
+      "sha256": "91b04cfb67d760000a8d8bcbe919196b4f729401a41e63369e3d6da05766ac8d",
+      "bytes": 24187850
+    },
+    {
+      "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4",
+      "sha256": "4c53904e3e2db24623db118d1c863630bea084b0b0e15f68c3a396c6485de920",
+      "bytes": 23278293
+    },
+    {
+      "path": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+      "sha256": "91b04cfb67d760000a8d8bcbe919196b4f729401a41e63369e3d6da05766ac8d",
+      "bytes": 24187850
+    }
+  ]
+}

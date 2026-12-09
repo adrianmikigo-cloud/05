@@ -1,0 +1,260 @@
+{
+  "project": "WARSAW FIVE — test animacji 04 (Nocny tramwaj „Czwórka” / odc. 1, sc. 01)",
+  "date_utc": "2026-12-06",
+  "location_cluster_chosen": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+  "repo_audit_summary": {
+    "repo_media_files_total": 751,
+    "repo_masters_total_png_and_ref_jpg": 221,
+    "repo_webp_derivatives_total": 528,
+    "new_masters_since_test01_count": 43,
+    "tram_cluster_files_audited": 15,
+    "tram_plates_1600x672_count": 14,
+    "exact_duplicate_groups_tram": [
+      [
+        "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+        "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png"
+      ]
+    ],
+    "near_duplicate_pairs_dhash_le_32": 1,
+    "shared_plate_pairs_sift": 1
+  },
+  "selection_count": 8,
+  "selection_policy": "Autonomiczny wybór jednego ciągu przyczynowo-skutkowego z odc. 1, sc. 01: deszczowa Miodowa (establishing) → wsiadanie piątki → stolik ze świecącą mapą → dwukrotne szarpnięcie dekoracyjną linką → trzy identyczne zakręty ze stoperem i łukami na mapie → kabina Wandy → stalowa kładka nad Wisłą → minięcie przystanku-widma bez zatrzymania. Plansza `a01-e01-s01-05-the-unmapped-bridge` (i jej dokładny duplikat SHA-256) wyłączona, ponieważ pokrył ją Test 02. Zero nowych ilustracji AI; rozbieżności kanonu/kolorystyki jawnie ujawnione, oryginały nieedytowane.",
+  "continuity_disclosures": [
+    "S1 (`scene-16-the-rainy-crossing`) jest kanonicznie planszą odc. 4, sc. 16 — użyta jako nocny establishing Miodowej z wagonem 678 i szyldem „4” przed wejściem do wnętrza odc. 1.",
+    "S7 (`scene-01-the-night-tram`) ma źródłowy wariant malowania burty żółto-czerwony, odmienny od kremowo-czerwonego wagonu z 1948 r. w S1/S2/S8 — nie przemalowywano oryginału.",
+    "S4 pokazuje Zosię i Kubę, S5 Milę i Antka, S6 wyłącznie Wandę — pozostali bohaterowie znajdują się poza kadrem tych kątów wagonu.",
+    "S3 i S4/S5 to różne kąty tego samego wnętrza (audyt SIFT odrzucił wspólną płaszczyznę S4↔S5); zastosowano wycieracze światłem latarni zamiast fałszywego morfingu."
+  ],
+  "selected_shots": [
+    {
+      "shot": "S1",
+      "time_in_s": 0.0,
+      "time_out_s": 3.58,
+      "frames": [
+        0,
+        85
+      ],
+      "source": "assets/img/scenes/scene-16-the-rainy-crossing.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Ujęcie otwierające: deszczowa Miodowa w Warszawie, waga 678 linii „4”, wiata z rozkładem „TRASA ZMIENIONA”, mapa i klucz na bruku.",
+      "characters": [
+        "dwie postacie pod wiatą w tle (kanonicznie odc. 4, sc. 16)"
+      ],
+      "continuity_source_notes": "UJAWNIENIE KANONICZNE: plansza `scene-16` pochodzi z odc. 4, sc. 16 („Deszczowa przeprawa”). W Teście 04 pełni wyłącznie funkcję nocnego establishing Miodowej przed wejściem do „czwórki” (odc. 1): ten sam wagon 678 z tablicą „4”, identyczna pora i deszcz. Wagon 678 ma kremowo-czerwone malowanie 1948 r.",
+      "reason": "Najmocniejsze otwarcie scenariusza odc. 1: jednocześnie pokazuje numer wagonu 678, szyld „4”, rozkład na wiacie i symboliczne rekwizyty (mapa + klucz) na mokrym bruku. Kamera najechała z tx=828, z=1,045 ku wiacie i wagonowi (tx=880, z=1,120) z 3 warstwami głębi (tram p=0,94, wiata p=0,98, klucz/mapa p=1,0). Twarde cięcie do S2 wypada dokładnie na drugi uderzeniu dzwonka odjazdu (f86 = 3,583 s).",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2683669,
+      "sha256": "98863f8635d89c956d04ea0105533b7a872473a162cab9bf2c02201733cf14f5",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/scene-16-the-rainy-crossing.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S2",
+      "time_in_s": 3.58,
+      "time_out_s": 6.75,
+      "frames": [
+        86,
+        161
+      ],
+      "source": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-boarding-the-four.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Wsiadanie do „czwórki” (odc. 1, sc. 01): Zosia na stopniu otwartych drzwi, za nią Kuba, Mila, Antek i Nina.",
+      "characters": [
+        "Zosia (musztardowa czapka, rude loki, denim)",
+        "Kuba (gogle, oliwkowa kurtka)",
+        "Mila (biało-czerwony dres, warkocze)",
+        "Antek (okulary, plecak z tubami)",
+        "Nina (panterka)"
+      ],
+      "continuity_source_notes": "Kolejność wsiadania i kostiumy wszystkich 5 postaci zgodne z `WORKFLOW.md` §4 oraz podpisem sceny 01. Wagon ma malowanie kremowo-czerwone, zgodne z S1, S3–S6 i S8.",
+      "reason": "Bezpośrednia kontynuacja akcji ze scenariusza („Zosia wskakuje pierwsza…”). Dolly w stronę drzwi (tx=825→860, z=1,050→1,130) z tramwajem na p=0,95 i piątką na p=1,0 daje naturalną paralaksę kroków. Ciepłe światło otwartych drzwi (x≈770) rośnie w końcówce i przechodzi w rozpuszczenie T23 do ciepłego wnętrza wagonu.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2718681,
+      "sha256": "d14fcb2e436233e69914a9055fb4ac76142220e7a32a7bb3ea392f299b138591",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-01-boarding-the-four.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S3",
+      "time_in_s": 6.08,
+      "time_out_s": 9.88,
+      "frames": [
+        146,
+        237
+      ],
+      "source": "assets/media/acts/act-1/act1-ep01-tram-interior.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Wnętrze wagonu przy stoliku z mapą (odc. 1, sc. 01): piątka pochylona nad świecącą księgą/mapą; za szybą Pałac Kultury.",
+      "characters": [
+        "Zosia z ołówkiem",
+        "Kuba z goglami",
+        "Antek z rękami na księdze",
+        "Mila pochylona z góry",
+        "Nina z magnetofonem kasetowym"
+      ],
+      "continuity_source_notes": "Spójne stroje wszystkich 5 postaci; Nina trzyma srebrno-czarny magnetofon kasetowy przy uchu (klik PLAY w foley 7,00 s). Pałac Kultury widoczny przez prawe okno i naszkicowany na mapie — kotwica przestrzenna między wnętrzem a miastem.",
+      "reason": "Centrum dramaturgiczne pierwszej części odc. 1: mapa ożywa w środku jadącego wagonu. Sześć odseparowanych planów (Kuba i Mila p=0,98, książka p=0,99, Zosia/Antek/Nina p=1,0 nad kabiną p=0,90) daje głębię bez deformacji twarzy. Odbicia latarni przesuwają się R→L wyłącznie w masce turkusowego szkła; klik REC Niny i błysk ołówka Zosi synchronizują foley.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2806652,
+      "sha256": "67fcbf3635e3f4463304e4e15879971925497d319a47f23c1ee6fd78b9d9356b",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/act1-ep01-tram-interior.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S4",
+      "time_in_s": 9.25,
+      "time_out_s": 13.04,
+      "frames": [
+        222,
+        313
+      ],
+      "source": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-02-pulling-the-cord.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Dekoracyjna linka (odc. 1, sc. 01): Zosia wskazuje przez szybę, Kuba szarpie dwukrotnie linkę sygnałową.",
+      "characters": [
+        "Zosia siedząca na ławce ze szkicownikiem",
+        "Kuba stojący w przejściu z ręką na uchwycie"
+      ],
+      "continuity_source_notes": "Inny kąt tego samego wagonu (audyt SIFT `pulling-the-cord` ↔ `counting-the-turns`: 28 dobrych par / 82 inliery, tx=-65,65, ty=-13,89 → osobna plansza, nie ta sama płaszczyzna). Mila, Antek i Nina są poza tym kadrem.",
+      "reason": "Kluczowy gag i zagadka scenariusza: „linka jest dekoracyjna”, tramwaj nie reaguje. Sztywny puppet prawego ramienia Kuby (-3,2° wokół barku [1108,262] w 10,15 s i 10,95 s, bufor maski 24 px) schodzi pięścią w dół po sznurku uchwytu bez odrywania dłoni. Przejście T34 i T45 to ukośne wycieracze ciepłych latarni na wspólnej osi szyb.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2712694,
+      "sha256": "c47e6e35041c2aaf9da179e6c8baa91e80f477ccce022287dc2a1121cd1721ed",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-02-pulling-the-cord.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S5",
+      "time_in_s": 12.42,
+      "time_out_s": 16.29,
+      "frames": [
+        298,
+        391
+      ],
+      "source": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-03-counting-the-turns.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Trzy identyczne zakręty (odc. 1, sc. 01): Mila ze stoperem przy poręczy i Antek z mapą oznaczoną trzema złotymi łukami.",
+      "characters": [
+        "Mila (stoper w lewej dłoni, prawa na mosiężnym drążku)",
+        "Antek (mapa z trzema łukami)"
+      ],
+      "continuity_source_notes": "Zbliżenie na Mili i Antka; Zosia, Kuba i Nina poza kadrem. Drążek przed dłonią Mili jako osobny cel p=1,0 zapobiega poślizgowi dłoni.",
+      "reason": "Wizualizuje zdanie Wandy o powtarzalności trasy. Trzykrotnie odtworzona TA SAMA funkcja przechyłu wagonu (13,15 / 14,20 / 15,25 s) idzie w parze z trzema rozbłyskami złotych łuków na mapie Antka, trzema błyskami stopera i trzykrotnie identyczną 3-nutową komórką D5–C5–A4 w muzyce. Rozpuszczenie T56 przenosi złote łuki mapy w szyny za szybą Wandy.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2753716,
+      "sha256": "346cfb9610cd737a96ca0ef7d880b220f156a0b452ca11ec628c4836f1e5f586",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-03-counting-the-turns.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S6",
+      "time_in_s": 15.67,
+      "time_out_s": 19.46,
+      "frames": [
+        376,
+        467
+      ],
+      "source": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-04-cab-of-wanda.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Kabina motorniczej Wandy (odc. 1, sc. 01): dłoń na mosiężnym nastawniku, orzeł na czapce, złoty łuk szyn we mgle przed mostem.",
+      "characters": [
+        "motornicza Wanda w granatowym mundurze z orłem"
+      ],
+      "continuity_source_notes": "Zgodność rekwizytów (nastawnik, zegary, wycieraczka) i pory nocnej; ząbek nastawnika w foley 16,30 s.",
+      "reason": "Jedyny plan kabiny sterowniczej i dorosłego kierowcy w odc. 1. Boczny najazd z profilu Wandy ku szynom (tx=830→888, z=1,055→1,140) z pulpitem i Wandą na p=1,0 — dłoń i korbka mają identyczną głębię, więc nie ma poślizgu. Złoty blask szyn narasta przed wejściem na stalową kładkę w S7.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2546990,
+      "sha256": "7541d25484dc4f71ad929209c6ed3bd7da6669556ecc938104c3a2d39aa960d4",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/a01-e01-s01-04-cab-of-wanda.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S7",
+      "time_in_s": 18.83,
+      "time_out_s": 22.71,
+      "frames": [
+        452,
+        545
+      ],
+      "source": "assets/img/scenes/scene-01-the-night-tram.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Przejazd stalową kładką nad Wisłą (odc. 1, sc. 01): piątka widoczna przez oświetlone okna wagonu, PKiN w tle, złote odbicia w rzece.",
+      "characters": [
+        "Zosia",
+        "Kuba",
+        "Mila w drzwiach",
+        "Antek pochylony",
+        "Nina w ostatnim oknie"
+      ],
+      "continuity_source_notes": "UJAWNIENIE ROZBIEŻNOŚCI ŹRÓDŁOWEJ: burtę wagonu na `scene-01` pomalowano w wariancie **żółto-czerwonym** (kremowo-czerwona góra + żółta burta nad czerwonym pasem), podczas gdy S1/S2/S3–S6/S8 trzymają malowanie kremowo-czerwone z 1948 r. Oryginału nie przemalowywano; wariant ujawniono w raporcie i PROVENANCE.",
+      "reason": "Jedyna plansza pokazująca „czwórkę” z zewnątrz w ruchu na moście z całą piątką w oknach i panoramą z PKiN. Cofnięcie kamery od okien wagonu (z=1,112, tx=878) ku kładce i rzece (z=1,045, tx=832) z paralaksą kratownicy (p=0,86), mostu (p=0,93) i wagonu (p=1,0). Pogłos stukotu szyn otwiera się w wydrążony rezonans stalowego mostu.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2257953,
+      "sha256": "bdd4ff86f4f8822f1efa9c29a2ed22822739ab0970aa0a980bf1ac858ef9112e",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/scene-01-the-night-tram.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S8",
+      "time_in_s": 22.08,
+      "time_out_s": 28.0,
+      "frames": [
+        530,
+        671
+      ],
+      "source": "assets/img/keyframes/keyframe-14-the-ghost-stop.png",
+      "cluster": "LOC-04 Nocny tramwaj „Czwórka” — Miodowa, wnętrze wagonu, kabina Wandy, stalowa kładka nad Wisłą i przystanek widmo na Woli (odc. 1, sc. 01; z ujawnionym użyciem establishing z odc. 4, sc. 16)",
+      "role": "Finał na Woli: przystanek-widmo ze świetlnego szkicu, nadjeżdżająca „czwórka” nr 4 z Wandą w kabinie, rozjazd szyn i karta końcowa.",
+      "characters": [
+        "sylwetka motorniczej Wandy w przedniej szybie",
+        "pasażerowie w oświetlonych oknach"
+      ],
+      "continuity_source_notes": "Malowanie wagonu wraca do kremowo-czerwonego z tablicą „4”. Wiata jest namalowaną w źródle konstrukcją-widmem z cienkich linii (nie dodawano nowych obiektów). Tramwaj mija przystanek bez hamowania — zgodnie ze scenariuszem.",
+      "reason": "Domknięcie zagadki odc. 1. Cofnięcie kamery z bliskości wagonu i iskier pantografu (z=1,125, tx=868) do pełnego widoku wiaty-widma i rozjazdu szyn (z=1,045, tx=810). Snop reflektora jest zespolony macierzą wagonu (p=0,97), latarnia na p=1,0 odsłania paralaksę, wiata-widmo rozświetla się przy minięciu (24,60 s), po czym obraz przechodzi w czystą kartę końcową `WARSAW FIVE / ODC. 1 · NOCNY TRAMWAJ`.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2565541,
+      "sha256": "98bd72b4f473146f1281c9fc0a2f3a634075a3cba56d83aee7fff4015cfc5299",
+      "copy_in_render": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/used_masters/keyframe-14-the-ghost-stop.png",
+      "copy_sha256_verified_identical": true
+    }
+  ],
+  "considered_not_used": [
+    {
+      "path": "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+      "reason": "Wykorzystane już jako jedyna plansza Testu 02 (#11/#16, 6,0 s, zamrożona kamera na mostku ku widzowi) — celowo wyłączone z Testu 04, aby nie powielać materiału."
+    },
+    {
+      "path": "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+      "reason": "Dokładny duplikat bajtowy (SHA-256 identyczny, dHash=0, SIFT 1352/1352) pliku z podfolderu `ep01-sc01-tram-chase/` — wyłączony razem z Testem 02."
+    },
+    {
+      "path": "assets/img/scenes/scene-33-the-tape-and-the-driver.png",
+      "reason": "Odc. 11, sc. 33 — inny etap fabuły (Wanda i kaseta); zastąpiona właściwym dla odc. 1 ujęciem kabiny `a01-e01-s01-04-cab-of-wanda`."
+    },
+    {
+      "path": "assets/img/locations/location-wola-tram-depot-night.png",
+      "reason": "Zajezdnia na Woli bez postaci i bez wagonu linii 4 w ruchu — poza linią przyczynową Miodowa → most → przystanek widmo."
+    },
+    {
+      "path": "assets/img/scenes/scene-28-the-inspection-in-the-depot.png",
+      "reason": "Osobny wątek inspekcji w zajezdni (odc. 11/12); przerwałby ciągłość jednej nieprzerwanej jazdy odc. 1."
+    },
+    {
+      "path": "assets/img/vehicles/vehicle-tram-4-vintage.png",
+      "reason": "Plansza katalogowa pojazdu 1408×768 (inny format i neutralna prezentacja), nie ujęcie filmowe 1600×672."
+    },
+    {
+      "path": "assets/img/reference/reference-tram-1948-livery.png",
+      "reason": "Plansza referencyjna malowania z 1948 r. — służy wyłącznie do udokumentowania rozbieżności kolorystyki wagonu w S7, nie jako kadr filmu."
+    }
+  ]
+}

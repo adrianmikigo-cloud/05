@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+concat_list.txt
+concat_test.txt
+render.log
+seg*.mp4
+_final_video.mp4

@@ -1,0 +1,55 @@
+{
+  "verified_at_utc": "2026-12-06",
+  "final_mp4": {
+    "path": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4",
+    "exists": true,
+    "bytes": 34949842,
+    "sha256": "5b69a29f2abda3f0c55c3f87b5281d6d87a298d3d6339dc7e47c8f5061699278",
+    "container": "MP4 (isom, +faststart)",
+    "video_codec": "H.264 / AVC High@L4.1 (libx264, CRF 16, preset slow, yuv420p, BT.709, GOP 48)",
+    "audio_codec": "AAC-LC 48000 Hz stereo 256 kb/s",
+    "resolution": "1920x1080",
+    "active_picture": "1920x806 (2.381:1, skala 1.2x z 1600x672) + letterbox 137 px góra/dół w kadrze 16:9",
+    "fps": 24.0,
+    "duration_seconds": 28.0,
+    "decoded_frame_count_opencv": 672,
+    "ffmpeg_full_decode_exit_code": 0,
+    "consecutive_frame_mae_0_255": {
+      "min": 0.0,
+      "median": 1.8778,
+      "max": 38.2467
+    },
+    "identical_consecutive_frames": [
+      661,
+      662,
+      663,
+      664,
+      665,
+      666
+    ],
+    "identical_consecutive_frames_note": "Klatki 661-666: zamierzone 0,5 s holdu karty końcowej po zakończeniu fade-in napisu (f660). W ujęciach S1-S6 (f1-651) każda klatka się zmienia.",
+    "near_black_frames_mean_lt_8": {
+      "count": 26,
+      "ranges": "0-5 (fade-in) oraz 652-671 (fade-out + karta na czerni)"
+    },
+    "decoded_vs_preview_mae_0_255": {
+      "24": 1.924,
+      "200": 1.798,
+      "250": 1.713,
+      "330": 1.962,
+      "420": 1.938,
+      "480": 1.808,
+      "585": 1.783
+    },
+    "color_pipeline_note": "MAE < 2/255 potwierdza brak przesunięcia macierzy BT.601/BT.709 przy kodowaniu.",
+    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.3 LUFS\n    Threshold: -25.4 LUFS\n\n  Loudness range:\n    LRA:         6.2 LU\n    Threshold: -35.3 LUFS\n    LRA low:   -18.4 LUFS\n    LRA high:  -12.1 LUFS\n\n  True peak:\n    Peak:       -1.5 dBFS\n[out#0/null @ 0x564ca32a4f40] video:0KiB audio:5250KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:28.00 bitrate=N/A speed= 186x elapsed=0:00:00.15",
+    "watermark": false
+  },
+  "silent_mp4": {
+    "path": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4",
+    "exists": true,
+    "bytes": 34046675,
+    "sha256": "bfc397af91ea306271384402f4acc7350dc68de8bc736ff854a03adb1ff680f3",
+    "note": "Kopia strumienia wideo (-c:v copy -an) bez rekompresji i bez ścieżki audio."
+  }
+}

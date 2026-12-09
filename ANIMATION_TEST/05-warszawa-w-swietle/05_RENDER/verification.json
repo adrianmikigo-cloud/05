@@ -1,0 +1,102 @@
+{
+  "verified_at_utc": "2026-12-06",
+  "test": "05-warszawa-w-swietle",
+  "passed": true,
+  "final_mp4": {
+    "path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4",
+    "exists": true,
+    "bytes": 22890833,
+    "sha256": "87a9420ab157a9d9a8fc72c375501db10a2a3144b33c19e21e2e7f16e2a48b84",
+    "container": "MP4 (isom, +faststart)",
+    "ffmpeg_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 6278 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 255 kb/s (default)"
+    ],
+    "video_codec": "H.264 / AVC High@L4.1 (libx264, CRF 18, preset slow, yuv420p, BT.709, GOP 48)",
+    "h264_sps_vui_trace_headers": {
+      "profile_idc": 100,
+      "level_idc": 41,
+      "video_signal_type_present_flag": 1,
+      "colour_description_present_flag": 1,
+      "colour_primaries": 1,
+      "transfer_characteristics": 1,
+      "matrix_coefficients": 1
+    },
+    "audio_codec": "AAC-LC 48000 Hz stereo 256 kb/s",
+    "resolution": "1920x1080",
+    "active_picture": "1920x806 (2.381:1, skala 1.2x z 1600x672) + letterbox 137 px góra/dół",
+    "fps": 24.0,
+    "duration_seconds": 28.0,
+    "decoded_frame_count_opencv": 672,
+    "ffmpeg_full_decode_exit_code": 0,
+    "ffmpeg_decode_stderr": "",
+    "letterbox_outer_rows_max_pixel_value_0_255": 0,
+    "letterbox_macroblock_edge_max_pixel_value_0_255": 71,
+    "transition_frames_checked_for_black_borders": 153,
+    "transition_black_border_check": "PASS — skrajne 2 px aktywnego obrazu mają średnią > 3/255 we wszystkich 153 klatkach przejść (overscan gwarantowany wzorami anchor_glide / shift_with_overscan)",
+    "existing_assets_modified_or_deleted": [],
+    "new_assets_files_only_allowed_dropzone": [
+      "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.jpg",
+      "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4"
+    ],
+    "consecutive_frame_mae_0_255": {
+      "min": 0.0,
+      "median": 4.9175,
+      "max": 28.3701
+    },
+    "identical_consecutive_frames": [
+      658,
+      659,
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667
+    ],
+    "identical_consecutive_frames_note": "Identyczne sąsiednie klatki wyłącznie na zamierzonym holdzie statycznej karty końcowej na czerni (od f658).",
+    "near_black_frames_mean_lt_8_count": 27,
+    "decoded_vs_lossless_preencode_png_mae_0_255": {
+      "32": 1.76,
+      "104": 1.808,
+      "168": 1.872,
+      "232": 1.941,
+      "296": 1.764,
+      "360": 1.9,
+      "424": 2.289,
+      "488": 1.838,
+      "552": 1.876,
+      "614": 1.753
+    },
+    "decoded_vs_lossless_preencode_png_mae_max": 2.289,
+    "color_pipeline_note": "Porównanie 10 zdekodowanych klatek H.264/yuv420p BT.709 (po jednej z każdego ujęcia S1–S10) z bezstratnymi PNG sprzed enkodowania.",
+    "audio_loudness": {
+      "integrated_lufs": -15.2,
+      "true_peak_dbtp": -1.9,
+      "lra_lu": 5.0,
+      "target": "I ≈ -16..-14 LUFS (cel -15 LUFS), TP ≤ -1.5 dBTP",
+      "tempo_bpm": 90.0
+    },
+    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.2 LUFS\n    Threshold: -25.3 LUFS\n\n  Loudness range:\n    LRA:         5.0 LU\n    Threshold: -35.1 LUFS\n    LRA low:   -16.8 LUFS\n    LRA high:  -11.8 LUFS\n\n  True peak:\n    Peak:       -1.9 dBFS\n[out#0/null @ 0x5556cf8e29c0] video:0KiB audio:5250KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:28.00 bitrate=N/A speed= 184x elapsed=0:00:00.15",
+    "source_containment": "Wszystkie 672 klatki sprawdzone asercją tx±800/z ⊆ [0,1600], ty±336/z ⊆ [0,672]; 20/20 kluczy także przy imporcie modułu.",
+    "technique": "Pełnoklatkowe zoom/pan (INTER_CUBIC) + 9 przejść 2D; 0 puppetów, 0 separacji postaci, 0 AI",
+    "watermark": false
+  },
+  "silent_mp4": {
+    "path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24_silent.mp4",
+    "exists": true,
+    "bytes": 21983401,
+    "sha256": "3c3108be5bbb44b169bb3a52a9c3dad14159a1710a618b6aa1585c23a28dd06c",
+    "note": "Ten sam strumień H.264 co w finalnym MP4 (bez rekompresji, z VUI BT.709), bez ścieżki audio."
+  },
+  "catalog_copy": {
+    "path": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4",
+    "poster": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.jpg",
+    "sha256_identical_to_test_master": true,
+    "bytes": 22890833
+  },
+  "masters_sha256_verified": 10,
+  "overlap_with_tests_01_04": []
+}

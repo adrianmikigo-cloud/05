@@ -1,0 +1,477 @@
+{
+  "project": "WARSAW FIVE — test animacji 05 (Warszawa w świetle — pokaz zoomów i przejść)",
+  "date_utc": "2026-12-06",
+  "mode": "Pokaz czysto wizualny na wyraźne życzenie użytkownika („same efekty zoom i przejścia, fabuła nieważna”). Brak ciągu przyczynowego między lokacjami; dobór pod kompozycję, światło, kolor i kierunek ruchu kamery. Bez puppetów, bez separacji warstw postaci i bez cząsteczek — wyłącznie pełnoklatkowe ruchy kamery i 9 przejść.",
+  "visual_arc": "Turkus podziemi → złote światła nocy → magenta/cyjan neenu → bursztyn okna → zimowy błękit → pastelowa mgła Wisły → ognisty zachód → brzoskwiniowy świt",
+  "rhythm_lock": "90 BPM @ 24 fps: 16 klatek = 1 beat; każde przejście 16 kl. startuje co 64 klatki (1 takt 4/4), szczyt na f=64k+8",
+  "repo_audit_summary": {
+    "repo_media_files_total": 843,
+    "repo_masters_total_png_jpg": 292,
+    "candidates_reviewed_on_contact_sheets": 40,
+    "overlap_with_tests_01_04": []
+  },
+  "selection_count": 10,
+  "selected_shots": [
+    {
+      "shot": "S1",
+      "time_in_s": 0.0,
+      "time_out_s": 3.375,
+      "frames_span": [
+        0,
+        80
+      ],
+      "source": "assets/img/keyframes/keyframe-21-metro-last-train-gone.png",
+      "visual_role_pl": "Metro Centrum, 00:47 — turkusowy peron i czerwone światła w tunelu",
+      "reason_pl": "Otwarcie w chłodnym turkusie: symetryczny peron metra Centrum o 00:47, czerwone światła w tunelu i postacie rozstawione wzdłuż linii zbiegu. Najazd wzdłuż osi tunelu (z=1,045→1,155) buduje pęd przed przejściem T12.",
+      "camera_start_z_tx_ty": [
+        1.045,
+        825.0,
+        345.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.155,
+        832.0,
+        325.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2567833,
+      "sha256": "11e370b76a63150aa856c82888804c550468333933f211120da4f3613a5b47a6",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-21-metro-last-train-gone.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S2",
+      "time_in_s": 2.667,
+      "time_out_s": 6.042,
+      "frames_span": [
+        64,
+        144
+      ],
+      "source": "assets/img/keyframes/keyframe-06-the-escalator.png",
+      "visual_role_pl": "Ruchome schody — symetryczny tunel ze złotą taśmą światła i mapami",
+      "reason_pl": "Najsilniejsza perspektywa jednopunktowa w zbiorze klatek kluczowych: ruchome schody ze złotą taśmą sufitową na x=800 i świecącymi mapami po bokach. Kamera kontynuuje najazd (z=1,085→1,185) — brak zmiany kierunku ruchu po T12.",
+      "camera_start_z_tx_ty": [
+        1.085,
+        800.0,
+        355.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.185,
+        800.0,
+        368.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2509255,
+      "sha256": "04106650fe3b7dabcf7506f0a64b32eaa76a0717273852ba2b84fed6f0fdd259",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-06-the-escalator.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S3",
+      "time_in_s": 5.333,
+      "time_out_s": 8.708,
+      "frames_span": [
+        128,
+        208
+      ],
+      "source": "assets/img/keyframes/keyframe-24-steps-into-the-patelnia.png",
+      "visual_role_pl": "Wyjście na „Patelnię” — schody, znak M, PKiN i smuga światła",
+      "reason_pl": "Wyjście z podziemia na „Patelnię”: schody prowadzą wzrok z lewego dołu ku czerwonemu „M”, iglicy PKiN (x≈1002) i złotej smudze światła po prawej. Diagonalny najazd w górę i w prawo (tx=825→898, ty=350→322) celuje w PKiN.",
+      "camera_start_z_tx_ty": [
+        1.05,
+        825.0,
+        350.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.15,
+        898.0,
+        322.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2636446,
+      "sha256": "d7a1ad6e49c2ce79b333779303d4b3eda75eb86a6ba7184e2006dbf53c7e4fd1",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-24-steps-into-the-patelnia.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S4",
+      "time_in_s": 8.0,
+      "time_out_s": 11.375,
+      "frames_span": [
+        192,
+        272
+      ],
+      "source": "assets/img/keyframes/keyframe-04-the-clock-face.png",
+      "visual_role_pl": "Tarcza zegara — bursztynowa wieża PKiN nad morzem świateł",
+      "reason_pl": "Bursztynowa tarcza zegara PKiN z lotu ptaka nad morzem świateł miasta. Odwrócenie kierunku: cofnięcie z bliska zegara (z=1,170→1,075) odsłania piątkę na tarasie i panoramę nocnej Warszawy.",
+      "camera_start_z_tx_ty": [
+        1.17,
+        898.0,
+        368.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.075,
+        850.0,
+        350.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2378912,
+      "sha256": "f46c71379758778d1d9874bbd4f029a3a991ccf76baeab57342c629c56b44036",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-04-the-clock-face.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S5",
+      "time_in_s": 10.667,
+      "time_out_s": 14.042,
+      "frames_span": [
+        256,
+        336
+      ],
+      "source": "assets/img/locations/location-neon-courtyard-praga.png",
+      "visual_role_pl": "Neonowe podwórko na Pradze — magenta i cyjan na mokrym bruku",
+      "reason_pl": "Najmocniejszy kontrast kolorystyczny w repo: magenta i cyjan neonów na Pradze odbite w mokrym bruku. Najazd w głąb alejki (tx=790→705, z=1,055→1,170) po dynamicznym whip-panie z S4.",
+      "camera_start_z_tx_ty": [
+        1.055,
+        790.0,
+        350.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.17,
+        705.0,
+        332.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2433215,
+      "sha256": "7b35f93cac33d9e3ceb7c67731d0f1d3ea77ff128b3527319846841e01a8dec5",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/location-neon-courtyard-praga.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S6",
+      "time_in_s": 13.333,
+      "time_out_s": 16.708,
+      "frames_span": [
+        320,
+        400
+      ],
+      "source": "assets/img/keyframes/keyframe-12-the-midnight-bakery.png",
+      "visual_role_pl": "Piekarnia przed świtem — ciepłe okno w chłodnej turkusowej ulicy",
+      "reason_pl": "Ciepłe bursztynowe okno piekarni w chłodnej turkusowej ulicy przed świtem. Counter-zoom: kamera cofa się z okna (z=1,155→1,050), odsłaniając parę spod bruku, rower i gasnący rząd latarni w prawo.",
+      "camera_start_z_tx_ty": [
+        1.155,
+        705.0,
+        345.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.05,
+        795.0,
+        342.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2656191,
+      "sha256": "2cd3eeb566444f394953f8b42b1210fcf01d4930e47827a3bcbcf35c0331221e",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-12-the-midnight-bakery.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S7",
+      "time_in_s": 16.0,
+      "time_out_s": 19.375,
+      "frames_span": [
+        384,
+        464
+      ],
+      "source": "assets/img/keyframes/keyframe-07-the-first-snow.png",
+      "visual_role_pl": "Pierwszy śnieg — błękitne dachy i złota mapa na tarasowym stole",
+      "reason_pl": "Zimowy błękit zasypanych dachów Starego Miasta zestawiony ze złotą mapą na tarasowym stole w prawym dolnym rogu. Powolne cofnięcie (z=1,125→1,045) od stołu ku dachom i żółtemu tramwajowi na moście.",
+      "camera_start_z_tx_ty": [
+        1.125,
+        885.0,
+        370.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.045,
+        805.0,
+        340.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2775158,
+      "sha256": "c53132aaf2b61050375fef0669c0490f6fec3abfa10c77c8e32d233784a178aa",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-07-the-first-snow.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S8",
+      "time_in_s": 18.667,
+      "time_out_s": 22.042,
+      "frames_span": [
+        448,
+        528
+      ],
+      "source": "assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png",
+      "visual_role_pl": "Mgła nad Wisłą — pastelowa poświata i plan ulic pod powierzchnią wody",
+      "reason_pl": "Pastelowa mgła nad Wisłą ze szkieletem stadionu w tle i złotym planem ulic świecącym pod wodą w prawym dolnym rogu — dokładny odpowiednik kompozycyjny mapy z S7. Delikatny najazd nad taflę (z=1,045→1,130).",
+      "camera_start_z_tx_ty": [
+        1.045,
+        825.0,
+        345.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.13,
+        888.0,
+        362.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2501074,
+      "sha256": "eda1fa67b7c5fcf108089eb8cd66428d9b6201bc8b0ef838965751124978106c",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-11-the-fog-on-the-vistula.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S9",
+      "time_in_s": 21.333,
+      "time_out_s": 24.708,
+      "frames_span": [
+        512,
+        592
+      ],
+      "source": "assets/img/keyframes/keyframe-09-the-antenna-forest.png",
+      "visual_role_pl": "Las anten — sylwetki dachów na tle ognistego zachodu i stado ptaków",
+      "reason_pl": "Las anten: czarne sylwetki dachów i wzlatujące ptaki na tle ognistego pomarańczowo-turkusowego zachodu z PKiN. Najazd w stronę zachodzącego nieba i ptaków (tx=812→896, z=1,045→1,140).",
+      "camera_start_z_tx_ty": [
+        1.045,
+        812.0,
+        345.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.14,
+        896.0,
+        322.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2566567,
+      "sha256": "fa986232ccbdc378669cc6d9333f69ae07a059821e9674f84abddf349daf9750",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-09-the-antenna-forest.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    },
+    {
+      "shot": "S10",
+      "time_in_s": 24.0,
+      "time_out_s": 28.0,
+      "frames_span": [
+        576,
+        671
+      ],
+      "source": "assets/media/acts/act-3/act3-ep12-rooftop-dawn.png",
+      "visual_role_pl": "Dach o świcie — brzoskwiniowo-złote słońce za czwórką na murku i PKiN",
+      "reason_pl": "Finał w brzoskwiniowo-złotym świcie: czwórka siedząca na murku dachu przed wschodzącym słońcem i iglicą PKiN. Majestatyczne cofnięcie (z=1,135→1,045) odsłania pełną panoramę przed wygaszeniem do karty końcowej.",
+      "camera_start_z_tx_ty": [
+        1.135,
+        892.0,
+        340.0
+      ],
+      "camera_end_z_tx_ty": [
+        1.045,
+        805.0,
+        336.0
+      ],
+      "camera_easing": "smootherstep 6t^5-15t^4+10t^3 (zero jerk na końcach)",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2516617,
+      "sha256": "f7b8c2c9979f4c1151957e45922039cfea874392fd5824fa543aa619f9945c0c",
+      "copy_in_render": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/act3-ep12-rooftop-dawn.png",
+      "copy_sha256_verified_identical": true,
+      "used_in_tests_01_04": false
+    }
+  ],
+  "transitions": [
+    {
+      "code": "T12",
+      "from": "S1",
+      "to": "S2",
+      "frames": [
+        64,
+        80
+      ],
+      "peak_frame": 72,
+      "peak_time_s": 3.0,
+      "type": "zoom_through",
+      "description_pl": "Przelot w punkt zbiegu metra → oś ruchomych schodów; radial blur 5 próbek i ciepły rozbłysk."
+    },
+    {
+      "code": "T23",
+      "from": "S2",
+      "to": "S3",
+      "frames": [
+        128,
+        144
+      ],
+      "peak_frame": 136,
+      "peak_time_s": 5.667,
+      "type": "luma_wipe",
+      "description_pl": "Rozpuszczenie sterowane luminancją: złota taśma sufitu rozmywa się w niebo i smugę „Patelni”."
+    },
+    {
+      "code": "T34",
+      "from": "S3",
+      "to": "S4",
+      "frames": [
+        192,
+        208
+      ],
+      "peak_frame": 200,
+      "peak_time_s": 8.333,
+      "type": "match_zoom",
+      "description_pl": "anchor_glide: znak „M”/iglica ze schodów pokrywa się w centrum z tarczą zegara z lotu ptaka."
+    },
+    {
+      "code": "T45",
+      "from": "S4",
+      "to": "S5",
+      "frames": [
+        256,
+        272
+      ],
+      "peak_frame": 264,
+      "peak_time_s": 11.0,
+      "type": "whip_pan",
+      "description_pl": "Szarpnięty ruch w lewo ±300 px z overscanem i rozmyciem 47 px; bursztyn PKiN → magenta neenu."
+    },
+    {
+      "code": "T56",
+      "from": "S5",
+      "to": "S6",
+      "frames": [
+        320,
+        336
+      ],
+      "peak_frame": 328,
+      "peak_time_s": 13.667,
+      "type": "counter_zoom",
+      "description_pl": "Najazd w neon spotyka cofnięcie od okna piekarni; kotwice współosiowe w połowie przejścia."
+    },
+    {
+      "code": "T67",
+      "from": "S6",
+      "to": "S7",
+      "frames": [
+        384,
+        400
+      ],
+      "peak_frame": 392,
+      "peak_time_s": 16.333,
+      "type": "mist_veil",
+      "description_pl": "Przejście od dołu kadru w chłodnym błękicie: ulica przed świtem → zasypane dachy."
+    },
+    {
+      "code": "T78",
+      "from": "S7",
+      "to": "S8",
+      "frames": [
+        448,
+        464
+      ],
+      "peak_frame": 456,
+      "peak_time_s": 19.0,
+      "type": "map_match",
+      "description_pl": "Złota mapa na stole (S7) i plan ulic pod wodą Wisły (S8) w tym samym rogu kadru; luma bloom."
+    },
+    {
+      "code": "T89",
+      "from": "S8",
+      "to": "S9",
+      "frames": [
+        512,
+        528
+      ],
+      "peak_frame": 520,
+      "peak_time_s": 21.667,
+      "type": "horizon_match",
+      "description_pl": "Pas poświaty na linii horyzontu przenosi pastelową mgłę Wisły w ognisty zachód nad dachami."
+    },
+    {
+      "code": "T910",
+      "from": "S9",
+      "to": "S10",
+      "frames": [
+        576,
+        592
+      ],
+      "peak_frame": 584,
+      "peak_time_s": 24.333,
+      "type": "sun_handoff",
+      "description_pl": "Zoom handoff na słońcu: najazd w zachód przechodzi w cofnięcie od wschodu za czwórką na dachu."
+    }
+  ],
+  "considered_not_used": [
+    {
+      "note": "keyframe-01-the-depot-at-dawn",
+      "reason_pl": "Ładne otwarcie świtem, ale w pokazie noc→świt świt jest zarezerwowany na pojedynczą kulminację S10."
+    },
+    {
+      "note": "keyframe-02-the-erased-street",
+      "reason_pl": "Silny biały błysk z prawej strony zdominowałby tonację; lepszy do osobnego testu motywu „zatartej ulicy”."
+    },
+    {
+      "note": "keyframe-03-bikes-on-the-bridge",
+      "reason_pl": "Piękna kratownica mostu; odrzucona, by nie powtarzać tematu mostu z Testów 02/04."
+    },
+    {
+      "note": "keyframe-08-the-kiosk-at-midnight",
+      "reason_pl": "Świetne ciepłe okno, ale dublowało rolę okna piekarni w S6 — wybrano mocniejszą perspektywę ulicy w S6."
+    },
+    {
+      "note": "keyframe-13-the-underpass-echo",
+      "reason_pl": "Kameralne zbliżenie Niny przy ścianie; S1 i S2 mają czystsze linie zbiegu dla zoom-through."
+    },
+    {
+      "note": "keyframe-14-the-ghost-stop",
+      "reason_pl": "Wykorzystana jako finał Testu 04 — wykluczona (0 powtórzeń plansz)."
+    },
+    {
+      "note": "keyframe-19-the-winter-peacock",
+      "reason_pl": "Bardzo mocna kandydatka zimowa; S7 wybrano dla pary kompozycyjnej mapa→woda z S8."
+    },
+    {
+      "note": "keyframe-20-the-catwalk-above-the-city",
+      "reason_pl": "Spektakularne reflektory dachu stadionu; zarezerwowana na pokaz stadionu / dachu bez mieszania z S9."
+    },
+    {
+      "note": "keyframe-22-the-extra-station / keyframe-23",
+      "reason_pl": "Podobna paleta stacji metra co S1 — wybrano najbardziej czytelny kadr S1 z zegarem 00:47."
+    },
+    {
+      "note": "location-national-stadium-night / act2-ep04-street-goes-dark / scene-07",
+      "reason_pl": "Plansze użyte lub pokrewne Teście 03 — pominięte dla świeżości zestawu i czystego finału w S10."
+    }
+  ]
+}

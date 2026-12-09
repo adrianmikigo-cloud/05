@@ -1,0 +1,144 @@
+{
+  "verified_at_utc": "2026-12-06",
+  "test": "04-nocny-tramwaj-czworka",
+  "passed": true,
+  "final_mp4": {
+    "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24.mp4",
+    "exists": true,
+    "bytes": 24187850,
+    "sha256": "91b04cfb67d760000a8d8bcbe919196b4f729401a41e63369e3d6da05766ac8d",
+    "container": "MP4 (isom, +faststart)",
+    "ffmpeg_streams": [
+      "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080, 6648 kb/s, 24 fps, 24 tbr, 12288 tbn (default)",
+      "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 256 kb/s (default)"
+    ],
+    "video_codec": "H.264 / AVC High@L4.1 (libx264, CRF 17, preset slow, yuv420p, BT.709, GOP 48)",
+    "h264_sps_vui_trace_headers": {
+      "profile_idc": 100,
+      "level_idc": 41,
+      "video_signal_type_present_flag": 1,
+      "colour_description_present_flag": 1,
+      "colour_primaries": 1,
+      "transfer_characteristics": 1,
+      "matrix_coefficients": 1
+    },
+    "h264_sps_vui_note": "Odczytano z bitstreamu H.264 przez `-bsf:v trace_headers`: profile_idc=100 (High), level_idc=41, colour_primaries=1, transfer_characteristics=1, matrix_coefficients=1 (BT.709).",
+    "audio_codec": "AAC-LC 48000 Hz stereo 256 kb/s",
+    "resolution": "1920x1080",
+    "active_picture": "1920x806 (2.381:1, skala 1.2x z 1600x672) + letterbox 137 px góra/dół",
+    "fps": 24.0,
+    "duration_seconds": 28.0,
+    "decoded_frame_count_opencv": 672,
+    "ffmpeg_full_decode_exit_code": 0,
+    "ffmpeg_decode_stderr": "",
+    "letterbox_137px_preencode_value_0_255": 0,
+    "letterbox_outer_rows_max_pixel_value_0_255": 0,
+    "letterbox_macroblock_edge_max_pixel_value_0_255": 51,
+    "letterbox_note": "Przed enkodowaniem wszystkie 137 wierszy góra/dół mają wartość 0. Ponieważ 137 nie jest wielokrotnością 16, brzegowe wiersze 136 i 943 współdzielą makroblok H.264 z aktywnym obrazem (deblocking). Pasy zewnętrzne oddalone o >16 px od krawędzi obrazu mają max ≤ 1 (czern Y=16 limited range).",
+    "existing_assets_modified_or_deleted": [],
+    "new_assets_files_only_allowed_dropzone": [],
+    "consecutive_frame_mae_0_255": {
+      "min": 0.0,
+      "median": 2.1899,
+      "max": 34.8373
+    },
+    "identical_consecutive_frames": [
+      642,
+      643,
+      644,
+      645,
+      646,
+      647,
+      648,
+      649,
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      662,
+      663,
+      664,
+      665,
+      666
+    ],
+    "identical_consecutive_frames_note": "Identyczne sąsiednie klatki występują wyłącznie w zamierzonym holdzie statycznej karty końcowej na czerni (f642–666: obraz S8 wygasza do f632, typografia karty osiąga pełną jasność w f642 i wygasza od f667). We wszystkich ujęciach S1–S8 (f0–632) każda kolejna klatka ulega zmianie.",
+    "near_black_frames_mean_lt_8_count": 50,
+    "decoded_vs_lossless_preencode_png_mae_0_255": {
+      "20": 1.973,
+      "96": 1.833,
+      "196": 1.788,
+      "245": 1.931,
+      "341": 1.896,
+      "428": 1.704,
+      "496": 1.685,
+      "590": 1.748
+    },
+    "decoded_vs_lossless_preencode_png_mae_max": 1.973,
+    "color_pipeline_note": "Porównanie 8 zdekodowanych klatek H.264/yuv420p BT.709 (po jednej z każdego ujęcia S1–S8: f20, f96, f196, f245, f341, f428, f496, f590) z bezstratnymi PNG zapisanymi przed enkodowaniem: MAE < 3/255 potwierdza poprawną macierz koloru BT.709 i brak przesunięcia nasycenia.",
+    "audio_loudness": {
+      "integrated_lufs": -15.0,
+      "true_peak_dbtp": -1.9,
+      "lra_lu": 6.5,
+      "target": "I ≈ -16..-14 LUFS (cel -15 LUFS), TP ≤ -1.5 dBTP, LRA 5–8 LU"
+    },
+    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -15.0 LUFS\n    Threshold: -25.1 LUFS\n\n  Loudness range:\n    LRA:         6.5 LU\n    Threshold: -34.9 LUFS\n    LRA low:   -18.5 LUFS\n    LRA high:  -12.0 LUFS\n\n  True peak:\n    Peak:       -1.9 dBFS\n[out#0/null @ 0x5568f4f0a680] video:0KiB audio:5250KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nsize=N/A time=00:00:28.00 bitrate=N/A speed= 191x elapsed=0:00:00.14",
+    "source_containment": "Wszystkie 672 klatki sprawdzone asercją tx±800/z ⊆ [0,1600], ty±336/z ⊆ [0,672] dla p=1,0 (16/16 kluczy kamery dodatkowo w prepare_layers_tram.py).",
+    "rest_composite_error_0_255": {
+      "S1": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S2": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S3": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S4": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S5": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S6": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S7": {
+        "mae": 0.0,
+        "max": 0.0
+      },
+      "S8": {
+        "mae": 0.0,
+        "max": 0.0
+      }
+    },
+    "roi_vs_full_frame_warp_max_diff_0_255": 0.0,
+    "watermark": false
+  },
+  "silent_mp4": {
+    "path": "ANIMATION_TEST/04-nocny-tramwaj-czworka/05_RENDER/warsaw_five_nocny_tramwaj_1080p24_silent.mp4",
+    "exists": true,
+    "bytes": 23278293,
+    "sha256": "4c53904e3e2db24623db118d1c863630bea084b0b0e15f68c3a396c6485de920",
+    "note": "Ten sam strumień H.264 co w finalnym MP4 (bez rekompresji, z VUI BT.709), bez ścieżki audio."
+  },
+  "catalog_copy": {
+    "path": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.mp4",
+    "poster": "assets/media/acts/act-1/a01-e01-s01-90-nocny-tramwaj-czworka.jpg",
+    "sha256_identical_to_test_master": true,
+    "bytes": 24187850
+  },
+  "masters_sha256_verified": 8
+}

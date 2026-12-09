@@ -1,0 +1,65 @@
+{
+  "verified_at_utc": "2026-12-06",
+  "revision": "v2 — re-rendered from the LOSSLESS PNG master (a01-e01-s01-05-the-unmapped-bridge.png, SHA-256 6746d1af…); supersedes the v1 build (rendered from a JPEG derivative)",
+  "final_mp4": {
+    "path": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1080p24.mp4",
+    "exists": true,
+    "bytes": 1414182,
+    "sha256": "7828a0f9ec2d9bf92edfcf74bdc5036b1f0a85feb70246c4fbc12069fbbc2b50",
+    "container": "MP4 (isom, +faststart)",
+    "video_codec": "H.264 / AVC High (libx264, CRF 16, preset slow, yuv420p, BT.709)",
+    "audio_codec": "AAC-LC 48000 Hz stereo 192 kb/s (digital silence — film is intentionally silent)",
+    "resolution": "1920x1080",
+    "active_picture": "1920x806 (2.381:1, scale 1.2x of 1600x672) + letterbox 137 px top/bottom in 16:9 frame",
+    "fps": 24.0,
+    "duration_seconds": 6.0,
+    "frame_count_expected": 144,
+    "decoded_frame_count_opencv": 144,
+    "ffmpeg_full_decode_exit_code": 0,
+    "consecutive_frame_mae_0_255_native": { "min": 0.0065, "median": 0.4463, "max": 1.3342 },
+    "identical_consecutive_frames": [],
+    "near_black_frames_mean_lt_8": { "count": 0 },
+    "frame0_vs_master_native": {
+      "mean_abs_diff_0_255": 3.89,
+      "max_abs_diff_0_255": 57.0,
+      "note": "After H.264 CRF-16 encode; the brightest outliers are the spark/arc and window pixels. Pre-encode frame 0 is assembled from the master pixels themselves."
+    },
+    "decoded_vs_preview_mae_0_255": null,
+    "decoded_vs_preview_note": "n/a — deterministic render; QC frames inspected directly from the full render.",
+    "color_pipeline_note": "yuv420p BT.709; background outside the dilated reconstruction zone is copied pixel-for-pixel from the master before encoding.",
+    "audio_ebur128_summary": "Summary:\n\n  Integrated loudness:\n    I:         -70.0 LUFS\n    Threshold:   0.0 LUFS\n\n  Loudness range:\n    LRA:         0.0 LU\n\nUwaga: strumień AAC to cyfrowa cisza (film niemy). Pomiar na finalnym MP4; brak sygnału do pomiaru muzyki/foley.",
+    "watermark": false,
+    "background_preservation": "Wszystkie piksele poza zrekonstruowaną strefą za tramwajem (dilated mask) są bitowo zgodne z masterem; tło (miasto, Most-Widmo, tory, walkway, barierki, słup, woda, odblaski) zamrożone.",
+    "synthetic_zone_disclaimer": "Strefa zasłonięta przez tramwaj została zrekonstruowana syntetycznie (fog continuation); nie można jej zweryfikować wobec prawdziwej zasłoniętej sceny."
+  },
+  "silent_mp4": {
+    "path": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1080p24_silent.mp4",
+    "exists": true,
+    "bytes": 1409471,
+    "sha256": "f95835dcc91df712ff825ef816ed87a58833b7d4743f9b25eb4bc63f309ee5ab",
+    "note": "Wideo-only (bez strumienia audio), ten sam obraz co wersja z AAC."
+  },
+  "native_mp4": {
+    "path": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1600x672.mp4",
+    "exists": true,
+    "bytes": 969810,
+    "sha256": "23a6d45b9d03f03d8e19e15ed3d89b5167c57f547f19a669a55eeb003b78fd77",
+    "resolution": "1600x672 (2.381:1, original aspect, no letterbox)",
+    "fps": 24.0,
+    "duration_seconds": 6.0,
+    "decoded_frame_count_opencv": 144,
+    "ffmpeg_full_decode_exit_code": 0
+  },
+  "source_master": {
+    "path": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/used_masters/the-unmapped-bridge.png",
+    "bytes": 2273424,
+    "sha256": "6746d1af9bf7319452cb69e2394144795a2ff16774a50c46210278ffc507f1cc",
+    "note": "Lossless PNG, 1600x672 — copy of the author's attachment a01-e01-s01-05-the-unmapped-bridge.png (repo scene still)."
+  },
+  "qc_sheet": {
+    "path": "ANIMATION_TEST/02-unmapped-bridge/06_REPORT/qc-original-vs-video.jpg",
+    "bytes": 218531,
+    "sha256": "dac73f10675a602b226a41192b2df814528b937384c7f8bd376900255028542f",
+    "shows": "Original | frame 0 | frame 71 (t=2.96s) | frame 143 (t=5.96s, END) — jedyna zmiana to położenie/skala tramwaju; tło zamrożone poza strefą zrekonstruowaną."
+  }
+}

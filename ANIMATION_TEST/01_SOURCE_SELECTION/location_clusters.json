@@ -1,0 +1,118 @@
+{
+  "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)": [
+    "assets/img/locations/location-srodmiescie-courtyard-rain.png",
+    "assets/img/scenes/scene-04-under-the-courtyard.png",
+    "assets/media/acts/act-2/act2-ep06-courtyard-stairs.png",
+    "assets/media/acts/act-2/act2-ep07-map-room-wide.png",
+    "assets/img/scenes/scene-06-the-map-room.png",
+    "assets/media/acts/act-2/act2-group-map-room.png"
+  ],
+  "LOC-02 Stadion Narodowy — elewacja, tunel, płyta, trybuny, kładka (odc. 5, 8, 9, 10, 12)": [
+    "assets/img/locations/location-national-stadium-night.png",
+    "assets/img/scenes/scene-17-the-stadium-gate.png",
+    "assets/media/acts/act-2/act2-ep09-stadium-tunnel.png",
+    "assets/img/locations/location-stadium-concourse-night.png",
+    "assets/img/scenes/scene-10-under-the-stadium.png",
+    "assets/img/scenes/scene-11-the-empty-seats.png",
+    "assets/media/acts/act-2/act2-ep08-empty-seats-glow.png",
+    "assets/img/scenes/scene-12-the-second-map.png",
+    "assets/media/acts/act-3/act3-ep10-second-map-floor.png",
+    "assets/img/scenes/scene-25-the-empty-terrace.png",
+    "assets/img/scenes/scene-31-the-stand-and-the-heir.png",
+    "assets/img/locations/location-stadium-roof-catwalk.png",
+    "assets/media/acts/act-3/act3-group-stadium-dawn.png",
+    "assets/img/concept-art/concept-stadium-skyline-dusk.png",
+    "assets/img/vehicles/vehicle-stadium-floodlight-rig.png",
+    "assets/img/props/prop-stadium-ticket-stub.png"
+  ],
+  "LOC-03 Dachy Pragi / panoramy Warszawy (zmierzch → świt, odc. 4, 12)": [
+    "assets/img/locations/location-praga-rooftops-night.png",
+    "assets/img/backgrounds/background-rooftop-parapet-plate.png",
+    "assets/img/backgrounds/background-rooftop-rain-night.png",
+    "assets/img/scenes/scene-03-five-against-the-skyline.png",
+    "assets/media/acts/act-2/act2-ep04-street-goes-dark.png",
+    "assets/img/scenes/scene-07-the-rooftop-goodbye.png",
+    "assets/media/acts/act-3/act3-ep12-rooftop-dawn.png",
+    "assets/img/characters/extras/mila-kowalczyk/mila-rooftop-balance.png",
+    "assets/img/characters/extras/mila-kowalczyk/mila-rooftop-vault.png",
+    "assets/img/keyframes/keyframe-09-the-antenna-forest.png",
+    "assets/img/cover/key-art-warsaw-dusk.png",
+    "assets/img/concept-art/early-skyline.png",
+    "assets/img/locations/location-rooftop-observation-deck-night.png",
+    "assets/img/scenes/scene-37-the-deck.png",
+    "assets/img/behind-the-scenes/lighting-study.png"
+  ],
+  "LOC-04 Nocny tramwaj / Zajezdnia / Przystanek Miodowa (odc. 1, 4, 11)": [
+    "assets/img/scenes/scene-16-the-rainy-crossing.png",
+    "assets/img/scenes/scene-01-the-night-tram.png",
+    "assets/media/acts/act-1/act1-ep01-tram-interior.png",
+    "assets/media/acts/act-1/act1-group-first-team.png",
+    "assets/img/locations/location-tram-depot-night.png",
+    "assets/img/keyframes/keyframe-01-the-depot-at-dawn.png",
+    "assets/img/scenes/scene-27-the-last-tram.png",
+    "assets/img/scenes/scene-33-the-tape-and-the-driver.png",
+    "assets/img/vehicles/vehicle-warsaw-tram-1948.png"
+  ],
+  "LOC-05 Warsztat Kuby i kuchnia na Pradze (odc. 1, 2, 12)": [
+    "assets/img/locations/location-kuba-workshop-praga-night.png",
+    "assets/img/backgrounds/background-workshop-interior-plate.png",
+    "assets/img/scenes/scene-02-the-ledger.png",
+    "assets/media/acts/act-1/act1-ep02-ledger-drawer.png",
+    "assets/img/scenes/scene-14-the-old-photograph.png",
+    "assets/img/scenes/scene-36-the-workshop-detour.png",
+    "assets/img/scenes/scene-13-the-kitchen-table.png",
+    "assets/img/characters/extras/kuba-nowak/kuba-kid-fixing-bike.png",
+    "assets/img/vehicles/vehicle-kuba-repair-van.png"
+  ],
+  "LOC-06 Piekarnia Jadwigi na Pradze (świt, odc. 9, 10)": [
+    "assets/img/locations/location-bakery-interior-dawn.png",
+    "assets/img/scenes/scene-20-the-bakery-back-room.png",
+    "assets/img/scenes/scene-32-the-bakery-bench.png"
+  ],
+  "LOC-07 Archiwum / Urząd akt w Śródmieściu (odc. 3, 11)": [
+    "assets/img/scenes/scene-08-the-archive.png",
+    "assets/img/scenes/scene-15-the-record-room.png",
+    "assets/media/acts/act-1/act1-ep03-archive-copier.png",
+    "assets/img/scenes/scene-34-the-clerks-copy.png"
+  ],
+  "LOC-08 Wisła — bulwary, mosty, plaża (odc. 11, 12)": [
+    "assets/img/locations/location-vistula-boulevards-golden-hour.png",
+    "assets/img/locations/location-vistula-beach-dusk.png",
+    "assets/img/scenes/scene-05-the-river-keeps-it.png",
+    "assets/media/acts/act-3/act3-ep11-riverbank-night.png",
+    "assets/img/scenes/scene-22-the-bridge-at-dawn.png",
+    "assets/img/keyframes/keyframe-03-bikes-on-the-bridge.png"
+  ],
+  "LOC-09 Ulice i podwórka Pragi — neon, Brzeska, siłownia Kaczmarka (odc. 5, 9, 10)": [
+    "assets/img/locations/location-neon-courtyard-praga.png",
+    "assets/img/keyframes/keyframe-05-the-courtyard-neon.png",
+    "assets/img/scenes/scene-21-the-last-street.png",
+    "assets/img/scenes/scene-19-the-old-intercom.png",
+    "assets/img/scenes/scene-26-the-gym.png",
+    "assets/img/scenes/scene-28-the-pads.png"
+  ],
+  "LOC-10 Pozostałe lokacje miejskie (metro, PKiN, biblioteka, Łazienki, Stare Miasto, Ochota, Wola)": [
+    "assets/img/keyframes/keyframe-02-the-erased-street.png",
+    "assets/img/keyframes/keyframe-04-the-clock-face.png",
+    "assets/img/keyframes/keyframe-06-the-escalator.png",
+    "assets/img/keyframes/keyframe-07-the-first-snow.png",
+    "assets/img/keyframes/keyframe-08-the-kiosk-at-midnight.png",
+    "assets/img/keyframes/keyframe-10-the-old-town-at-two.png",
+    "assets/img/locations/location-centrum-metro-station-night.png",
+    "assets/img/locations/location-lazienki-park-winter.png",
+    "assets/img/locations/location-library-rooftop-garden.png",
+    "assets/img/locations/location-ochota-athletics-track-dawn.png",
+    "assets/img/locations/location-old-town-square-winter.png",
+    "assets/img/locations/location-palace-foyer-interior.png",
+    "assets/img/locations/location-palace-of-culture-dusk.png",
+    "assets/img/locations/location-sklad-ze-slizgawka.png",
+    "assets/img/scenes/scene-09-the-first-drawing.png",
+    "assets/img/scenes/scene-18-the-printing-house.png",
+    "assets/img/scenes/scene-23-the-cellar-door.png",
+    "assets/img/scenes/scene-24-the-night-shift.png",
+    "assets/img/scenes/scene-29-the-basement-plans.png",
+    "assets/img/scenes/scene-30-two-names-on-a-chart.png",
+    "assets/img/scenes/scene-35-the-track-at-six.png",
+    "assets/media/acts/act-2/act2-ep05-window-street.png"
+  ]
+}

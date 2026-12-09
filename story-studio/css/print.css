@@ -1,0 +1,86 @@
+/* ==========================================================================
+   STORY STUDIO — print stylesheet (also loaded on screen as a no-op)
+   Used by the screenplay "Drukuj / PDF przeglądarki" action and any module
+   with @media print blocks.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 18mm 18mm 18mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .rail,
+  .topbar,
+  .subbar,
+  .inspector,
+  .toaster,
+  .script-side,
+  .script-toolbar,
+  .script-stats,
+  .transport,
+  .modal-host,
+  .palette-host,
+  .menu-host,
+  .pagehead__actions,
+  .sb-tools,
+  .no-print {
+    display: none !important;
+  }
+  .app {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  .view,
+  .script-main,
+  .sheet-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    background: #fff !important;
+  }
+  .page {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .script-sheet,
+  .script-sheet--paper {
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #000 !important;
+  }
+  .script-body,
+  .script-body * {
+    color: #000 !important;
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .blk__gutter,
+  .blk__comment {
+    display: none !important;
+  }
+  .card {
+    border-color: #ccc !important;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: #000 !important;
+  }
+}

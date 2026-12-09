@@ -1,0 +1,29 @@
+{
+  "test": "02-unmapped-bridge",
+  "revision": "v2",
+  "date_utc": "2026-12-06",
+  "source_master": {
+    "description": "User attachment in chat 2026-12-06: a01-e01-s01-05-the-unmapped-bridge.png — byte-identical to repo scene still assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+    "repo_copy": "ANIMATION_TEST/02-unmapped-bridge/05_RENDER/used_masters/the-unmapped-bridge.png",
+    "sha256": "6746d1af9bf7319452cb69e2394144795a2ff16774a50c46210278ffc507f1cc",
+    "not_from_repo_original": false,
+    "note": "v2 rebuilt from the lossless PNG; v1 used a JPEG derivative"
+  },
+  "generated_files": {
+    "05_RENDER/the-unmapped-bridge_1080p24.mp4": "7828a0f9ec2d9bf92edfcf74bdc5036b1f0a85feb70246c4fbc12069fbbc2b50",
+    "05_RENDER/the-unmapped-bridge_1080p24_silent.mp4": "f95835dcc91df712ff825ef816ed87a58833b7d4743f9b25eb4bc63f309ee5ab",
+    "05_RENDER/the-unmapped-bridge_1600x672.mp4": "23a6d45b9d03f03d8e19e15ed3d89b5167c57f547f19a669a55eeb003b78fd77",
+    "06_REPORT/qc-original-vs-video.jpg": "dac73f10675a602b226a41192b2df814528b937384c7f8bd376900255028542f"
+  },
+  "repo_assets_modified": false,
+  "new_files_in_assets_media_act1": [
+    "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+    "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.mp4"
+  ],
+  "synthetic_zone": "Background hidden behind the tram (fog / far shore / deck continuation) reconstructed for animation; never visible-verified against a real hidden scene",
+  "tools": ["python 3.11", "opencv-python-headless 4.12.0.88", "pillow 11.x", "imageio-ffmpeg 8.0.2 (GPL FFmpeg 9.0.2, internal use)"],
+  "external_services": "none",
+  "ai_credits": "none",
+  "watermark": false,
+  "camera": "locked"
+}

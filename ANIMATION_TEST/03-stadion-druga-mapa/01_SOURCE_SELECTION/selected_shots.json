@@ -1,0 +1,259 @@
+{
+  "project": "WARSAW FIVE — test animacji 03 (Stadion Narodowy / Druga mapa)",
+  "date_utc": "2026-12-06",
+  "location_cluster_chosen": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+  "repo_audit_summary": {
+    "repo_media_files_total": 751,
+    "repo_masters_total_png_and_ref_jpg": 221,
+    "repo_webp_derivatives_total": 528,
+    "new_masters_since_test01_count": 43,
+    "stadium_cluster_files_audited": 19,
+    "exact_duplicate_groups_stadium": 0,
+    "near_duplicate_pairs_dhash_le_32": 0,
+    "shared_plate_pairs_sift": 0,
+    "shared_plate_note": "Brak par wspólnych plansz (shared plate) w klastrze Stadionu Narodowego. Kontrolny pełny skan SIFT bez prefiltra HSV na 9 głównych kandydatach dał maks. 51/107 inlierów dla scene-10 <-> act3-ep10-second-map-floor, ale o silnie anizotropowej skali (1.13 vs 1.29) na powtarzalnych poręczach/siedzeniach — odrzucono jako dopasowanie powtarzalnej tekstury, nie wspólną planszę. Przejścia T3->4, T6->7 i T7->8 zaprojektowano jako rozbłyski motywowane światłem w kadrze."
+  },
+  "selection_count": 8,
+  "selection_policy": "Autonomiczny wybór jednego ciągu przyczynowo-skutkowego w obrębie Stadionu Narodowego (odc. 5 → 8/9 → 10): lot nocą → Brama 7 → tunel płyty → balustrada i miska → odsłuch śladu 41 na trybunach → druga mapa → świetlna siatka ulic na posadzce → świt na murawie. Brak par wspólnych plansz SIFT w tym klastrze, dlatego zamiast morfingu homograficznego zastosowano 5 rozpuszczeń motywowanych światłem na wspólnej osi oraz 2 twarde cięcia na zdarzeniach foley. Zero nowych ilustracji AI.",
+  "selected_shots": [
+    {
+      "shot": "S1",
+      "time_in_s": 0.0,
+      "time_out_s": 3.58,
+      "frames": [
+        0,
+        85
+      ],
+      "source": "assets/img/locations/location-national-stadium-night.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Ujęcie otwierające (aerial establishing): nocna panorama Wisły, mostu i rozświetlonego Stadionu Narodowego.",
+      "characters": [],
+      "continuity_source_notes": "Plansza czystej lokacji bez postaci; pora nocna zgodna z S2–S7.",
+      "reason": "Otwiera sekwencję skalą miasta i rzeki przed zejściem na poziom ludzi przy Bramie 7. Powolny najazd z tx=832→912 i z=1,045→1,165 zbliża do miski stadionu (prawa trzecia kadru), a proceduralne migotanie okien i muszla odbić na Wiśle ożywiają kadr bez ruszania malowania.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2392451,
+      "sha256": "79f5f3522b79c7367d356e151af5ebd237b7e5f16bbddad8c01fa37405a4d6a0",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/location-national-stadium-night.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S2",
+      "time_in_s": 3.58,
+      "time_out_s": 7.04,
+      "frames": [
+        86,
+        169
+      ],
+      "source": "assets/img/scenes/scene-17-the-stadium-gate.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Podejście do otwartej Bramy 7 (odc. 5): czwórka bohaterów z tyłu pod biało-czerwoną fasadą.",
+      "characters": [
+        "4 sylwetki z tyłu (postać z kucykiem, chłopiec z tubą na mapy, dziewczyna z torbą, chłopiec w ciemnej kurtce)"
+      ],
+      "continuity_source_notes": "Źródłowa plansza sceny 17 pokazuje 4 postacie z tyłu (bez rysów twarzy); zachowano oryginalną liczbę osób.",
+      "reason": "Twarde cięcie z lotu ptaka na poziom oczu przy zamku bariery (3,583 s). Oś ciepłego światła Bramy 7 na x≈805 pokrywa się z łukiem tunelu w S3 (x≈800), co pozwala poprowadzić rozpuszczenie świetlne T23. Biało-czerwona fasada dostaje falę świetlną modulowaną jasnością oryginału (ciemne maszty pozostają ciemne).",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2496728,
+      "sha256": "9573246284c2aabb2f7a1eb3a816c2320bfd8d5c72f74e3f295e7f60efa21fb8",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-17-the-stadium-gate.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S3",
+      "time_in_s": 6.42,
+      "time_out_s": 10.67,
+      "frames": [
+        154,
+        256
+      ],
+      "source": "assets/media/acts/act-2/act2-ep09-stadium-tunnel.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Przejście tunelem płyty (odc. 9): piątka z tyłu w snopach światła łuku wyjścia na trybuny.",
+      "characters": [
+        "postać w czapce z mapą",
+        "wysoki chłopiec w parka",
+        "Mila (warkocze)",
+        "Nina (panterka, słuchawki)",
+        "Kuba (oliwkowy plecak)"
+      ],
+      "continuity_source_notes": "Pierwsza postać od lewej ma musztardową czapkę i krótkie włosy/denim (uproszczony wariant Zosi z aktu 2).",
+      "reason": "Wjazd kamery wzdłuż osi tunelu (z=1,055→1,155) z 5 odseparowanymi sylwetkami na p=1,0 nad tunelem p=0,90. Oś kolejności postaci odpowiada S4 (czapka → parka → Mila → Nina → Kuba), a oślepiający łuk (x≈800, y≈290) przechodzi w ciepłą poświatę płyty boiska za balustradą w S4 (x≈820, y≈345).",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2422505,
+      "sha256": "6d6a20ada8e99cb2665042fe3886016d9ceaa17a6d844395460c1eea03802a3a",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/act2-ep09-stadium-tunnel.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S4",
+      "time_in_s": 9.96,
+      "time_out_s": 13.75,
+      "frames": [
+        239,
+        330
+      ],
+      "source": "assets/img/scenes/scene-10-under-the-stadium.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Odsłonięcie miski stadionu znad balustrady (odc. 9): crane/pull-back ukazujący skalę pustych trybun.",
+      "characters": [
+        "postać w musztardowej czapce z mapą",
+        "chłopiec w parka",
+        "Mila oparta o balustradę",
+        "Nina w panterce i słuchawkach",
+        "Kuba z plecakiem"
+      ],
+      "continuity_source_notes": "Kostiumy Niny (panterka + pomarańczowe słuchawki) i Antka/Kuby spójne z S5/S8; lewa postać w czapce ma krótkie włosy i denim zamiast rudych loków (rozbieżność źródłowa, niepoprawiana generatywnie).",
+      "reason": "Kluczowa zmiana skali: kamera cofa się i unosi (z=1,140→1,065, ty=352→322). Postacie i betonowa balustrada są na tej samej płaszczyźnie p=1,0, więc dłonie Mili nigdy nie odrywają się od murka, podczas gdy miska w tle (p=0,88) odsuwa się w paralaksie. Twarde cięcie do S5 na kliknięciu PLAY magnetofonu (13,792 s).",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2121707,
+      "sha256": "4dbe6117b73bded33178a006589005edb2367b39f4f93d807faf7976a95dc5c2",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-10-under-the-stadium.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S5",
+      "time_in_s": 13.79,
+      "time_out_s": 17.79,
+      "frames": [
+        331,
+        427
+      ],
+      "source": "assets/img/scenes/scene-11-the-empty-seats.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Puste miejsca (odc. 8): Nina i Antek na trybunach odsłuchują ślad 41 z kasety Niny.",
+      "characters": [
+        "Nina (panterka, pomarańczowe słuchawki)",
+        "Antek (granatowa bluza, okulary)"
+      ],
+      "continuity_source_notes": "Zgodny wariant Niny i Antka; oliwkowy plecak na krześle obok Antka.",
+      "reason": "Jedyny plan zbliżenia z czytelnymi twarzami w samej misce stadionu i bezpośrednim rekwizytem kasety. Boczny najazd z szerokiego widoku murawy (tx=800, z=1,06) ku Ninie i Antkowi (tx=888, z=1,15) z postaciami na p=1,0 nad trybunami p=0,91 — bez sztucznych cięć rzędów krzeseł. Subtelny czerwony błysk wskaźnika przy dłoniach Niny świeci wyłącznie w oknie 13,85–17,25 s (między PLAY a STOP).",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2422175,
+      "sha256": "5b66e487f6b4d3681d102ee953a133696310330b000dd0c4f9c51dd8b46f141e",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-11-the-empty-seats.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S6",
+      "time_in_s": 17.17,
+      "time_out_s": 21.29,
+      "frames": [
+        412,
+        511
+      ],
+      "source": "assets/img/scenes/scene-12-the-second-map.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Druga mapa (odc. 10): Zosia i Antek klęczą nad świecącą ulicą na mapie w świetle latarki Wiktora.",
+      "characters": [
+        "Zosia (musztardowa czapka, rude loki, plecak)",
+        "Antek (kaptur, okulary)",
+        "ramię Wiktora z latarką na 1. planie"
+      ],
+      "continuity_source_notes": "Pełny model Zosi zgodny z WORKFLOW.md §4; dłoń z piórem w prawym górnym rogu kadru źródłowego.",
+      "reason": "Kulminacyjny rekwizyt aktu 3 („Druga mapa”). Korytarz pod trybunami i balustrada po prawej powtarzają architekturę z S7, co daje naturalny most przestrzenny. Puppet ramienia Wiktora (±1,0° wokół barku) porusza zespolonym snopem latarki, a błysk pióra biegnie po namalowanej linii ulicy na mapie.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2395810,
+      "sha256": "c98a77b01a148370551b08636f814c04bf787a75f2d8047306ca1cddfeba6c8e",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/scene-12-the-second-map.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S7",
+      "time_in_s": 20.58,
+      "time_out_s": 24.54,
+      "frames": [
+        494,
+        589
+      ],
+      "source": "assets/media/acts/act-3/act3-ep10-second-map-floor.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Siatka ulic na mokrej posadzce (odc. 10): Zosia z uniesionymi dłońmi („Ja nie trzymam pióra”) nad świetlnym planem miasta.",
+      "characters": [
+        "6 postaci stojących w źródle (w centrum Zosia z uniesionymi dłońmi i Antek w okularach)"
+      ],
+      "continuity_source_notes": "Rozbieżność źródłowa: plansza aktu 3 przedstawia 6 stojących postaci (dwóch chłopców po lewej i dziewczynę w długim denimowym płaszczu obok Antka w odmiennych kostiumach). Zachowano oryginał bez doklejania/usuwania osób.",
+      "reason": "Rozpuszczenie T67 przenosi biało-złoty blask linii z mapy papierowej na pełną siatkę ulic odbitą w mokrym betonie. Cofnięcie kamery (z=1,160→1,065) odsłania rozpiętość siatki przy zachowaniu głów wszystkich postaci w kadrze; proceduralna fala energii biegnie wzdłuż istniejących złotych i błękitnych kresek.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2329236,
+      "sha256": "5551dd5c1077a94795cd4679dce9fadd8b41114e2f64addce521bbde35703f91",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/act3-ep10-second-map-floor.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S8",
+      "time_in_s": 24.0,
+      "time_out_s": 28.0,
+      "frames": [
+        576,
+        671
+      ],
+      "source": "assets/media/acts/act-3/act3-group-stadium-dawn.png",
+      "cluster": "LOC-02 Stadion Narodowy — Brama 7, tunel płyty, miska, trybuny, korytarz pod trybunami i murawa (odc. 5, 8–10)",
+      "role": "Finał o świcie na murawie: piątka z tyłu wobec panoramy Warszawy z iglicą PKiN i wygaszających się świateł miasta.",
+      "characters": [
+        "piątka z tyłu: chłopiec w ciemnej kurtce, Nina (panterka + słuchawki), Zosia (czapka + rude loki + plecak), Antek (kaptur + okulary), Kuba (oliwkowa kurtka)"
+      ],
+      "continuity_source_notes": "Najbardziej spójny kostiumowo plan grupowy finału; zmiana pory noc→świt jest motywowana przejściem T78 i muzyką.",
+      "reason": "Domyka łuk przestrzenny (lot nad stadionem → wejście → wnętrze → murawa) oraz kolorystyczny (petrol-teal nocą → bursztyn świtu). Powolny najazd, narastający ciepły blask horyzontu i wygaszanie świateł okien prowadzą do czystej karty końcowej WARSAW FIVE · ODC. 5, 8–10 · DRUGA MAPA.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2540032,
+      "sha256": "91a2a2c31af9182aeb83efd78d7640779adfb183bae0f8a1a27d63d95e40fbf4",
+      "copy_in_render": "ANIMATION_TEST/03-stadion-druga-mapa/05_RENDER/used_masters/act3-group-stadium-dawn.png",
+      "copy_sha256_verified_identical": true
+    }
+  ],
+  "considered_not_used": [
+    {
+      "path": "assets/img/locations/location-stadium-concourse-night.png",
+      "reason": "Pusty korytarz bez postaci — zastąpiony ujęciami S3/S6/S7, które niosą akcję bohaterów i rekwizyt mapy."
+    },
+    {
+      "path": "assets/media/acts/act-2/act2-ep08-empty-seats-glow.png",
+      "reason": "Wariant trybun z silnie wypaloną poświatą z aktu 2; scena 11 (S5) ma czytelniejsze twarze Niny i Antka oraz spójniejszy kostium."
+    },
+    {
+      "path": "assets/img/scenes/scene-25-the-empty-terrace.png",
+      "reason": "Pusta trybuna bez postaci — nadmiarowa wobec S4 i S5 w limicie 28 s."
+    },
+    {
+      "path": "assets/img/scenes/scene-31-the-stand-and-the-heir.png",
+      "reason": "Wątek spadkobiercy wymagałby wprowadzenia nowej relacji/dialogu poza 28-sekundowym łukiem odc. 5, 8–10."
+    },
+    {
+      "path": "assets/img/locations/location-stadium-roof-catwalk.png",
+      "reason": "Kurtyna dachu należy do innej pod-lokacji (keyframe 20); zerwałaby ciąg przyczynowy Brama 7 → miska → druga mapa."
+    },
+    {
+      "path": "assets/img/keyframes/keyframe-20-the-catwalk-above-the-city.png",
+      "reason": "Osobny kluczowy obraz nad reflektorami — kandydat na osobny test dachu/reflektorów."
+    },
+    {
+      "path": "assets/img/concept-art/concept-stadium-skyline-dusk.png",
+      "reason": "Studium koncepcyjne panoramy o zmierzchu; finał świtu pełni act3-group-stadium-dawn z postaciami."
+    },
+    {
+      "path": "assets/img/props/prop-stadium-ticket-stub.png",
+      "reason": "Rekwizyt 1408×768 na neutralnym tle (bilet z 1998 r. Sowy) — opisany w raporcie i audio/narracji, nie jako wklejony insert."
+    },
+    {
+      "path": "assets/img/vehicles/vehicle-stadium-floodlight-rig.png",
+      "reason": "Plansza techniczna konstrukcji reflektorów 1408×768 — elementy masywów są już obecne w S8."
+    },
+    {
+      "path": "assets/img/reference/reference-national-stadium-aerial.jpg",
+      "reason": "Referencja fotograficzna 1920×803, nie ilustracja w stylu malowanym projektu — wyłączona z renderu."
+    },
+    {
+      "path": "assets/img/reference/reference-stadium-facade-study.png",
+      "reason": "Studium referencyjne splotu fasady 1408×768 — wzorzec już obecny w S2."
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WARSAW MAP — The Unmapped Bridge · Test animacji 2D (6 s)</title>
+    <meta
+      name="description"
+      content="6-sekundowy kadr animowany 2D: nocny tramwaj na moście do Widma-Mostu. 1920×1080, 24 fps, H.264 — wyłącznie z jednego oryginalnego kadru dostarczonego przez autora."
+    />
+    <meta name="theme-color" content="#0a0c0f" />
+    <link rel="canonical" href="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:title" content="WARSAW MAP — The Unmapped Bridge · Test animacji 2D" />
+    <meta
+      property="og:description"
+      content="6 s · 1920×1080 (letterbox 2,381:1) · 24 fps. Pojedyncze ujęcie: pudło zabytkowego tramwaju jedzie po osi toru ku kamerze; tło zamrożone."
+    />
+    <meta property="og:url" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/" />
+    <meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png" />
+    <meta property="og:video" content="https://adrianmikigo-cloud.github.io/04/ANIMATION_TEST/02-unmapped-bridge/05_RENDER/the-unmapped-bridge_1080p24.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1920" />
+    <meta property="og:video:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        --bg:#0a0c0f; --surface:#14181d; --surface-2:#1a1f26;
+        --line:rgba(255,255,255,.09); --ink:#f2efe9; --ink-soft:#c9c4bb; --ink-mute:#8e8981;
+        --amber:#e5a340; --teal:#4e9d95;
+        --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+        --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+        color-scheme:dark;
+      }
+      *,*::before,*::after{box-sizing:border-box}
+      body{margin:0;background:radial-gradient(1100px 520px at 50% -10%,rgba(229,163,64,.10),transparent 65%),radial-gradient(800px 500px at 90% 30%,rgba(78,157,149,.07),transparent 70%),var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.6}
+      a{color:var(--amber);text-decoration:none} a:hover{text-decoration:underline}
+      .wrap{width:min(1180px,calc(100% - 2.5rem));margin-inline:auto}
+      header.topbar{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(10,12,15,.82);border-bottom:1px solid var(--line)}
+      .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:62px}
+      .brand{color:var(--ink);font-weight:800;letter-spacing:.18em;font-size:.86rem;text-transform:uppercase}.brand span{color:var(--amber)}
+      .back-link{color:var(--ink-soft)}
+      main{padding:clamp(1.8rem,4vw,3.2rem) 0 4rem}
+      .eyebrow{margin:0 0 .55rem;color:var(--amber);font:600 .76rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+      h1{margin:0 0 .6rem;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1.15;letter-spacing:-.02em}
+      .lead{color:var(--ink-soft);max-width:62ch;margin:0 0 1.1rem}
+      .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 1.4rem}
+      .chips li{border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;padding:.28rem .75rem;font:500 .78rem var(--font-mono)}
+      .player{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+      video{display:block;width:100%;background:#000;aspect-ratio:16/9}
+      .player-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.7rem .9rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-mute)}
+      .btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:8px;padding:.5rem .85rem;font:600 .82rem var(--font-mono)}
+      .btn-primary{background:var(--amber);border-color:var(--amber);color:#191307}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.6rem}
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+      .card h2{margin:.1rem 0 .5rem;font-size:1.02rem}
+      .card p,.card li{color:var(--ink-soft);font-size:.92rem}
+      .card ul{margin:.4rem 0 0;padding-left:1.1rem}
+      .card code{font-family:var(--font-mono);font-size:.78rem;color:var(--amber)}
+      footer{border-top:1px solid var(--line);padding:1.1rem 0 2rem;color:var(--ink-mute);font-size:.8rem}
+    </style>
+  <link rel="stylesheet" href="https://adrianmikigo-cloud.github.io/04/assets/css/brand.css?v=20261206">
+</head>
+  <body>
+    <p style="padding:1rem"><a href="../../video.html">▶ Kino wideo / Video cinema</a></p>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="../../"><img class="brand-logo" src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP"></a>
+        <div style="display:flex;flex-wrap:wrap;gap:.8rem">
+          <a class="back-link" href="../">← Testy animacji / Test 01 · Pokój map</a>
+          <a class="back-link" href="../03-stadion-druga-mapa/">Test 03 · Stadion Narodowy / Druga mapa →</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <p class="eyebrow">Test animacji 2D / 2.5D · Odcinek 1 · Scena 01, ujęcie 05</p>
+      <h1 data-i18n="title">The Unmapped Bridge — 6 sekund z serialu</h1>
+      <p class="lead">
+        Zabytkowy tramwaj wjeżdża nocnym mostem ku widzowi — panorama Warszawy (Pałac Kultury)
+        i świecący „most do mapy" po prawej pozostają nietknięte. Wyłącznie z jednego oryginalnego
+        kadru dostarczonego przez autora projektu; kamera zamrożona, tło zamrożone poza strefą
+        zrekonstruowaną za pudłem.
+      </p>
+
+      <ul class="chips">
+        <li>6,00 s · 144 kl.</li>
+        <li>1920×1080 (obraz 2,381:1 + letterbox)</li>
+        <li>24 fps</li>
+        <li>H.264 High + AAC (cisza)</li>
+        <li>0 ilustracji AI · 0 I2V</li>
+        <li>Bez znaku wodnego</li>
+      </ul>
+
+      <div class="player">
+        <video controls playsinline preload="metadata" poster="https://adrianmikigo-cloud.github.io/04/assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png">
+          <source src="05_RENDER/the-unmapped-bridge_1080p24.mp4" type="video/mp4" />
+          <a href="05_RENDER/the-unmapped-bridge_1080p24.mp4">Pobierz plik MP4</a>
+        </video>
+        <div class="player-bar">
+          <a class="btn btn-primary" href="05_RENDER/the-unmapped-bridge_1080p24.mp4" download>Pobierz MP4 (1,35 MB)</a>
+          <a class="btn" href="05_RENDER/the-unmapped-bridge_1080p24.mp4" download>Pełna wersja z dźwiękiem</a>
+          <a class="btn" href="05_RENDER/the-unmapped-bridge_1600x672.mp4" download>Natywne 1600×672</a>
+          <span>Klatki z pikseli oryginału · pełne dekodowanie zweryfikowane</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <p class="eyebrow">Co się rusza</p>
+          <h2>Sam tramwaj — i nic poza nim</h2>
+          <ul>
+            <li>Pudło, okna z sylwetkami, reflektor + poświata, pantograf z zgrzewem, iskry — wszystko podąża razem z tramwajem po osi toru.</li>
+            <li>Ruch: nos ku widzowi (−118 px X, +30 px Y), skala ×1,075, easing smootherstep, kamera zamrożona.</li>
+            <li>Łuk iskry dotipany jako warstwa screen-blend przesuwana tym samym transformatem.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <p class="eyebrow">Zamrożone</p>
+          <h2>Całe tło</h2>
+          <ul>
+            <li>Miasto i PKiN, Most-Widmo, dźwigar, tory, pomost, barierki, słup, woda i odblaski — bitowo zgodne z masterem poza strefą zrekonstruowaną.</li>
+            <li>Kable trakcyjne zamrożone również tam, gdzie przechodzą przez poświatę iskry.</li>
+            <li>Kadr 0 filmu jest bitowo równy oryginałowi (przed enkodem).</li>
+          </ul>
+        </section>
+        <section class="card">
+          <p class="eyebrow">Uczciwe ograniczenia</p>
+          <h2>Czego to nie jest</h2>
+          <ul>
+            <li>To <strong>nie</strong> generatywne image-to-video — żaden model I2V nie był dostępny; metoda to deterministyczna segmentacja + kompozyting.</li>
+            <li>Strefa zasłonięta przez tramwaj (mgła/bark brzegu/pokład) została <strong>zrekonstruowana syntetycznie</strong> — nie da się jej zweryfikować.</li>
+            <li>Koła nie obracają się (sztywny sprite). Film jest niemy (cisza AAC).</li>
+          </ul>
+        </section>
+        <section class="card">
+          <p class="eyebrow">Dokumenty</p>
+          <h2>Weryfikacja i pochodzenie</h2>
+          <ul>
+            <li><a href="06_REPORT/RAPORT_KONCOWY.md">Raport końcowy (PL, 8 punktów)</a></li>
+            <li><a href="06_REPORT/qc-original-vs-video.jpg">Porównanie QC: oryginał / t=3 s / t=6 s</a></li>
+            <li><a href="05_RENDER/verification.json">verification.json</a> (decode exit 0, 144 klatki, MAE, ebur128)</li>
+            <li><a href="05_RENDER/PROVENANCE.md">PROVENANCE</a> (SHA-256 mastera i plików)</li>
+            <li><a href="README.md">Journal Testu 02 (README)</a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="wrap">
+      WARSAW MAP · Animation Test 02 · 2026-12-06 · Kadr a01-e01-s01-05 The Unmapped Bridge · Oryginalne ilustracje w assets/** pozostały niezmienione.
+    </footer>
+  </body>
+</html>

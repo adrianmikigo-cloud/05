@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARSAW MAP — Test Google Flow · kadr 24 → 25</title>
+<meta name="description" content="Zestaw testowy Google Flow / Veo dla pary kadrów odcinka 1: pre-flight, gotowy prompt i lista kontroli wyniku.">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg">
+<style>
+  :root{
+    --bg:#0a0c0f; --bg-soft:#0f1216; --surface:#14181d; --surface-2:#1a1f26;
+    --ink:#f2efe9; --ink-soft:#c9c4bb; --ink-mute:#8e8981; --ink-faint:#615d57;
+    --amber:#e5a340; --rust:#c4552f; --teal:#2f7f78;
+    --line:rgba(242,239,233,.09); --line-strong:rgba(242,239,233,.16);
+    --amber-soft:rgba(229,163,64,.14); --teal-soft:rgba(47,127,120,.16);
+    --font-display:"Bebas Neue","Oswald","Haettenschweiler","Arial Narrow",sans-serif;
+    --font-body:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --font-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --wrap:1100px; --gutter:clamp(1.15rem,4vw,3rem); --radius:14px;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(800px 420px at 80% -10%,rgba(229,163,64,.10),transparent 62%);
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding-inline:var(--gutter)}
+  .top{position:sticky;top:0;z-index:30;background:rgba(10,12,15,.86);backdrop-filter:blur(12px);
+       border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:1rem;height:60px}
+  .brand{font-family:var(--font-display);font-size:1.3rem;letter-spacing:.06em;
+         display:flex;align-items:center;gap:.5rem}
+  .brand b{color:var(--amber);font-weight:400}
+  .brand img{height:32px;width:auto;object-fit:contain}
+  .top .links{margin-left:auto;display:flex;gap:1rem;font-size:.84rem;color:var(--ink-mute)}
+  .top .links a:hover{color:var(--ink)}
+
+  .hero{padding:clamp(2.2rem,5vw,3.6rem) 0 clamp(1.4rem,3vw,2rem)}
+  .kicker{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.22em;
+          text-transform:uppercase;color:var(--amber);margin:0 0 .7rem}
+  h1{font-family:var(--font-display);font-weight:400;line-height:.95;
+     font-size:clamp(2.2rem,6vw,4rem);margin:0}
+  h1 span{color:var(--amber)}
+  .lede{max-width:64ch;color:var(--ink-soft);margin:.9rem 0 0}
+  .verdict{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.1rem;
+           border:1px solid rgba(47,127,120,.45);background:var(--teal-soft);
+           color:#8fe0d6;border-radius:999px;padding:.4rem .95rem;font-size:.84rem;
+           letter-spacing:.04em}
+  .verdict.warn{border-color:rgba(229,163,64,.45);background:var(--amber-soft);color:var(--amber)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
+  h2{font-family:var(--font-display);font-weight:400;letter-spacing:.03em;
+     font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .9rem}
+  section{padding:clamp(1.4rem,3vw,2.4rem) 0}
+  section + section{border-top:1px solid var(--line)}
+
+  .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:.9rem;align-items:center}
+  .shot{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius);
+        overflow:hidden;background:var(--surface)}
+  .shot img{width:100%;height:auto}
+  .shot .tag{position:absolute;top:.6rem;left:.6rem;font-family:var(--font-mono);
+             font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;
+             padding:.24rem .5rem;border-radius:5px;background:rgba(10,12,15,.8);
+             border:1px solid var(--line);color:var(--ink-soft)}
+  .shot.start .tag{color:var(--amber);border-color:rgba(229,163,64,.4)}
+  .shot.end .tag{color:#8fe0d6;border-color:rgba(47,127,120,.45)}
+  .arrow{font-family:var(--font-display);font-size:1.6rem;color:var(--ink-faint);padding:0 .2rem}
+  .cap{font-size:.8rem;color:var(--ink-mute);margin:.5rem 0 0}
+  @media (max-width:720px){.pair{grid-template-columns:1fr}.arrow{text-align:center;transform:rotate(90deg)}}
+
+  table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:.5rem .4rem;border-bottom:1px solid var(--line)}
+  th{color:var(--ink-mute);font-weight:500;font-size:.76rem;letter-spacing:.1em;
+     text-transform:uppercase;font-family:var(--font-mono)}
+  td:last-child,th:last-child{text-align:right}
+  tr:last-child td{border-bottom:0}
+
+  .promptbox{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius);
+             background:var(--surface);overflow:hidden}
+  .promptbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+             padding:.55rem .8rem;border-bottom:1px solid var(--line);
+             font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;
+             text-transform:uppercase;color:var(--ink-mute)}
+  button.copy{appearance:none;font:inherit;font-family:var(--font-mono);font-size:.72rem;
+      letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;
+      background:var(--amber-soft);border:1px solid rgba(229,163,64,.4);
+      border-radius:7px;padding:.34rem .7rem;transition:background .18s}
+  button.copy:hover{background:rgba(229,163,64,.24)}
+  button.copy.done{background:var(--teal-soft);border-color:rgba(47,127,120,.45);color:#8fe0d6}
+  pre{margin:0;padding:1rem 1.1rem;overflow:auto;font-family:var(--font-mono);
+      font-size:.83rem;line-height:1.65;color:var(--ink-soft);white-space:pre-wrap}
+
+  ol.check{list-style:none;counter-reset:c;padding:0;margin:0;display:grid;gap:.55rem}
+  ol.check li{counter-increment:c;display:flex;gap:.75rem;align-items:flex-start;
+              font-size:.92rem;color:var(--ink-soft)}
+  ol.check li::before{content:counter(c,decimal-leading-zero);font-family:var(--font-mono);
+      font-size:.72rem;color:var(--amber);border:1px solid rgba(229,163,64,.35);
+      border-radius:5px;padding:.16rem .4rem;margin-top:.12rem}
+
+  .status{padding:1.2rem 0;color:var(--ink-mute);font-size:.86rem}
+  .status.err{color:#f0b7a4}
+  footer{border-top:1px solid var(--line);padding:1.8rem 0;color:var(--ink-faint);font-size:.78rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">
+      <img src="https://adrianmikigo-cloud.github.io/04/assets/media/logos/logo-en-02c-spire-transparent.png" alt="WARSAW MAP">
+      TEST FLOW <b>·</b> 04
+    </a>
+    <nav class="links">
+      <a href="../library/">Biblioteka</a>
+      <a href="../keyframes/index.html">Kadry</a>
+      <a href="../PROMPTY.md">Prompty</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Google Flow · Frames to Video · odcinek 1</p>
+    <h1>Kadr <span>24 → 25</span></h1>
+    <p class="lede">
+      Ten sam wagon, ta sama piątka. Kamera wjeżdża od kłótni o linkę i osiada na szkicowniku Zosi,
+      w którym ołówek rysuje sam. Poniżej: pre-flight pary, gotowy prompt i lista kontroli wyniku.
+    </p>
+    <span class="verdict" id="verdict"><i class="dot"></i> sprawdzam pre-flight…</span>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Para klatek</h2>
+    <div class="pair">
+      <figure class="shot start" style="margin:0">
+        <img src="img/start.webp" alt="Kadr startowy — Kuba szarpie za linkę">
+        <span class="tag">IMAGE 1 · start</span>
+        <figcaption class="cap">24 · „Linka jest dekoracyjna” — kłótnia, Kuba szarpie linkę oburącz</figcaption>
+      </figure>
+      <div class="arrow" aria-hidden="true">→</div>
+      <figure class="shot end" style="margin:0">
+        <img src="img/end.webp" alt="Kadr końcowy — ołówek rysuje sam">
+        <span class="tag">IMAGE 2 · koniec</span>
+        <figcaption class="cap">25 · „Ołówek rusza sam” — szkicownik świeci, dłonie Zosi nad kartką</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pre-flight</h2>
+    <p class="status" id="status">Wczytywanie raportu…</p>
+    <table id="report" hidden>
+      <thead><tr><th>parametr</th><th>klatka startowa</th><th>klatka końcowa</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Prompt do wklejenia</h2>
+    <p class="lede" style="margin-bottom:1rem">
+      Ustawienia w Flow: <b>Frames to Video</b> · 16:9 · 8 s · IMAGE 1 = kadr 24 · IMAGE 2 = kadr 25.
+    </p>
+    <div class="promptbox">
+      <div class="promptbar">
+        <span>veo-3.1 · 16:9 · 8 s</span>
+        <button class="copy" id="copy" type="button">Kopiuj prompt</button>
+      </div>
+      <pre id="prompt">GOOGLE FLOW · Frames to Video · Veo 3.1 · 16:9 · 8 s
+
+Start frame: IMAGE 1. End frame: IMAGE 2.
+
+One continuous take. A slow dolly forward at walking pace, lens at chest height, 35 mm, faint handheld drift. The camera pushes in from the argument among the five passengers, past the shoulder of the boy in the shearling bomber, and settles on the girl in the mustard beanie and the open sketchbook on her knees. The move decelerates over the final second and holds IMAGE 2.
+
+Between the frames: the tram interior tilts gently as it climbs, the window light shifts from warm amber to a colder river blue, and the sketchbook begins to glow — a thin teal light rising off the page. The pencil lifts and draws by itself while the girl's hands stay clear of the paper. A soft bloom of light carries the dissolve so the two compositions read as one space, never as a cut.
+
+Art direction: oil-painted Arcane / Fortiche animation — visible brushstrokes, deep shadows, volumetric light, painterly reflected light, fine film grain. Painterly cinematic animation, not photoreal, not a 3D render.
+
+Physics: the five teenagers keep their exact faces, hairstyles, outfits and proportions throughout. They move only through natural body motion; nobody morphs, duplicates or disappears.
+
+Audio: low tram rumble, rain on glass, a soft orchestral pad swelling as the pencil moves, no narration, no dialogue.
+
+The frame stays free of lettering, numbers and signage — only the shapes, materials and light of the two reference images.</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Kontrola wyniku</h2>
+    <ol class="check">
+      <li>Twarze i stroje są <b>identyczne</b> w obu klatkach — żadnych „podobnych” postaci.</li>
+      <li>Ołówek rysuje <b>sam</b>, a dłonie Zosi pozostają nad kartką.</li>
+      <li>Zero napisów, cyfr i szyldów — także na mapach i w oknach.</li>
+      <li>W połowie przejścia nikt się nie rozmywa, nie podwaja i nie znika.</li>
+      <li>Koniec trzyma kompozycję IMAGE 2 przez około pół sekundy.</li>
+    </ol>
+    <p class="lede" style="margin-top:1.4rem">
+      Jeśli któryś punkt padnie: skróć akapit <code>Camera</code> do jednego zdania i zmniejsz dolly —
+      to dwa najczęstsze źródła morphingu w Veo.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>WARSAW MAP · zestaw testowy Google Flow</span>
+    <span>raport: assets/data/flow-tests/ep01-sc01-24-25.json · narzędzie: tools/flow_precheck.py</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const status = document.getElementById("status");
+  const table  = document.getElementById("report");
+  const body   = table.querySelector("tbody");
+  const verdict= document.getElementById("verdict");
+
+  fetch("https://adrianmikigo-cloud.github.io/04/assets/data/flow-tests/ep01-sc01-24-25.json")
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(rep => {
+      const a = rep.first, b = rep.second;
+      const rows = [
+        ["rozmiar", `${a.width}×${a.height}`, `${b.width}×${b.height}`],
+        ["proporcje", a.aspect.toFixed(4), b.aspect.toFixed(4)],
+        ["megapiksele", a.megapixels, b.megapixels],
+        ["jasność", a.luma.toFixed(1), b.luma.toFixed(1)],
+        ["RGB", `[${a.rgb.map(v=>v.toFixed(0)).join(", ")}]`, `[${b.rgb.map(v=>v.toFixed(0)).join(", ")}]`],
+        ["nasycenie", a.saturation.toFixed(1), b.saturation.toFixed(1)],
+        ["przepalenia", a.clipped_high_pct + "%", b.clipped_high_pct + "%"],
+        ["zalane cienie", a.clipped_low_pct + "%", b.clipped_low_pct + "%"],
+        ["Δ jasności", rep.deltaLuma.toFixed(1), "—"],
+        ["Δ koloru", rep.deltaRgb.toFixed(1), "—"],
+      ];
+      body.innerHTML = rows.map(([k,x,y]) =>
+        `<tr><td>${k}</td><td>${x}</td><td>${y}</td></tr>`).join("");
+      table.hidden = false;
+      status.textContent = "";
+
+      const ok = rep.verdict === "gotowa";
+      verdict.className = "verdict" + (ok ? "" : " warn");
+      verdict.innerHTML = `<i class="dot"></i> ` + (ok
+        ? "para gotowa — nadaje się na klatkę startową i końcową"
+        : "wymaga poprawek: " + (rep.warnings[0] || rep.errors[0] || ""));
+    })
+    .catch(err => {
+      status.className = "status err";
+      status.textContent = "Nie udało się wczytać raportu: " + err.message;
+    });
+
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    const text = document.getElementById("prompt").textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Skopiowano ✓";
+      btn.classList.add("done");
+    } catch (e) {
+      btn.textContent = "Zaznacz i skopiuj ręcznie";
+    }
+    setTimeout(() => { btn.textContent = "Kopiuj prompt"; btn.classList.remove("done"); }, 2200);
+  });
+})();
+</script>
+</body>
+</html>

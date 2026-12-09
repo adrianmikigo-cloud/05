@@ -1,0 +1,11 @@
+# Regenerowalne pliki pośrednie (ciężkie bufory robocze) — nie są commitowane do Git,
+# aby paczka zmian repozytorium mieściła się poniżej limitu ~128 MB.
+# Wszystkie są w 100% odtwarzalne skryptami w tym katalogu (patrz ANIMATION_TEST/README.md):
+#   prepare_layers_maproom.py + prepare_layers_shots1to4.py -> layers/
+#   build_soundtrack.py                                     -> audio/*.wav
+#   render_animation.py --previews                          -> previews/ (kopie trafiają do 03_STORYBOARD/frames/)
+__pycache__/
+*.pyc
+layers/
+previews/
+audio/*.wav

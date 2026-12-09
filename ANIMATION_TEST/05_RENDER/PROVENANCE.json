@@ -1,0 +1,103 @@
+{
+  "title": "WARSAW FIVE — Pokój map (Animation Test 01)",
+  "date_utc": "2026-12-06",
+  "read_only_source_policy": "Oryginały w assets/img/** i assets/media/** nie były modyfikowane; kopie w used_masters/ mają identyczne sumy SHA-256.",
+  "generative_ai_used": false,
+  "generative_ai_note": "Brak generowania nowych ilustracji, postaci, teł i brak AI Image-to-Video. Wszystkie piksele plansz pochodzą z 6 masterów projektu (transformacje afiniczne, maski, inpainting tła pod warstwami, efekty proceduralne 2D).",
+  "masters": [
+    {
+      "shot": "S1",
+      "original_path": "assets/img/locations/location-srodmiescie-courtyard-rain.png",
+      "copied_path": "ANIMATION_TEST/05_RENDER/used_masters/location-srodmiescie-courtyard-rain.png",
+      "resolution": "1600x672",
+      "sha256": "68c4716821fc9d11c9f4ca361db7cab0bd0fa4ca4ccd838c056cf049ef09cf52",
+      "original_modified": false
+    },
+    {
+      "shot": "S2",
+      "original_path": "assets/img/scenes/scene-04-under-the-courtyard.png",
+      "copied_path": "ANIMATION_TEST/05_RENDER/used_masters/scene-04-under-the-courtyard.png",
+      "resolution": "1600x672",
+      "sha256": "403f108432e0bf3982220890b94edddb63692341ed5f1311692e6f1c49c02223",
+      "original_modified": false
+    },
+    {
+      "shot": "S3",
+      "original_path": "assets/media/acts/act-2/act2-ep06-courtyard-stairs.png",
+      "copied_path": "ANIMATION_TEST/05_RENDER/used_masters/act2-ep06-courtyard-stairs.png",
+      "resolution": "1600x672",
+      "sha256": "6f01c2e0c88d1b97196d1732275dd9ac9359d91fc953de7e029902bc0ff0b2d7",
+      "original_modified": false
+    },
+    {
+      "shot": "S4",
+      "original_path": "assets/media/acts/act-2/act2-ep07-map-room-wide.png",
+      "copied_path": "ANIMATION_TEST/05_RENDER/used_masters/act2-ep07-map-room-wide.png",
+      "resolution": "1600x672",
+      "sha256": "368455957dbcd3971d245d5c573b610663f2ce4002d5cdddaffacc033f7d80ce",
+      "original_modified": false
+    },
+    {
+      "shot": "S5",
+      "original_path": "assets/img/scenes/scene-06-the-map-room.png",
+      "copied_path": "ANIMATION_TEST/05_RENDER/used_masters/scene-06-the-map-room.png",
+      "resolution": "1600x672",
+      "sha256": "03dad17f77b09f83d0d557a6ce7a2b2a6cab064dbee8bfbdd7700a5659fdfdf9",
+      "original_modified": false
+    },
+    {
+      "shot": "S6",
+      "original_path": "assets/media/acts/act-2/act2-group-map-room.png",
+      "copied_path": "ANIMATION_TEST/05_RENDER/used_masters/act2-group-map-room.png",
+      "resolution": "1600x672",
+      "sha256": "1103755960399d1a2f8b41f8323176381c9baeecd1f821bab8632b43409bde25",
+      "original_modified": false
+    }
+  ],
+  "audio": {
+    "master_wav": "ANIMATION_TEST/04_WORKING_FILES/audio/warsaw_five_maproom_score_and_foley_48k24.wav",
+    "format": "WAV PCM 48000 Hz, stereo, 24-bit, 28.000 s",
+    "sha256": "bf0ad658ad9454b07b8ecb307a40a84261d465b45550bd13136e051d85d3fcc6",
+    "origin": "Muzyka i foley zsyntezowane proceduralnie w NumPy/SciPy (build_soundtrack.py, seed 1948); zero zewnętrznych sampli, zero TTS."
+  },
+  "font": {
+    "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "usage": "Wyłącznie karta końcowa i opisy plansz QA/storyboardu; nie nakładano napisów na plansze ilustracji."
+  },
+  "working_scripts": [
+    {
+      "path": "ANIMATION_TEST/04_WORKING_FILES/build_contact_sheets.py",
+      "sha256": "2f1ac2f8db174b5f94b10b1d14849634581425cd4428be08bcb44f806d1d4716"
+    },
+    {
+      "path": "ANIMATION_TEST/04_WORKING_FILES/prepare_layers_maproom.py",
+      "sha256": "caf226888839e41072935ecc2b195a9c5bba2521a9254b1a240b9933c05246a8"
+    },
+    {
+      "path": "ANIMATION_TEST/04_WORKING_FILES/prepare_layers_shots1to4.py",
+      "sha256": "15376b8c651c68c77cf28c2cf08a58501c9bd480d69656a2ed43e9e749f45ac0"
+    },
+    {
+      "path": "ANIMATION_TEST/04_WORKING_FILES/build_soundtrack.py",
+      "sha256": "d662eb9460997968cb08e81d3d9e71addaf55dba40ed9d7a17eb34ec36490be1"
+    },
+    {
+      "path": "ANIMATION_TEST/04_WORKING_FILES/render_animation.py",
+      "sha256": "bf23a550e9d58560383526686347757d3ea1f49e8eef4717d760fa7d8c4c465d"
+    },
+    {
+      "path": "ANIMATION_TEST/04_WORKING_FILES/package_deliverables.py",
+      "sha256": "689635ef37aa2a699ff4b8cbe7f581da0409ffe05dcd7990fc2a09570758d865"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24.mp4",
+      "sha256": "5b69a29f2abda3f0c55c3f87b5281d6d87a298d3d6339dc7e47c8f5061699278"
+    },
+    {
+      "path": "ANIMATION_TEST/05_RENDER/warsaw_five_pokoj_map_1080p24_silent.mp4",
+      "sha256": "bfc397af91ea306271384402f4acc7350dc68de8bc736ff854a03adb1ff680f3"
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "test": "03-stadion-druga-mapa",
+  "date_utc": "2026-12-06",
+  "repo_media_files_total": 751,
+  "repo_graphic_files_total": 750,
+  "repo_video_files_total": 1,
+  "repo_webp_derivatives_total": 528,
+  "repo_masters_total_png_and_ref_jpg": 221,
+  "test01_masters_total": 178,
+  "new_masters_since_test01_count": 43,
+  "new_masters_since_test01": [
+    "assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png",
+    "assets/img/keyframes/keyframe-12-the-midnight-bakery.png",
+    "assets/img/keyframes/keyframe-13-the-underpass-echo.png",
+    "assets/img/keyframes/keyframe-14-the-ghost-stop.png",
+    "assets/img/keyframes/keyframe-15-laps-before-six.png",
+    "assets/img/keyframes/keyframe-16-the-archive-ladders.png",
+    "assets/img/keyframes/keyframe-17-the-greenhouse-roof.png",
+    "assets/img/keyframes/keyframe-18-the-bricked-archway.png",
+    "assets/img/keyframes/keyframe-19-the-winter-peacock.png",
+    "assets/img/keyframes/keyframe-20-the-catwalk-above-the-city.png",
+    "assets/img/keyframes/keyframe-21-metro-last-train-gone.png",
+    "assets/img/keyframes/keyframe-22-the-extra-station.png",
+    "assets/img/keyframes/keyframe-23-gates-closing-at-centrum.png",
+    "assets/img/keyframes/keyframe-24-steps-into-the-patelnia.png",
+    "assets/img/keyframes/keyframe-25-the-pencil-moves-alone.png",
+    "assets/media/acts/act-1/act1-e01-s01-05-the-unmapped-bridge.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-01-boarding-the-four.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-02-pulling-the-cord.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-03-counting-the-turns.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-04-cab-of-wanda.png",
+    "assets/media/acts/act-1/ep01-sc01-tram-chase/a01-e01-s01-05-the-unmapped-bridge.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-01-climbing-to-the-kitchen.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-02-four-weights-on-paper.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-03-who-finished-the-street.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-04-anteks-handwriting.png",
+    "assets/media/acts/act-1/ep01-sc13-kitchen-table/a01-e01-s13-05-jadwiga-in-the-doorway.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-01-entering-grandfathers-workshop.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-02-jadwiga-at-the-threshold.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-03-seventy-years-of-ink.png",
+    "assets/media/acts/act-1/ep02-sc02-workshop-discovery/a01-e02-s02-04-dated-next-week.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-01-the-biscuit-tin.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-02-photograph-and-red-ink.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-03-answers-about-bread.png",
+    "assets/media/acts/act-1/ep02-sc14-old-photograph/a01-e02-s14-04-naming-the-missing-street.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-01-at-the-records-counter.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-02-the-unlocked-drawer.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-03-fifty-eight-years-copied.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-04-the-same-clerks-stamp.png",
+    "assets/media/acts/act-1/ep03-sc08-scene-08/a01-e03-s08-05-the-drawer-left-open.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-01-after-closing-hall.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-02-counting-the-labels.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-03-the-empty-drawer.png",
+    "assets/media/acts/act-1/ep03-sc15-record-room/a01-e03-s15-04-recording-the-silence.png"
+  ],
+  "stadium_cluster_files_audited": 19,
+  "exact_duplicate_groups_stadium": [],
+  "near_duplicate_pairs_dhash_le_32": [],
+  "shared_plate_pairs_sift": [],
+  "shared_plate_note": "Brak par wspólnych plansz (shared plate) w klastrze Stadionu Narodowego. Kontrolny pełny skan SIFT bez prefiltra HSV na 9 głównych kandydatach dał maks. 51/107 inlierów dla scene-10 <-> act3-ep10-second-map-floor, ale o silnie anizotropowej skali (1.13 vs 1.29) na powtarzalnych poręczach/siedzeniach — odrzucono jako dopasowanie powtarzalnej tekstury, nie wspólną planszę. Przejścia T3->4, T6->7 i T7->8 zaprojektowano jako rozbłyski motywowane światłem w kadrze.",
+  "files": [
+    {
+      "path": "assets/img/locations/location-national-stadium-night.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2392451,
+      "sha256": "79f5f3522b79c7367d356e151af5ebd237b7e5f16bbddad8c01fa37405a4d6a0",
+      "dhash256": "fec0f984fd84dba0b9c0f86375c1e5e0cd889ff08fa887688517c583c1e0c340",
+      "mean_rgb": [
+        45.9,
+        49.5,
+        46.7
+      ],
+      "mean_value_0_255": 70.0,
+      "red_facade_ratio": 0.074,
+      "sift_keypoints": 2712
+    },
+    {
+      "path": "assets/img/scenes/scene-17-the-stadium-gate.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2496728,
+      "sha256": "9573246284c2aabb2f7a1eb3a816c2320bfd8d5c72f74e3f295e7f60efa21fb8",
+      "dhash256": "d782ed80b501df04ff00b270f170f670e610ef08ed08db30eb60d960f961f940",
+      "mean_rgb": [
+        55.4,
+        49.3,
+        50.2
+      ],
+      "mean_value_0_255": 69.4,
+      "red_facade_ratio": 0.158,
+      "sift_keypoints": 1691
+    },
+    {
+      "path": "assets/media/acts/act-2/act2-ep09-stadium-tunnel.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2422505,
+      "sha256": "6d6a20ada8e99cb2665042fe3886016d9ceaa17a6d844395460c1eea03802a3a",
+      "dhash256": "db24cb2ccb2ccb0cd714d71457145f145f047d237551ff00fb00f7009708de00",
+      "mean_rgb": [
+        57.1,
+        57.6,
+        46.2
+      ],
+      "mean_value_0_255": 63.9,
+      "red_facade_ratio": 0.0,
+      "sift_keypoints": 976
+    },
+    {
+      "path": "assets/img/locations/location-stadium-concourse-night.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2442380,
+      "sha256": "b1d851e93cfa5c9bf2ae85b3b2e3cc7e0495f7e73669ab8af9a9567d3008472c",
+      "dhash256": "3acb198b852b275b06d39ab29ab292b2b6b2e2d260c2c1e283a281c043d0cfe4",
+      "mean_rgb": [
+        38.8,
+        48.8,
+        45.1
+      ],
+      "mean_value_0_255": 53.5,
+      "red_facade_ratio": 0.032,
+      "sift_keypoints": 1318
+    },
+    {
+      "path": "assets/img/scenes/scene-10-under-the-stadium.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2121707,
+      "sha256": "4dbe6117b73bded33178a006589005edb2367b39f4f93d807faf7976a95dc5c2",
+      "dhash256": "970213170f0f361b9516950e729192d27ac2aae5aac4ba54b29412978a57a653",
+      "mean_rgb": [
+        23.0,
+        34.5,
+        31.5
+      ],
+      "mean_value_0_255": 37.6,
+      "red_facade_ratio": 0.002,
+      "sift_keypoints": 958
+    },
+    {
+      "path": "assets/img/scenes/scene-11-the-empty-seats.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2422175,
+      "sha256": "5b66e487f6b4d3681d102ee953a133696310330b000dd0c4f9c51dd8b46f141e",
+      "dhash256": "0f09170a9714860b961ddc4cdc68f848f84ad08ec0a6e1944314850c17445b44",
+      "mean_rgb": [
+        48.7,
+        49.2,
+        45.9
+      ],
+      "mean_value_0_255": 63.8,
+      "red_facade_ratio": 0.249,
+      "sift_keypoints": 1460
+    },
+    {
+      "path": "assets/media/acts/act-2/act2-ep08-empty-seats-glow.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2206724,
+      "sha256": "d2b4284b781beab33bbb86d4f13fb37a6b4207773ffa66aba122fc46fc22b0f2",
+      "dhash256": "9c939e86f88cb813f908bb35f320da20f888f288f940fd00fc80f4403d41e548",
+      "mean_rgb": [
+        25.3,
+        36.5,
+        55.9
+      ],
+      "mean_value_0_255": 58.0,
+      "red_facade_ratio": 0.142,
+      "sift_keypoints": 612
+    },
+    {
+      "path": "assets/img/scenes/scene-12-the-second-map.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2395810,
+      "sha256": "c98a77b01a148370551b08636f814c04bf787a75f2d8047306ca1cddfeba6c8e",
+      "dhash256": "abe9a2f1a0d7b5569114d126d126d966d8ced9ccdd0cdf0c5f165f0c5fc07f00",
+      "mean_rgb": [
+        40.8,
+        42.8,
+        32.0
+      ],
+      "mean_value_0_255": 53.0,
+      "red_facade_ratio": 0.046,
+      "sift_keypoints": 2030
+    },
+    {
+      "path": "assets/media/acts/act-3/act3-ep10-second-map-floor.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2329236,
+      "sha256": "5551dd5c1077a94795cd4679dce9fadd8b41114e2f64addce521bbde35703f91",
+      "dhash256": "65f364f364d37dd365536d6179616b517b73f693fe91ef217d13792ccd2ba97b",
+      "mean_rgb": [
+        30.4,
+        42.8,
+        39.6
+      ],
+      "mean_value_0_255": 48.0,
+      "red_facade_ratio": 0.02,
+      "sift_keypoints": 1554
+    },
+    {
+      "path": "assets/img/scenes/scene-25-the-empty-terrace.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2666949,
+      "sha256": "4bae8a0ba86b3f7e0576aa6139eb5e2d4b56f790a05c1579a199e4ad73e93ed6",
+      "dhash256": "b8e698e488cca527b527f722b3a35b93b5d3a7d363536673e733e7b6e387cd8f",
+      "mean_rgb": [
+        63.1,
+        67.4,
+        55.7
+      ],
+      "mean_value_0_255": 78.8,
+      "red_facade_ratio": 0.116,
+      "sift_keypoints": 1949
+    },
+    {
+      "path": "assets/img/scenes/scene-31-the-stand-and-the-heir.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2368556,
+      "sha256": "f7f88f82d1d5c1d80253964a1bb4c47fe0eb40b468b4ee81836d426a83e7390d",
+      "dhash256": "cc8c64d8dae03be0d1d499ec89cecbc8c3c8ab48cb089f8e8e8e6689ecc8fc0c",
+      "mean_rgb": [
+        38.9,
+        37.6,
+        29.4
+      ],
+      "mean_value_0_255": 49.0,
+      "red_facade_ratio": 0.182,
+      "sift_keypoints": 2457
+    },
+    {
+      "path": "assets/img/locations/location-stadium-roof-catwalk.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2384004,
+      "sha256": "4e99dbb57d7ba52bcd1d4a75da46974efe38b77dd9d456e4b2d937d9122a394d",
+      "dhash256": "4284f281e2a0c2a2c2a0e2a9f0a882300c2018f4e658c4588c6410c29463ac59",
+      "mean_rgb": [
+        86.8,
+        93.3,
+        97.3
+      ],
+      "mean_value_0_255": 108.0,
+      "red_facade_ratio": 0.08,
+      "sift_keypoints": 1453
+    },
+    {
+      "path": "assets/media/acts/act-3/act3-group-stadium-dawn.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2540032,
+      "sha256": "91a2a2c31af9182aeb83efd78d7640779adfb183bae0f8a1a27d63d95e40fbf4",
+      "dhash256": "5e077f9d7b99ffa8cf2cfb08ff00ff00fb00fb20eb60f960f920f320e920d221",
+      "mean_rgb": [
+        110.3,
+        85.6,
+        68.0
+      ],
+      "mean_value_0_255": 114.2,
+      "red_facade_ratio": 0.383,
+      "sift_keypoints": 1296
+    },
+    {
+      "path": "assets/img/keyframes/keyframe-20-the-catwalk-above-the-city.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2781985,
+      "sha256": "6f05c8ee6691709f577e92dcb799a422ebb246e7b60fd2c175c6f3004a940af8",
+      "dhash256": "e324bc66cce2f6439e51e663f693b0d2b4e2b41ab02ab08ef044f02ce934f810",
+      "mean_rgb": [
+        83.5,
+        87.2,
+        74.4
+      ],
+      "mean_value_0_255": 104.4,
+      "red_facade_ratio": 0.037,
+      "sift_keypoints": 2099
+    },
+    {
+      "path": "assets/img/concept-art/concept-stadium-skyline-dusk.png",
+      "kind": "master",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2358294,
+      "sha256": "b66156285b19323d1e48fb93cc73f173b83e4e921c2384861ecd0080b0dfa952",
+      "dhash256": "3802e000000080009006f420d1021f5024eb32763018613d902942158605f173",
+      "mean_rgb": [
+        85.0,
+        79.0,
+        54.3
+      ],
+      "mean_value_0_255": 94.2,
+      "red_facade_ratio": 0.01,
+      "sift_keypoints": 2396
+    },
+    {
+      "path": "assets/img/props/prop-stadium-ticket-stub.png",
+      "kind": "master",
+      "width": 1408,
+      "height": 768,
+      "bytes": 2259344,
+      "sha256": "abac0351ab2a59055f13ef57a6902ed0ebffcc6df05d7d5e34220b7a5b79616f",
+      "dhash256": "fe60fe20f820fb40fe60fe60fee0fec0fbc0f9d0fc63dfc3f24390389e3274c1",
+      "mean_rgb": [
+        85.1,
+        74.8,
+        61.6
+      ],
+      "mean_value_0_255": 90.2,
+      "red_facade_ratio": 0.045,
+      "sift_keypoints": 2797
+    },
+    {
+      "path": "assets/img/vehicles/vehicle-stadium-floodlight-rig.png",
+      "kind": "master",
+      "width": 1408,
+      "height": 768,
+      "bytes": 2003313,
+      "sha256": "9c7bc233857f9f61f433890f1c68178da9d825319e29dab039d427a567efed51",
+      "dhash256": "f800f600f4e0f4c8f6d8e2d8e458e4d8e6d0e6d8f358f378b1b0e990489f03fe",
+      "mean_rgb": [
+        50.8,
+        52.3,
+        48.8
+      ],
+      "mean_value_0_255": 56.7,
+      "red_facade_ratio": 0.007,
+      "sift_keypoints": 1564
+    },
+    {
+      "path": "assets/img/reference/reference-national-stadium-aerial.jpg",
+      "kind": "reference_photo",
+      "width": 1920,
+      "height": 803,
+      "bytes": 802707,
+      "sha256": "ceca81e1c3a36524f066bea69d785477db336796877b52930aa792efb0050000",
+      "dhash256": "d4aa65e8a68dcf151fb55df27f0cf9621c821901bc193e3d74e0ad71df017392",
+      "mean_rgb": [
+        118.1,
+        114.9,
+        104.6
+      ],
+      "mean_value_0_255": 123.5,
+      "red_facade_ratio": 0.026,
+      "sift_keypoints": 4000
+    },
+    {
+      "path": "assets/img/reference/reference-stadium-facade-study.png",
+      "kind": "reference_photo",
+      "width": 1408,
+      "height": 768,
+      "bytes": 2454942,
+      "sha256": "d18661408adca5e3309791d1ed60a5e2003c6ec818d171cc27b3fcad2ace60e1",
+      "dhash256": "e7607b46de4496464f27b2c2de72db1fd4cb6e731757d28bab09d578fcc2f700",
+      "mean_rgb": [
+        156.8,
+        152.8,
+        153.4
+      ],
+      "mean_value_0_255": 161.2,
+      "red_facade_ratio": 0.065,
+      "sift_keypoints": 3123
+    }
+  ]
+}

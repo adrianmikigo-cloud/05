@@ -1,0 +1,105 @@
+{
+  "title": "WARSAW FIVE — Keyframe Cinema (Animation Test 06: Zoom, Lateral Moves & Handwritten Text)",
+  "date_utc": "2026-12-07",
+  "read_only_source_policy": "Oryginały w assets/img/** i assets/media/** nie były modyfikowane; wszystkie 10 kopii w used_masters/ mają identyczne sumy SHA-256. Jedynymi zmianami w assets/ są nowe pliki publikacji katalogowej wg WORKFLOW.md §8a oraz regenerowany assets/data/media-manifest.json.",
+  "generative_ai_used": false,
+  "generative_ai_note": "Brak nowych ilustracji AI, brak AI I2V, brak TTS. Wszystkie piksele pochodzą z 10 istniejących keyframe'ów postaci (Arcane/Fortiche, 1600×672) poddanych wyłącznie transformacjom afinicznym kamery (zoompan: zoom 1.0–1.14 + przesunięcia boczne) i typografii (drawtext, czcionka Kalam).",
+  "final_mp4": {
+    "path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/warsaw_five_keyframe_cinema_1280p24.mp4",
+    "bytes": 7678032,
+    "duration_s": 47.5,
+    "resolution": "1280x540",
+    "fps": 24,
+    "codec": "H.264 High CRF 18 + AAC-LC (silent), BT.709, faststart",
+    "sha256": "861e7855443b2be6896c46f5c6f7587c841dc74c8193e7d428b3b7c3654dc516"
+  },
+  "catalog_copy": {
+    "path": "assets/media/acts/act-1/act1-anim06-keyframe-cinema.mp4",
+    "sha256": "861e7855443b2be6896c46f5c6f7587c841dc74c8193e7d428b3b7c3654dc516"
+  },
+  "text_font": "ANIMATION_TEST/06-keyframe-zoom-transitions/04_WORKING_FILES/Kalam-Regular.ttf",
+  "render_script_sha256": "0bc7cf313484f12e7ea5d942e7c3657304006a0fec90ac5c21cb62188e9c9202",
+  "technical_note": "xfade (płynne przejścia) jest na 2 coreach sandboxa niewykonalny (28+ min encode); tekst wbudowywany do każdego segmentu, finał składany klatkami twardymi przez concat demuxer z -c copy.",
+  "masters": [
+    {
+      "shot": "K1",
+      "original_path": "assets/img/keyframes/keyframe-46-zosia-draws-the-bridge-at-dusk.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-46-zosia-draws-the-bridge-at-dusk.png",
+      "resolution": "1600x672",
+      "sha256": "af2b17a499413c6696893d75f7c935414fd1a5dac824ed94df11671da1e0297a",
+      "original_modified": false
+    },
+    {
+      "shot": "K2",
+      "original_path": "assets/img/keyframes/keyframe-47-kuba-waits-under-the-streetlamp.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-47-kuba-waits-under-the-streetlamp.png",
+      "resolution": "1600x672",
+      "sha256": "25196b1b17828a88dc4e7e0f98e457634b17168a6d498e805812337713374315",
+      "original_modified": false
+    },
+    {
+      "shot": "K3",
+      "original_path": "assets/img/keyframes/keyframe-48-mila-counts-the-rooftop-turns.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-48-mila-counts-the-rooftop-turns.png",
+      "resolution": "1600x672",
+      "sha256": "6f2ad1d62194a3faac97a27852af711a07b11d8705f85e7bfb1d5a3bbc26e8c6",
+      "original_modified": false
+    },
+    {
+      "shot": "K4",
+      "original_path": "assets/img/keyframes/keyframe-49-antek-records-the-river-night.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-49-antek-records-the-river-night.png",
+      "resolution": "1600x672",
+      "sha256": "5acd72e83e3d96c6d5b22bc877f32809a85434780dafc58c98fb15b3033242c6",
+      "original_modified": false
+    },
+    {
+      "shot": "K5",
+      "original_path": "assets/img/keyframes/keyframe-50-nina-unfurls-the-map-hall.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-50-nina-unfurls-the-map-hall.png",
+      "resolution": "1600x672",
+      "sha256": "9503cae7356af47b720f15c23ddb63b5cc2c5d3b72c90f2c6bc106561b268919",
+      "original_modified": false
+    },
+    {
+      "shot": "K6",
+      "original_path": "assets/img/keyframes/keyframe-51-five-the-courtyard-at-dusk.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-51-five-the-courtyard-at-dusk.png",
+      "resolution": "1600x672",
+      "sha256": "8eb0db11122591c4bc380abd5bc25388fce2258e841589f674a8cebb7e53988b",
+      "original_modified": false
+    },
+    {
+      "shot": "K7",
+      "original_path": "assets/img/keyframes/keyframe-52-zosia-kuba-the-bridge-at-dusk.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-52-zosia-kuba-the-bridge-at-dusk.png",
+      "resolution": "1600x672",
+      "sha256": "23e29e0c73faa824c3ecdb895ad4da761140ea4f0bd3b9143cca70913b088176",
+      "original_modified": false
+    },
+    {
+      "shot": "K8",
+      "original_path": "assets/img/keyframes/keyframe-53-mila-antek-the-night-tram.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-53-mila-antek-the-night-tram.png",
+      "resolution": "1600x672",
+      "sha256": "9f8387c899621da30e08b0e06334f62d4d2c9d66a2c18ea18c5f47221e9ed8d2",
+      "original_modified": false
+    },
+    {
+      "shot": "K9",
+      "original_path": "assets/img/keyframes/keyframe-54-nina-zosia-the-dawn-rooftop.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-54-nina-zosia-the-dawn-rooftop.png",
+      "resolution": "1600x672",
+      "sha256": "5e66f028b2736d5f876ff574b01b84097b7c40ba33689efc02f727f654f87a46",
+      "original_modified": false
+    },
+    {
+      "shot": "K10",
+      "original_path": "assets/img/keyframes/keyframe-55-five-at-the-stadium-at-dusk.png",
+      "copied_path": "ANIMATION_TEST/06-keyframe-zoom-transitions/05_RENDER/used_masters/keyframe-55-five-at-the-stadium-at-dusk.png",
+      "resolution": "1600x672",
+      "sha256": "cd66f1c4d8ff975b284e03d40af212214b8cd8d2cb9b9d117cc3fc53288a0837",
+      "original_modified": false
+    }
+  ]
+}

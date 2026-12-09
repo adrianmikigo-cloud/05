@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo multimedialne — WARSAW FIVE</title>
+<meta name="description" content="Filmy, lektor, efekty dźwiękowe i ambienty WARSAW FIVE — prezentacja multimedialna katalogu demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05080a; --panel:#0b1114; --panel2:#0e171c; --line:rgba(255,255,255,.09);
+  --ink:#f2efe8; --muted:#9aa8a4; --amber:#e8a33d; --amber2:#f5c15c; --teal:#37b8a5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden}
+::selection{background:var(--amber);color:#231603}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px;position:relative}
+.kicker{letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--amber);font-weight:600}
+h2.sec{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(30px,4.5vw,52px);line-height:1.05;margin:10px 0 8px}
+h2.sec .grad{background:linear-gradient(100deg,#fff 15%,var(--amber2) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:680px;font-size:16px}
+section.blk{padding:84px 0 26px}
+
+/* film grain */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  animation:grain 7s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,2%)}}
+@media (prefers-reduced-motion:reduce){.grain{animation:none}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,8,10,.66);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:.22em;font-size:14px}
+.logo b{color:var(--amber)}
+nav .links{display:flex;gap:18px;font-size:13px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:760px){nav .links{display:none}}
+
+/* HERO */
+.hero{position:relative;padding:150px 0 30px;overflow:hidden}
+.hero .backdrop{position:absolute;inset:0;opacity:.34}
+.hero .backdrop img{width:100%;height:100%;object-fit:cover}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,10,.55),rgba(5,8,10,.92) 78%,var(--bg))}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(36px,6vw,68px);line-height:1.02;margin:12px 0 14px}
+.hero h1 .grad{background:linear-gradient(100deg,#fff 15%,var(--amber2) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{background:rgba(11,17,20,.72);border:1px solid var(--line);border-radius:14px;padding:12px 18px;min-width:130px}
+.stat b{font-family:'Sora',sans-serif;font-size:22px;color:var(--amber2);display:block}
+.stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 4px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;
+  padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.chip:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
+.chip.on{background:var(--amber);color:#231603;border-color:var(--amber)}
+
+/* FILM CARDS */
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;margin-top:30px}
+.film{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.film .screen{position:relative;aspect-ratio:1600/672;background:#000}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film .meta{padding:16px 20px 20px}
+.film h3{font-family:'Sora',sans-serif;font-size:19px;font-weight:700;margin-bottom:6px}
+.film p{color:var(--muted);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(55,184,165,.4);border-radius:999px;padding:4px 10px}
+.tag.amber{color:var(--amber2);border-color:rgba(245,193,92,.45)}
+.film .dl{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--amber2);text-decoration:none}
+.film .dl:hover{text-decoration:underline}
+
+/* AUDIO CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:28px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;gap:16px;align-items:center}
+.playbtn{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%,var(--amber2),var(--amber));color:#231603;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(232,163,61,.35);transition:transform .15s}
+.playbtn:hover{transform:scale(1.06)}
+.playbtn svg{width:22px;height:22px}
+.card.playing .playbtn{background:radial-gradient(circle at 35% 30%,#7fe3d3,var(--teal))}
+.card h3{font-size:16px;font-weight:600}
+.card p{color:var(--muted);font-size:13px;margin-top:2px}
+.card .prog{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:10px;overflow:hidden}
+.card .prog i{display:block;height:100%;width:0%;background:var(--amber)}
+.card .src{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.06em}
+.card.hidden,.film.hidden{display:none}
+.empty{display:none;color:var(--muted);margin-top:20px;font-size:14px}
+.empty.show{display:block}
+
+.note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:26px;color:var(--muted);font-size:14px}
+.note b{color:var(--ink)}
+.note code{color:var(--amber2);font-size:13px}
+
+footer{padding:70px 0 50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:70px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">WARSAW <b>FIVE</b></div>
+    <div class="links">
+      <a href="../">Strona główna</a>
+      <a href="../keyframes/">Keyframe'y</a>
+      <a href="../heroes/">Bohaterowie</a>
+      <a href="../book02/game/">Gra</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="backdrop"><img src="https://adrianmikigo-cloud.github.io/04/assets/img-webp/keyframes/keyframe-76-the-night-tram.webp" alt="" aria-hidden="true"></div>
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="kicker">Demo · multimedia</div>
+    <h1>Prezentacja <span class="grad">dźwięku i filmu</span></h1>
+    <p class="lead">Montowane pokazy MP4 z klatek scenariusza, lektor PL, syntetyczne efekty dźwiękowe i ambienty z gry — wszystko do odsłuchu w przeglądarce, bez instalacji.</p>
+    <div class="stats">
+      <div class="stat"><b>2</b><span>filmy MP4</span></div>
+      <div class="stat"><b>1</b><span>lektor PL</span></div>
+      <div class="stat"><b>5</b><span>syntetyczne SFX</span></div>
+      <div class="stat"><b>19</b><span>ambientów / muzyki</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- FILMY -->
+  <section class="blk" id="filmy">
+    <div class="wrap">
+      <div class="kicker">Pokaz filmowy</div>
+      <h2 class="sec">Filmy <span class="grad">z klatek</span></h2>
+      <p class="lead">Klipsy Ken Burns montowane z keyframe'ów scenariusza (ffmpeg + MoviePy). Pierwszy z ambientem z gry, drugi z polskim lektorem.</p>
+
+      <div class="films">
+        <article class="film reveal" data-cat="film">
+          <div class="screen">
+            <video controls preload="metadata" playsinline
+              poster="https://adrianmikigo-cloud.github.io/04/assets/img-webp/keyframes/keyframe-76-the-night-tram.webp"
+              src="https://adrianmikigo-cloud.github.io/04/assets/media/films/keyframes-scenes-01-10-lektor.mp4"></video>
+          </div>
+          <div class="meta">
+            <h3>Sceny 1–10 — z lektorem PL</h3>
+            <p>Klatki kf-76…85 (Ep. 1–5): nocny tramwaj, księga, archiwum, dach Pragi, brama stadionu. Ambient <i>game-intro</i> + narracja po polsku.</p>
+            <div class="tags"><span class="tag amber">30 s</span><span class="tag">1600×672</span><span class="tag">lektor PL</span><span class="tag">ambient</span></div>
+            <a class="dl" href="https://adrianmikigo-cloud.github.io/04/assets/media/films/keyframes-scenes-01-10-lektor.mp4" download>Pobierz MP4 ↓</a>
+          </div>
+        </article>
+
+        <article class="film reveal" data-cat="film">
+          <div class="screen">
+            <video controls preload="metadata" playsinline
+              poster="https://adrianmikigo-cloud.github.io/04/assets/img-webp/keyframes/keyframe-85-the-stadium-gate.webp"
+              src="keyframes-scenes-01-10-ambient.mp4"></video>
+          </div>
+          <div class="meta">
+            <h3>Sceny 1–10 — tylko ambient</h3>
+            <p>Ta sama sekwencja klatek bez lektora: sam ambient <i>game-intro</i> z gry (cisza pod własną narrację lub dogranie głosu w montażowni).</p>
+            <div class="tags"><span class="tag amber">30 s</span><span class="tag">1600×672</span><span class="tag">bez lektora</span></div>
+            <a class="dl" href="keyframes-scenes-01-10-ambient.mp4" download>Pobierz MP4 ↓</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIO -->
+  <section class="blk" id="audio">
+    <div class="wrap">
+      <div class="kicker">Dźwięk</div>
+      <h2 class="sec">Audio <span class="grad">do odsłuchu</span></h2>
+      <p class="lead">Lektor, syntetyczne efekty i ambienty — kliknij koło, żeby odtworzyć. Tylko jeden utwór naraz; pasek pokazuje postęp.</p>
+
+      <div class="filters" role="group" aria-label="Filtr audio">
+        <button class="chip on" data-f="all">Wszystko</button>
+        <button class="chip" data-f="lektor">Lektor</button>
+        <button class="chip" data-f="sfx">Efekty syntetyczne</button>
+        <button class="chip" data-f="ambient">Ambienty z gry</button>
+        <button class="chip" data-f="studio">Story Studio</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty">Brak pozycji w tej kategorii.</p>
+
+      <div class="note">
+        <b>Jak powstały te dźwięki?</b> Lektor — synteza mowy PL (głos wybrany w audycji). Efekty SFX — generowane proceduralnie kodem
+        (<code>tools/synth_sfx.py</code>, numpy/scipy): deszcz, dzwonek tramwaju, pukanie, brzęczenie lampy, nocne miasto.
+        Filmy montuje <code>tools/make_keyframe_film.py</code> (Ken Burns + ffmpeg z pakietu imageio-ffmpeg).
+        Ambienty gry i Story Studio pochodzą z repozytorium projektu.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">WARSAW FIVE · demo multimedialne · <a href="../keyframes/">keyframe'y</a> · <a href="../">strona główna</a></div>
+</footer>
+
+<script>
+const ICON_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
+const ITEMS = [
+  {cat:'lektor',  title:'Lektor PL — sceny 1–10',        note:'Narracja pod film „Sceny 1–10” (18 s)',        src:'https://adrianmikigo-cloud.github.io/04/assets/audio/narration/scenes-01-10-lektor.wav'},
+  {cat:'sfx',     title:'Deszcz (pętla)',                note:'Szum deszczu, 20 s, zapętlony',                  src:'https://adrianmikigo-cloud.github.io/04/assets/audio/sfx/rain.wav'},
+  {cat:'sfx',     title:'Dzwonek tramwaju',              note:'Trzy uderzenia dzwonka „czwórki”',               src:'https://adrianmikigo-cloud.github.io/04/assets/audio/sfx/tram-bell.wav'},
+  {cat:'sfx',     title:'Pukanie w rytm trasy',          note:'Pukanie jak w scenie „Pod podwórkiem”',          src:'https://adrianmikigo-cloud.github.io/04/assets/audio/sfx/knocking.wav'},
+  {cat:'sfx',     title:'Brzęczenie lampy',              note:'Lampa + trzaski, 10 s',                            src:'https://adrianmikigo-cloud.github.io/04/assets/audio/sfx/lamp-buzz.wav'},
+  {cat:'sfx',     title:'Nocne miasto (pętla)',          note:'Niskie tło miasta, 20 s, zapętlone',             src:'https://adrianmikigo-cloud.github.io/04/assets/audio/sfx/city-night.wav'},
+  {cat:'ambient', title:'Intro gry',                     note:'Ambient rozdziału 1 (Śródmieście)',              src:'../book02/audio/game-intro.mp3'},
+  {cat:'ambient', title:'Archiwum',                      note:'Ambient rozdziału 2A (czytelnia na Miodowej)',     src:'../book02/audio/game-archive.mp3'},
+  {cat:'ambient', title:'Zajezdnia',                     note:'Ambient rozdziału 2B (stara zajezdnia)',          src:'../book02/audio/game-depot.mp3'},
+  {cat:'ambient', title:'Zagadka',                      note:'Ambient zagadki „Rytm starej czwórki”',           src:'../book02/audio/game-puzzle.mp3'},
+  {cat:'ambient', title:'Finał',                         note:'Ambient finału „Ulica Pięciu Głosów”',            src:'../book02/audio/game-ending.mp3'},
+  {cat:'ambient', title:'Dzwon (finał)',                 note:'Dźwięk końcowy — dzwon',                         src:'../book02/audio/ending-bell.mp3'},
+  {cat:'ambient', title:'Mapa (finał)',                  note:'Dźwięk końcowy — mapa',                          src:'../book02/audio/ending-map.mp3'},
+  {cat:'ambient', title:'Fotografia (finał)',            note:'Dźwięk końcowy — fotografia',                     src:'../book02/audio/ending-photo.mp3'},
+  {cat:'ambient', title:'Żeton (finał)',                 note:'Dźwięk końcowy — żeton',                         src:'../book02/audio/ending-token.mp3'},
+  {cat:'studio',  title:'Biblioteka (Story Studio)',     note:'Ambient archiwum / biblioteki',                    src:'../story-studio/assets/audio/amb-library-archive.mp3'},
+  {cat:'studio',  title:'Nocne miasto (Story Studio)',   note:'Ambient nocnego miasta',                           src:'../story-studio/assets/audio/amb-night-city.mp3'},
+  {cat:'studio',  title:'Napięcie (Story Studio)',       note:'Muzyka — puls napięcia',                           src:'../story-studio/assets/audio/music-tension-pulse.mp3'},
+  {cat:'studio',  title:'Mapa (Story Studio)',           note:'Muzyka — motyw mapy',                              src:'../story-studio/assets/audio/music-the-map.mp3'},
+  {cat:'studio',  title:'Drzwi (Story Studio)',          note:'SFX — przesuwane drzwi',                           src:'../story-studio/assets/audio/sfx-door-slide.mp3'},
+  {cat:'studio',  title:'Kroki na mokrym (Story Studio)',note:'SFX — kroki po deszczu',                           src:'../story-studio/assets/audio/sfx-footsteps-wet.mp3'},
+  {cat:'studio',  title:'Kartka (Story Studio)',         note:'SFX — obracanie kartki',                           src:'../story-studio/assets/audio/sfx-paper-turn.mp3'},
+  {cat:'studio',  title:'Ołówek (Story Studio)',         note:'SFX — drapanie ołówka',                            src:'../story-studio/assets/audio/sfx-pencil-scratch.mp3'},
+  {cat:'studio',  title:'Deszcz (Story Studio)',         note:'SFX — pętla deszczu',                            src:'../story-studio/assets/audio/sfx-rain-loop.mp3'},
+  {cat:'studio',  title:'Dzwonek (Story Studio)',        note:'SFX — dzwonek tramwajowy',                         src:'../story-studio/assets/audio/sfx-tram-bell.mp3'},
+];
+
+const grid = document.getElementById('grid');
+const emptyMsg = document.getElementById('empty');
+const cards = ITEMS.map((it, idx) => {
+  const el = document.createElement('article');
+  el.className = 'card reveal';
+  el.dataset.cat = it.cat;
+  el.innerHTML =
+    '<button class="playbtn" aria-label="Odtwórz: ' + it.title + '">' + ICON_PLAY + '</button>' +
+    '<div style="flex:1;min-width:0"><h3>' + it.title + '</h3><p>' + it.note + '</p>' +
+    '<div class="prog"><i></i></div><div class="src">' + it.src.replace('../','') + '</div></div>';
+  grid.appendChild(el);
+  const audio = new Audio(it.src);
+  audio.preload = 'metadata';
+  const btn = el.querySelector('.playbtn');
+  const bar = el.querySelector('.prog i');
+  btn.addEventListener('click', () => {
+    if (audio.paused) {
+      document.querySelectorAll('.card.playing').forEach(c => {
+        if (c !== el) { c.classList.remove('playing'); c.querySelector('.playbtn').innerHTML = ICON_PLAY; }
+      });
+      ITEMS.forEach((_, j) => { if (j !== idx && audios[j]) { audios[j].pause(); } });
+      audio.play().catch(()=>{});
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener('play', () => { el.classList.add('playing'); btn.innerHTML = ICON_PAUSE; });
+  audio.addEventListener('pause', () => { el.classList.remove('playing'); btn.innerHTML = ICON_PLAY; });
+  audio.addEventListener('ended', () => { bar.style.width = '0%'; });
+  audio.addEventListener('timeupdate', () => {
+    if (audio.duration) bar.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  });
+  return el;
+});
+/* audios[] wypełnione podczas budowy kart powyżej — handlery kliknięć pauzują pozostałe utwory */
+
+/* filters */
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+    const f = chip.dataset.f;
+    let visible = 0;
+    cards.forEach(c => {
+      const show = f === 'all' || c.dataset.cat === f;
+      c.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    emptyMsg.classList.toggle('show', visible === 0);
+  });
+});
+
+/* reveal on scroll (guarded for test envs without IntersectionObserver) */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+</script>
+</body>
+</html>

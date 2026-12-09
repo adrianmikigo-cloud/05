@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bohaterowie — Piątka z projektu 04</title>
+<meta name="description" content="Nowoczesna prezentacja pięciu bohaterów: portrety w czterech stylach, widoki full-body, plansze turnaround i pozy w wersji Arcane.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b2226; --bg2:#0e2c31; --panel:#12353b; --line:rgba(255,255,255,.09);
+  --ink:#eef3ec; --muted:#9fb8b2; --amber:#e8a33d; --amber2:#f5c15c;
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    radial-gradient(900px 500px at 85% -5%,rgba(232,163,61,.14),transparent 60%),
+    radial-gradient(800px 600px at -10% 30%,rgba(38,120,130,.25),transparent 60%),
+    radial-gradient(700px 500px at 110% 70%,rgba(232,163,61,.08),transparent 60%);}
+::selection{background:var(--amber);color:#231603}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(11,34,38,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;letter-spacing:.14em;font-size:15px}
+.logo b{color:var(--amber)}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.navlinks a{text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a.cta{color:#231603;background:linear-gradient(135deg,var(--amber),var(--amber2));padding:8px 16px;border-radius:999px;font-weight:600}
+.navlinks a.cta:hover{filter:brightness(1.08)}
+@media(max-width:760px){.navlinks a:not(.cta){display:none}}
+
+/* ---------- HERO ---------- */
+header.hero{padding:150px 0 40px;text-align:center}
+.kicker{letter-spacing:.35em;font-size:12px;text-transform:uppercase;color:var(--amber);font-weight:600}
+h1{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(44px,9vw,104px);line-height:.98;margin:18px 0 10px;letter-spacing:-.01em}
+h1 .grad{background:linear-gradient(100deg,#fff 20%,var(--amber2) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
+.hero-people{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:44px auto 8px;max-width:1060px}
+.hero-people figure{border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hero-people figure:hover{transform:translateY(-8px) scale(1.02)}
+.hero-people img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.hero-people figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;font-family:'Sora',sans-serif;font-weight:700;font-size:14px;text-align:left;
+  background:linear-gradient(transparent,rgba(5,18,20,.85))}
+.hero-people figcaption small{display:block;font-family:'Inter',sans-serif;font-weight:500;color:var(--amber2);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.hero-people{grid-template-columns:repeat(3,1fr)}}
+.marquee{margin:38px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:12px 0;color:var(--muted);font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.marquee span{display:inline-block;padding-right:48px;animation:mq 30s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section.char{padding:90px 0 30px;scroll-margin-top:80px}
+.char-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.char-num{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(40px,6vw,72px);color:transparent;-webkit-text-stroke:1.5px var(--amber);line-height:1}
+.char h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(32px,5vw,56px);line-height:1.05}
+.agechip{font-size:13px;font-weight:600;color:#231603;background:linear-gradient(135deg,var(--amber),var(--amber2));padding:5px 14px;border-radius:999px}
+.tagline{color:var(--muted);font-size:17px;max-width:640px}
+.char-grid{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:34px;margin-top:30px;align-items:start}
+@media(max-width:920px){.char-grid{grid-template-columns:1fr}}
+.portrait-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;position:sticky;top:88px}
+@media(max-width:920px){.portrait-card{position:static}}
+.main-portrait{border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:#08181b;cursor:zoom-in}
+.main-portrait img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.style-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.style-thumbs button{border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;background:none;padding:0;transition:transform .2s,border-color .2s}
+.style-thumbs button:hover{transform:translateY(-3px)}
+.style-thumbs button.active{border-color:var(--amber)}
+.style-thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.style-thumbs span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:5px 2px 2px;font-weight:600}
+.style-thumbs button.active span{color:var(--amber2)}
+.panel{background:linear-gradient(180deg,var(--panel),rgba(18,53,59,.55));border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{font-family:'Sora',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber2);margin-bottom:14px}
+.traits{list-style:none}
+.traits li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
+.traits li:last-child{border-bottom:none}
+.traits li::before{content:"✦";color:var(--amber);font-size:12px}
+.palette{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.swatch{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.swatch i{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-family:'Sora',sans-serif;font-size:24px;color:var(--amber2)}
+.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#08181b}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s}
+.gallery figure:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,18,20,.85))}
+@media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.board{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:#08181b}
+.board img{width:100%;transition:transform .4s}
+.board:hover img{transform:scale(1.02)}
+.board figcaption{padding:10px 14px;font-size:12px;color:var(--muted);background:rgba(8,24,27,.6)}
+.pose-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.pose-strip::-webkit-scrollbar{height:8px}
+.pose-strip::-webkit-scrollbar-thumb{background:rgba(232,163,61,.45);border-radius:99px}
+.pose-strip figure{flex:0 0 168px;scroll-snap-align:start;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#08181b}
+.pose-strip img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .4s}
+.pose-strip figure:hover img{transform:scale(1.07)}
+.pose-strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 7px;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,18,20,.88))}
+.mt{margin-top:18px}
+.note{font-size:13px;color:var(--muted)}
+
+/* ---------- LINEUP / FOOTER ---------- */
+.lineup{padding:70px 0 20px}
+.lineup h2{font-family:'Sora',sans-serif;font-weight:800;font-size:clamp(28px,4vw,44px);margin-bottom:8px}
+.scenery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.scenery-grid figure{border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:#08181b}
+.scenery-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.scenery-grid figure:hover img{transform:scale(1.04)}
+.scenery-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(transparent,rgba(5,18,20,.88))}
+@media(max-width:760px){.scenery-grid{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--amber2);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+
+/* ---------- LIGHTBOX: zawsze fullscreen, nigdy bez przycięcia ---------- */
+#lightbox{position:fixed;inset:0;z-index:100;background:#040c0e;display:none;overflow:hidden}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#040c0e;opacity:0;transition:opacity .25s ease}
+#lightbox img.loaded{opacity:1}
+.lb-btn{position:absolute;z-index:3;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.25);
+  background:rgba(10,28,32,.55);color:#fff;font-size:34px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.lb-btn:hover{background:rgba(232,163,61,.85);color:#231603;transform:scale(1.08)}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-prev:hover,.lb-next:hover{transform:translateY(-50%) scale(1.08)}
+.lb-close{right:18px;top:18px;font-size:24px}
+.lb-count{position:absolute;z-index:3;top:20px;left:22px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;
+  color:var(--amber2);background:rgba(10,28,32,.55);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.lb-cap{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:44px 80px 20px;text-align:center;font-size:15px;font-weight:600;
+  background:linear-gradient(transparent,rgba(4,12,14,.9));pointer-events:none}
+.lb-hint{position:absolute;z-index:3;bottom:20px;right:22px;font-size:12px;color:var(--muted);background:rgba(10,28,32,.5);
+  border:1px solid rgba(255,255,255,.12);padding:5px 12px;border-radius:999px;pointer-events:none}
+@media(max-width:640px){.lb-btn{width:46px;height:46px;font-size:28px}.lb-prev{left:8px}.lb-next{right:8px}.lb-cap{padding:44px 16px 56px}.lb-hint{display:none}}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">04 <b>·</b> BOHATEROWIE</div>
+  <div class="navlinks">
+    <a href="#zosia">Zosia</a><a href="#kuba">Kuba</a><a href="#mila">Mila</a><a href="#antek">Antek</a><a href="#nina">Nina</a>
+    <a href="#scenery">Scenerie</a>
+    <a href="#lineup">Skład</a>
+    <a class="cta" href="../index.html">← Strona główna</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Projekt 04 · Prezentacja postaci</div>
+  <h1>PIĄTKA<br><span class="grad">BOHATERÓW</span></h1>
+  <p>Pięć charakterów, cztery style graficzne, dziesiątki poz i widoków. Portrety malarskie, sylwetki full-body, plansze turnaround oraz pełny zestaw poz w wersji Arcane — wszystko w jednym miejscu. Kliknij dowolną grafikę, aby otworzyć ją na cały ekran — strzałki przełączają zdjęcia w galerii.</p>
+  <div class="hero-people" id="heroPeople"></div>
+</div>
+<div class="marquee" aria-hidden="true"><span id="marqueeText"></span></div>
+</header>
+
+<main id="chars"></main>
+
+<section class="lineup" id="lineup"><div class="wrap" data-lb-group="lineup">
+  <h2>Cały skład <span style="color:var(--amber)">razem</span></h2>
+  <p class="note" style="margin-bottom:18px">Plansze zbiorcze: zestawienie wszystkich bohaterów w czterech stylach oraz pełna linia produkcyjna.</p>
+  <figure class="board reveal" data-cap="Skład drużyny — cztery style">
+    <img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/characters/board-char-06-team-lineups-4styles.jpg" alt="Skład drużyny w czterech stylach">
+    <figcaption>Skład drużyny — style A · B · C · D</figcaption>
+  </figure>
+  <figure class="board reveal mt" data-cap="Wszyscy bohaterowie — linia produkcyjna">
+    <img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/characters/board-char-01-all-10-lineup.jpg" alt="Wszyscy bohaterowie — plansza zbiorcza">
+    <figcaption>Pełna linia bohaterów</figcaption>
+  </figure>
+</div></section>
+
+
+<section class="lineup" id="scenery"><div class="wrap" data-lb-group="scenery">
+  <h2>Scenerie <span style="color:var(--amber)">Warszawy</span></h2>
+  <p class="note" style="margin-bottom:18px">Kamienice Warszawy i Pragi — efektowne ujęcia z bohaterami. Kliknij, aby zobaczyć na cały ekran; strzałki przełączają ujęcia.</p>
+  <div class="scenery-grid">
+    <figure data-cap="Sceneria: Praga — kamienice o złotej godzinie"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-01-praga-kamienice-golden-hour.jpg" alt="Praga — kamienice o złotej godzinie"><figcaption>Praga — kamienice o złotej godzinie</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka przed kamienicami"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-02-five-heroes-kamienice.jpg" alt="Piątka przed kamienicami"><figcaption>Piątka przed kamienicami</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia szkicuje fasadę"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-03-zosia-sketching-brzeska.jpg" alt="Zosia szkicuje fasadę"><figcaption>Zosia szkicuje fasadę</figcaption></figure>
+    <figure data-cap="Sceneria: Kuba przy tramwaju"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-04-kuba-tram-workshop.jpg" alt="Kuba przy tramwaju"><figcaption>Kuba przy tramwaju</figcaption></figure>
+    <figure data-cap="Sceneria: Mila na podwórku kamienic"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-05-mila-courtyard-football.jpg" alt="Mila na podwórku kamienic"><figcaption>Mila na podwórku kamienic</figcaption></figure>
+    <figure data-cap="Sceneria: Antek pod portalem kamienicy"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-06-antek-map-portal.jpg" alt="Antek pod portalem kamienicy"><figcaption>Antek pod portalem kamienicy</figcaption></figure>
+    <figure data-cap="Sceneria: Nina o zmierzchu na Pradze"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-07-nina-dusk-neon.jpg" alt="Nina o zmierzchu na Pradze"><figcaption>Nina o zmierzchu na Pradze</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka i nocny tramwaj"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-08-night-tram-five.jpg" alt="Piątka i nocny tramwaj"><figcaption>Piątka i nocny tramwaj</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia i Kuba na dachu o zachodzie"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-09-rooftops-sunset.jpg" alt="Zosia i Kuba na dachu o zachodzie"><figcaption>Zosia i Kuba na dachu o zachodzie</figcaption></figure>
+    <figure data-cap="Sceneria: Nina i Antek — podwórko z muralem"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-10-praga-courtyard-mural.jpg" alt="Nina i Antek — podwórko z muralem"><figcaption>Nina i Antek — podwórko z muralem</figcaption></figure>
+    <figure data-cap="Sceneria: Stare Miasto o świcie"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-11-stare-miasto-dawn.jpg" alt="Stare Miasto o świcie"><figcaption>Stare Miasto o świcie</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka nad Wisłą o zachodzie"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-12-wisla-boulevards.jpg" alt="Piątka nad Wisłą o zachodzie"><figcaption>Piątka nad Wisłą o zachodzie</figcaption></figure>
+    <figure data-cap="Sceneria: Nina i Antek na Ząbkowskiej"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-13-zabkowska-street.jpg" alt="Nina i Antek na Ząbkowskiej"><figcaption>Nina i Antek na Ząbkowskiej</figcaption></figure>
+    <figure data-cap="Sceneria: Warsztat Kuby od środka"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-14-kuba-workshop-interior.jpg" alt="Warsztat Kuby od środka"><figcaption>Warsztat Kuby od środka</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia na klatce schodowej kamienicy"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-15-kamienica-staircase.jpg" alt="Zosia na klatce schodowej kamienicy"><figcaption>Zosia na klatce schodowej kamienicy</figcaption></figure>
+    <figure data-cap="Sceneria: Antek i Nina na Dworcu Wschodnim"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-16-wschodnia-station.jpg" alt="Antek i Nina na Dworcu Wschodnim"><figcaption>Antek i Nina na Dworcu Wschodnim</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka przed muralem Chopina"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-17-chopin-mural.jpg" alt="Piątka przed muralem Chopina"><figcaption>Piątka przed muralem Chopina</figcaption></figure>
+    <figure data-cap="Sceneria: Kuba i Antek na bazarze Różyckiego"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-18-rozycki-bazaar.jpg" alt="Kuba i Antek na bazarze Różyckiego"><figcaption>Kuba i Antek na bazarze Różyckiego</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia maluje mural na Pradze"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-19-zosia-mural-praga.jpg" alt="Zosia maluje mural na Pradze"><figcaption>Zosia maluje mural na Pradze</figcaption></figure>
+    <figure data-cap="Sceneria: Mila biegnie nad Wisłą o świcie"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-20-mila-wisla-run.jpg" alt="Mila biegnie nad Wisłą o świcie"><figcaption>Mila biegnie nad Wisłą o świcie</figcaption></figure>
+    <figure data-cap="Sceneria: Stare Miasto o świcie (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-11-stare-miasto-dawn_arcane.jpg" alt="Stare Miasto o świcie (Arcane)"><figcaption>Stare Miasto o świcie (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Piątka nad Wisłą o zachodzie (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-12-wisla-boulevards_arcane.jpg" alt="Piątka nad Wisłą o zachodzie (Arcane)"><figcaption>Piątka nad Wisłą o zachodzie (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Nina i Antek na Ząbkowskiej (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-13-zabkowska-street_arcane.jpg" alt="Nina i Antek na Ząbkowskiej (Arcane)"><figcaption>Nina i Antek na Ząbkowskiej (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Warsztat Kuby od środka (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-14-kuba-workshop-interior_arcane.jpg" alt="Warsztat Kuby od środka (Arcane)"><figcaption>Warsztat Kuby od środka (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia na klatce schodowej (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-15-kamienica-staircase_arcane.jpg" alt="Zosia na klatce schodowej (Arcane)"><figcaption>Zosia na klatce schodowej (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Dworzec Wschodni (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-16-wschodnia-station_arcane.jpg" alt="Dworzec Wschodni (Arcane)"><figcaption>Dworzec Wschodni (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Mural Chopina (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-17-chopin-mural_arcane.jpg" alt="Mural Chopina (Arcane)"><figcaption>Mural Chopina (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Bazar Różyckiego (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-18-rozycki-bazaar_arcane.jpg" alt="Bazar Różyckiego (Arcane)"><figcaption>Bazar Różyckiego (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Zosia maluje mural (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-19-zosia-mural-praga_arcane.jpg" alt="Zosia maluje mural (Arcane)"><figcaption>Zosia maluje mural (Arcane)</figcaption></figure>
+    <figure data-cap="Sceneria: Mila nad Wisłą o świcie (Arcane)"><img loading="lazy" src="https://adrianmikigo-cloud.github.io/04/assets/media/scenery/scenery-20-mila-wisla-run_arcane.jpg" alt="Mila nad Wisłą o świcie (Arcane)"><figcaption>Mila nad Wisłą o świcie (Arcane)</figcaption></figure>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>Projekt <b style="color:var(--ink)">04</b> — prezentacja bohaterów · grafiki: <code>assets/media/characters/</code></div>
+  <a href="../index.html">← Wróć do strony głównej</a>
+</div></footer>
+
+<div id="lightbox" role="dialog" aria-label="Podgląd grafiki na pełny ekran">
+  <img alt="">
+  <div class="lb-count"></div>
+  <button class="lb-btn lb-close" aria-label="Zamknij podgląd" title="Zamknij (Esc)">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Poprzednie zdjęcie" title="Poprzednie zdjęcie (←)">‹</button>
+  <button class="lb-btn lb-next" aria-label="Następne zdjęcie" title="Następne zdjęcie (→)">›</button>
+  <div class="lb-cap"></div>
+  <div class="lb-hint">← → przełączają zdjęcia · Esc zamyka</div>
+</div>
+
+<script>
+const MEDIA = "https://adrianmikigo-cloud.github.io/04/assets/media/characters/";
+const STYLES = [
+  {key:"v01", file:"v01-painterly-ink.png",   label:"Tusz 2D"},
+  {key:"v03", file:"v03-arcane-painted.png",  label:"Arcane"},
+  {key:"v02", file:"v02-cinema-3d.png",       label:"Kinowe 3D"},
+  {key:"v04", file:"v04-anime-europa.png",    label:"Anime"}
+];
+const POSES = [
+  ["neutral-standing","Stanie neutralne"],["hands-on-hips","Ręce na biodrach"],
+  ["arms-crossed","Ręce skrzyżowane"],["hands-in-pockets","Ręce w kieszeniach"],
+  ["hands-raised","Ręce uniesione"],["hands-behind-head","Ręce za głową"],
+  ["sitting-chair","Na krześle"],["sitting-floor","Na podłodze"],
+  ["crouching","Kucanie"],["kneeling","Klęczenie"],
+  ["bending-over","Skłon"],["leaning-forward","Pochylenie do przodu"],
+  ["turning-around","Obrót"],["looking-over-shoulder","Przez ramię"],
+  ["leaning-wall","Oparcie o ścianę"],["lying-down","Leżenie"],
+  ["propped-on-hands","Podparcie na rękach"],["arm-extended","Wyciągnięta ręka"],
+  ["pointing-direction","Wskazywanie kierunku"],["holding-object","Z przedmiotem"],
+  ["lifting-object","Podnoszenie przedmiotu"],["asymmetrical-pose","Poza asymetryczna"]
+];
+const VIEWS = [
+  ["view-front_fullbody","Front"],["view-back_fullbody","Tył"],
+  ["view-left-profile_fullbody","Profil lewy"],["view-right-profile_fullbody","Profil prawy"],
+  ["view-3q-left_fullbody","3/4 lewy"],["view-3q-right_fullbody","3/4 prawy"],
+  ["view-top-slight_fullbody","Lekko z góry"],["view-bottom-slight_fullbody","Lekko z dołu"]
+];
+
+// Dane postaci: assets/data/heroes.json (5 bohaterów + cechy PL).
+// Strona nie trzyma już listy w HTML — nowa postać pojawia się po dodaniu do JSON.
+let CHARS = [];
+
+function initHeroes(){
+
+const $ = s => document.querySelector(s);
+const cap = t => `data-cap="${t}"`;
+
+// Hero strip
+$("#heroPeople").innerHTML = CHARS.map(c=>`
+  <figure onclick="document.getElementById('${c.slug}').scrollIntoView({behavior:'smooth'})" title="${c.name}">
+    <img src="${MEDIA}${c.id}-v01-painterly-ink.png" alt="${c.name} — portret">
+    <figcaption><small>${c.num} · ${c.age} lat</small>${c.name.split(" ")[0]}</figcaption>
+  </figure>`).join("");
+const words = "Tusz 2D ✦ Kinowe 3D ✦ Arcane / Fortiche ✦ Full-body ✦ Turnaround ✦ 22 pozy ✦ Pięć charakterów ✦ ";
+$("#marqueeText").textContent = words + words + words + words;
+
+// Character sections
+$("#chars").innerHTML = CHARS.map(c=>{
+  return `
+  <section class="char" id="${c.slug}"><div class="wrap">
+    <div class="char-head reveal">
+      <div class="char-num">${c.num}</div>
+      <h2>${c.name}</h2><span class="agechip">${c.age} lat</span>
+    </div>
+    <p class="tagline reveal">${c.role} — portret w czterech stylach, widoki full-body, plansze i pozy. Kliknij grafikę, aby zobaczyć ją na cały ekran.</p>
+    <div class="char-grid">
+      <div class="portrait-card reveal">
+        <div class="main-portrait" onclick="openPortrait('${c.slug}')" title="Podgląd na cały ekran — strzałki przełączają style">
+          <img id="main-${c.slug}" data-si="0" src="${MEDIA}${c.id}-v01-painterly-ink.png" alt="${c.name} — portret główny">
+        </div>
+        <div class="style-thumbs" id="thumbs-${c.slug}">
+          ${STYLES.map((s,i)=>`
+            <button class="${i===0?'active':''}" data-si="${i}" onclick="setStyle('${c.slug}','${c.id}',${i},this)" title="${s.label}">
+              <img loading="lazy" src="${MEDIA}${c.id}-${s.file}" alt="${c.name} — ${s.label}"><span>${s.label}</span>
+            </button>`).join("")}
+        </div>
+      </div>
+      <div>
+        <div class="panel reveal">
+          <h3>Znaki rozpoznawcze</h3>
+          <ul class="traits">${c.traits.map(t=>`<li>${t}</li>`).join("")}</ul>
+          <h3 style="margin-top:20px">Paleta postaci</h3>
+          <div class="palette">${c.palette.map(p=>`<div class="swatch"><i style="background:${p[0]}"></i>${p[1]}</div>`).join("")}</div>
+          <div class="stats">
+            <div class="stat"><b>4</b><span>Style portretu</span></div>
+            <div class="stat"><b>22</b><span>Pozy Arcane</span></div>
+            <div class="stat"><b>${c.inkPoses}</b><span>Pozy tusz 2D</span></div>
+          </div>
+        </div>
+        <div class="panel reveal mt" data-lb-group="views-${c.slug}">
+          <h3>Widoki full-body</h3>
+          <div class="gallery">
+            ${VIEWS.map(v=>`<figure ${cap(`${c.name} — widok: ${v[1]}`)}><img loading="lazy" src="${MEDIA}${c.id}/full_body/${c.id}_${v[0]}.jpg" alt="${c.name} widok ${v[1]}"><figcaption>${v[1]}</figcaption></figure>`).join("")}
+          </div>
+          <figure class="board" ${cap(`${c.name} — turnaround 4 widoków`)}><img loading="lazy" src="${MEDIA}${c.id}/full_body/${c.id}_turnaround-4views_board.jpg" alt="${c.name} — plansza turnaround"><figcaption>Turnaround — front · tył · profil lewy · profil prawy</figcaption></figure>
+          <figure class="board" ${cap(`${c.name} — widoki dodatkowe`)}><img loading="lazy" src="${MEDIA}${c.id}/full_body/${c.id}_extraviews-4_board.jpg" alt="${c.name} — widoki dodatkowe"><figcaption>Widoki dodatkowe — 3/4, lekko z góry i z dołu</figcaption></figure>
+        </div>
+        <div class="panel reveal mt" data-lb-group="poses-${c.slug}">
+          <h3>Pozy — wersja Arcane (22)</h3>
+          <div class="pose-strip">
+            ${POSES.map(p=>`<figure ${cap(`${c.name} — poza Arcane: ${p[1]}`)}><img loading="lazy" src="${MEDIA}${c.id}/poses/${c.id}_pose-${p[0]}_arcane.jpg" alt="${c.name} poza ${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join("")}
+          </div>
+          <p class="note">Pełny zestaw 22 poz Arcane dla każdej postaci + pozy w tuszu 2D. Kliknij pozę — strzałki przełączają kolejne pozy.</p>
+        </div>
+      </div>
+    </div>
+  </div></section>`;
+}).join("");
+
+// ---------- Style switcher (portret) ----------
+function syncPortrait(slug, idx){
+  const c = CHARS.find(x=>x.slug===slug); if(!c) return;
+  const img = document.getElementById("main-"+slug);
+  img.dataset.si = idx;
+  img.src = MEDIA + c.id + "-" + STYLES[idx].file;
+  document.querySelectorAll("#thumbs-"+slug+" button").forEach(b=>b.classList.toggle("active", +b.dataset.si===idx));
+}
+window.setStyle = function(slug, cid, idx, btn){
+  const img = document.getElementById("main-"+slug);
+  img.style.opacity = 0;
+  setTimeout(()=>{ syncPortrait(slug, idx); img.onload = ()=> img.style.opacity = 1; setTimeout(()=>img.style.opacity=1, 350); }, 180);
+};
+
+// ---------- Lightbox: fullscreen + strzałki + bez przycinania ----------
+const lb = $("#lightbox"), lbImg = lb.querySelector("img"),
+      lbCap = lb.querySelector(".lb-cap"), lbCount = lb.querySelector(".lb-count"),
+      btnPrev = lb.querySelector(".lb-prev"), btnNext = lb.querySelector(".lb-next"), btnClose = lb.querySelector(".lb-close");
+let lbItems = [], lbIdx = 0, lbPortraitSlug = null;
+
+lbImg.addEventListener("load", ()=> lbImg.classList.add("loaded"));
+
+function renderLB(){
+  const it = lbItems[lbIdx]; if(!it) return;
+  lbImg.classList.remove("loaded");
+  lbImg.src = it.src; lbImg.alt = it.alt || it.cap || "";
+  lbCap.textContent = it.cap || "";
+  lbCount.textContent = (lbIdx+1) + " / " + lbItems.length;
+  const multi = lbItems.length > 1;
+  btnPrev.style.display = btnNext.style.display = multi ? "" : "none";
+  if(lbPortraitSlug) syncPortrait(lbPortraitSlug, lbIdx);
+  // preload sąsiadów
+  [1,-1].forEach(d=>{ const n = lbItems[(lbIdx+d+lbItems.length)%lbItems.length]; if(n){ const p = new Image(); p.src = n.src; } });
+}
+function openLB(items, idx, portraitSlug){
+  lbItems = items; lbIdx = idx; lbPortraitSlug = portraitSlug || null;
+  renderLB();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+  // ZAWSZE pełny ekran (jeśli przeglądarka pozwala)
+  try{ const p = lb.requestFullscreen && lb.requestFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){}
+}
+function closeLB(){
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+  lbPortraitSlug = null;
+  if(document.fullscreenElement){ try{ const p = document.exitFullscreen(); if(p && p.catch) p.catch(()=>{}); }catch(e){} }
+}
+function stepLB(d){ if(!lbItems.length) return; lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; renderLB(); }
+
+window.openPortrait = function(slug){
+  const c = CHARS.find(x=>x.slug===slug); if(!c) return;
+  const img = document.getElementById("main-"+slug);
+  const items = STYLES.map(s=>({src: MEDIA + c.id + "-" + s.file, cap: c.name + " — styl: " + s.label, alt: c.name + " " + s.label}));
+  openLB(items, parseInt(img.dataset.si||"0",10), slug);
+};
+
+document.addEventListener("click", e=>{
+  const f = e.target.closest("figure[data-cap]");
+  if(!f) return;
+  const group = f.closest("[data-lb-group]");
+  const figs = group ? [...group.querySelectorAll("figure[data-cap]")] : [f];
+  const items = figs.map(x=>{ const im = x.querySelector("img"); return {src: im.currentSrc || im.src, cap: x.dataset.cap, alt: im.alt}; });
+  openLB(items, figs.indexOf(f), null);
+});
+btnPrev.addEventListener("click", e=>{ e.stopPropagation(); stepLB(-1); });
+btnNext.addEventListener("click", e=>{ e.stopPropagation(); stepLB(1); });
+btnClose.addEventListener("click", e=>{ e.stopPropagation(); closeLB(); });
+lb.addEventListener("click", e=>{ if(e.target === lb || e.target === lbImg) closeLB(); });
+document.addEventListener("keydown", e=>{
+  if(!lb.classList.contains("open")) return;
+  if(e.key === "ArrowRight") stepLB(1);
+  else if(e.key === "ArrowLeft") stepLB(-1);
+  else if(e.key === "Escape") closeLB();
+});
+document.addEventListener("fullscreenchange", ()=>{
+  // Użytkownik wyszedł z fullscreen (Esc przeglądarki) — zamknij też okno podglądu
+  if(!document.fullscreenElement && lb.classList.contains("open")){
+    lb.classList.remove("open"); document.body.style.overflow = ""; lbPortraitSlug = null;
+  }
+});
+let touchX = null;
+lb.addEventListener("touchstart", e=>{ touchX = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e=>{
+  if(touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 40) stepLB(dx < 0 ? 1 : -1);
+  touchX = null;
+}, {passive:true});
+
+}
+
+fetch("https://adrianmikigo-cloud.github.io/04/assets/data/heroes.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(d => {
+    CHARS = d.characters || [];
+    if (!CHARS.length) throw new Error("pusty heroes.json");
+    initHeroes();
+  })
+  .catch(err => {
+    console.error("heroes.json:", err);
+    const box = document.querySelector("#heroPeople");
+    if (box) box.innerHTML = '<p style="opacity:.7;padding:16px 0">Nie udało się wczytać '
+      + 'danych postaci (' + err.message + ').</p>';
+  });
+
+// Reveal on scroll
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }), {threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

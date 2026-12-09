@@ -1,0 +1,55 @@
+/* ==========================================================================
+   STORY STUDIO — bundled fonts (self-hosted, no external requests)
+   Roboto (UI) · Roboto Slab (display headings) · DejaVu Serif (screenplay
+   body, metric-neutral Courier replacement) · DejaVu Sans Mono (slugs/models)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'SS Roboto';
+  src: url('assets/fonts/Roboto-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Roboto';
+  src: url('assets/fonts/Roboto-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Roboto';
+  src: url('assets/fonts/Roboto-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Slab';
+  src: url('assets/fonts/Roboto-Slab-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Slab';
+  src: url('assets/fonts/Roboto-Slab-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Courier';
+  src: url('assets/fonts/DejaVuSerif.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SS Mono';
+  src: url('assets/fonts/DejaVuSansMono.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

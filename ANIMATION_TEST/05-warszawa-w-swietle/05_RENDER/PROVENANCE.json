@@ -1,0 +1,134 @@
+{
+  "title": "WARSAW FIVE — Warszawa w świetle (Animation Test 05: Zoom & Transitions Showcase)",
+  "date_utc": "2026-12-06",
+  "read_only_source_policy": "Oryginały w assets/img/** i assets/media/** nie były modyfikowane; wszystkie 10 kopii w used_masters/ ma identyczne sumy SHA-256. Jedynymi zmianami w assets/ są nowe pliki publikacji katalogowej wg WORKFLOW.md §8a oraz regenerowany assets/data/media-manifest.json.",
+  "generative_ai_used": false,
+  "generative_ai_note": "Brak nowych ilustracji AI, brak AI I2V, brak TTS. Wszystkie piksele pochodzą z 10 istniejących masterów projektu poddanych wyłącznie transformacjom afinicznym kamery/ekranu, rozmyciu radialnemu/kierunkowemu w 16-klatkowych oknach przejść, mieszaniu luminancyjnemu i typografii karty końcowej.",
+  "masters": [
+    {
+      "shot": "S1",
+      "original_path": "assets/img/keyframes/keyframe-21-metro-last-train-gone.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-21-metro-last-train-gone.png",
+      "resolution": "1600x672",
+      "sha256": "11e370b76a63150aa856c82888804c550468333933f211120da4f3613a5b47a6",
+      "original_modified": false
+    },
+    {
+      "shot": "S2",
+      "original_path": "assets/img/keyframes/keyframe-06-the-escalator.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-06-the-escalator.png",
+      "resolution": "1600x672",
+      "sha256": "04106650fe3b7dabcf7506f0a64b32eaa76a0717273852ba2b84fed6f0fdd259",
+      "original_modified": false
+    },
+    {
+      "shot": "S3",
+      "original_path": "assets/img/keyframes/keyframe-24-steps-into-the-patelnia.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-24-steps-into-the-patelnia.png",
+      "resolution": "1600x672",
+      "sha256": "d7a1ad6e49c2ce79b333779303d4b3eda75eb86a6ba7184e2006dbf53c7e4fd1",
+      "original_modified": false
+    },
+    {
+      "shot": "S4",
+      "original_path": "assets/img/keyframes/keyframe-04-the-clock-face.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-04-the-clock-face.png",
+      "resolution": "1600x672",
+      "sha256": "f46c71379758778d1d9874bbd4f029a3a991ccf76baeab57342c629c56b44036",
+      "original_modified": false
+    },
+    {
+      "shot": "S5",
+      "original_path": "assets/img/locations/location-neon-courtyard-praga.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/location-neon-courtyard-praga.png",
+      "resolution": "1600x672",
+      "sha256": "7b35f93cac33d9e3ceb7c67731d0f1d3ea77ff128b3527319846841e01a8dec5",
+      "original_modified": false
+    },
+    {
+      "shot": "S6",
+      "original_path": "assets/img/keyframes/keyframe-12-the-midnight-bakery.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-12-the-midnight-bakery.png",
+      "resolution": "1600x672",
+      "sha256": "2cd3eeb566444f394953f8b42b1210fcf01d4930e47827a3bcbcf35c0331221e",
+      "original_modified": false
+    },
+    {
+      "shot": "S7",
+      "original_path": "assets/img/keyframes/keyframe-07-the-first-snow.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-07-the-first-snow.png",
+      "resolution": "1600x672",
+      "sha256": "c53132aaf2b61050375fef0669c0490f6fec3abfa10c77c8e32d233784a178aa",
+      "original_modified": false
+    },
+    {
+      "shot": "S8",
+      "original_path": "assets/img/keyframes/keyframe-11-the-fog-on-the-vistula.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-11-the-fog-on-the-vistula.png",
+      "resolution": "1600x672",
+      "sha256": "eda1fa67b7c5fcf108089eb8cd66428d9b6201bc8b0ef838965751124978106c",
+      "original_modified": false
+    },
+    {
+      "shot": "S9",
+      "original_path": "assets/img/keyframes/keyframe-09-the-antenna-forest.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/keyframe-09-the-antenna-forest.png",
+      "resolution": "1600x672",
+      "sha256": "fa986232ccbdc378669cc6d9333f69ae07a059821e9674f84abddf349daf9750",
+      "original_modified": false
+    },
+    {
+      "shot": "S10",
+      "original_path": "assets/media/acts/act-3/act3-ep12-rooftop-dawn.png",
+      "copied_path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/used_masters/act3-ep12-rooftop-dawn.png",
+      "resolution": "1600x672",
+      "sha256": "f7b8c2c9979f4c1151957e45922039cfea874392fd5824fa543aa619f9945c0c",
+      "original_modified": false
+    }
+  ],
+  "audio": {
+    "master_wav": "ANIMATION_TEST/05-warszawa-w-swietle/04_WORKING_FILES/audio/warsaw_five_showcase_score_90bpm_48k24.wav",
+    "format": "WAV PCM 48000 Hz, stereo, 24-bit, 28.000 s (regenerowany przez build_soundtrack.py; poza Git)",
+    "sha256": "aae1136b1c6ad315f3dd49bd92d0910a1dbb4823bc11af2daa0ec0268ac285b8",
+    "origin": "Muzyka 90 BPM i foley przejść zsyntezowane proceduralnie w NumPy/SciPy (seed 905); zero sampli, zero mowy."
+  },
+  "font": {
+    "path": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf (+ DejaVuSans-Bold.ttf w storyboardzie)",
+    "usage": "Wyłącznie karta końcowa i opisy arkuszy; brak napisów na ilustracjach."
+  },
+  "working_scripts": [
+    {
+      "path": "ANIMATION_TEST/05-warszawa-w-swietle/04_WORKING_FILES/build_showcase_audit.py",
+      "sha256": "73b90db1cb996d3336ccb8e9cc71522acec8e1b08d75b4eacf3b92b16becaeff"
+    },
+    {
+      "path": "ANIMATION_TEST/05-warszawa-w-swietle/04_WORKING_FILES/build_soundtrack.py",
+      "sha256": "1fa2993060010d599fe27f2223e5eefad1c4b8480e5221ee35966ec9ff1743dc"
+    },
+    {
+      "path": "ANIMATION_TEST/05-warszawa-w-swietle/04_WORKING_FILES/render_animation.py",
+      "sha256": "d41afbd1a37f75db6ee30fa0d347b7d1d767c56c1fccc59a60a1e328c25f54db"
+    },
+    {
+      "path": "ANIMATION_TEST/05-warszawa-w-swietle/04_WORKING_FILES/package_deliverables.py",
+      "sha256": "8f3e2ee8abcc1c56988c24f72169139137663ac75ed7c92bc85d0b27d80bda16"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24.mp4",
+      "sha256": "87a9420ab157a9d9a8fc72c375501db10a2a3144b33c19e21e2e7f16e2a48b84",
+      "bytes": 22890833
+    },
+    {
+      "path": "ANIMATION_TEST/05-warszawa-w-swietle/05_RENDER/warsaw_five_warszawa_w_swietle_1080p24_silent.mp4",
+      "sha256": "3c3108be5bbb44b169bb3a52a9c3dad14159a1710a618b6aa1585c23a28dd06c",
+      "bytes": 21983401
+    },
+    {
+      "path": "assets/media/acts/act-1/act1-anim05-warszawa-w-swietle.mp4",
+      "sha256": "87a9420ab157a9d9a8fc72c375501db10a2a3144b33c19e21e2e7f16e2a48b84",
+      "bytes": 22890833
+    }
+  ]
+}

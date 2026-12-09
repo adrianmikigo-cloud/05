@@ -1,0 +1,165 @@
+{
+  "project": "WARSAW FIVE — test animacji 2D/2.5D",
+  "location_cluster_chosen": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+  "selection_count": 6,
+  "selection_policy": "Autonomiczny wybór jednego ciągu fabularnego (odc. 6 → odc. 7) zamiast kolażu różnych lokacji. 6 masterów 1600x672 obejmuje 2 pod-lokacje tego samego miejsca (podwórko z włazem oraz komnatę pod ziemią) w 6 ujęciach/akcjach. Brak generatywnego tworzenia nowych ilustracji.",
+  "selected_shots": [
+    {
+      "shot": "S1",
+      "time_in_s": 0.0,
+      "time_out_s": 4.5,
+      "frames": [
+        0,
+        107
+      ],
+      "source": "assets/img/locations/location-srodmiescie-courtyard-rain.png",
+      "cluster": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+      "role": "Ujęcie otwierające (establishing shot): puste podwórko w deszczu przed przyjściem piątki.",
+      "characters": [],
+      "reason": "Czysta plansza lokacji bez postaci pozwala otworzyć sekwencję jak odcinek serialu: powolny najazd na obumarłe drzewo, deszcz, fale na kałużach i migotanie ciepłych okien. Oś drzewa w kadrze (x≈812) pokrywa się z drzewem w S2, co umożliwia płynny match cut.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2745987,
+      "sha256": "68c4716821fc9d11c9f4ca361db7cab0bd0fa4ca4ccd838c056cf049ef09cf52",
+      "copy_in_render": "ANIMATION_TEST/05_RENDER/used_masters/location-srodmiescie-courtyard-rain.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S2",
+      "time_in_s": 4.5,
+      "time_out_s": 9.0,
+      "frames": [
+        108,
+        215
+      ],
+      "source": "assets/img/scenes/scene-04-under-the-courtyard.png",
+      "cluster": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+      "role": "Odkrycie wejścia pod drzewem: piątka nad wyrwą i pierwsze pukanie spod ziemi (3–2–4).",
+      "characters": [
+        "Antek",
+        "Kuba",
+        "Zosia",
+        "Nina",
+        "Mila"
+      ],
+      "reason": "Ta sama elewacja podwórka i ten sam kostium co w Pokoju map (zielona kurtka Kuby, panterka Mili, kurtka z kapturem Antka). Pierwszy twardy cięcie wprowadza wszystkie pięć postaci naraz zgodnie z ich pozami z materiału źródłowego; wyrwa na pierwszym planie daje czytelną paralaksę i miejsce na świetlne pulsowanie zsynchronizowane z pukaniem.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2475674,
+      "sha256": "403f108432e0bf3982220890b94edddb63692341ed5f1311692e6f1c49c02223",
+      "copy_in_render": "ANIMATION_TEST/05_RENDER/used_masters/scene-04-under-the-courtyard.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S3",
+      "time_in_s": 9.0,
+      "time_out_s": 13.21,
+      "frames": [
+        216,
+        317
+      ],
+      "source": "assets/media/acts/act-2/act2-ep06-courtyard-stairs.png",
+      "cluster": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+      "role": "Niski kąt przy otwartym włazie: para i ciepłe światło z dołu prowadzą do przejścia pod ziemię.",
+      "characters": [
+        "Kuba",
+        "chłopiec w tle",
+        "Antek",
+        "Mila (wariant kostiumu z klatki aktu 2)"
+      ],
+      "reason": "Jedyna klatka pokazująca sam właz z niskiej perspektywy i unoszący się ciepły opar — naturalny pomost akcji zejścia po schodach. Wykorzystana krótko (3,5 s obrazu + 0,75 s rozpuszczenia w złotym świetle) jako ujęcie wjazdu w otwór. Uwaga continuity: źródłowa klatka aktu 2 ma inny wariant kostiumów Mili i Antka (czerwony dres / denim) oraz dodatkową postać w tle; nie przerabiano jej generatywnie, tylko potraktowano montażowo.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2584930,
+      "sha256": "6f01c2e0c88d1b97196d1732275dd9ac9359d91fc953de7e029902bc0ff0b2d7",
+      "copy_in_render": "ANIMATION_TEST/05_RENDER/used_masters/act2-ep06-courtyard-stairs.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S4",
+      "time_in_s": 12.5,
+      "time_out_s": 18.0,
+      "frames": [
+        300,
+        431
+      ],
+      "source": "assets/media/acts/act-2/act2-ep07-map-room-wide.png",
+      "cluster": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+      "role": "Szeroki plan Pokoju map (perspektywa odwrotna): piątka z tyłu na świetlnej mapie pod krata.",
+      "characters": [
+        "piątka — sylwetki z tyłu"
+      ],
+      "reason": "Odsłania skalę sklepionej komnaty i odwraca oś patrzenia względem S5/S6 (widzimy wejściowe schody i turkusowe drzwi w głębi, z których przybyła grupa). Idealna plansza do ruchu crane/pull-back: od złotej kraty w suficie w dół i na zewnątrz, z paralaksą bocznych ścian obwieszonych mapami.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2928532,
+      "sha256": "368455957dbcd3971d245d5c573b610663f2ce4002d5cdddaffacc033f7d80ce",
+      "copy_in_render": "ANIMATION_TEST/05_RENDER/used_masters/act2-ep07-map-room-wide.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S5",
+      "time_in_s": 18.0,
+      "time_out_s": 22.5,
+      "frames": [
+        432,
+        539
+      ],
+      "source": "assets/img/scenes/scene-06-the-map-room.png",
+      "cluster": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+      "role": "Plan grupowy z twarzami: Zosia przy mapie na ścianie, Kuba podnosi latarnię, Antek bada ścianę.",
+      "characters": [
+        "Zosia",
+        "Kuba",
+        "Mila",
+        "Nina",
+        "Antek"
+      ],
+      "reason": "Najczytelniejszy plan aktorski z pięcioma postaciami w spójnych kostiumach. Kluczowy walor techniczny: SIFT+RANSAC potwierdził wspólną geometrię ścian z act2-group-map-room (74/74 inliery, skala ~0,993, przesunięcie ~3,6 px), dzięki czemu S5 i S6 tworzą parę na wspólnej planszy (shared plate). Odseparowana latarnia Kuby pozwala na sztywny ruch wahadła bez deformacji ręki i twarzy.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2673147,
+      "sha256": "03dad17f77b09f83d0d557a6ce7a2b2a6cab064dbee8bfbdd7700a5659fdfdf9",
+      "copy_in_render": "ANIMATION_TEST/05_RENDER/used_masters/scene-06-the-map-room.png",
+      "copy_sha256_verified_identical": true
+    },
+    {
+      "shot": "S6",
+      "time_in_s": 21.75,
+      "time_out_s": 28.0,
+      "frames": [
+        522,
+        671
+      ],
+      "source": "assets/media/acts/act-2/act2-group-map-room.png",
+      "cluster": "LOC-01 Śródmieście — podwórko i podziemny Pokój map (ciągłość odc. 6–7)",
+      "role": "Kulminacja: piątka nad rozłożoną mapą w snopie światła z kraty, błysk na Wiśle, wyjście do czerni i karta końcowa.",
+      "characters": [
+        "Zosia",
+        "Kuba",
+        "Mila",
+        "Nina",
+        "Antek"
+      ],
+      "reason": "Ten sam pokój, ci sami bohaterowie i identyczne kostiumy co S5, ale nowa sytuacja dramaturgiczna: wszyscy skupieni nad rozłożoną mapą. Przejście S5→S6 na zablokowanej kamerze przez rozbłysk z kraty zamienia badanie ścian w odkrycie mapy bez cięcia osi i bez generatywnej zmiany rysunku postaci. Karta końcowa domyka wycinek jak fragment serialu.",
+      "width": 1600,
+      "height": 672,
+      "bytes": 2643519,
+      "sha256": "1103755960399d1a2f8b41f8323176381c9baeecd1f821bab8632b43409bde25",
+      "copy_in_render": "ANIMATION_TEST/05_RENDER/used_masters/act2-group-map-room.png",
+      "copy_sha256_verified_identical": true
+    }
+  ],
+  "considered_not_used": [
+    {
+      "source": "assets/img/keyframes/keyframe-06-the-escalator.png",
+      "decision": "rezerwa / odrzucone z wersji 28 s",
+      "reason": "Piękny ruchomy potencjał (schody ruchome), ale inna lokacja przerywa ciągłość podwórko → Pokój map."
+    },
+    {
+      "source": "assets/img/scenes/scene-09-the-first-drawing.png",
+      "decision": "rezerwa / odrzucone z wersji 28 s",
+      "reason": "Bliski plan szkicu działałby jako epilog, ale wydłużyłby test i osłabił finał na rozłożonej mapie."
+    }
+  ]
+}
