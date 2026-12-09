@@ -1,0 +1,80 @@
+{
+ "schema": "city-reborn/index@1",
+ "generated": "2026-12-09T09:25:31Z",
+ "project": "CITY REBORN",
+ "note": "AI reconstructions are hypotheses of rebuilding, not documentation.",
+ "cities": {
+  "warsaw": {
+   "pl": "Warszawa",
+   "en": "Warsaw",
+   "country": "PL"
+  },
+  "wroclaw": {
+   "pl": "Wrocław",
+   "en": "Wrocław",
+   "country": "PL"
+  },
+  "gdansk": {
+   "pl": "Gdańsk",
+   "en": "Gdańsk",
+   "country": "PL"
+  }
+ },
+ "districts": {
+  "srodmiescie": {
+   "pl": "Śródmieście",
+   "en": "Downtown",
+   "districtKey": "srodmiescie"
+  },
+  "wola": {
+   "pl": "Wola",
+   "en": "Wola",
+   "districtKey": "wola"
+  },
+  "praga": {
+   "pl": "Praga",
+   "en": "Praga",
+   "districtKey": "praga-polnoc"
+  },
+  "stare-miasto": {
+   "pl": "Stare Miasto",
+   "en": "Old Town",
+   "districtKey": "srodmiescie"
+  },
+  "inne": {
+   "pl": "do potwierdzenia",
+   "en": "unconfirmed",
+   "districtKey": ""
+  }
+ },
+ "plates": [
+  {
+   "id": "warsaw-1945-street-01",
+   "city": "warsaw",
+   "district": "inne",
+   "districtKey": "",
+   "date": "1945",
+   "title": {
+    "pl": "Warszawa — ulica w gruzach",
+    "en": "Warsaw — a street in ruins"
+   },
+   "place": "Warszawa · do potwierdzenia",
+   "ready": 3,
+   "variants": [
+    "historical",
+    "modern",
+    "future"
+   ],
+   "storyPlace": "",
+   "mapPlace": "",
+   "sourceUrl": ""
+  }
+ ],
+ "stats": {
+  "plates": 1,
+  "readyVariants": 3,
+  "withSource": 0,
+  "withMapPlace": 0,
+  "withStoryPlace": 0
+ }
+}

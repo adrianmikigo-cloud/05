@@ -1,0 +1,34 @@
+{
+  "plate": "warsaw-1945-street-01",
+  "variant": "future",
+  "label": "Future City",
+  "promptVersion": 1,
+  "cacheKey": "573cd5910b5fa183",
+  "prompt": "Use the attached archival photograph as a strict geometric reference. Keep the camera position, focal length, framing, horizon line and the one-point perspective identical. Keep the street width and direction, the building footprints, storey heights, rooflines, cornices, window rhythm, the street furniture and lamp posts, and the people, in exactly the same places. Do not invent a different street, do not move any building, do not turn this into another city. Where a fragment is destroyed beyond recovery, rebuild it so it is architecturally consistent with the surviving fragments around it. Perspective lock: horizon at 50% of the frame height, vanishing point at 52% of the frame width. Location: Warsaw · unconfirmed, 1945. Archival note: Archival photograph supplied by the user. Ruined frontages, people walking down the middle of the roadway, a lamp post on the right.. Show the same street in 2050: a green, human-scaled future city. The historic street walls stay at street level with their cornices and window rhythm intact; light timber-and-glass upper storeys are set back above them, with planted terraces and cascading greenery, photovoltaic canopies and slim solar awnings, a timber-and-glass tram shelter, permeable paving with grass joints and rain gardens, tall street trees, warm low-level lighting, benches and bike parking. Calm pedestrians and children. Golden late-afternoon light. Ultra photorealistic architectural photography, 50mm lens at eye level, natural daylight, fine detail, cinematic colour grading, professional city photography, no text, no watermark, no CGI look, same landscape framing and aspect ratio as the reference photograph. Variant: Future City.",
+  "blocks": {
+    "style": "Show the same street in 2050: a green, human-scaled future city. The historic street walls stay at street level with their cornices and window rhythm intact; light timber-and-glass upper storeys are set back above them, with planted terraces and cascading greenery, photovoltaic canopies and slim solar awnings, a timber-and-glass tram shelter, permeable paving with grass joints and rain gardens, tall street trees, warm low-level lighting, benches and bike parking. Calm pedestrians and children. Golden late-afternoon light.",
+    "preserve": "Use the attached archival photograph as a strict geometric reference. Keep the camera position, focal length, framing, horizon line and the one-point perspective identical. Keep the street width and direction, the building footprints, storey heights, rooflines, cornices, window rhythm, the street furniture and lamp posts, and the people, in exactly the same places. Do not invent a different street, do not move any building, do not turn this into another city. Where a fragment is destroyed beyond recovery, rebuild it so it is architecturally consistent with the surviving fragments around it.",
+    "perspective": " Perspective lock: horizon at 50% of the frame height, vanishing point at 52% of the frame width.",
+    "context": " Location: Warsaw · unconfirmed, 1945.",
+    "extra": " Archival note: Archival photograph supplied by the user. Ruined frontages, people walking down the middle of the roadway, a lamp post on the right..",
+    "camera": "Ultra photorealistic architectural photography, 50mm lens at eye level, natural daylight, fine detail, cinematic colour grading, professional city photography, no text, no watermark, no CGI look, same landscape framing and aspect ratio as the reference photograph."
+  },
+  "source": "city-reborn/source/warsaw/inne/warsaw-1945-street-01.png",
+  "sourceHash": "77763f0b2f1d0a7ffe36dfe39a5a1c7972bcb5d5e19ca34abfcdf55fadfa87fe",
+  "provider": "session",
+  "model": "image-to-image",
+  "output": "city-reborn/restored/warsaw-1945-street-01/future.png",
+  "outputMeta": {
+    "format": "png",
+    "width": 1264,
+    "height": 848,
+    "bitDepth": 8,
+    "channels": 3,
+    "colour": "rgb",
+    "bytes": 2801096,
+    "aspect": 1.4906,
+    "orientation": "landscape"
+  },
+  "outputSha256": "c0b049215b1476cf385cd4f9d595ba655cb1f6e162b97680e588b218073f50a7",
+  "generated": "2026-12-09T08:33:46Z"
+}

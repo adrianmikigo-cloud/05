@@ -496,7 +496,7 @@
         '<section class="place-routes" aria-label="Trasy z tym miejscem"><h3>Trasy z tym miejscem</h3>' +
           (routesHTML ? '<p class="muted">Gotowe trasy atlasu. Linie na mapie nie wyznaczają drogi.</p><ul>' + routesHTML + '</ul>' : '<p class="muted">To miejsce nie występuje w gotowych trasach atlasu. Możesz dodać je do własnej trasy.</p>') +
         '</section>' +
-        '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="https://adrianmikigo-cloud.github.io/04/city-reborn/">CITY REBORN</a>.</p>' +
+        '<h3>Warszawa w czasie</h3><p class="muted">Historia powyżej opisuje to miejsce; obecny podkład nie jest mapą historyczną. Zobacz artystyczne rekonstrukcje w <a href="https://adrianmikigo-cloud.github.io/05/city-reborn/">CITY REBORN</a>.</p>' +
         '<section class="flow-prompt" aria-label="Prompt do Flow"><h3>Prompt do Flow / Veo</h3><p class="muted">Szkic do skopiowania — generowanie klipu odbywa się poza atlasem.</p><textarea aria-label="Prompt do Flow" rows="7" readonly></textarea><button class="btn" type="button" data-act="copy-prompt">Kopiuj prompt</button> <a href="https://adrianmikigo-cloud.github.io/04/flow/">Otwórz FLOW →</a></section>' +
         (related ? '<h3>Powiązane miejsca</h3><div class="chips">' + related + "</div>" : "") +
         '<h3>Źródła</h3><p class="muted">' + (l.sources || []).map(sourceHTML).join(" · ") + "</p>" +
@@ -550,7 +550,7 @@
               '<p class="reborn-note">Zdjęcie źródłowe po lewej, obok trzy warianty AI. Rekonstrukcja to hipoteza, nie dokumentacja.' +
               (p.sourceUrl ? ' <a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener">Rekord archiwalny ↗</a>'
                            : ' <span class="muted">Rekord archiwalny: brak potwierdzenia.</span>') + '</p>' +
-              '<a class="reborn-link" href="https://adrianmikigo-cloud.github.io/04/city-reborn/#/plate/' + esc(p.id) + '">Pełne dossier płyty →</a>' +
+              '<a class="reborn-link" href="https://adrianmikigo-cloud.github.io/05/city-reborn/#/plate/' + esc(p.id) + '">Pełne dossier płyty →</a>' +
               '</article>';
           }).join("");
         const where = detail.querySelector(".detail-body h3");
@@ -1129,7 +1129,7 @@
     // The published CITY REBORN catalogue: plates anchored at a place are shown
     // in that place's card. A failed fetch only means "no plates", never a crash.
     try {
-      const res = await fetch("https://adrianmikigo-cloud.github.io/04/city-reborn/data/catalog.json", { cache: "no-cache" });
+      const res = await fetch("https://adrianmikigo-cloud.github.io/05/city-reborn/data/catalog.json", { cache: "no-cache" });
       if (res.ok) {
         const catalog = await res.json();
         state.cityReborn = (catalog.plates || []).filter((p) => p.mapPlace);

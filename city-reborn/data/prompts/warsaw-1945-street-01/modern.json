@@ -1,0 +1,34 @@
+{
+  "plate": "warsaw-1945-street-01",
+  "variant": "modern",
+  "label": "Modern Restoration",
+  "promptVersion": 1,
+  "cacheKey": "772e439b68b8ddc0",
+  "prompt": "Use the attached archival photograph as a strict geometric reference. Keep the camera position, focal length, framing, horizon line and the one-point perspective identical. Keep the street width and direction, the building footprints, storey heights, rooflines, cornices, window rhythm, the street furniture and lamp posts, and the people, in exactly the same places. Do not invent a different street, do not move any building, do not turn this into another city. Where a fragment is destroyed beyond recovery, rebuild it so it is architecturally consistent with the surviving fragments around it. Perspective lock: horizon at 50% of the frame height, vanishing point at 52% of the frame width. Location: Warsaw · unconfirmed, 1945. Archival note: Archival photograph supplied by the user. Ruined frontages, people walking down the middle of the roadway, a lamp post on the right.. Restore the street today, keeping the city's character. Same massing and cornice lines, cleaned stone and warm plaster facades, tall windows with slim dark frames, discreet recessed balconies and glass loggias, a few contemporary ground-floor shopfronts with dark steel and large glazing, cafe tables and awnings, granite-banded asphalt, smooth sidewalks with tactile strips, modern LED lighting on the historic lamp posts, young street trees in grates, a bicycle lane, benches and planters. Bright natural daylight, clean and lived-in. Ultra photorealistic architectural photography, 50mm lens at eye level, natural daylight, fine detail, cinematic colour grading, professional city photography, no text, no watermark, no CGI look, same landscape framing and aspect ratio as the reference photograph. Variant: Modern Restoration.",
+  "blocks": {
+    "style": "Restore the street today, keeping the city's character. Same massing and cornice lines, cleaned stone and warm plaster facades, tall windows with slim dark frames, discreet recessed balconies and glass loggias, a few contemporary ground-floor shopfronts with dark steel and large glazing, cafe tables and awnings, granite-banded asphalt, smooth sidewalks with tactile strips, modern LED lighting on the historic lamp posts, young street trees in grates, a bicycle lane, benches and planters. Bright natural daylight, clean and lived-in.",
+    "preserve": "Use the attached archival photograph as a strict geometric reference. Keep the camera position, focal length, framing, horizon line and the one-point perspective identical. Keep the street width and direction, the building footprints, storey heights, rooflines, cornices, window rhythm, the street furniture and lamp posts, and the people, in exactly the same places. Do not invent a different street, do not move any building, do not turn this into another city. Where a fragment is destroyed beyond recovery, rebuild it so it is architecturally consistent with the surviving fragments around it.",
+    "perspective": " Perspective lock: horizon at 50% of the frame height, vanishing point at 52% of the frame width.",
+    "context": " Location: Warsaw · unconfirmed, 1945.",
+    "extra": " Archival note: Archival photograph supplied by the user. Ruined frontages, people walking down the middle of the roadway, a lamp post on the right..",
+    "camera": "Ultra photorealistic architectural photography, 50mm lens at eye level, natural daylight, fine detail, cinematic colour grading, professional city photography, no text, no watermark, no CGI look, same landscape framing and aspect ratio as the reference photograph."
+  },
+  "source": "city-reborn/source/warsaw/inne/warsaw-1945-street-01.png",
+  "sourceHash": "77763f0b2f1d0a7ffe36dfe39a5a1c7972bcb5d5e19ca34abfcdf55fadfa87fe",
+  "provider": "session",
+  "model": "image-to-image",
+  "output": "city-reborn/restored/warsaw-1945-street-01/modern.png",
+  "outputMeta": {
+    "format": "png",
+    "width": 1276,
+    "height": 816,
+    "bitDepth": 8,
+    "channels": 3,
+    "colour": "rgb",
+    "bytes": 2706913,
+    "aspect": 1.5637,
+    "orientation": "landscape"
+  },
+  "outputSha256": "ee6ae9c049e07632401b7d0c25e907e8fcef4349791418bad209257896d0eb45",
+  "generated": "2026-12-09T08:33:46Z"
+}

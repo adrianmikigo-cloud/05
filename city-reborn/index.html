@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CITY REBORN — AI rekonstrukcja miast zniszczonych wojną</title>
+<meta name="description" content="CITY REBORN: zdjęcie archiwalne zniszczonego miasta jest referencją, nie tematem. System zachowuje perspektywę, układ ulic i bryły budynków i generuje trzy warianty odbudowy — historyczny, współczesny i przyszłościowy.">
+<meta name="theme-color" content="#0c0b09">
+<link rel="canonical" href="https://adrianmikigo-cloud.github.io/05/city-reborn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CITY REBORN — AI rekonstrukcja miast">
+<meta property="og:description" content="Zniszczone zdjęcie jako referencja. Trzy warianty odbudowy: historical, modern, future. Porównanie ORIGINAL / RESTORED.">
+<meta property="og:image" content="https://adrianmikigo-cloud.github.io/04/city-reborn/restored/warsaw-1945-street-01/historical.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://adrianmikigo-cloud.github.io/04/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="stone">
+
+<header class="top" id="top">
+  <a class="brand" href="../index.html" aria-label="CITY REBORN — powrót do portfolio">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 46V26l10-7 10 7v20M34 46V32l8-5 8 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 46h40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span class="brand-text"><b>CITY REBORN</b><small>AI WAR DAMAGE RESTORATION</small></span>
+  </a>
+  <nav class="nav" aria-label="Nawigacja">
+    <a href="#library" data-i18n="nav.library">Biblioteka</a>
+    <a href="https://adrianmikigo-cloud.github.io/04/flow/" class="dim">FLOW ↗</a>
+    <a href="https://adrianmikigo-cloud.github.io/04/studio/" class="dim">Studio ↗</a>
+    <a href="../index.html" class="dim">Portfolio ↗</a>
+  </nav>
+  <div class="top-tools">
+    <span class="status" id="status" data-state="checking"><i aria-hidden="true"></i><span data-i18n="status.checking">sprawdzam generator…</span></span>
+    <button class="lang" id="lang" type="button" aria-label="Change language">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="hero.kicker">PROJEKT · REKONSTRUKCJA MIAST</p>
+      <h1 data-i18n-html="hero.title">Miasto,<br>które <em>wraca</em></h1>
+      <p class="lead" data-i18n="hero.lead">Zdjęcie z ruin jest <strong>referencją, nie tematem</strong>. Zachowujemy kadr, oś ulicy, bryły i punkty orientacyjne — i pokazujemy to samo miejsce po odbudowie. Trzy warianty: historyczny, współczesny, przyszłość.</p>
+      <ul class="rules" id="rules"></ul>
+      <p class="disclaimer" data-i18n="hero.disclaimer">Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.</p>
+    </div>
+
+    <div class="upload" id="upload">
+      <div class="upload-head">
+        <span class="mono" data-i18n="upload.kicker">WGRYWANIE / UPLOAD</span>
+        <span class="upload-count" id="uploadCount"></span>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b data-i18n="upload.drop">Przeciągnij zdjęcie archiwalne</b>
+        <small data-i18n="upload.or">albo kliknij, żeby wybrać plik (JPG / PNG / WebP)</small>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="upload-fields" id="uploadFields">
+        <label><span data-i18n="field.city">Miasto</span><select id="fCity"></select></label>
+        <label><span data-i18n="field.district">Dzielnica</span><select id="fDistrict"></select></label>
+        <label><span data-i18n="field.date">Rok</span><input id="fDate" value="1945" inputmode="numeric"></label>
+        <label class="wide"><span data-i18n="field.title">Tytuł</span><input id="fTitle" placeholder="Warszawa — ulica w gruzach"></label>
+      </div>
+      <div class="upload-preview" id="uploadPreview" hidden></div>
+      <div class="upload-actions">
+        <button class="btn primary" id="ingest" disabled data-i18n="upload.ingest">Dodaj do archiwum</button>
+        <button class="btn ghost" id="generateQueued" disabled data-i18n="upload.generate">Dodaj i wygeneruj 3 warianty</button>
+      </div>
+      <p class="upload-hint" id="dropHint"></p>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="library" id="library">
+    <header class="lib-head">
+      <div>
+        <p class="kicker" data-i18n="lib.kicker">ARCHIWUM REFERENCJI</p>
+        <h2 data-i18n="lib.title">Płyty <em>zdjęciowe</em></h2>
+      </div>
+      <div class="lib-tools">
+        <span class="pill" id="libCount">—</span>
+        <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" type="search" data-i18n-placeholder="lib.search" placeholder="Szukaj: miasto, dzielnica, tytuł…"></label>
+        <a class="pill" id="cityPagesLink" href="miasto/warsaw/" data-i18n="lib.cityPages">Strony miast ↗</a>
+        <select id="filterCity" class="chip-select" aria-label="Miasto"></select>
+        <select id="filterDistrict" class="chip-select" aria-label="Dzielnica"></select>
+        <select id="sortBy" class="chip-select" aria-label="Sortowanie">
+          <option value="default" data-i18n="sort.default">Kolejność archiwum</option>
+          <option value="year-asc" data-i18n="sort.yearAsc">Rok ↑</option>
+          <option value="year-desc" data-i18n="sort.yearDesc">Rok ↓</option>
+          <option value="district" data-i18n="sort.district">Dzielnica</option>
+          <option value="variants" data-i18n="sort.variants">Warianty ↓</option>
+        </select>
+        <a class="pill" id="cityPackLink" href="#" data-i18n="lib.cityPack">Paczka miasta ↓</a>
+        <label class="toggle" title="Płyty z potwierdzonym rekordem archiwalnym">
+          <input type="checkbox" id="onlySourced">
+          <span data-i18n="lib.onlySourced">Tylko potwierdzone źródła</span>
+        </label>
+      </div>
+    </header>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="empty" id="empty" hidden data-i18n="lib.empty">Brak płyt dla tego filtra.</p>
+  </section>
+</main>
+
+<!-- DETAIL -->
+<section class="detail" id="detail" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Płyta">
+  <div class="detail-bar">
+    <button class="icon-btn" id="back" aria-label="Wróć"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="detail-id">
+      <span class="detail-place" id="dPlace">—</span>
+      <h2 id="dTitle">—</h2>
+    </div>
+    <div class="detail-tools">
+      <a class="btn ghost" id="dDownload" download data-i18n="detail.download">Pobierz najwyższą rozdzielczość</a>
+      <a class="btn ghost" id="dPack" download data-i18n="detail.pack">Pobierz paczkę 3 wariantów</a>
+      <a class="btn ghost" id="dDossier" download data-i18n="detail.dossier">Pobierz dossier</a>
+      <a class="btn ghost" id="dCityPage" hidden data-i18n="detail.cityPage">Strona miasta ↗</a>
+      <a class="btn ghost" id="dStory" hidden target="_blank" rel="noopener" data-i18n="detail.story">Zobacz w FIVE VOICES ↗</a>
+      <a class="btn ghost" id="dMap" hidden target="_blank" rel="noopener" data-i18n="detail.map">Zobacz na mapie miasta ↗</a>
+      <a class="btn ghost" id="dOpen" target="_blank" rel="noopener" data-i18n="detail.open">Otwórz plik ↗</a>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="viewer">
+      <div class="cmp-modes" id="cmpModes" role="group" aria-label="Tryb porównania">
+        <button class="mode" data-mode="original" aria-pressed="true" data-i18n="cmp.modeOriginal">Oryginał ↔ wariant</button>
+        <button class="mode" data-mode="variants" aria-pressed="false" data-i18n="cmp.modeVariants">Wariant ↔ wariant</button>
+        <select id="cmpLeft" class="chip-select" aria-label="Lewy wariant" hidden></select>
+        <select id="cmpRight" class="chip-select" aria-label="Prawy wariant" hidden></select>
+      </div>
+      <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Porównanie ORIGINAL / RESTORED" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <img class="cmp-base" id="cmpBase" alt="">
+        <div class="cmp-over" id="cmpOver"><img id="cmpSource" alt=""></div>
+        <div class="cmp-line" id="cmpLine"><span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6 4 12l5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <span class="cmp-tag left" id="cmpTagLeft" data-i18n="cmp.original">ORYGINAŁ</span>
+        <span class="cmp-tag right" id="cmpTagRight">RESTORED</span>
+      </div>
+      <div class="timeline" id="timeline" aria-label="Ścieżka czasu"></div>
+      <div class="variants" id="variants" role="tablist" aria-label="Warianty odbudowy"></div>
+      <p class="viewer-hint" data-i18n="cmp.hint">Przeciągnij suwak (lub użyj ← →), aby porównać. Klawisze 1–3 zmieniają wariant.</p>
+    </div>
+
+    <aside class="meta">
+      <section>
+        <h3 data-i18n="meta.plate">Płyta</h3>
+        <dl id="dMeta"></dl>
+      </section>
+      <section>
+        <h3 data-i18n="meta.assign">Przypisanie</h3>
+        <div class="assign">
+          <select id="dCity" aria-label="Miasto"></select>
+          <select id="dDistrict" aria-label="Dzielnica"></select>
+          <button class="btn mini" id="dAssign" disabled data-i18n="meta.assignBtn">Zapisz</button>
+        </div>
+        <p class="note" id="dDistrictNote"></p>
+      </section>
+      <section>
+        <h3 data-i18n="meta.source">Zdjęcie źródłowe</h3>
+        <div class="source" id="dSource"></div>
+        <a class="btn ghost" id="dSourceLink" target="_blank" rel="noopener" hidden data-i18n="source.open">Zobacz rekord w archiwum ↗</a>
+        <p class="note" id="dSourceNote"></p>
+      </section>
+      <section id="genBox">
+        <h3 data-i18n="meta.generate">Generowanie</h3>
+        <div class="gen-actions" id="dGenerate"></div>
+        <p class="note" id="dGenNote"></p>
+      </section>
+      <section id="historyBox" hidden>
+        <h3 data-i18n="meta.history">Historia wariantów</h3>
+        <div class="history" id="dHistory"></div>
+      </section>
+      <section>
+        <h3 data-i18n="meta.provenance">Pochodzenie</h3>
+        <details class="prompt"><summary data-i18n="meta.prompt">Prompt wariantu</summary><pre id="dPrompt">—</pre></details>
+        <a class="btn ghost mini" id="dPromptFile" download hidden data-i18n="meta.promptFile">Pobierz zamrożony prompt (JSON)</a>
+        <a class="btn ghost mini" id="dDossier2" download data-i18n="detail.dossier">Pobierz dossier</a>
+      </section>
+      <p class="disclaimer small" data-i18n="hero.disclaimer">Wizualizacje AI to hipotezy odbudowy, nie dokumentacja konserwatorska.</p>
+    </aside>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>CITY REBORN · <span data-i18n="foot.tag">rekonstrukcja miast z fotografii archiwalnej</span></span>
+  <span class="foot-links"><a href="../index.html">Portfolio</a><a href="https://adrianmikigo-cloud.github.io/04/flow/">FLOW</a><a href="https://adrianmikigo-cloud.github.io/04/studio/">Studio</a><a href="https://github.com/adrianmikigo-cloud/04/tree/main/city-reborn" target="_blank" rel="noopener">README ↗</a></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

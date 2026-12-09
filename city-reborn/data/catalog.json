@@ -1,0 +1,187 @@
+{
+ "generated": "2026-12-09T09:25:31Z",
+ "project": "CITY REBORN",
+ "version": 1,
+ "note": "AI reconstructions are hypotheses of rebuilding, not documentation.",
+ "cities": {
+  "warsaw": {
+   "pl": "Warszawa",
+   "en": "Warsaw",
+   "country": "PL"
+  },
+  "wroclaw": {
+   "pl": "Wrocław",
+   "en": "Wrocław",
+   "country": "PL"
+  },
+  "gdansk": {
+   "pl": "Gdańsk",
+   "en": "Gdańsk",
+   "country": "PL"
+  }
+ },
+ "districts": {
+  "srodmiescie": {
+   "pl": "Śródmieście",
+   "en": "Downtown"
+  },
+  "wola": {
+   "pl": "Wola",
+   "en": "Wola"
+  },
+  "praga": {
+   "pl": "Praga",
+   "en": "Praga"
+  },
+  "stare-miasto": {
+   "pl": "Stare Miasto",
+   "en": "Old Town"
+  },
+  "inne": {
+   "pl": "do potwierdzenia",
+   "en": "unconfirmed"
+  }
+ },
+ "plates": [
+  {
+   "id": "warsaw-1945-street-01",
+   "city": "warsaw",
+   "district": "inne",
+   "districtNote": "Lokalizacja do potwierdzenia — nie przypisuję dzielnicy bez dokumentu. / Location to be confirmed; no district is claimed without a source.",
+   "date": "1945",
+   "title": {
+    "pl": "Warszawa — ulica w gruzach",
+    "en": "Warsaw — a street in ruins"
+   },
+   "note": {
+    "pl": "Zdjęcie archiwalne dostarczone przez użytkownika. Zniszczona pierzeja, ludzie idący środkiem jezdni, latarnia po prawej.",
+    "en": "Archival photograph supplied by the user. Ruined frontages, people walking down the middle of the roadway, a lamp post on the right."
+   },
+   "source": "city-reborn/source/warsaw/inne/warsaw-1945-street-01.png",
+   "sourceHash": "77763f0b2f1d0a7ffe36dfe39a5a1c7972bcb5d5e19ca34abfcdf55fadfa87fe",
+   "guides": {
+    "horizon": 0.5,
+    "vanishingX": 0.52
+   },
+   "added": "2026-12-08T18:05:00Z",
+   "provenanceNote": "Trzy warianty wygenerowane w sesji budowy systemu z tego zdjęcia jako referencji (image-to-image). Aby wygenerować je ponownie własnym modelem: `python3 tools/city_reborn.py generate warsaw-1945-street-01 --variant all --force`.",
+   "variants": [
+    {
+     "key": "historical",
+     "label": "Historical Restoration",
+     "status": "ready",
+     "file": "city-reborn/restored/warsaw-1945-street-01/historical.png",
+     "thumb": "city-reborn/restored/warsaw-1945-street-01/historical-640.webp",
+     "meta": {
+      "format": "png",
+      "width": 1264,
+      "height": 848,
+      "bitDepth": 8,
+      "channels": 3,
+      "colour": "rgb",
+      "bytes": 2710990,
+      "sha256": "bc721f67df3b8cec8516df827d7572e13f6365ed4728d9d5bea4ae7530549fdf",
+      "aspect": 1.4906,
+      "orientation": "landscape"
+     },
+     "generated": "2026-12-08T18:05:00Z",
+     "provider": "session",
+     "model": "image-to-image",
+     "prompt": "Photorealistic architectural reconstruction of the exact street in the attached 1945 archival photograph of destroyed Warsaw — restored to its pre-war 1930s appearance. ABSOLUTE CONSTRAINT: identical camera position, focal length, framing, horizon line and one-point perspective; the same street width and direction, the same building footprints, rooflines, cornices, window rhythm, the same cast-iron street lamp and the same crowd positions. Do not invent a different street or move any building.\n\nRestore: elegant Polish eclectic and neoclassical kamienice with cream, ochre and pale-grey lime plaster, restored stucco window surrounds and quoins, wrought-iron balconies, steep red-tile and weathered copper roofs with dormers, timber shopfronts with canvas awnings and period signage boards, granite cobblestones with stone curbs, repaired sidewalks, trees in cast-iron grates, a working cast-iron street lamp. Overhead tram wires. Early-spring afternoon light, soft shadows, light haze.\n\nUltra photorealistic architectural photography, 50mm lens at eye level, natural daylight, fine film grain, cinematic colour grading, 8K detail, no text, no watermark, no CGI look, same 3:2 landscape framing as the reference.",
+     "promptVersion": 1,
+     "promptFile": "city-reborn/data/prompts/warsaw-1945-street-01/historical.json",
+     "outputSha256": "bc721f67df3b8cec8516df827d7572e13f6365ed4728d9d5bea4ae7530549fdf"
+    },
+    {
+     "key": "modern",
+     "label": "Modern Restoration",
+     "status": "ready",
+     "file": "city-reborn/restored/warsaw-1945-street-01/modern.png",
+     "thumb": "city-reborn/restored/warsaw-1945-street-01/modern-640.webp",
+     "meta": {
+      "format": "png",
+      "width": 1276,
+      "height": 816,
+      "bitDepth": 8,
+      "channels": 3,
+      "colour": "rgb",
+      "bytes": 2706913,
+      "sha256": "ee6ae9c049e07632401b7d0c25e907e8fcef4349791418bad209257896d0eb45",
+      "aspect": 1.5637,
+      "orientation": "landscape"
+     },
+     "generated": "2026-12-08T18:05:00Z",
+     "provider": "session",
+     "model": "image-to-image",
+     "prompt": "Photorealistic architectural reconstruction of the exact street in the attached 1945 archival photograph of destroyed Warsaw — rebuilt today while keeping the city's character. ABSOLUTE CONSTRAINT: identical camera position, focal length, framing, horizon line and one-point perspective; the same street width and direction, the same building footprints, rooflines and storey heights, the same street lamp position and the same pedestrian positions. Do not invent a different street or move any building.\n\nRestore and modernise: the historic kamienice rebuilt with their original massing and cornice lines, cleaned stone and warm plaster facades, tall windows with slim dark frames, discreet recessed balconies and glass loggias, a few contemporary ground-floor shopfronts with dark steel and large glazing, cafés with awnings and chairs, granite-banded asphalt roadway, smooth sidewalks with tactile strips, modern LED street lighting on the historic lamp posts, young trees in grates, a bicycle lane, benches, planters, subtle signage. Bright natural daylight, calm blue sky, clean and lived-in.\n\nUltra photorealistic architectural photography, 50mm lens at eye level, natural daylight, cinematic colour grading, 8K detail, no text, no watermark, no CGI look, same 3:2 landscape framing as the reference.",
+     "promptVersion": 1,
+     "promptFile": "city-reborn/data/prompts/warsaw-1945-street-01/modern.json",
+     "outputSha256": "ee6ae9c049e07632401b7d0c25e907e8fcef4349791418bad209257896d0eb45"
+    },
+    {
+     "key": "future",
+     "label": "Future City",
+     "status": "ready",
+     "file": "city-reborn/restored/warsaw-1945-street-01/future.png",
+     "thumb": "city-reborn/restored/warsaw-1945-street-01/future-640.webp",
+     "meta": {
+      "format": "png",
+      "width": 1264,
+      "height": 848,
+      "bitDepth": 8,
+      "channels": 3,
+      "colour": "rgb",
+      "bytes": 2801096,
+      "sha256": "c0b049215b1476cf385cd4f9d595ba655cb1f6e162b97680e588b218073f50a7",
+      "aspect": 1.4906,
+      "orientation": "landscape"
+     },
+     "generated": "2026-12-08T18:05:00Z",
+     "provider": "session",
+     "model": "image-to-image",
+     "prompt": "Photorealistic vision of the exact street in the attached 1945 archival photograph of destroyed Warsaw, rebuilt in 2050 as a green, human-scaled future city. ABSOLUTE CONSTRAINT: identical camera position, focal length, framing, horizon line and one-point perspective; the same street width, direction and building footprints, the same rooflines and the same street lamp position, the same pedestrian positions. Do not invent a different street or move any building.\n\nDesign: the historic street walls preserved at street level, with their cornices and window rhythm intact, and light timber-and-glass upper storeys set back, planted terraces and cascading greenery on the facades, photovoltaic canopies and slim solar awnings, a timber-and-glass tram shelter with a slim tram, permeable paving with grass joints and rain gardens, tall street trees, misting and warm low-level lighting, benches, bike parking, calm pedestrians, children. Golden late-afternoon light, soft haze, clean air.\n\nUltra photorealistic architectural photography, 50mm lens at eye level, natural daylight, cinematic colour grading, 8K detail, no text, no watermark, no CGI look, same 3:2 landscape framing as the reference.",
+     "promptVersion": 1,
+     "promptFile": "city-reborn/data/prompts/warsaw-1945-street-01/future.json",
+     "outputSha256": "c0b049215b1476cf385cd4f9d595ba655cb1f6e162b97680e588b218073f50a7"
+    }
+   ],
+   "storyPlace": "",
+   "mapPlace": "",
+   "sourceMeta": {
+    "format": "png",
+    "width": 1126,
+    "height": 720,
+    "bitDepth": 8,
+    "channels": 3,
+    "colour": "rgb",
+    "bytes": 926522,
+    "sha256": "77763f0b2f1d0a7ffe36dfe39a5a1c7972bcb5d5e19ca34abfcdf55fadfa87fe",
+    "aspect": 1.5639,
+    "orientation": "landscape"
+   },
+   "sourceThumb": "city-reborn/source/warsaw/inne/warsaw-1945-street-01-640.webp",
+   "place": "Warszawa · do potwierdzenia",
+   "history": {},
+   "historyCount": 0,
+   "ready": 3,
+   "dossier": "city-reborn/data/provenance/warsaw-1945-street-01.json",
+   "dossierSha256": "2e7bdbf032a000541502dd160ba5808b0a81cee9cf9b1a8a10732915999c08c6"
+  }
+ ],
+ "stats": {
+  "plates": 1,
+  "readyVariants": 3,
+  "cities": 1
+ },
+ "thumbs": {
+  "converter": "imagemagick",
+  "made": 0,
+  "reused": 12,
+  "sizes": {
+   "320": 4,
+   "640": 4,
+   "1280": 4
+  },
+  "note": "suffix -<width>.webp is derived, never edited; rebuild with tools/city_reborn.py publish"
+ }
+}

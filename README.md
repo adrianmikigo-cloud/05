@@ -12,6 +12,6 @@ The project assets, data, and dependencies are not included, so the migrated scr
 
 ## WARSAW MAP
 
-The `warsaw-map/` directory contains the WARSAW MAP page/app source copied from `04`: HTML, CSS, JavaScript, structured app data, and Leaflet's JS/CSS. Media assets were not copied; pages that use them still reference the originals hosted by `04`. Six Warsaw Map test scripts are in `tests/`.
+The `warsaw-map/` directory contains the WARSAW MAP app source: pages, styles, scripts, and structured app data. The related `city-reborn/` project is also included, along with its non-media project data and the supporting scripts/tests for map place pages, the Warsaw media index, and City Reborn checks. Image, audio, and video files stay in `04`; this copy points to the original media hosted there.
 
-GitHub Pages is configured by `.github/workflows/pages.yml`. It publishes the map at `/warsaw-map/` and redirects the site root to it. A deployment requires the workflow to run after the branch is pushed. The initial Pages setup may require repository Actions/Pages permissions.
+GitHub Pages is configured by `.github/workflows/pages.yml`. It publishes WARSAW MAP at `/warsaw-map/` and CITY REBORN at `/city-reborn/`; the site root redirects to the map. The workflow deploys these code-only projects without copying multimedia assets.
