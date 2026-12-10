@@ -82,9 +82,11 @@ available in Settings.
 ## GitHub Pages deployment
 
 The repo ships with `.github/workflows/pages.yml` (build + deploy on push to
-`main`). Vite uses relative asset paths (`base: './'`), so the app works under
-any repository sub-path. Enable Pages in repo Settings → Pages → GitHub
-Actions. No API keys or secrets are committed.
+`main` or this active branch). It preserves the existing WARSAW MAP site at the
+Pages root and publishes MY AI UNIVERSE separately at
+`https://adrianmikigo-cloud.github.io/05/my-ai-universe/`. Vite uses relative
+asset paths (`base: './'`), so the app works under that repository sub-path.
+No API keys or secrets are committed.
 
 ## Status / roadmap
 

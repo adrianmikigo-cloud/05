@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
@@ -14,27 +14,59 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  PAGES_ARTIFACT: .pages-out
+  # Existing published site source. This checkout is read-only and is used only
+  # to preserve WARSAW MAP at the root of the Pages artifact.
+  WARSAW_SOURCE_BRANCH: arena/f4647ca7-05
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out MY AI UNIVERSE source
+        uses: actions/checkout@v4
+      - name: Check out existing WARSAW MAP site (read-only)
+        uses: actions/checkout@v4
+        with:
+          ref: arena/f4647ca7-05
+          path: warsaw-source
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - name: Install dependencies
+        run: npm ci
+      - name: Build MY AI UNIVERSE
+        run: npm run build
         env:
           # Optional production backend — leave empty for demo mode.
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Assemble both sites without overwriting WARSAW MAP
+        run: |
+          set -euo pipefail
+          mkdir -p "$PAGES_ARTIFACT"
+          for site in warsaw-map city-reborn studio cinematic book book02 library keyframes flow ANIMATION_TEST anim/demo demo flow-test heroes story-studio universal-website-modifier wallpapers_arcane_oil; do
+            mkdir -p "$PAGES_ARTIFACT/$site"
+            cp -R "warsaw-source/$site/." "$PAGES_ARTIFACT/$site/"
+          done
+          mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
+          cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
+          cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
+          cp warsaw-source/catalog.html warsaw-source/glos.html warsaw-source/plansze.html warsaw-source/podglad-galezi.html warsaw-source/video.html warsaw-source/wallpaper.html "$PAGES_ARTIFACT/"
+          cp warsaw-source/.nojekyll "$PAGES_ARTIFACT/.nojekyll"
+          cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
+          mkdir -p "$PAGES_ARTIFACT/my-ai-universe"
+          cp -R dist/. "$PAGES_ARTIFACT/my-ai-universe/"
       - uses: actions/configure-pages@v5
         with:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ env.PAGES_ARTIFACT }}
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
