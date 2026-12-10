@@ -1,101 +1,38 @@
-# MY AI UNIVERSE — AI Character & Cinematic Creation Studio
+# WEBSITE FACTORY
 
-**ONE CHARACTER — MULTIPLE WORLDS — UNLIMITED STORIES**
+A modular, local-first website-building workbench. It replaces the previous app entry point while retaining the former MY AI UNIVERSE source modules under `src/pages/`, `src/services/`, and related directories for future reuse. No AI service or user data backend is configured in this build.
 
-A modular web platform for creating AI characters with consistent visual identity,
-building worlds, generating cinematic frames, writing stories, and preparing
-prompts for external generators (Google Flow, Dreamina, Kling, Runway, FLUX,
-Imagen, ComfyUI).
-
-## Quick start
+## Start and build
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build into dist/
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-Register an account (demo mode stores data in your browser, fully isolated per
-user) and start creating.
+Vite builds with relative asset URLs (`base: './'`) to support GitHub Pages repository subpaths. The Pages workflow in `.github/workflows/pages.yml` assembles the existing sites from a separate source branch and deploys on pushes to `main` and this active implementation branch. The factory is published at https://adrianmikigo-cloud.github.io/05/my-ai-universe/ when the workflow completes successfully.
 
-## Modules
+## Implemented now
 
-| Module | What it does |
-|---|---|
-| **Dashboard** | Stats, quick start, recent activity |
-| **Character Studio** | Create/duplicate/edit characters, Character DNA (face, hair, eyes, body, tattoos, palette…), reference images, versions, approve/lock/archive, reference-sheet prompt |
-| **World Studio** | Locations & worlds (9 categories), key elements to preserve, photos, favorites |
-| **Style Lab** | 8 built-in styles (Photorealistic, Cinematic Hollywood, Arcane, 3D, Anime, Oil, Graphic Novel, Dark Fantasy) + custom presets |
-| **Frame Studio** | Character + location + camera/lighting/weather/style → 1/4/8/16 frame prompts with preview |
-| **Scene Builder** | Visual scene composer from libraries, save reusable presets |
-| **Story Studio** | Stories → episodes → scenes + dialogue, storyboard export |
-| **AI Hub** | Per-generator adapters (Google Flow, Dreamina, Kling, Runway, FLUX, Imagen, ComfyUI): copy, export .txt, export prompt package, open generator, history |
-| **My Universe (Gallery)** | Unified library: search, filter, sort, tags, favorites, archive |
-| **Projects** | Group characters, worlds and stories into productions |
-| **Settings** | Profile, password, 8 themes × 8 layouts, data export/import |
+- Local project creation, category selection, search, deletion, and autosave to browser `localStorage`.
+- Material import by drag-and-drop, multiple file selection, and browser-supported folder selection. Images have previews; files can be searched, filtered, favorited, renamed, and removed. A conservative 3 MB media limit per project protects local browser storage. Data stays in that browser; clearing browser data deletes it. Local storage can still be unavailable/full, so export important work regularly.
+- Honest content review: no company details, prices, contacts, or claims are invented. There is no connected AI. The editor's explicitly labelled local demo actions can add an FAQ or shorten copy.
+- Exactly 8 distinct visual layout choices and 8 complete background/accent/text/surface color palettes (64 combinations), with immediate preview and random selection.
+- Visual editor with editable headings/paragraphs, section visibility, add/remove/reorder controls, responsive viewport widths, and saved HTML snapshots.
+- Project-data preflight checks, clearly distinguished from live browser, console, network, link, and performance testing that has not been performed.
+- Standalone single-file responsive HTML export with inline styling and embedded image data. The app does not currently create ZIP files, connect to GitHub, configure domains, or publish automatically. A manual GitHub Pages guide is downloadable.
 
-## Appearance: 8 themes × 8 layouts
+## Important limitations
 
-Switch anytime from the top bar or Settings — data is never lost.
+This is an early local-first product foundation, not the full scope of the factory specification. PDF/DOCX/ZIP parsing, file upload progress, image optimization/cropping, AI provider/backend, undo/redo, drag-and-drop section reorder, translations, advanced SEO audit, ZIP export, GitHub OAuth/publication, client collaboration, and server-side storage are not implemented. These are not represented as working integrations. Browser localStorage has a small quota; the upload limit is intentionally low. Avoid uploading confidential files to shared devices.
 
-- **Themes:** Midnight Black, Graphite, Dark Purple, Cyber Neon, Deep Blue,
-  Warm Cinematic, Light Minimal, Arctic Silver
-- **Layouts:** Minimal Studio, Cinematic Dashboard, Creative Workspace,
-  Professional SaaS, Masonry Gallery, Split Screen Studio, Command Center,
-  Immersive Fullscreen
+## Structure
 
-## Architecture
+- `src/factory.tsx` — project workspace, local persistence, materials, design studio, editor, audit, and export workflows.
+- `src/factory.css` — responsive product UI and website preview compositions.
+- `src/App.tsx` — app entry point.
+- `src/pages/`, `src/services/`, `src/data/` — retained previous project modules, not currently wired into the new main navigation.
+- `vite.config.ts` — Vite / relative Pages build configuration.
 
-```
-src/
-  types.ts              domain types (User, Character, World, Story…)
-  data/libraries.ts     styles, cameras, themes, layouts, providers
-  services/store.ts     UserDataManager + DataAdapter (Local demo / Supabase prod)
-  services/prompt.ts    PromptEngine + external generator adapters
-  components/ui.tsx     shared UI (modal, inputs, upload, toast…)
-  pages/studios.tsx     Character / World / Style studios
-  pages/create.tsx      Frame / Scene / Story / Projects
-  pages/hub.tsx         Dashboard / AI Hub / Gallery / Settings / Auth
-  App.tsx               shell, navigation, theme & layout switching
-backend/supabase/       production schema (Postgres + RLS) + README
-data/schemas/           JSON schemas for all entities
-data/demo/              demo seed data (separate from production)
-config/                 app + AI provider configuration
-```
-
-### Data & user isolation
-
-- **Demo mode (default):** browser localStorage, namespaced per user UUID
-  (`mau_data_v1_<uuid>`). Accounts are fully isolated; passwords are hashed
-  locally. This is a working demo, not production auth.
-- **Production:** Supabase Auth + Postgres + private Storage. Every table has
-  `owner_id` and Row Level Security (`auth.uid() = owner_id`), so users can
-  only ever see their own data. Run `backend/supabase/schema.sql`, create a
-  private `user-media` bucket, add `VITE_SUPABASE_URL` /
-  `VITE_SUPABASE_ANON_KEY` as repo secrets, and implement `SupabaseAdapter`
-  in `src/services/store.ts` (it auto-activates when the env vars exist —
-  no page code changes needed).
-
-Real user data never enters this public repository. Export/import per user is
-available in Settings.
-
-## GitHub Pages deployment
-
-The repo ships with `.github/workflows/pages.yml` (build + deploy on push to
-`main`). Merge this branch to `main` to publish. The workflow preserves the
-existing WARSAW MAP site at the Pages root and publishes MY AI UNIVERSE separately at
-`https://adrianmikigo-cloud.github.io/05/my-ai-universe/`. Vite uses relative
-asset paths (`base: './'`), so the app works under that repository sub-path.
-No API keys or secrets are committed.
-
-## Status / roadmap
-
-- ✅ Auth (register/login/logout), per-user isolated data, export/import
-- ✅ Character/World/Style studios, Frame Studio, Scene Builder, Story Studio
-- ✅ AI Hub adapters (prompt export packages — manual use in external tools;
-  no bypassing of other platforms' limits or credits)
-- ✅ Gallery, Projects, 8 themes × 8 layouts, responsive mobile-first UI
-- 🔜 Supabase production adapter (schema ready), direct generator APIs where
-  officially available, Wardrobe/Emotion/Pose/Lighting/Camera studios,
-  Multi-Character scenes, Consistency Checker, Poster/Comic/Game/Audio/Video
-  studios (architecture in `src/pages/` is ready for them)
+No agent skills or repository-specific skill instruction files were present in the checkout or visible home directory during inspection. Existing installed React, TypeScript, and Vite dependencies were reused; no additional runtime library was needed.
