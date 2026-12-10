@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UNIVERSAL WEBSITE MODIFIER — Visual Configurator & Prompt Generator</title>
+  <meta name="description" content="Visual configurator for modifying existing GitHub website projects. Configure structure and visuals, preview the layout, and generate a professional, project-specific prompt for an AI coding agent." />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🛠️</span>
+        <div class="brand-text">
+          <h1>UNIVERSAL WEBSITE MODIFIER</h1>
+          <p>Visual configurator &amp; prompt generator for existing websites</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="ghStatus" class="status"><span class="dot"></span> Not connected</span>
+        <button type="button" class="icon-btn" data-toggle-panel="leftPanel" title="Toggle left panel" aria-label="Toggle left panel">☰</button>
+        <button type="button" class="icon-btn" data-toggle-panel="rightPanel" title="Toggle right panel" aria-label="Toggle right panel">◳</button>
+      </div>
+    </header>
+
+    <!-- ============ MAIN GRID ============ -->
+    <div class="grid">
+
+      <!-- ===== LEFT PANEL ===== -->
+      <aside class="panel left-panel" id="leftPanel">
+
+        <section class="panel-block">
+          <h2 class="panel-title">GitHub repository</h2>
+          <div class="field">
+            <label class="field-label" for="repoInput">Repository (owner/repo)</label>
+            <div class="repo-row">
+              <input id="repoInput" class="ctrl-text" type="text" placeholder="owner/repo" />
+              <button type="button" id="connectBtn" class="btn btn-primary btn-sm">Connect</button>
+            </div>
+            <button type="button" id="refreshBtn" class="btn btn-ghost btn-sm btn-block">↻ Refresh structure</button>
+          </div>
+          <div class="token-toggle">
+            <button type="button" id="tokenToggle" class="link-btn">GitHub token (optional) ▾</button>
+          </div>
+          <div id="tokenRow" class="hidden token-row">
+            <input id="tokenInput" class="ctrl-text" type="password" placeholder="ghp_…  (stored only in this browser)" autocomplete="off" />
+            <button type="button" id="tokenSaveBtn" class="btn btn-ghost btn-sm">Save token</button>
+            <p id="tokenStatus" class="note">No token stored. Requests use the unauthenticated rate limit (60/hour).</p>
+          </div>
+        </section>
+
+        <section class="panel-block hidden" id="browserWrap" aria-live="polite">
+          <h2 class="panel-title">Project browser</h2>
+          <div class="sub-label">Detected website projects</div>
+          <div id="detectedList" class="proj-list"></div>
+          <div class="sub-label">Folder structure <span class="muted" id="fileCount"></span></div>
+          <div id="treeList" class="tree"></div>
+          <div class="sub-label">Selected project</div>
+          <div id="selectedProject" class="selected-project"></div>
+        </section>
+
+        <section class="panel-block">
+          <h2 class="panel-title">Configuration</h2>
+          <nav class="cat-nav" id="catNav" aria-label="Configuration categories">
+            <a href="#cfg-proj" data-cat="proj">① Project</a>
+            <a href="#cfg-layout" data-cat="layout">② Layout</a>
+            <a href="#cfg-bg" data-cat="bg">③ Backgrounds</a>
+            <a href="#cfg-menus" data-cat="menus">④ Menus</a>
+            <a href="#cfg-sidebars" data-cat="sidebars">⑤ Sidebars</a>
+            <a href="#cfg-footer" data-cat="footer">⑥ Footer</a>
+            <a href="#cfg-header" data-cat="header">⑦ Header</a>
+            <a href="#cfg-design" data-cat="design">⑧ Design</a>
+            <a href="#cfg-additional" data-cat="additional">⑨ Additional</a>
+            <a href="#cfg-custom" data-cat="custom">⑩ Custom</a>
+            <a href="#cfg-mode" data-cat="mode">⑪ Mode</a>
+            <a href="#cfg-editor" data-cat="editor">⑫ Layout Editor</a>
+          </nav>
+        </section>
+
+        <section class="panel-block safety-block">
+          <h2 class="panel-title">🛡️ Project safety</h2>
+          <ul class="safety-list">
+            <li>Selecting a folder never modifies files.</li>
+            <li>Generating a prompt never modifies files.</li>
+            <li>No automatic commits or deployments.</li>
+            <li>Never overwrites unrelated projects.</li>
+            <li>Tokens stay in your browser only.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- ===== CENTER PANEL ===== -->
+      <main class="panel center-panel" id="centerPanel">
+        <div id="configPanel" class="config-panel"></div>
+      </main>
+
+      <!-- ===== RIGHT PANEL ===== -->
+      <aside class="panel right-panel" id="rightPanel">
+        <section class="panel-block">
+          <h2 class="panel-title">Live preview</h2>
+          <div class="device-switch" role="group" aria-label="Device preview">
+            <button type="button" data-device="desktop" class="active">🖥 Desktop</button>
+            <button type="button" data-device="tablet">📱 Tablet</button>
+            <button type="button" data-device="mobile">📲 Mobile</button>
+          </div>
+          <div id="previewStage" class="preview-stage"></div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- ============ BOTTOM PANEL — PROMPT ============ -->
+    <section class="prompt-panel">
+      <div class="prompt-head">
+        <h2 class="panel-title">Generated prompt</h2>
+        <div class="prompt-actions">
+          <button type="button" id="genBtn" class="btn btn-primary btn-sm">↻ Generate prompt</button>
+          <button type="button" id="copyBtn" class="btn btn-ghost btn-sm">Copy</button>
+          <button type="button" id="dlTxtBtn" class="btn btn-ghost btn-sm">Download .TXT</button>
+          <button type="button" id="dlMdBtn" class="btn btn-ghost btn-sm">Download .MD</button>
+          <button type="button" id="saveBtn" class="btn btn-ghost btn-sm">Save config</button>
+          <button type="button" id="loadBtn" class="btn btn-ghost btn-sm">Load config</button>
+          <button type="button" id="resetBtn" class="btn btn-ghost btn-sm">Reset</button>
+        </div>
+      </div>
+      <textarea id="promptText" class="prompt-text" spellcheck="false" aria-label="Generated prompt"></textarea>
+    </section>
+
+    <footer class="foot-note">
+      Universal Website Modifier · read-only GitHub integration · prompts are generated locally in your browser · nothing is ever written to your repository automatically.
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/github.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/prompt.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
