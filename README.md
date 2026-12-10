@@ -1,1 +1,99 @@
-# 05
+# MY AI UNIVERSE — AI Character & Cinematic Creation Studio
+
+**ONE CHARACTER — MULTIPLE WORLDS — UNLIMITED STORIES**
+
+A modular web platform for creating AI characters with consistent visual identity,
+building worlds, generating cinematic frames, writing stories, and preparing
+prompts for external generators (Google Flow, Dreamina, Kling, Runway, FLUX,
+Imagen, ComfyUI).
+
+## Quick start
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+```
+
+Register an account (demo mode stores data in your browser, fully isolated per
+user) and start creating.
+
+## Modules
+
+| Module | What it does |
+|---|---|
+| **Dashboard** | Stats, quick start, recent activity |
+| **Character Studio** | Create/duplicate/edit characters, Character DNA (face, hair, eyes, body, tattoos, palette…), reference images, versions, approve/lock/archive, reference-sheet prompt |
+| **World Studio** | Locations & worlds (9 categories), key elements to preserve, photos, favorites |
+| **Style Lab** | 8 built-in styles (Photorealistic, Cinematic Hollywood, Arcane, 3D, Anime, Oil, Graphic Novel, Dark Fantasy) + custom presets |
+| **Frame Studio** | Character + location + camera/lighting/weather/style → 1/4/8/16 frame prompts with preview |
+| **Scene Builder** | Visual scene composer from libraries, save reusable presets |
+| **Story Studio** | Stories → episodes → scenes + dialogue, storyboard export |
+| **AI Hub** | Per-generator adapters (Google Flow, Dreamina, Kling, Runway, FLUX, Imagen, ComfyUI): copy, export .txt, export prompt package, open generator, history |
+| **My Universe (Gallery)** | Unified library: search, filter, sort, tags, favorites, archive |
+| **Projects** | Group characters, worlds and stories into productions |
+| **Settings** | Profile, password, 8 themes × 8 layouts, data export/import |
+
+## Appearance: 8 themes × 8 layouts
+
+Switch anytime from the top bar or Settings — data is never lost.
+
+- **Themes:** Midnight Black, Graphite, Dark Purple, Cyber Neon, Deep Blue,
+  Warm Cinematic, Light Minimal, Arctic Silver
+- **Layouts:** Minimal Studio, Cinematic Dashboard, Creative Workspace,
+  Professional SaaS, Masonry Gallery, Split Screen Studio, Command Center,
+  Immersive Fullscreen
+
+## Architecture
+
+```
+src/
+  types.ts              domain types (User, Character, World, Story…)
+  data/libraries.ts     styles, cameras, themes, layouts, providers
+  services/store.ts     UserDataManager + DataAdapter (Local demo / Supabase prod)
+  services/prompt.ts    PromptEngine + external generator adapters
+  components/ui.tsx     shared UI (modal, inputs, upload, toast…)
+  pages/studios.tsx     Character / World / Style studios
+  pages/create.tsx      Frame / Scene / Story / Projects
+  pages/hub.tsx         Dashboard / AI Hub / Gallery / Settings / Auth
+  App.tsx               shell, navigation, theme & layout switching
+backend/supabase/       production schema (Postgres + RLS) + README
+data/schemas/           JSON schemas for all entities
+data/demo/              demo seed data (separate from production)
+config/                 app + AI provider configuration
+```
+
+### Data & user isolation
+
+- **Demo mode (default):** browser localStorage, namespaced per user UUID
+  (`mau_data_v1_<uuid>`). Accounts are fully isolated; passwords are hashed
+  locally. This is a working demo, not production auth.
+- **Production:** Supabase Auth + Postgres + private Storage. Every table has
+  `owner_id` and Row Level Security (`auth.uid() = owner_id`), so users can
+  only ever see their own data. Run `backend/supabase/schema.sql`, create a
+  private `user-media` bucket, add `VITE_SUPABASE_URL` /
+  `VITE_SUPABASE_ANON_KEY` as repo secrets, and implement `SupabaseAdapter`
+  in `src/services/store.ts` (it auto-activates when the env vars exist —
+  no page code changes needed).
+
+Real user data never enters this public repository. Export/import per user is
+available in Settings.
+
+## GitHub Pages deployment
+
+The repo ships with `.github/workflows/pages.yml` (build + deploy on push to
+`main`). Vite uses relative asset paths (`base: './'`), so the app works under
+any repository sub-path. Enable Pages in repo Settings → Pages → GitHub
+Actions. No API keys or secrets are committed.
+
+## Status / roadmap
+
+- ✅ Auth (register/login/logout), per-user isolated data, export/import
+- ✅ Character/World/Style studios, Frame Studio, Scene Builder, Story Studio
+- ✅ AI Hub adapters (prompt export packages — manual use in external tools;
+  no bypassing of other platforms' limits or credits)
+- ✅ Gallery, Projects, 8 themes × 8 layouts, responsive mobile-first UI
+- 🔜 Supabase production adapter (schema ready), direct generator APIs where
+  officially available, Wardrobe/Emotion/Pose/Lighting/Camera studios,
+  Multi-Character scenes, Consistency Checker, Poster/Comic/Game/Audio/Video
+  studios (architecture in `src/pages/` is ready for them)

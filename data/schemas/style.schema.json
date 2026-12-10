@@ -1,0 +1,1 @@
+{"$schema":"http://json-schema.org/draft-07/schema#","title":"StylePreset","type":"object","required":["id","name","promptSuffix"],"properties":{"id":{"type":"string"},"ownerId":{"type":["string","null"]},"name":{"type":"string"},"promptSuffix":{"type":"string"},"negativeSuffix":{"type":"string"},"description":{"type":"string"}}}
