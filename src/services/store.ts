@@ -44,7 +44,17 @@ export class LocalAdapter implements DataAdapter {
   loadUsers() { try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; } }
   saveUsers(u: User[]) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
   loadData(id: string) { try { const r = localStorage.getItem(dataKey(id)); return r ? JSON.parse(r) : null; } catch { return null; } }
-  saveData(id: string, d: UserData) { localStorage.setItem(dataKey(id), JSON.stringify(d)); }
+  saveData(id: string, d: UserData) {
+    try {
+      localStorage.setItem(dataKey(id), JSON.stringify(d));
+    } catch (e) {
+      const error = e as { name?: string };
+      if (error?.name === 'QuotaExceededError' || error?.name === 'NS_ERROR_DOM_QUOTA_REACHED') {
+        throw new Error('Browser storage is full. Remove some reference images, then save again.');
+      }
+      throw e;
+    }
+  }
   getSession() { return localStorage.getItem(SESSION_KEY); }
   setSession(id: string | null) { id ? localStorage.setItem(SESSION_KEY, id) : localStorage.removeItem(SESSION_KEY); }
 }

@@ -49,19 +49,67 @@ export function EmptyState({ title, hint, action }: { title: string; hint?: stri
   );
 }
 
+function readBlobAsDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Could not read image data.'));
+    reader.onerror = () => reject(new Error('Could not read image data.'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function prepareImage(file: File): Promise<string> {
+  if (!file.type.startsWith('image/')) throw new Error('Only image files are allowed.');
+  if (file.size > 16 * 1024 * 1024) throw new Error('Image is too large (max 16 MB before optimization).');
+
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('This image could not be opened.'));
+      image.src = objectUrl;
+    });
+    const longestSide = Math.max(image.naturalWidth, image.naturalHeight);
+    if (!longestSide) throw new Error('This image has invalid dimensions.');
+    if (file.size <= 350 * 1024 && longestSide <= 1280) return readBlobAsDataUrl(file);
+
+    const scale = Math.min(1, 1280 / longestSide);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Image optimization is unavailable in this browser.');
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const toBlob = (type: string) => new Promise<Blob | null>(resolve => canvas.toBlob(resolve, type, 0.82));
+    let optimized = await toBlob('image/webp');
+    if (!optimized || optimized.type !== 'image/webp') optimized = await toBlob('image/jpeg');
+    if (!optimized) throw new Error('Could not optimize this image. Try a smaller file.');
+    return readBlobAsDataUrl(optimized);
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 export function ImageUpload({ images, onChange, label }: { images: string[]; onChange: (imgs: string[]) => void; label?: string }) {
   const ref = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
-  const add = (files: FileList | null) => {
-    if (!files) return;
+  const [busy, setBusy] = useState(false);
+  const add = async (files: FileList | null) => {
+    if (!files?.length) return;
     setError('');
-    Array.from(files).forEach(f => {
-      if (!f.type.startsWith('image/')) { setError('Only image files are allowed.'); return; }
-      if (f.size > 4 * 1024 * 1024) { setError('Image too large (max 4 MB in demo mode).'); return; }
-      const reader = new FileReader();
-      reader.onload = () => onChange([...images, String(reader.result)]);
-      reader.readAsDataURL(f);
-    });
+    setBusy(true);
+    const prepared: string[] = [];
+    const errors: string[] = [];
+    for (const file of Array.from(files)) {
+      try { prepared.push(await prepareImage(file)); }
+      catch (e) { errors.push(e instanceof Error ? e.message : 'Could not process image.'); }
+    }
+    if (prepared.length) onChange([...images, ...prepared]);
+    if (errors.length) setError(errors[0]);
+    setBusy(false);
+    if (ref.current) ref.current.value = '';
   };
   return (
     <div className="upload">
@@ -72,11 +120,12 @@ export function ImageUpload({ images, onChange, label }: { images: string[]; onC
             <button type="button" className="thumb-x" onClick={() => onChange(images.filter((_, j) => j !== i))} aria-label="Remove image">✕</button>
           </div>
         ))}
-        <button type="button" className="upload-add" onClick={() => ref.current?.click()}>
-          <span>+</span><small>{label || 'Add image'}</small>
+        <button type="button" className="upload-add" disabled={busy} onClick={() => ref.current?.click()}>
+          <span>{busy ? '…' : '+'}</span><small>{busy ? 'Optimizing' : label || 'Add image'}</small>
         </button>
       </div>
       <input ref={ref} type="file" accept="image/*" multiple hidden onChange={e => add(e.target.files)} />
+      <p className="muted small">Large images are resized and optimized to fit browser storage.</p>
       {error && <p className="error">{error}</p>}
     </div>
   );

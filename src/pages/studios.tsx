@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { manager, uid } from '../services/store';
 import { PromptEngine, copyText, downloadText } from '../services/prompt';
 import { WORLD_CATEGORIES } from '../data/libraries';
@@ -38,13 +38,10 @@ export function CharactersPage() {
   const toast = useToast();
   const refresh = () => force(x => x + 1);
 
-  const list = useMemo(() => {
-    let l = manager.data.characters;
-    if (filter === 'favorites') l = l.filter(c => c.favorite);
-    else if (filter !== 'all') l = l.filter(c => c.status === filter);
-    if (query) l = l.filter(c => (c.name + c.tags.join(' ') + c.dna.description).toLowerCase().includes(query.toLowerCase()));
-    return l;
-  }, [query, filter, manager.data.characters.length]);
+  let list = manager.data.characters;
+  if (filter === 'favorites') list = list.filter(c => c.favorite);
+  else if (filter !== 'all') list = list.filter(c => c.status === filter);
+  if (query) list = list.filter(c => (c.name + c.tags.join(' ') + c.dna.description).toLowerCase().includes(query.toLowerCase()));
 
   const newCharacter = (): Character => ({
     id: uid(), ownerId: manager.user!.id, name: '', status: 'draft',
@@ -89,7 +86,7 @@ export function CharactersPage() {
           ))}
         </div>
       )}
-      {editing && <CharacterEditor character={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); refresh(); }} />}
+      {editing && <CharacterEditor character={editing} onClose={() => setEditing(null)} onSaved={() => { setEditing(null); refresh(); toast.show('Character saved successfully.'); }} />}
       {sheetFor && <ReferenceSheet character={sheetFor} onClose={() => setSheetFor(null)} />}
       <Toast msg={toast.msg} />
     </div>
@@ -104,16 +101,29 @@ function CharacterEditor({ character, onClose, onSaved }: { character: Character
   const setDNA = (key: keyof CharacterDNA, v: string) => setC({ ...c, dna: { ...c.dna, [key]: v } });
 
   const save = () => {
-    if (!c.name.trim()) { toast.show('Give the character a name first.'); return; }
-    c.tags = tagsText.split(',').map(t => t.trim()).filter(Boolean);
-    manager.saveCharacter(c);
-    onSaved();
+    const name = c.name.trim();
+    if (!name) { toast.show('Character name is required.'); return; }
+    try {
+      manager.saveCharacter({
+        ...c,
+        name,
+        ownerId: manager.user?.id || c.ownerId,
+        tags: tagsText.split(',').map(t => t.trim()).filter(Boolean),
+      });
+      onSaved();
+    } catch (e) {
+      const error = e as { name?: string; message?: string };
+      toast.show(error.message || 'Could not save character. Please try again.');
+    }
   };
 
   return (
     <Modal title={character.name ? `Edit — ${character.name}` : 'Create Character'} onClose={onClose} wide>
       <div className="form-grid">
-        <Field label="Name"><TextInput value={c.name} onChange={e => set({ name: e.target.value })} placeholder="e.g. Kael — Neon Courier" /></Field>
+        <Field label="Name">
+          <TextInput value={c.name} onChange={e => set({ name: e.target.value })} placeholder="e.g. Kael — Neon Courier" />
+          {!c.name.trim() && <small className="muted small">Required before you can save the character.</small>}
+        </Field>
         <Field label="Status">
           <Select options={['draft', 'approved', 'locked', 'archived']} value={c.status} onChange={e => set({ status: e.target.value as Character['status'] })} />
         </Field>
@@ -147,7 +157,7 @@ function CharacterEditor({ character, onClose, onSaved }: { character: Character
       )}
       <div className="modal-actions">
         <button className="btn" onClick={onClose}>Cancel</button>
-        <button className="btn btn-primary" onClick={save}>Save Character</button>
+        <button type="button" className="btn btn-primary" onClick={save}>Save Character</button>
       </div>
       <Toast msg={toast.msg} />
     </Modal>
@@ -187,12 +197,9 @@ export function WorldsPage() {
   const toast = useToast();
   const refresh = () => force(x => x + 1);
 
-  const list = useMemo(() => {
-    let l = manager.data.worlds;
-    if (cat !== 'All') l = l.filter(w => w.category === cat);
-    if (query) l = l.filter(w => (w.name + w.description + w.tags.join(' ')).toLowerCase().includes(query.toLowerCase()));
-    return l;
-  }, [query, cat, manager.data.worlds.length]);
+  let list = manager.data.worlds;
+  if (cat !== 'All') list = list.filter(w => w.category === cat);
+  if (query) list = list.filter(w => (w.name + w.description + w.tags.join(' ')).toLowerCase().includes(query.toLowerCase()));
 
   const newWorld = (): World => ({
     id: uid(), ownerId: manager.user!.id, name: '', category: 'Real Cities', description: '',
