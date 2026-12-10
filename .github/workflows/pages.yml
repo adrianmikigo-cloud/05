@@ -48,10 +48,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$PAGES_ARTIFACT"
-          for site in warsaw-map city-reborn studio cinematic book book02 library keyframes flow ANIMATION_TEST anim/demo demo flow-test heroes story-studio universal-website-modifier wallpapers_arcane_oil; do
+          for site in warsaw-map city-reborn studio cinematic book book02 library keyframes flow ANIMATION_TEST anim/demo demo flow-test heroes story-studio wallpapers_arcane_oil; do
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "warsaw-source/$site/." "$PAGES_ARTIFACT/$site/"
           done
+          # Publish the maintained modifier from this repository, not the read-only legacy checkout.
+          mkdir -p "$PAGES_ARTIFACT/universal-website-modifier"
+          cp -R universal-website-modifier/. "$PAGES_ARTIFACT/universal-website-modifier/"
           mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
           cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
