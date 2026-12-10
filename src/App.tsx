@@ -5,6 +5,8 @@ import type { Page } from './types';
 import { CharactersPage, WorldsPage, StylesPage } from './pages/studios';
 import { FramesPage, ScenePage, StoriesPage, ProjectsPage } from './pages/create';
 import { DashboardPage, AIHubPage, GalleryPage, SettingsPage, AuthPage } from './pages/hub';
+import { useI18n } from './i18n';
+import { LanguageSwitcher } from './components/ui';
 
 const NAV: { id: Page; label: string; icon: string }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: '⌂' },
@@ -21,12 +23,17 @@ const NAV: { id: Page; label: string; icon: string }[] = [
 ];
 
 export default function App() {
+  const { t } = useI18n();
   const [, force] = useState(0);
   const [page, setPage] = useState<Page>('dashboard');
   const [mobileNav, setMobileNav] = useState(false);
 
   useEffect(() => manager.subscribe(() => force(x => x + 1)), []);
   useEffect(() => { manager.restore(); force(x => x + 1); }, []);
+  useEffect(() => {
+    document.title = t('MY AI UNIVERSE — Character & Cinematic Creation Studio');
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t('Personal AI Character, World & Cinematic Creation Studio'));
+  }, [t]);
 
   const user = manager.user;
   const prefs = manager.data.preferences;
@@ -51,7 +58,7 @@ export default function App() {
           <nav>
             {NAV.map(n => (
               <button key={n.id} className={`nav-item ${page === n.id ? 'active' : ''}`} onClick={() => go(n.id)}>
-                <span className="nav-icon">{n.icon}</span>{n.label}
+                <span className="nav-icon">{n.icon}</span>{t(n.label)}
               </button>
             ))}
           </nav>
@@ -63,19 +70,20 @@ export default function App() {
                 <small>{user.email}</small>
               </div>
             </div>
-            <button className="btn btn-sm btn-block" onClick={() => manager.logout()}>Log out</button>
+            <button className="btn btn-sm btn-block" onClick={() => manager.logout()}>{t('Log out')}</button>
           </div>
         </aside>
         <div className="main">
           <header className="topbar">
-            <button className="icon-btn burger" onClick={() => setMobileNav(!mobileNav)} aria-label="Menu">☰</button>
-            <div className="topbar-title">{NAV.find(n => n.id === page)?.label}</div>
+            <button className="icon-btn burger" onClick={() => setMobileNav(!mobileNav)} aria-label={t('Menu')}>☰</button>
+            <div className="topbar-title">{t(NAV.find(n => n.id === page)?.label || 'Dashboard')}</div>
             <div className="topbar-controls">
-              <select className="input input-sm" value={prefs.theme} onChange={e => manager.setPreferences({ theme: e.target.value })} title="Color theme">
-                {THEMES.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
+              <LanguageSwitcher />
+              <select className="input input-sm" value={prefs.theme} onChange={e => manager.setPreferences({ theme: e.target.value })} title={t('Color theme')}>
+                {THEMES.map(theme => <option key={theme.id} value={theme.id}>{t(theme.name)}</option>)}
               </select>
-              <select className="input input-sm" value={prefs.layout} onChange={e => manager.setPreferences({ layout: e.target.value })} title="Layout">
-                {LAYOUTS.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
+              <select className="input input-sm" value={prefs.layout} onChange={e => manager.setPreferences({ layout: e.target.value })} title={t('Layout')}>
+                {LAYOUTS.map(layout => <option key={layout.id} value={layout.id}>{t(layout.name)}</option>)}
               </select>
             </div>
           </header>

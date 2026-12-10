@@ -53,6 +53,7 @@ src/
   services/store.ts     UserDataManager + DataAdapter (Local demo / Supabase prod)
   services/prompt.ts    PromptEngine + external generator adapters
   components/ui.tsx     shared UI (modal, inputs, upload, toast…)
+  i18n.tsx              English, Polish and German UI translations
   pages/studios.tsx     Character / World / Style studios
   pages/create.tsx      Frame / Scene / Story / Projects
   pages/hub.tsx         Dashboard / AI Hub / Gallery / Settings / Auth
@@ -78,6 +79,15 @@ config/                 app + AI provider configuration
 
 Real user data never enters this public repository. Export/import per user is
 available in Settings.
+
+## Languages
+
+The interface is available in English, Polish and German. Use the language
+selector to switch; the language URLs are `/my-ai-universe/en/`,
+`/my-ai-universe/pl/` and `/my-ai-universe/de/`. The build emits static entry
+pages for those routes because GitHub Pages does not provide SPA route rewrites.
+Generator prompts stay in English by design; localized option labels keep their
+canonical values so prompt output is stable across locales.
 
 ## GitHub Pages deployment
 

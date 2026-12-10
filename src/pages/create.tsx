@@ -1,27 +1,33 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { manager, uid } from '../services/store';
 import { PromptEngine, copyText, downloadText } from '../services/prompt';
 import { CAMERAS, CAMERA_DISTANCES, WEATHERS, TIMES, LIGHTINGS, CLOTHINGS, ACTIONS, ASPECTS } from '../data/libraries';
 import type { FrameSelection, Story, Episode, StoryScene } from '../types';
 import { Modal, Field, TextInput, TextArea, Select, Badge, EmptyState, useToast, Toast, ConfirmButton, PageHead } from '../components/ui';
+import { useI18n } from '../i18n';
 
 // Shared selection form used by Frame Studio + Scene Builder
 export function SelectionForm({ sel, onChange }: { sel: FrameSelection; onChange: (s: FrameSelection) => void }) {
+  const { t } = useI18n();
   const set = (p: Partial<FrameSelection>) => onChange({ ...sel, ...p });
+  // Option labels are localized by Select; canonical English values remain in the saved selection for prompt generation.
   const styles = manager.allStyles();
   const styleOptions = styles.map(s => s.id);
-  const styleLabel = (id: string) => styles.find(s => s.id === id)?.name || id;
+  const styleLabel = (id: string) => {
+    const style = styles.find(item => item.id === id);
+    return style ? (style.builtin ? t(style.name) : style.name) : id;
+  };
   return (
     <div className="form-grid">
       <Field label="Character">
         <select className="input" value={sel.characterId || ''} onChange={e => set({ characterId: e.target.value || undefined })}>
-          <option value="">— none —</option>
+          <option value="">{t('— none —')}</option>
           {manager.data.characters.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </Field>
       <Field label="Location / World">
         <select className="input" value={sel.worldId || ''} onChange={e => set({ worldId: e.target.value || undefined })}>
-          <option value="">— none —</option>
+          <option value="">{t('— none —')}</option>
           {manager.data.worlds.map(w => <option key={w.id} value={w.id}>{w.name}</option>)}
         </select>
       </Field>
@@ -35,7 +41,7 @@ export function SelectionForm({ sel, onChange }: { sel: FrameSelection; onChange
       <Field label="Time of day"><Select options={TIMES} value={sel.timeOfDay} onChange={e => set({ timeOfDay: e.target.value })} /></Field>
       <Field label="Visual style">
         <select className="input" value={sel.styleId || ''} onChange={e => set({ styleId: e.target.value || undefined })}>
-          <option value="">— none —</option>
+          <option value="">{t('— none —')}</option>
           {styleOptions.map(id => <option key={id} value={id}>{styleLabel(id)}</option>)}
         </select>
       </Field>
@@ -52,6 +58,7 @@ export const defaultSelection = (): FrameSelection => ({
 
 // ── FRAME STUDIO ─────────────────────────────────────────────────────────────
 export function FramesPage() {
+  const { t, count } = useI18n();
   const [, force] = useState(0);
   const [sel, setSel] = useState<FrameSelection>(defaultSelection);
   const toast = useToast();
@@ -70,7 +77,7 @@ export function FramesPage() {
       });
     }
     refresh();
-    toast.show(`Generated ${sel.count} frame prompt${sel.count > 1 ? 's' : ''} — find them in the gallery below and AI Hub.`);
+    toast.show(t('Generated {frames} and saved prompts to your library.', { frames: count('frame', sel.count) }));
   };
 
   return (
@@ -83,20 +90,20 @@ export function FramesPage() {
             <Select options={['1', '4', '8', '16']} value={String(sel.count)} onChange={e => setSel({ ...sel, count: Number(e.target.value) })} />
           </Field>
           <div className="modal-actions">
-            <button className="btn btn-primary" onClick={generate}>Generate {sel.count} Frame{sel.count > 1 ? 's' : ''}</button>
+            <button className="btn btn-primary" onClick={generate}>{t('Generate {frames}', { frames: count('frame', sel.count) })}</button>
           </div>
         </section>
         <section className="panel">
-          <h3>Prompt preview</h3>
+          <h3>{t('Prompt preview')}</h3>
           <pre className="prompt-box">{built.prompt}</pre>
-          <p className="muted"><strong>Negative:</strong> {built.negativePrompt}</p>
+          <p className="muted"><strong>{t('Negative:')}</strong> {built.negativePrompt}</p>
           <div className="modal-actions">
-            <button className="btn" onClick={async () => { await copyText(built.prompt); toast.show('Copied'); }}>Copy</button>
-            <button className="btn" onClick={() => downloadText('frame-prompt.txt', built.prompt + '\n\nNegative: ' + built.negativePrompt)}>Download</button>
+            <button className="btn" onClick={async () => { await copyText(built.prompt); toast.show('Copied'); }}>{t('Copy')}</button>
+            <button className="btn" onClick={() => downloadText('frame-prompt.txt', built.prompt + '\n\nNegative: ' + built.negativePrompt)}>{t('Download')}</button>
           </div>
         </section>
       </div>
-      <h2 className="section-title">Generated frames ({manager.data.frames.length})</h2>
+      <h2 className="section-title">{t('Generated frames ({count})', { count: manager.data.frames.length })}</h2>
       {manager.data.frames.length === 0 ? (
         <EmptyState title="No frames yet" hint="Configure a scene and generate frames." />
       ) : (
@@ -104,10 +111,10 @@ export function FramesPage() {
           {[...manager.data.frames].reverse().map(f => (
             <article key={f.id} className="card">
               <div className="card-body">
-                <div className="row-between"><Badge>frame #{f.index + 1}</Badge><Badge>{f.selection.aspectRatio}</Badge></div>
+                <div className="row-between"><Badge>{t('frame #{number}', { number: f.index + 1 })}</Badge><Badge>{t(f.selection.aspectRatio)}</Badge></div>
                 <p className="mono small">{f.prompt}</p>
                 <div className="card-actions">
-                  <button className="btn btn-sm" onClick={async () => { await copyText(f.prompt); toast.show('Copied'); }}>Copy</button>
+                  <button className="btn btn-sm" onClick={async () => { await copyText(f.prompt); toast.show('Copied'); }}>{t('Copy')}</button>
                   <ConfirmButton label="Delete" onConfirm={() => { manager.deleteFrame(f.id); refresh(); }} />
                 </div>
               </div>
@@ -122,6 +129,7 @@ export function FramesPage() {
 
 // ── SCENE BUILDER ────────────────────────────────────────────────────────────
 export function ScenePage() {
+  const { t } = useI18n();
   const [, force] = useState(0);
   const [sel, setSel] = useState<FrameSelection>(defaultSelection);
   const [presetName, setPresetName] = useState('');
@@ -147,20 +155,20 @@ export function ScenePage() {
           <SelectionForm sel={sel} onChange={setSel} />
           <div className="row">
             <TextInput value={presetName} onChange={e => setPresetName(e.target.value)} placeholder="Preset name…" />
-            <button className="btn btn-primary" onClick={savePreset}>Save as preset</button>
+            <button className="btn btn-primary" onClick={savePreset}>{t('Save as preset')}</button>
           </div>
         </section>
         <section className="panel">
-          <h3>Assembled prompt</h3>
+          <h3>{t('Assembled prompt')}</h3>
           <pre className="prompt-box">{built.prompt}</pre>
-          <p className="muted"><strong>Negative:</strong> {built.negativePrompt}</p>
+          <p className="muted"><strong>{t('Negative:')}</strong> {built.negativePrompt}</p>
           <div className="modal-actions">
-            <button className="btn" onClick={async () => { await copyText(built.prompt); toast.show('Copied'); }}>Copy prompt</button>
-            <button className="btn" onClick={() => downloadText('scene-prompt.txt', built.prompt + '\n\nNegative: ' + built.negativePrompt)}>Export .txt</button>
+            <button className="btn" onClick={async () => { await copyText(built.prompt); toast.show('Copied'); }}>{t('Copy prompt')}</button>
+            <button className="btn" onClick={() => downloadText('scene-prompt.txt', built.prompt + '\n\nNegative: ' + built.negativePrompt)}>{t('Export .txt')}</button>
           </div>
         </section>
       </div>
-      <h2 className="section-title">Saved presets ({manager.data.scenePresets.length})</h2>
+      <h2 className="section-title">{t('Saved presets ({count})', { count: manager.data.scenePresets.length })}</h2>
       {manager.data.scenePresets.length === 0 ? (
         <EmptyState title="No presets yet" hint="Save a scene configuration to reuse it later." />
       ) : (
@@ -169,9 +177,9 @@ export function ScenePage() {
             <article key={p.id} className="card">
               <div className="card-body">
                 <h3>{p.name}</h3>
-                <p className="muted">{p.selection.scenario || '—'} · {p.selection.camera} · {p.selection.lighting}</p>
+                <p className="muted">{p.selection.scenario || '—'} · {t(p.selection.camera)} · {t(p.selection.lighting)}</p>
                 <div className="card-actions">
-                  <button className="btn btn-sm" onClick={() => { setSel({ ...p.selection }); toast.show('Preset loaded'); }}>Load</button>
+                  <button className="btn btn-sm" onClick={() => { setSel({ ...p.selection }); toast.show('Preset loaded'); }}>{t('Load')}</button>
                   <ConfirmButton label="Delete" onConfirm={() => { manager.deleteScenePreset(p.id); refresh(); }} />
                 </div>
               </div>
@@ -186,6 +194,7 @@ export function ScenePage() {
 
 // ── STORY STUDIO ─────────────────────────────────────────────────────────────
 export function StoriesPage() {
+  const { t, count } = useI18n();
   const [, force] = useState(0);
   const [editing, setEditing] = useState<Story | null>(null);
   const toast = useToast();
@@ -199,7 +208,7 @@ export function StoriesPage() {
   return (
     <div>
       <PageHead title="Story Studio" subtitle="Stories, episodes, scenes and dialogue"
-        action={<button className="btn btn-primary" onClick={() => setEditing(newStory())}>+ New Story</button>} />
+        action={<button className="btn btn-primary" onClick={() => setEditing(newStory())}>{t('+ New Story')}</button>} />
       {manager.data.stories.length === 0 ? (
         <EmptyState title="No stories yet" hint="Create a story and break it into episodes and scenes." />
       ) : (
@@ -207,11 +216,11 @@ export function StoriesPage() {
           {manager.data.stories.map(s => (
             <article key={s.id} className="card">
               <div className="card-body">
-                <h3>{s.title || 'Untitled story'}</h3>
+                <h3>{s.title || t('Untitled story')}</h3>
                 <p className="muted">{s.logline}</p>
-                <div className="tag-row"><Badge>{s.genre}</Badge><Badge>{s.episodes.length} episodes</Badge><Badge>{s.episodes.reduce((n, e) => n + e.scenes.length, 0)} scenes</Badge></div>
+                <div className="tag-row"><Badge>{s.genre}</Badge><Badge>{count('episode', s.episodes.length)}</Badge><Badge>{count('scene', s.episodes.reduce((n, e) => n + e.scenes.length, 0))}</Badge></div>
                 <div className="card-actions">
-                  <button className="btn btn-sm" onClick={() => setEditing({ ...s })}>Open</button>
+                  <button className="btn btn-sm" onClick={() => setEditing({ ...s })}>{t('Open')}</button>
                   <ConfirmButton label="Delete" onConfirm={() => { manager.deleteStory(s.id); refresh(); toast.show('Story deleted'); }} />
                 </div>
               </div>
@@ -226,11 +235,12 @@ export function StoriesPage() {
 }
 
 function StoryEditor({ story, onClose, onSaved }: { story: Story; onClose: () => void; onSaved: () => void }) {
+  const { t } = useI18n();
   const [s, setS] = useState<Story>(story);
   const toast = useToast();
   const set = (p: Partial<Story>) => setS({ ...s, ...p });
 
-  const addEpisode = () => set({ episodes: [...s.episodes, { id: uid(), title: `Episode ${s.episodes.length + 1}`, scenes: [] }] });
+  const addEpisode = () => set({ episodes: [...s.episodes, { id: uid(), title: t('Episode {number}', { number: s.episodes.length + 1 }), scenes: [] }] });
   const updateEpisode = (id: string, p: Partial<Episode>) => set({ episodes: s.episodes.map(e => e.id === id ? { ...e, ...p } : e) });
   const removeEpisode = (id: string) => set({ episodes: s.episodes.filter(e => e.id !== id) });
   const addScene = (epId: string) => updateEpisode(epId, { scenes: [...s.episodes.find(e => e.id === epId)!.scenes, { id: uid(), title: '', description: '', dialogue: '' }] });
@@ -259,37 +269,37 @@ function StoryEditor({ story, onClose, onSaved }: { story: Story; onClose: () =>
   };
 
   return (
-    <Modal title={s.title ? `Story — ${s.title}` : 'New Story'} onClose={onClose} wide>
+    <Modal title={s.title ? t('Story — {name}', { name: s.title }) : 'New Story'} onClose={onClose} wide>
       <div className="form-grid">
         <Field label="Title"><TextInput value={s.title} onChange={e => set({ title: e.target.value })} /></Field>
         <Field label="Genre"><TextInput value={s.genre} onChange={e => set({ genre: e.target.value })} /></Field>
         <Field label="Logline"><TextArea value={s.logline} onChange={e => set({ logline: e.target.value })} /></Field>
       </div>
       <div className="row-between">
-        <h4>Episodes & scenes</h4>
-        <button className="btn btn-sm" onClick={addEpisode}>+ Episode</button>
+        <h4>{t('Episodes & scenes')}</h4>
+        <button className="btn btn-sm" onClick={addEpisode}>{t('+ Episode')}</button>
       </div>
       {s.episodes.map(ep => (
         <div key={ep.id} className="episode-box">
           <div className="row">
             <TextInput value={ep.title} onChange={e => updateEpisode(ep.id, { title: e.target.value })} />
-            <button className="btn btn-sm" onClick={() => addScene(ep.id)}>+ Scene</button>
-            <button className="btn btn-sm btn-danger" onClick={() => removeEpisode(ep.id)}>Remove</button>
+            <button className="btn btn-sm" onClick={() => addScene(ep.id)}>{t('+ Scene')}</button>
+            <button className="btn btn-sm btn-danger" onClick={() => removeEpisode(ep.id)}>{t('Remove')}</button>
           </div>
           {ep.scenes.map(sc => (
             <div key={sc.id} className="scene-box">
               <TextInput value={sc.title} onChange={e => updateScene(ep.id, sc.id, { title: e.target.value })} placeholder="Scene title" />
               <TextArea value={sc.description} onChange={e => updateScene(ep.id, sc.id, { description: e.target.value })} placeholder="Scene description…" />
               <TextArea value={sc.dialogue} onChange={e => updateScene(ep.id, sc.id, { dialogue: e.target.value })} placeholder="Dialogue…" />
-              <button className="btn btn-sm btn-danger" onClick={() => removeScene(ep.id, sc.id)}>Remove scene</button>
+              <button className="btn btn-sm btn-danger" onClick={() => removeScene(ep.id, sc.id)}>{t('Remove scene')}</button>
             </div>
           ))}
         </div>
       ))}
       <div className="modal-actions">
-        <button className="btn" onClick={exportStoryboard}>Export storyboard</button>
-        <button className="btn" onClick={onClose}>Cancel</button>
-        <button className="btn btn-primary" onClick={() => { if (s.title.trim()) { manager.saveStory(s); onSaved(); } else toast.show('Give the story a title.'); }}>Save Story</button>
+        <button className="btn" onClick={exportStoryboard}>{t('Export storyboard')}</button>
+        <button className="btn" onClick={onClose}>{t('Cancel')}</button>
+        <button className="btn btn-primary" onClick={() => { if (s.title.trim()) { manager.saveStory(s); onSaved(); } else toast.show('Give the story a title.'); }}>{t('Save Story')}</button>
       </div>
       <Toast msg={toast.msg} />
     </Modal>
@@ -298,6 +308,7 @@ function StoryEditor({ story, onClose, onSaved }: { story: Story; onClose: () =>
 
 // ── PROJECTS ─────────────────────────────────────────────────────────────────
 export function ProjectsPage() {
+  const { t, count } = useI18n();
   const [, force] = useState(0);
   const [name, setName] = useState('');
   const [desc, setDesc] = useState('');
@@ -317,7 +328,7 @@ export function ProjectsPage() {
         <div className="row">
           <TextInput value={name} onChange={e => setName(e.target.value)} placeholder="Project name…" />
           <TextInput value={desc} onChange={e => setDesc(e.target.value)} placeholder="Description…" />
-          <button className="btn btn-primary" onClick={create}>Create</button>
+          <button className="btn btn-primary" onClick={create}>{t('Create')}</button>
         </div>
       </div>
       {manager.data.projects.length === 0 ? (
@@ -330,9 +341,9 @@ export function ProjectsPage() {
                 <h3>{p.name}</h3>
                 <p className="muted">{p.description || '—'}</p>
                 <div className="tag-row">
-                  <Badge>{p.characterIds.length} characters</Badge>
-                  <Badge>{p.worldIds.length} worlds</Badge>
-                  <Badge>{p.storyIds.length} stories</Badge>
+                  <Badge>{count('character', p.characterIds.length)}</Badge>
+                  <Badge>{count('world', p.worldIds.length)}</Badge>
+                  <Badge>{count('story', p.storyIds.length)}</Badge>
                 </div>
                 <div className="card-actions">
                   <ConfirmButton label="Delete" onConfirm={() => { manager.deleteProject(p.id); refresh(); }} />

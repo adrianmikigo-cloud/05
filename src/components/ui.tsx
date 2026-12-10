@@ -1,14 +1,28 @@
 import React, { useRef, useState } from 'react';
+import { LANGUAGES, useI18n } from '../i18n';
 
 // ── Shared UI primitives ─────────────────────────────────────────────────────
 
+export function LanguageSwitcher() {
+  const { language, setLanguage, t } = useI18n();
+  return (
+    <label className="language-switcher">
+      <span className="sr-only">{t('Language')}</span>
+      <select className="input input-sm" aria-label={t('Language')} value={language} onChange={e => setLanguage(e.target.value as 'en' | 'pl' | 'de')}>
+        {LANGUAGES.map(item => <option key={item.code} value={item.code}>{item.native}</option>)}
+      </select>
+    </label>
+  );
+}
+
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
+  const { t } = useI18n();
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className={`modal ${wide ? 'modal-wide' : ''}`} onClick={e => e.stopPropagation()}>
         <div className="modal-head">
-          <h3>{title}</h3>
-          <button className="icon-btn" onClick={onClose} aria-label="Close">✕</button>
+          <h3>{t(title)}</h3>
+          <button className="icon-btn" onClick={onClose} aria-label={t('Close')}>✕</button>
         </div>
         <div className="modal-body">{children}</div>
       </div>
@@ -17,33 +31,47 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
 }
 
 export function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="field"><span>{label}</span>{children}</label>;
+  const { t } = useI18n();
+  return <label className="field"><span>{t(label)}</span>{children}</label>;
 }
 
 export function TextInput(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input className="input" {...props} />;
+  const { t } = useI18n();
+  return <input className="input" {...props} placeholder={props.placeholder ? t(props.placeholder) : undefined} />;
 }
 export function TextArea(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className="input" rows={3} {...props} />;
+  const { t } = useI18n();
+  return <textarea className="input" rows={3} {...props} placeholder={props.placeholder ? t(props.placeholder) : undefined} />;
 }
-export function Select({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { options: string[] }) {
+export type SelectOption = string | { value: string; label: string; localized?: boolean };
+
+export function Select({ options, ...props }: React.SelectHTMLAttributes<HTMLSelectElement> & { options: SelectOption[] }) {
+  const { t } = useI18n();
   return (
     <select className="input" {...props}>
-      {options.map(o => <option key={o} value={o}>{o}</option>)}
+      {options.map(option => {
+        const value = typeof option === 'string' ? option : option.value;
+        const label = typeof option === 'string' ? option : option.label;
+        const displayLabel = typeof option === 'string' || option.localized ? t(label) : label;
+        return <option key={value} value={value}>{displayLabel}</option>;
+      })}
     </select>
   );
 }
 
-export function Badge({ children, tone }: { children: React.ReactNode; tone?: string }) {
-  return <span className={`badge ${tone || ''}`}>{children}</span>;
+export function Badge({ children, tone, localized = false }: { children: React.ReactNode; tone?: string; localized?: boolean }) {
+  const { t } = useI18n();
+  const content = localized && typeof children === 'string' ? t(children) : children;
+  return <span className={`badge ${tone || ''}`}>{content}</span>;
 }
 
 export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: React.ReactNode }) {
+  const { t } = useI18n();
   return (
     <div className="empty">
       <div className="empty-icon">✦</div>
-      <h3>{title}</h3>
-      {hint && <p>{hint}</p>}
+      <h3>{t(title)}</h3>
+      {hint && <p>{t(hint)}</p>}
       {action}
     </div>
   );
@@ -94,6 +122,7 @@ async function prepareImage(file: File): Promise<string> {
 
 export function ImageUpload({ images, onChange, label }: { images: string[]; onChange: (imgs: string[]) => void; label?: string }) {
   const ref = useRef<HTMLInputElement>(null);
+  const { t } = useI18n();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const add = async (files: FileList | null) => {
@@ -116,23 +145,24 @@ export function ImageUpload({ images, onChange, label }: { images: string[]; onC
       <div className="upload-row">
         {images.map((src, i) => (
           <div key={i} className="upload-thumb">
-            <img src={src} alt={`reference ${i + 1}`} />
-            <button type="button" className="thumb-x" onClick={() => onChange(images.filter((_, j) => j !== i))} aria-label="Remove image">✕</button>
+            <img src={src} alt={t('Reference image {number}', { number: i + 1 })} />
+            <button type="button" className="thumb-x" onClick={() => onChange(images.filter((_, j) => j !== i))} aria-label={t('Remove image')}>✕</button>
           </div>
         ))}
         <button type="button" className="upload-add" disabled={busy} onClick={() => ref.current?.click()}>
-          <span>{busy ? '…' : '+'}</span><small>{busy ? 'Optimizing' : label || 'Add image'}</small>
+          <span>{busy ? '…' : '+'}</span><small>{busy ? t('Optimizing') : t(label || 'Add image')}</small>
         </button>
       </div>
       <input ref={ref} type="file" accept="image/*" multiple hidden onChange={e => add(e.target.files)} />
-      <p className="muted small">Large images are resized and optimized to fit browser storage.</p>
-      {error && <p className="error">{error}</p>}
+      <p className="muted small">{t('Large images are resized and optimized to fit browser storage.')}</p>
+      {error && <p className="error">{t(error)}</p>}
     </div>
   );
 }
 
 export function Toast({ msg }: { msg: string }) {
-  return msg ? <div className="toast">{msg}</div> : null;
+  const { t } = useI18n();
+  return msg ? <div className="toast">{t(msg)}</div> : null;
 }
 
 export function useToast() {
@@ -142,26 +172,29 @@ export function useToast() {
 }
 
 export function SearchBar({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
-  return <input className="input search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder || 'Search…'} />;
+  const { t } = useI18n();
+  return <input className="input search" value={value} onChange={e => onChange(e.target.value)} placeholder={t(placeholder || 'Search…')} />;
 }
 
 export function ConfirmButton({ label, onConfirm, className }: { label: string; onConfirm: () => void; className?: string }) {
   const [armed, setArmed] = useState(false);
-  if (!armed) return <button className={className || 'btn btn-danger'} onClick={() => setArmed(true)}>{label}</button>;
+  const { t } = useI18n();
+  if (!armed) return <button className={className || 'btn btn-danger'} onClick={() => setArmed(true)}>{t(label)}</button>;
   return (
     <span className="confirm-inline">
-      <button className="btn btn-danger" onClick={onConfirm}>Confirm?</button>
-      <button className="btn" onClick={() => setArmed(false)}>Cancel</button>
+      <button className="btn btn-danger" onClick={onConfirm}>{t('Confirm?')}</button>
+      <button className="btn" onClick={() => setArmed(false)}>{t('Cancel')}</button>
     </span>
   );
 }
 
 export function PageHead({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
+  const { t } = useI18n();
   return (
     <div className="page-head">
       <div>
-        <h1>{title}</h1>
-        {subtitle && <p>{subtitle}</p>}
+        <h1>{t(title)}</h1>
+        {subtitle && <p>{t(subtitle)}</p>}
       </div>
       {action}
     </div>
