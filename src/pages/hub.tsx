@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { manager, uid } from '../services/store';
 import { PromptEngine, AI_ADAPTERS, copyText, downloadText } from '../services/prompt';
-import { THEMES, LAYOUTS, PROVIDERS } from '../data/libraries';
+import { THEMES, LAYOUTS } from '../data/libraries';
 import type { Page, FrameSelection, GalleryItem } from '../types';
-import { Modal, Field, TextInput, TextArea, Select, Badge, EmptyState, useToast, Toast, SearchBar, ConfirmButton, PageHead } from '../components/ui';
+import { Modal, Field, TextInput, TextArea, Select, Badge, EmptyState, useToast, Toast, SearchBar, ConfirmButton, PageHead, LanguageSwitcher } from '../components/ui';
 import { defaultSelection, SelectionForm } from './create';
+import { useI18n } from '../i18n';
 
 // ── DASHBOARD ────────────────────────────────────────────────────────────────
 export function DashboardPage({ go }: { go: (p: Page) => void }) {
+  const { t, locale } = useI18n();
   const d = manager.data;
   const stats = [
     { label: 'Characters', value: d.characters.length, page: 'characters' as Page, icon: '◈' },
@@ -19,35 +21,35 @@ export function DashboardPage({ go }: { go: (p: Page) => void }) {
   ];
   return (
     <div>
-      <PageHead title={`Welcome back, ${manager.user?.name || 'creator'}`} subtitle="ONE CHARACTER — MULTIPLE WORLDS — UNLIMITED STORIES" />
+      <PageHead title={t('Welcome back, {name}', { name: manager.user?.name || 'creator' })} subtitle="ONE CHARACTER — MULTIPLE WORLDS — UNLIMITED STORIES" />
       <div className="stat-grid">
         {stats.map(s => (
           <button key={s.label} className="stat-card" onClick={() => go(s.page)}>
             <span className="stat-icon">{s.icon}</span>
             <span className="stat-value">{s.value}</span>
-            <span className="stat-label">{s.label}</span>
+            <span className="stat-label">{t(s.label)}</span>
           </button>
         ))}
       </div>
       <div className="split">
         <section className="panel">
-          <h3>Quick start</h3>
+          <h3>{t('Quick start')}</h3>
           <div className="quick-list">
-            <button className="btn" onClick={() => go('characters')}>Create a character</button>
-            <button className="btn" onClick={() => go('worlds')}>Add a location</button>
-            <button className="btn" onClick={() => go('scene')}>Build a scene</button>
-            <button className="btn" onClick={() => go('frames')}>Generate frames</button>
-            <button className="btn" onClick={() => go('aihub')}>Open AI Hub</button>
+            <button className="btn" onClick={() => go('characters')}>{t('Create a character')}</button>
+            <button className="btn" onClick={() => go('worlds')}>{t('Add a location')}</button>
+            <button className="btn" onClick={() => go('scene')}>{t('Build a scene')}</button>
+            <button className="btn" onClick={() => go('frames')}>{t('Generate frames')}</button>
+            <button className="btn" onClick={() => go('aihub')}>{t('Open AI Hub')}</button>
           </div>
         </section>
         <section className="panel">
-          <h3>Recent activity</h3>
+          <h3>{t('Recent activity')}</h3>
           {d.frames.length === 0 && d.stories.length === 0 ? (
-            <p className="muted">Nothing yet — your generated frames and stories will appear here.</p>
+            <p className="muted">{t('Nothing yet — your generated frames and stories will appear here.')}</p>
           ) : (
             <ul className="activity-list">
-              {[...d.frames].slice(-5).reverse().map(f => <li key={f.id}><Badge>frame</Badge> {f.selection.scenario || 'Untitled scene'} <span className="muted">{new Date(f.createdAt).toLocaleDateString()}</span></li>)}
-              {d.stories.map(s => <li key={s.id}><Badge>story</Badge> {s.title} <span className="muted">{new Date(s.updatedAt).toLocaleDateString()}</span></li>)}
+              {[...d.frames].slice(-5).reverse().map(f => <li key={f.id}><Badge localized>frame</Badge> {f.selection.scenario || t('Untitled scene')} <span className="muted">{new Date(f.createdAt).toLocaleDateString(locale)}</span></li>)}
+              {d.stories.map(s => <li key={s.id}><Badge localized>story</Badge> {s.title} <span className="muted">{new Date(s.updatedAt).toLocaleDateString(locale)}</span></li>)}
             </ul>
           )}
         </section>
@@ -58,6 +60,7 @@ export function DashboardPage({ go }: { go: (p: Page) => void }) {
 
 // ── AI HUB ───────────────────────────────────────────────────────────────────
 export function AIHubPage() {
+  const { t, locale } = useI18n();
   const [, force] = useState(0);
   const [sel, setSel] = useState<FrameSelection>(defaultSelection);
   const [provider, setProvider] = useState(manager.data.preferences.defaultProvider || 'google-flow');
@@ -79,19 +82,19 @@ export function AIHubPage() {
 
   const exportPackage = () => {
     const lines = [
-      `# MY AI UNIVERSE — Prompt Package`,
-      `Provider: ${adapter.name}`,
-      `Generated: ${new Date().toISOString()}`,
+      `# MY AI UNIVERSE — ${t('Prompt Package')}`,
+      t('Provider: {name}', { name: adapter.name }),
+      t('Generated: {date}', { date: new Date().toLocaleString(locale) }),
       '',
-      '## Formatted prompt',
+      `## ${t('Formatted prompt')}`,
       formatted,
       '',
-      '## Reference images',
-      ...(character?.referenceImages.length ? character.referenceImages.map((_, i) => `- character reference ${i + 1} (upload in ${adapter.name})`) : ['- none attached']),
-      ...(world?.images.length ? world.images.map((_, i) => `- location reference ${i + 1} (upload in ${adapter.name})`) : []),
+      `## ${t('Reference images')}`,
+      ...(character?.referenceImages.length ? character.referenceImages.map((_, i) => `- ${t('Character reference {number} (upload in {name})', { number: i + 1, name: adapter.name })}`) : [`- ${t('No reference images attached')}`]),
+      ...(world?.images.length ? world.images.map((_, i) => `- ${t('Location reference {number} (upload in {name})', { number: i + 1, name: adapter.name })}`) : []),
       '',
-      '## Notes',
-      adapter.tips,
+      `## ${t('Notes')}`,
+      t(adapter.tips),
     ];
     downloadText('prompt-package.md', lines.join('\n'));
     toast.show('Prompt package exported');
@@ -106,24 +109,24 @@ export function AIHubPage() {
           <Field label="Target generator">
             <Select options={AI_ADAPTERS.map(a => a.id)} value={provider} onChange={e => { setProvider(e.target.value); manager.setPreferences({ defaultProvider: e.target.value }); }} />
           </Field>
-          <p className="muted">{adapter.tips}</p>
+          <p className="muted">{t(adapter.tips)}</p>
           <div className="modal-actions">
-            <button className="btn" onClick={async () => { await copyText(formatted); toast.show('Copied'); }}>Copy Prompt</button>
-            <button className="btn" onClick={() => downloadText('prompt.txt', formatted)}>Export .txt</button>
-            <button className="btn" onClick={exportPackage}>Export Package</button>
-            <a className="btn" href={adapter.url} target="_blank" rel="noreferrer">Open {adapter.name} ↗</a>
+            <button className="btn" onClick={async () => { await copyText(formatted); toast.show('Copied'); }}>{t('Copy Prompt')}</button>
+            <button className="btn" onClick={() => downloadText('prompt.txt', formatted)}>{t('Export .txt')}</button>
+            <button className="btn" onClick={exportPackage}>{t('Export Package')}</button>
+            <a className="btn" href={adapter.url} target="_blank" rel="noreferrer">{t('Open {name} ↗', { name: adapter.name })}</a>
           </div>
         </section>
         <section className="panel">
-          <h3>{adapter.name} prompt</h3>
+          <h3>{t('{name} prompt', { name: adapter.name })}</h3>
           <pre className="prompt-box">{formatted}</pre>
           <div className="row">
             <TextInput value={title} onChange={e => setTitle(e.target.value)} placeholder="History title…" />
-            <button className="btn btn-primary" onClick={saveToHistory}>Save to history</button>
+            <button className="btn btn-primary" onClick={saveToHistory}>{t('Save to history')}</button>
           </div>
         </section>
       </div>
-      <h2 className="section-title">Prompt history ({manager.data.prompts.length})</h2>
+      <h2 className="section-title">{t('Prompt history ({count})', { count: manager.data.prompts.length })}</h2>
       {manager.data.prompts.length === 0 ? (
         <EmptyState title="No prompts saved yet" hint="Save a formatted prompt to reuse it later." />
       ) : (
@@ -132,10 +135,10 @@ export function AIHubPage() {
             <article key={p.id} className="card">
               <div className="card-body">
                 <h3>{p.title}</h3>
-                <div className="tag-row"><Badge>{p.provider}</Badge><Badge>{new Date(p.createdAt).toLocaleDateString()}</Badge></div>
+                <div className="tag-row"><Badge localized>{p.provider}</Badge><Badge>{new Date(p.createdAt).toLocaleDateString(locale)}</Badge></div>
                 <p className="mono small">{p.prompt.slice(0, 220)}…</p>
                 <div className="card-actions">
-                  <button className="btn btn-sm" onClick={async () => { await copyText(p.prompt); toast.show('Copied'); }}>Copy</button>
+                  <button className="btn btn-sm" onClick={async () => { await copyText(p.prompt); toast.show('Copied'); }}>{t('Copy')}</button>
                   <ConfirmButton label="Delete" onConfirm={() => { manager.deletePrompt(p.id); refresh(); }} />
                 </div>
               </div>
@@ -152,6 +155,7 @@ export function AIHubPage() {
 const GALLERY_KINDS = ['All', 'Characters', 'Character References', 'Locations', 'Worlds', 'Generated Images', 'Frames', 'Storyboards', 'Videos', 'Prompts', 'Projects', 'Favorites'] as const;
 
 export function GalleryPage() {
+  const { t, locale } = useI18n();
   const [, force] = useState(0);
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<string>('All');
@@ -186,7 +190,7 @@ export function GalleryPage() {
   return (
     <div>
       <PageHead title="My Universe — Gallery" subtitle="Everything you created, in one library"
-        action={<button className="btn btn-primary" onClick={() => setAdding(true)}>+ Add item</button>} />
+        action={<button className="btn btn-primary" onClick={() => setAdding(true)}>{t('+ Add item')}</button>} />
       <div className="toolbar">
         <SearchBar value={query} onChange={setQuery} placeholder="Search gallery…" />
         <Select options={[...GALLERY_KINDS]} value={kind} onChange={e => setKind(e.target.value)} />
@@ -200,12 +204,12 @@ export function GalleryPage() {
             <article key={i.id} className="card">
               <div className="card-media">
                 {i.image ? <img src={i.image} alt={i.title} /> : <div className="card-placeholder">{i.kind === 'Prompts' ? '⌘' : i.kind === 'Storyboards' ? '✎' : '✦'}</div>}
-                <div className="card-badges"><Badge>{i.kind}</Badge>{i.favorite && <Badge tone="gold">★</Badge>}{i.archived && <Badge>archived</Badge>}</div>
+                <div className="card-badges"><Badge localized>{i.kind}</Badge>{i.favorite && <Badge tone="gold">★</Badge>}{i.archived && <Badge localized>archived</Badge>}</div>
               </div>
               <div className="card-body">
                 <h3>{i.title}</h3>
                 <div className="tag-row">{i.tags.map(t => <Badge key={t}>{t}</Badge>)}</div>
-                <p className="muted small">{new Date(i.createdAt).toLocaleDateString()}</p>
+                <p className="muted small">{new Date(i.createdAt).toLocaleDateString(locale)}</p>
               </div>
             </article>
           ))}
@@ -218,6 +222,7 @@ export function GalleryPage() {
 }
 
 function GalleryAdd({ onClose, onSaved }: { onClose: () => void; onSaved: () => void }) {
+  const { t } = useI18n();
   const [title, setTitle] = useState('');
   const [kind, setKind] = useState<GalleryItem['kind']>('Generated Images');
   const [tagsText, setTagsText] = useState('');
@@ -230,12 +235,12 @@ function GalleryAdd({ onClose, onSaved }: { onClose: () => void; onSaved: () => 
       </Field>
       <Field label="Tags (comma separated)"><TextInput value={tagsText} onChange={e => setTagsText(e.target.value)} /></Field>
       <div className="modal-actions">
-        <button className="btn" onClick={onClose}>Cancel</button>
+        <button className="btn" onClick={onClose}>{t('Cancel')}</button>
         <button className="btn btn-primary" onClick={() => {
           if (!title.trim()) { toast.show('Title required'); return; }
           manager.saveGalleryItem({ id: uid(), ownerId: manager.user!.id, kind, title, tags: tagsText.split(',').map(t => t.trim()).filter(Boolean), favorite: false, archived: false, createdAt: new Date().toISOString() });
           onSaved();
-        }}>Add</button>
+        }}>{t('Add')}</button>
       </div>
       <Toast msg={toast.msg} />
     </Modal>
@@ -244,6 +249,7 @@ function GalleryAdd({ onClose, onSaved }: { onClose: () => void; onSaved: () => 
 
 // ── SETTINGS ─────────────────────────────────────────────────────────────────
 export function SettingsPage() {
+  const { t } = useI18n();
   const toast = useToast();
   const prefs = manager.data.preferences;
   const [name, setName] = useState(manager.user?.name || '');
@@ -262,41 +268,41 @@ export function SettingsPage() {
       <PageHead title="Settings" subtitle="Profile, appearance and your data" />
       <div className="split">
         <section className="panel">
-          <h3>Profile</h3>
-          <p className="muted">Account: {manager.user?.email} · ID: <span className="mono small">{manager.user?.id}</span></p>
+          <h3>{t('Profile')}</h3>
+          <p className="muted">{t('Account: {email} · ID: {id}', { email: manager.user?.email || '', id: manager.user?.id || '' })}</p>
           <Field label="Display name"><TextInput value={name} onChange={e => setName(e.target.value)} /></Field>
-          <button className="btn" onClick={() => { manager.updateProfile({ name }); toast.show('Profile updated'); }}>Save profile</button>
-          <h3 className="mt">Change password</h3>
+          <button className="btn" onClick={() => { manager.updateProfile({ name }); toast.show('Profile updated'); }}>{t('Save profile')}</button>
+          <h3 className="mt">{t('Change password')}</h3>
           <Field label="Current password"><TextInput type="password" value={oldPw} onChange={e => setOldPw(e.target.value)} /></Field>
           <Field label="New password"><TextInput type="password" value={newPw} onChange={e => setNewPw(e.target.value)} /></Field>
           <button className="btn" onClick={() => {
             try { manager.changePassword(oldPw, newPw); setOldPw(''); setNewPw(''); toast.show('Password changed'); }
             catch (e: any) { toast.show(e.message); }
-          }}>Change password</button>
-          <p className="muted small mt">Demo mode: passwords are hashed locally. Production uses Supabase Auth.</p>
+          }}>{t('Change password')}</button>
+          <p className="muted small mt">{t('Demo mode: passwords are hashed locally. Production uses Supabase Auth.')}</p>
         </section>
         <section className="panel">
-          <h3>Appearance — 8 themes × 8 layouts</h3>
+          <h3>{t('Appearance — 8 themes × 8 layouts')}</h3>
           <Field label="Color theme">
-            <Select options={THEMES.map(t => t.id)} value={prefs.theme} onChange={e => manager.setPreferences({ theme: e.target.value })} />
+            <Select options={THEMES.map(theme => ({ value: theme.id, label: theme.name, localized: true }))} value={prefs.theme} onChange={e => manager.setPreferences({ theme: e.target.value })} />
           </Field>
           <div className="theme-swatches">
-            {THEMES.map(t => (
-              <button key={t.id} className={`swatch ${prefs.theme === t.id ? 'active' : ''}`} style={{ background: t.swatch }} title={t.name} onClick={() => manager.setPreferences({ theme: t.id })} />
+            {THEMES.map(theme => (
+              <button key={theme.id} className={`swatch ${prefs.theme === theme.id ? 'active' : ''}`} style={{ background: theme.swatch }} title={t(theme.name)} aria-label={t(theme.name)} onClick={() => manager.setPreferences({ theme: theme.id })} />
             ))}
           </div>
           <Field label="Layout">
-            <Select options={LAYOUTS.map(l => l.id)} value={prefs.layout} onChange={e => manager.setPreferences({ layout: e.target.value })} />
+            <Select options={LAYOUTS.map(layout => ({ value: layout.id, label: layout.name, localized: true }))} value={prefs.layout} onChange={e => manager.setPreferences({ layout: e.target.value })} />
           </Field>
-          <p className="muted">{LAYOUTS.find(l => l.id === prefs.layout)?.description}</p>
-          <h3 className="mt">Your data</h3>
-          <p className="muted">Data adapter: <strong>{manager.adapter.name}</strong> {manager.adapter.productionReady ? '(production)' : '(demo — browser storage, per-user isolated)'}</p>
+          <p className="muted">{t(LAYOUTS.find(l => l.id === prefs.layout)?.description || '')}</p>
+          <h3 className="mt">{t('Your data')}</h3>
+          <p className="muted">{t('Data adapter:')} <strong>{t(manager.adapter.name)}</strong> {manager.adapter.productionReady ? t('(production)') : t('(demo — browser storage, per-user isolated)')}</p>
           <div className="modal-actions">
-            <button className="btn" onClick={exportData}>Export my data (JSON)</button>
-            <button className="btn btn-danger" onClick={() => { if (confirm('Log out?')) manager.logout(); }}>Log out</button>
+            <button className="btn" onClick={exportData}>{t('Export my data (JSON)')}</button>
+            <button className="btn btn-danger" onClick={() => { if (confirm(t('Log out?'))) manager.logout(); }}>{t('Log out')}</button>
           </div>
           <Field label="Import data (paste exported JSON)"><TextArea value={importText} onChange={e => setImportText(e.target.value)} rows={4} /></Field>
-          <button className="btn" onClick={doImport}>Import</button>
+          <button className="btn" onClick={doImport}>{t('Import')}</button>
         </section>
       </div>
       <Toast msg={toast.msg} />
@@ -306,12 +312,12 @@ export function SettingsPage() {
 
 // ── AUTH ─────────────────────────────────────────────────────────────────────
 export function AuthPage() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const toast = useToast();
 
   const submit = () => {
     setError('');
@@ -322,26 +328,28 @@ export function AuthPage() {
       } else {
         manager.login(email, password);
       }
-    } catch (e: any) { setError(e.message); }
+    } catch (e: any) { setError(t(e.message)); }
   };
 
   return (
     <div className="auth-wrap">
       <div className="auth-card">
-        <div className="logo">✦ MY AI UNIVERSE</div>
-        <p className="muted">Personal AI Character, World & Cinematic Creation Studio</p>
+        <div className="auth-top">
+          <div className="logo">✦ MY AI UNIVERSE</div>
+          <LanguageSwitcher />
+        </div>
+        <p className="muted">{t('Personal AI Character, World & Cinematic Creation Studio')}</p>
         <div className="auth-tabs">
-          <button className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Login</button>
-          <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Register</button>
+          <button className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>{t('Login')}</button>
+          <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>{t('Register')}</button>
         </div>
         {mode === 'register' && <Field label="Display name"><TextInput value={name} onChange={e => setName(e.target.value)} placeholder="Your name" /></Field>}
         <Field label="Email"><TextInput type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com" /></Field>
         <Field label="Password"><TextInput type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" onKeyDown={e => e.key === 'Enter' && submit()} /></Field>
         {error && <p className="error">{error}</p>}
-        <button className="btn btn-primary btn-block" onClick={submit}>{mode === 'login' ? 'Log in' : 'Create account'}</button>
-        <p className="muted small mt">Demo mode: accounts are stored in this browser only, fully isolated per user. Production mode uses Supabase Auth + RLS (see README).</p>
+        <button className="btn btn-primary btn-block" onClick={submit}>{t(mode === 'login' ? 'Log in' : 'Create account')}</button>
+        <p className="muted small mt">{t('Demo mode: accounts are stored in this browser only, fully isolated per user. Production mode uses Supabase Auth + RLS (see README).')}</p>
       </div>
-      <Toast msg={toast.msg} />
     </div>
   );
 }
