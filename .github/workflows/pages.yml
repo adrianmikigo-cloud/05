@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1fa30b58-05]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
