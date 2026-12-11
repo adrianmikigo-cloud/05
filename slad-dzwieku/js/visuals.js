@@ -1,6 +1,6 @@
 // Visualisers.
 //
-// Sixteen effects, all drawn on Canvas 2D from the analyser plus the sequencer's
+// Twenty-seven effects, all drawn on Canvas 2D from the analyser plus the sequencer's
 // beat clock. Each one receives the same `frame` object, so adding an effect is
 // a single function in this file.
 //
