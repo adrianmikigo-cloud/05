@@ -78,7 +78,8 @@ dynamic and striking band site with React + TypeScript + Vite.
    - Songbook: search, collapse (136 songs), release years only when verified.
    - Band: story, player line-up, stages shared with legends.
    - Videos: custom player + playlist of every video.
-   - Gallery: keyboard-accessible lightbox.
+   - Gallery: all 17 photos from the band's own gallery page, masonry wall + keyboard-accessible lightbox.
+   - Hero background: a real, unedited 2400x1600 photo of the band (no AI imagery anywhere).
    - Booking: enquiry builder (mailto), FAQ, privacy note.
    - Motion: scroll reveals, marquees, cursor; honour prefers-reduced-motion.
      Self-hosted fonts, no cookies or tracking.
@@ -123,7 +124,7 @@ onelove-orchestra/
   src/styles.css         ← cały wygląd i animacje
   public/media/          ← prawdziwe zdjęcia zespołu (hero-real.jpg + real/*.jpg)
   src/gallery-photos.ts  ← galeria: oryginał z media/orig/ → CDN zespołu → zdjęcie lokalne
-  scripts/fetch-gallery.mjs ← pobiera 17 oryginałów galerii (uruchamiane w CI)
+  scripts/fetch-gallery.mjs ← pobiera i kompresuje 17 oryginałów galerii (sharp, uruchamiane w CI)
 .github/workflows/pages.yml ← publikuje na /05/onelove-orchestra/
 ```
 
