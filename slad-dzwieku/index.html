@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pl" data-track="roots">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ślad dźwięku — generator śladu dźwięku: dwanaście gatunków granych na żywo w przeglądarce, szesnaście wizualizacji i eksport WAV.">
+  <meta name="theme-color" content="#080a12">
+  <title>Ślad dźwięku — generator muzyki i wizualizacji</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M10 16h3l2-5 3 10 2-5h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Ślad dźwięku</strong>
+          <span>generator · audio lab</span>
+        </span>
+      </div>
+      <nav class="masthead__nav" aria-label="Skróty">
+        <a href="#utwory">Utwory <b>12</b></a>
+        <a href="#efekty">Efekty <b>16</b></a>
+        <a href="#eksport">Eksport</a>
+      </nav>
+      <button class="ghost" type="button" data-fullscreen>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+          <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Pełny ekran
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="stage" data-stage aria-label="Wizualizacja">
+        <canvas data-canvas aria-hidden="true"></canvas>
+        <div class="stage__hud">
+          <span data-track-name>Roots Reggae</span>
+          <span aria-hidden="true">·</span>
+          <span data-track-meta>76 BPM</span>
+        </div>
+        <button class="play" type="button" data-play aria-label="Odtwórz">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+        </button>
+        <div class="stage__hint">
+          <span><kbd>Space</kbd> start</span>
+          <span>
+            <kbd aria-label="strzałka w lewo"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd>
+            <kbd aria-label="strzałka w prawo"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></kbd>
+            efekt
+          </span>
+          <span>kliknij scenę, żeby zagrać</span>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <section id="utwory" class="group">
+          <div class="group__head">
+            <h2>Utwory</h2>
+            <button class="dice" type="button" data-random title="Losowy utwór i efekt" aria-label="Losuj">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.4"/>
+                <circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/>
+                <circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="tracks" data-tracks></div>
+          <p class="blurb" data-track-blurb></p>
+        </section>
+
+        <section id="efekty" class="group group--effects">
+          <div class="group__head">
+            <h2>Efekt</h2>
+            <span class="count">16</span>
+          </div>
+          <div class="effects" data-effects></div>
+          <p class="blurb" data-effect-hint></p>
+        </section>
+
+        <section class="group">
+          <div class="group__head"><h2>Obraz</h2></div>
+          <div class="palettes" data-palettes></div>
+          <label class="slider">
+            <span>Czułość <b data-sensitivity-out>100%</b></span>
+            <input type="range" min="30" max="220" value="100" data-sensitivity>
+          </label>
+          <label class="slider">
+            <span>Poświata <b data-glow-out>55%</b></span>
+            <input type="range" min="0" max="100" value="55" data-glow>
+          </label>
+        </section>
+
+        <section id="eksport" class="group group--export">
+          <div class="group__head"><h2>Eksport</h2></div>
+          <label class="select">
+            <span>Długość</span>
+            <select data-bars>
+              <option value="2">2 takty (krótka pętla)</option>
+              <option value="4" selected>4 takty</option>
+              <option value="8">8 taktów</option>
+              <option value="16">16 taktów (dłuższy miks)</option>
+            </select>
+          </label>
+          <button class="primary" type="button" data-export>Pobierz WAV</button>
+          <p class="status" data-status role="status">Gotowe. Wybierz utwór i naciśnij play.</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footnote">
+      <p>Każdy dźwięk powstaje w przeglądarce — bez plików audio i bez serwera. Dwanaście gatunków, szesnaście wizualizacji, eksport WAV offline.</p>
+      <p>Audio: Web Audio API · Obraz: Canvas 2D</p>
+    </footer>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

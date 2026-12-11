@@ -59,6 +59,9 @@ jobs:
           # the same way as the modifier; the legacy checkout keeps only the other sites.
           mkdir -p "$PAGES_ARTIFACT/cinematic"
           cp -R cinematic/. "$PAGES_ARTIFACT/cinematic/"
+          # ŚLAD DŹWIĘKU — static audio lab (Web Audio + Canvas), no build step.
+          mkdir -p "$PAGES_ARTIFACT/slad-dzwieku"
+          cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
           mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
           cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"

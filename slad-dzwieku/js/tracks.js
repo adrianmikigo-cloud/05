@@ -1,0 +1,361 @@
+// The soundtrack library.
+//
+// Eight styles, each a real arrangement: chord progression, bass line, melody,
+// drum pattern and a set of per-bar variations, so no two loops are identical.
+// Every track exports its own tempo, key and palette — the visualisers read
+// them, so the picture follows the genre instead of always looking the same.
+
+const MAJOR = [0, 2, 4, 5, 7, 9, 11];
+const MINOR = [0, 2, 3, 5, 7, 8, 10];
+const DORIAN = [0, 2, 3, 5, 7, 9, 10];
+const MIXOLYDIAN = [0, 2, 4, 5, 7, 9, 10];
+
+/** Turns scale degrees (1-based, negatives allowed) into MIDI notes. */
+const deg = (root, steps, n, octave = 0) => {
+  const index = ((n - 1) % steps.length + steps.length) % steps.length;
+  const octaves = Math.floor((n - 1) / steps.length) + octave;
+  return root + steps[index] + octaves * 12;
+};
+
+const chord = (root, steps, n, octave = 0) => [0, 2, 4].map((offset) => deg(root, steps, n + offset, octave));
+
+/**
+ * Repeating melodic figure. `pattern` holds [degree, startStep, lengthSteps].
+ * Degrees are scale degrees; 0 is a rest.
+ */
+function figure(root, steps, pattern, octave = 0) {
+  return pattern.map(([degree, start, length]) => ({
+    midi: degree === 0 ? null : deg(root, steps, degree, octave),
+    start,
+    length,
+  }));
+}
+
+const EMPTY = [];
+
+/* --------------------------------------------------------------- patterns --- */
+
+const kicks = (steps) => steps.map((step) => [step, 1]);
+
+const hats = (count, { every = 1, start = 0 } = {}) =>
+  Array.from({ length: count }, (_, i) => start + i * every).map((step) => [step, 1]);
+
+const skank = (count, { every = 2, start = 1 } = {}) =>
+  Array.from({ length: count }, (_, i) => start + i * every).map((step) => [step, 1]);
+
+/* ------------------------------------------------------------------ tracks --- */
+
+export const TRACKS = [
+  {
+    id: 'roots',
+    name: 'Roots Reggae',
+    blurb: 'One-drop, orgia organowa i linia basu, która prowadzi cały numer.',
+    bpm: 76,
+    steps: 16,
+    swing: 0.04,
+    root: 45,
+    stepsScale: MINOR,
+    key: 'A minor',
+    palette: 'roots',
+    voices: ['organ', 'guitar', 'bass', 'melodica'],
+    chords: [[1, 4, 1], [5, 4, 6], [9, 4, 4], [13, 4, 5]],
+    drums: {
+      kick: kicks([8, 14]),
+      snare: [[4, 0.7], [12, 0.8]],
+      hat: hats(8, { every: 2 }),
+      rim: [[7, 0.5], [15, 0.55]],
+    },
+    bass: figure(45, MINOR, [[1, 0, 3], [1, 4, 2], [3, 7, 1], [1, 8, 3], [5, 12, 1], [4, 14, 2]], -1),
+    lead: figure(45, MINOR, [[5, 0, 2], [4, 2, 1], [3, 4, 2], [1, 7, 1], [2, 8, 2], [3, 10, 1], [4, 12, 2], [5, 14, 2]], 1),
+    comp: 'organ',
+    arp: null,
+    bassVoice: 'bass',
+    leadVoice: 'melodica',
+  },
+  {
+    id: 'dub',
+    name: 'Dub Techno',
+    blurb: 'Głęboki bas, pogłos na werblu i delay, który odbija się od ścian.',
+    bpm: 124,
+    steps: 16,
+    swing: 0,
+    root: 43,
+    stepsScale: MINOR,
+    key: 'G minor',
+    palette: 'dub',
+    voices: ['pad', 'pluck', 'bell', 'dubBass'],
+    chords: [[1, 8, 1], [9, 8, 6]],
+    drums: {
+      kick: kicks([0, 4, 8, 12].filter((_, i) => i !== 1)),
+      snare: [[4, 0.5], [12, 0.75]],
+      hat: hats(8, { every: 2, start: 1 }),
+      shaker: [[2, 0.4], [6, 0.35], [10, 0.4], [14, 0.35]],
+    },
+    bass: figure(43, MINOR, [[1, 0, 3], [1, 4, 3], [1, 8, 2], [5, 11, 2], [1, 13, 2]], -1),
+    lead: figure(43, MINOR, [[8, 2, 2], [7, 6, 1], [6, 8, 2], [4, 12, 2]], 1),
+    comp: 'pad',
+    arp: figure(43, MINOR, [[8, 0, 1], [5, 2, 1], [6, 4, 1], [8, 6, 1], [3, 8, 1], [5, 10, 1], [6, 12, 1], [8, 14, 1]], 1),
+    bassVoice: 'dubBass',
+    leadVoice: 'bell',
+  },
+  {
+    id: 'afro',
+    name: 'Afro House',
+    blurb: 'Polirytmia, marimba i bas, który nie stoi w miejscu.',
+    bpm: 116,
+    steps: 16,
+    swing: 0.02,
+    root: 48,
+    stepsScale: DORIAN,
+    key: 'C dorian',
+    palette: 'afro',
+    voices: ['marimba', 'pluck', 'bass', 'brass'],
+    chords: [[1, 4, 1], [5, 4, 2], [9, 4, 1], [13, 4, 7]],
+    drums: {
+      kick: kicks([0, 3, 8, 11]),
+      clap: [[4, 0.8], [12, 0.85]],
+      shaker: hats(16, { every: 1 }),
+      hat: [[2, 0.5], [6, 0.5], [10, 0.5], [14, 0.5]],
+      rim: [[1, 0.4], [5, 0.35], [9, 0.4], [13, 0.35]],
+    },
+    bass: figure(48, DORIAN, [[1, 0, 2], [1, 3, 1], [3, 6, 2], [5, 8, 2], [1, 11, 1], [6, 12, 2], [5, 14, 2]], -2),
+    lead: figure(48, DORIAN, [[3, 0, 1], [5, 2, 1], [6, 4, 2], [8, 6, 1], [6, 8, 1], [5, 10, 1], [3, 12, 2], [5, 14, 1]], 1),
+    comp: 'brass',
+    arp: figure(48, DORIAN, [[1, 1, 1], [3, 3, 1], [5, 5, 1], [8, 7, 1], [5, 9, 1], [3, 11, 1], [1, 13, 1], [5, 15, 1]], -1),
+    bassVoice: 'bass',
+    leadVoice: 'marimba',
+  },
+  {
+    id: 'lofi',
+    name: 'Lo-fi',
+    blurb: 'Szum winylu, miękki Rhodes i leniwe hi-haty.',
+    bpm: 72,
+    steps: 16,
+    swing: 0.12,
+    root: 41,
+    stepsScale: MAJOR,
+    key: 'F major',
+    palette: 'lofi',
+    voices: ['rhodes', 'pluck', 'bass', 'vinyl'],
+    chords: [[1, 8, 1], [9, 8, 6]],
+    drums: {
+      kick: [[0, 1], [10, 0.85]],
+      snare: [[4, 0.55], [12, 0.6]],
+      hat: [[1, 0.5], [3, 0.4], [5, 0.5], [7, 0.4], [9, 0.5], [11, 0.4], [13, 0.5], [15, 0.45]],
+      rim: [[6, 0.3]],
+    },
+    bass: figure(41, MAJOR, [[1, 0, 3], [3, 5, 2], [1, 8, 3], [5, 12, 2], [4, 14, 1]], -2),
+    lead: figure(41, MAJOR, [[5, 2, 2], [4, 6, 1], [3, 8, 2], [1, 12, 3]], 1),
+    comp: 'rhodes',
+    arp: figure(41, MAJOR, [[3, 1, 1], [5, 3, 1], [8, 5, 1], [5, 7, 1], [3, 9, 1], [2, 11, 1], [1, 13, 1], [3, 15, 1]], 0),
+    bassVoice: 'bass',
+    leadVoice: 'melodica',
+    bed: 'vinyl',
+  },
+  {
+    id: 'drill',
+    name: 'Drum & Bass',
+    blurb: 'Reese bass, breakbeat i filtr, który otwiera się przy każdym uderzeniu.',
+    bpm: 172,
+    steps: 16,
+    swing: 0,
+    root: 38,
+    stepsScale: MINOR,
+    key: 'D minor',
+    palette: 'drill',
+    voices: ['reese', 'pad', 'pluck', 'bell'],
+    chords: [[1, 4, 1], [5, 4, 6], [9, 4, 7], [13, 4, 1]],
+    drums: {
+      kick: [[0, 1], [6, 0.9], [10, 1], [13, 0.7]],
+      snare: [[4, 1], [12, 1], [14, 0.5]],
+      hat: hats(8, { every: 2, start: 1 }),
+      openhat: [[6, 0.5], [14, 0.6]],
+      rim: [[3, 0.35], [11, 0.35]],
+    },
+    bass: figure(38, MINOR, [[1, 0, 2], [1, 4, 2], [1, 6, 2], [6, 8, 2], [7, 10, 2], [1, 12, 2], [5, 14, 2]], -2),
+    lead: figure(38, MINOR, [[5, 0, 2], [6, 4, 1], [5, 6, 1], [3, 8, 2], [4, 12, 3]], 1),
+    comp: 'pad',
+    arp: figure(38, MINOR, [[8, 2, 1], [5, 6, 1], [6, 10, 1], [8, 14, 1]], 1),
+    bassVoice: 'reese',
+    leadVoice: 'bell',
+  },
+  {
+    id: 'ambient',
+    name: 'Ambient',
+    blurb: 'Bez perkusji. Warstwy, dzwonki i dużo miejsca — widać każdą falę.',
+    bpm: 66,
+    steps: 32,
+    swing: 0,
+    root: 45,
+    stepsScale: MAJOR,
+    key: 'A major',
+    palette: 'ambient',
+    voices: ['pad', 'bell', 'pluck'],
+    chords: [[1, 16, 1], [17, 16, 7]],
+    drums: {},
+    bass: EMPTY,
+    lead: figure(45, MAJOR, [[8, 0, 6], [6, 8, 4], [5, 14, 6], [7, 22, 8]], 2),
+    comp: 'pad',
+    arp: figure(45, MAJOR, [[1, 4, 2], [3, 10, 2], [5, 18, 2], [3, 26, 2]], 1),
+    bassVoice: 'bass',
+    leadVoice: 'bell',
+  },
+  {
+    id: 'soul',
+    name: 'Soul / Funk',
+    blurb: 'Synkopy, klawisze i bas, który gra z perkusją, a nie pod nią.',
+    bpm: 104,
+    steps: 16,
+    swing: 0.07,
+    root: 50,
+    stepsScale: MIXOLYDIAN,
+    key: 'D mixolydian',
+    palette: 'soul',
+    voices: ['rhodes', 'brass', 'bass', 'guitar'],
+    chords: [[1, 4, 1], [5, 4, 4], [9, 4, 1], [13, 4, 5]],
+    drums: {
+      kick: [[0, 1], [3, 0.8], [7, 0.7], [10, 1], [14, 0.6]],
+      snare: [[4, 0.9], [12, 0.95]],
+      hat: hats(16, { every: 1 }),
+      openhat: [[7, 0.5], [15, 0.55]],
+    },
+    bass: figure(50, MIXOLYDIAN, [[1, 0, 2], [1, 3, 1], [3, 5, 2], [5, 8, 1], [4, 10, 2], [1, 12, 2], [7, 14, 2]], -2),
+    lead: figure(50, MIXOLYDIAN, [[5, 0, 2], [4, 3, 1], [3, 5, 2], [1, 8, 2], [2, 11, 1], [3, 12, 2], [5, 14, 2]], 1),
+    comp: 'brass',
+    arp: figure(50, MIXOLYDIAN, [[3, 1, 1], [5, 4, 1], [8, 7, 1], [5, 9, 1], [3, 12, 1], [1, 15, 1]], 0),
+    bassVoice: 'bass',
+    leadVoice: 'marimba',
+  },
+  {
+    id: 'cinema',
+    name: 'Cinematic',
+    blurb: 'Timpani, smyczki z syntezatora i szeroka linia nad orkiestrą.',
+    bpm: 90,
+    steps: 24,
+    swing: 0,
+    root: 36,
+    stepsScale: MINOR,
+    key: 'C minor',
+    palette: 'cinema',
+    voices: ['pad', 'brass', 'bell', 'melodica'],
+    chords: [[1, 12, 1], [13, 12, 6]],
+    drums: {
+      timpani: [[0, 0.9], [12, 0.75]],
+      kick: [[6, 0.5], [18, 0.5]],
+      snare: [[8, 0.35], [20, 0.4]],
+      shaker: [[3, 0.4], [9, 0.4], [15, 0.4], [21, 0.4]],
+    },
+    bass: figure(36, MINOR, [[1, 0, 5], [1, 6, 4], [6, 12, 5], [5, 18, 4]], -1),
+    lead: figure(36, MINOR, [[5, 0, 4], [6, 5, 2], [8, 8, 4], [6, 13, 3], [5, 17, 2], [3, 20, 3]], 1),
+    comp: 'pad',
+    arp: figure(36, MINOR, [[1, 2, 2], [3, 8, 2], [5, 14, 2], [4, 20, 2]], 1),
+    bassVoice: 'bass',
+    leadVoice: 'melodica',
+  },
+{
+    id: 'skank',
+    name: 'Ska / Rocksteady',
+    blurb: 'Szybkie akordy na off-beacie, chodzący bas i wesoła linia dęciaków.',
+    bpm: 148,
+    steps: 16,
+    swing: 0.03,
+    root: 43,
+    stepsScale: MAJOR,
+    key: 'G major',
+    palette: 'soul',
+    voices: ['organ', 'brass', 'bass', 'guitar'],
+    chords: [[1, 4, 1], [5, 4, 5], [9, 4, 4], [13, 4, 1]],
+    drums: {
+      kick: [[0, 0.9], [4, 1], [8, 0.9], [12, 1]],
+      snare: [[4, 0.85], [12, 0.9]],
+      hat: hats(16, { every: 1 }),
+      openhat: [[3, 0.4], [7, 0.45], [11, 0.4], [15, 0.45]],
+    },
+    bass: figure(43, MAJOR, [[1, 0, 2], [5, 2, 1], [8, 4, 2], [5, 7, 1], [1, 8, 2], [3, 11, 1], [4, 12, 2], [5, 14, 1]], -2),
+    lead: figure(43, MAJOR, [[5, 0, 1], [6, 2, 1], [8, 4, 2], [6, 6, 1], [5, 8, 1], [3, 10, 1], [4, 12, 2], [5, 14, 1]], 1),
+    comp: 'organ',
+    arp: figure(43, MAJOR, [[3, 1, 1], [5, 3, 1], [8, 5, 1], [5, 7, 1], [3, 9, 1], [1, 11, 1], [3, 13, 1], [5, 15, 1]], 0),
+    bassVoice: 'bass',
+    leadVoice: 'brass',
+  },
+  {
+    id: 'trip',
+    name: 'Trip-hop',
+    blurb: 'Wolne stopy, smutny Rhodes i smyczki, które trzymają całość w napięciu.',
+    bpm: 84,
+    steps: 16,
+    swing: 0.09,
+    root: 40,
+    stepsScale: MINOR,
+    key: 'E minor',
+    palette: 'lofi',
+    voices: ['rhodes', 'pad', 'bass', 'bell'],
+    chords: [[1, 8, 1], [9, 8, 6]],
+    drums: {
+      kick: [[0, 1], [7, 0.85], [10, 0.9]],
+      snare: [[4, 0.75], [12, 0.8]],
+      hat: [[1, 0.4], [3, 0.35], [5, 0.4], [7, 0.35], [9, 0.4], [11, 0.35], [13, 0.4], [15, 0.4]],
+      shaker: [[2, 0.3], [6, 0.28], [10, 0.3], [14, 0.28]],
+    },
+    bass: figure(40, MINOR, [[1, 0, 3], [1, 5, 1], [1, 7, 1], [6, 8, 3], [5, 12, 1], [4, 14, 2]], -2),
+    lead: figure(40, MINOR, [[5, 2, 2], [4, 6, 2], [3, 8, 2], [1, 12, 3]], 1),
+    comp: 'rhodes',
+    arp: figure(40, MINOR, [[3, 1, 1], [5, 4, 1], [8, 7, 1], [5, 10, 1], [3, 13, 1], [1, 15, 1]], 0),
+    bassVoice: 'dubBass',
+    leadVoice: 'melodica',
+  },
+  {
+    id: 'rave',
+    name: 'Rave / Hardgroove',
+    blurb: 'Cztery na cztery, akordy na offbeat i filtr, który co chwilę się otwiera.',
+    bpm: 138,
+    steps: 16,
+    swing: 0,
+    root: 41,
+    stepsScale: MINOR,
+    key: 'F minor',
+    palette: 'drill',
+    voices: ['pad', 'brass', 'bass', 'pluck'],
+    chords: [[1, 4, 1], [5, 4, 6], [9, 4, 1], [13, 4, 5]],
+    drums: {
+      kick: [[0, 1], [4, 1], [8, 1], [12, 1]],
+      clap: [[4, 0.65], [12, 0.7]],
+      hat: hats(8, { every: 2, start: 1 }),
+      openhat: [[2, 0.45], [6, 0.5], [10, 0.45], [14, 0.5]],
+    },
+    bass: figure(41, MINOR, [[1, 0, 2], [1, 2, 2], [1, 4, 2], [5, 6, 2], [1, 8, 2], [1, 10, 2], [6, 12, 2], [5, 14, 2]], -2),
+    lead: figure(41, MINOR, [[8, 0, 1], [7, 4, 1], [6, 8, 1], [5, 12, 1]], 1),
+    comp: 'brass',
+    arp: figure(41, MINOR, [[5, 1, 1], [8, 3, 1], [5, 5, 1], [8, 7, 1], [5, 9, 1], [8, 11, 1], [5, 13, 1], [8, 15, 1]], 0),
+    bassVoice: 'reese',
+    leadVoice: 'bell',
+  },
+  {
+    id: 'jazz',
+    name: 'Jazz / Bossa',
+    blurb: 'Swingowany bas, miękki Rhodes i marimba zamiast perkusji akustycznej.',
+    bpm: 96,
+    steps: 16,
+    swing: 0.14,
+    root: 45,
+    stepsScale: MIXOLYDIAN,
+    key: 'A mixolydian',
+    palette: 'ambient',
+    voices: ['rhodes', 'marimba', 'bass', 'pluck'],
+    chords: [[1, 4, 1], [5, 4, 2], [9, 4, 5], [13, 4, 7]],
+    drums: {
+      kick: [[0, 0.6], [6, 0.5], [10, 0.5]],
+      rim: [[4, 0.7], [12, 0.7], [7, 0.35], [15, 0.35]],
+      hat: [[1, 0.45], [3, 0.35], [5, 0.45], [7, 0.35], [9, 0.45], [11, 0.35], [13, 0.45], [15, 0.4]],
+    },
+    bass: figure(45, MIXOLYDIAN, [[1, 0, 3], [5, 4, 2], [1, 7, 1], [3, 8, 3], [6, 12, 2], [5, 15, 1]], -2),
+    lead: figure(45, MIXOLYDIAN, [[8, 0, 2], [6, 2, 1], [5, 4, 2], [3, 7, 1], [5, 8, 2], [6, 10, 2], [8, 12, 3]], 1),
+    comp: 'rhodes',
+    arp: figure(45, MIXOLYDIAN, [[3, 1, 1], [5, 3, 1], [8, 5, 1], [5, 9, 1], [3, 11, 1], [1, 13, 1]], 0),
+    bassVoice: 'bass',
+    leadVoice: 'marimba',
+  },
+];
+
+export const TRACK_BY_ID = Object.fromEntries(TRACKS.map((track) => [track.id, track]));
+
