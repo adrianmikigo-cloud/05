@@ -111,7 +111,7 @@ export function Header({ scrolled, progress }: { scrolled: boolean; progress: nu
             {VIDEOS.length} live videos on YouTube <ArrowUpRight />
           </a>
           <p className="mobile-menu__meta">
-            {BAND.city} · est. {BAND.founded} · {SETLIST.length}+ songs in the book
+            {BAND.city} · est. {BAND.founded} · {SETLIST.length} songs in the book
           </p>
         </div>
       </div>
