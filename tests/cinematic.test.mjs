@@ -48,10 +48,24 @@ test('narration playback starts, resumes without rewinding, and can be toggled o
   assert.equal(audio.paused,true);
   assert.equal(await engine.toggle('game-intro.mp3'),true);
 });
-test('all eight layout and palette presets are available', () => {
-  assert.equal(Object.keys(layouts).length, 8);
+test('all thirteen layout presets and eight palettes are available', () => {
+  assert.equal(Object.keys(layouts).length, 13);
   assert.equal(Object.keys(palettes).length, 8);
   assert.ok(layouts.cinema && palettes.nocturne);
+  for (const key of ['topMenu', 'topLektor', 'topCC', 'topAuto', 'topAll']) {
+    assert.ok(layouts[key]?.toggles, `${key} ma własny zestaw przełączników`);
+  }
+});
+
+test('top-menu presets move the Narration/CC/Auto controls into the HUD', () => {
+  const app = fs.readFileSync('cinematic/js/app.js', 'utf8');
+  const html = fs.readFileSync('cinematic/index.html', 'utf8');
+  const css = fs.readFileSync('cinematic/cinematic.css', 'utf8');
+  assert.match(app, /TOP_MENU_LAYOUTS/);
+  assert.match(app, /hudMicro/);
+  assert.match(html, /id="hudMicro"/);
+  assert.match(html, /id="microControls"/);
+  assert.match(css, /\.menus-top \.hud-micro/);
 });
 test('branch choice changes route, relationship, inventory, and unlocks next mission', () => {
   const engine = new StoryEngine(world, createInitialState());
