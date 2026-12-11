@@ -2,13 +2,16 @@
 // Po podmianie pliku zbij wersję ?v= we wszystkich importach data.js.
 const MEDIA_ROOT = 'https://adrianmikigo-cloud.github.io/04/';
 export const media = {
-  image: (path) => MEDIA_ROOT + `assets/img-webp/${path}`,
+  // Ścieżki zaczynające się od ./ albo http(s):// przechodzą bez sklejania —
+  // tak edytor kadrów (własny URL) i spokojna warstwa score (./assets/) trafiają
+  // prosto do pliku zamiast pod MEDIA_ROOT z repo04.
+  image: (path) => /^(https?:\/\/|\.\/)/i.test(String(path)) ? path : MEDIA_ROOT + `assets/img-webp/${path}`,
   audio: (path) => MEDIA_ROOT + `book02/audio/${path}`,
   narration: (path) => MEDIA_ROOT + `assets/audio/narration/${path}`,
   dialogue: (path) => MEDIA_ROOT + `assets/audio/dialogue/${path}`,
   video: (path) => MEDIA_ROOT + `assets/media/acts/${path}`,
   sfx: (path) => MEDIA_ROOT + `assets/audio/sfx/${path}`,
-  music: (path) => MEDIA_ROOT + `story-studio/assets/audio/${path}`,
+  music: (path) => /^(https?:\/\/|\.\/)/i.test(String(path)) ? path : MEDIA_ROOT + `story-studio/assets/audio/${path}`,
   asset: (path) => MEDIA_ROOT + path.replace(/^\/+/, ''),
 };
 
@@ -22,6 +25,22 @@ export const layouts = {
   topCC: { label: '11 · Menu u góry + napisy CC', toggles: { captions: true, narration: 'off', autoPlay: false } },
   topAuto: { label: '12 · Menu u góry + auto', toggles: { autoPlay: true, autoSpeed: 11000, captions: true } },
   topAll: { label: '13 · Menu u góry + wszystko', toggles: { narration: 'ai', captions: true, autoPlay: true, autoSpeed: 11000 } },
+};
+
+// Wybór czcionek w Ustawieniach: `stack` trafia do zmiennej CSS (--sans / --hand).
+export const fonts = {
+  main: {
+    manrope: { label: 'Manrope — domyślna', stack: 'Manrope,Arial,sans-serif' },
+    inter: { label: 'Inter', stack: 'Inter,Arial,sans-serif' },
+    dmSans: { label: 'DM Sans', stack: "'DM Sans',Arial,sans-serif" },
+    cormorant: { label: 'Cormorant Garamond — szeryfowa', stack: "'Cormorant Garamond',Georgia,serif" },
+  },
+  hand: {
+    caveat: { label: 'Caveat — domyślna', stack: "'Caveat','Segoe Print','Bradley Hand',cursive" },
+    kalam: { label: 'Kalam', stack: "'Kalam','Segoe Print','Bradley Hand',cursive" },
+    shadows: { label: 'Shadows Into Light', stack: "'Shadows Into Light','Segoe Print','Bradley Hand',cursive" },
+    indie: { label: 'Indie Flower', stack: "'Indie Flower','Segoe Print','Bradley Hand',cursive" },
+  },
 };
 
 export const world = {
@@ -151,7 +170,7 @@ export const world = {
     }
   ],
   "score": {
-    "calm": "music-the-map.mp3",
+    "calm": "./assets/music/piano-ambient.ogg",
     "tense": "music-tension-pulse.mp3",
     "volume": 0.12
   },
@@ -1027,7 +1046,8 @@ export function validateWorld(data = world) {
   for(const item of data.deductions||[]) for(const flag of item.requires||[]) if(!evidenceFlags.has(flag)) errors.push(`${item.id}: unknown evidence ${flag}`);
   const score = data.score || {};
   for (const file of [score.calm, score.tense].filter(Boolean)) {
-    if (!/^[a-z0-9-]+\.mp3$/.test(file)) errors.push(`score: unexpected file name ${file}`);
+    // Plain stem names live in the media repo; `./…` is a file served next to the game.
+    if (!/^[a-z0-9-]+\.mp3$/.test(file) && !/^\.\/[a-z0-9/._-]+\.(ogg|mp3)$/.test(file)) errors.push(`score: unexpected file name ${file}`);
   }
   const sound = data.soundscape || {};
   for (const file of [sound.base, sound.tensionCue, sound.inspectCue, ...Object.values(sound.byMission || {})].filter(Boolean)) {

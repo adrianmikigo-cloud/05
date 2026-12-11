@@ -9,10 +9,24 @@ const TEXT_LIMIT=800;
 const IMAGE_LIMIT=180;
 const pristine=new Map();
 
+const URL_LIMIT=400;
 function sanitizeImage(value){
   if(typeof value!=='string')return '';
-  const path=value.trim().replace(/^\/+/,'').replace(/[^a-zA-Z0-9/._-]/g,'').slice(0,IMAGE_LIMIT);
+  const raw=value.trim();
+  // Własny kadr z URL: dozwolone tylko http(s), bez cudzysłowów i spacji.
+  if(/^https?:\/\//i.test(raw)){
+    if(raw.length>URL_LIMIT||/[\s"'<>]/.test(raw))return '';
+    try{const parsed=new URL(raw);if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')return '';return raw;}catch{return '';
+    }
+  }
+  const path=raw.replace(/^\/+/,'').replace(/[^a-zA-Z0-9/._-]/g,'').slice(0,IMAGE_LIMIT);
   return path.includes('..')?'':path;
+}
+
+// Pola nagłówka sceny: jedna linia, krótkie, bez znaczników.
+function sanitizeLine(value,max){
+  if(typeof value!=='string')return '';
+  return value.replace(/\s+/g,' ').trim().slice(0,max);
 }
 
 function sanitizeText(value){
@@ -34,6 +48,19 @@ function sanitizeDialogue(raw){
   return {speaker:sanitizeSpeaker(raw.speaker),text};
 }
 
+const HEADER_FIELDS=[['title',80],['kicker',80],['location',80],['caption',400]];
+
+function sanitizeChoiceLabels(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const out={};
+  for(const [id,label] of Object.entries(raw)){
+    if(typeof id!=='string'||!(/^[a-z0-9][a-z0-9._-]*$/i.test(id)&&id.length<=80))continue;
+    const clean=sanitizeLine(label,160);
+    if(clean)out[id]=clean;
+  }
+  return Object.keys(out).length?out:null;
+}
+
 function sceneEntry(raw){
   const entry={};
   if(!raw||typeof raw!=='object')return entry;
@@ -43,6 +70,12 @@ function sceneEntry(raw){
   if(text)entry.text=text;
   if(image)entry.image=image;
   if(dialogue)entry.dialogue=dialogue;
+  for(const [field,max] of HEADER_FIELDS){
+    const clean=sanitizeLine(raw[field],max);
+    if(clean)entry[field]=clean;
+  }
+  const choiceLabels=sanitizeChoiceLabels(raw.choiceLabels);
+  if(choiceLabels)entry.choiceLabels=choiceLabels;
   return entry;
 }
 
@@ -55,7 +88,7 @@ export function normalizeEdition(raw){
     // id musi wyglądać jak prawdziwy identyfikator sceny: litera + [a-z0-9._-].
     if(typeof sceneId!=='string'||sceneId.length>100||!/^[a-z0-9][a-z0-9._-]*$/i.test(sceneId)||!/[a-z]/i.test(sceneId))continue;
     const clean=sceneEntry(entry);
-    if(clean.text||clean.image||clean.dialogue)out.scenes[sceneId]=clean;
+    if(clean.text||clean.image||clean.dialogue||clean.title||clean.kicker||clean.location||clean.caption||clean.choiceLabels)out.scenes[sceneId]=clean;
   }
   return out;
 }
@@ -68,7 +101,7 @@ function withScene(edition,sceneId,mutate){
   const scenes={...(edition&&edition.scenes)||{}};
   const entry={...(scenes[sceneId]||{})};
   mutate(entry);
-  if(entry.text||entry.image||entry.dialogue)scenes[sceneId]=entry;
+  if(entry.text||entry.image||entry.dialogue||entry.title||entry.kicker||entry.location||entry.caption||entry.choiceLabels)scenes[sceneId]=entry;
   else delete scenes[sceneId];
   return {version:EDITION_VERSION,scenes};
 }
@@ -89,6 +122,31 @@ export function setSceneDialogue(edition,sceneId,line){
   return withScene(edition,sceneId,entry=>{if(clean)entry.dialogue=clean;else delete entry.dialogue;});
 }
 
+// Nagłówek sceny (title/kicker/location/caption): puste pole kasuje nadpis,
+// przez co wartość równa oryginałowi wraca do wersji z data.js.
+export function setSceneHeader(edition,sceneId,values){
+  return withScene(edition,sceneId,entry=>{
+    for(const [field,max] of HEADER_FIELDS){
+      const clean=sanitizeLine(values&&values[field],max);
+      if(clean)entry[field]=clean;
+      else delete entry[field];
+    }
+  });
+}
+
+// Etykieta jednego wyboru: pusta wartość kasuje nadpis (wraca oryginał).
+export function setChoiceLabel(edition,sceneId,choiceId,label){
+  if(typeof choiceId!=='string'||!/^[a-z0-9][a-z0-9._-]*$/i.test(choiceId))return edition;
+  return withScene(edition,sceneId,entry=>{
+    const clean=sanitizeLine(label,160);
+    const labels={...(entry.choiceLabels||{})};
+    if(clean)labels[choiceId]=clean;
+    else delete labels[choiceId];
+    if(Object.keys(labels).length)entry.choiceLabels=labels;
+    else delete entry.choiceLabels;
+  });
+}
+
 export function clearSceneOverride(edition,sceneId){
   const scenes={...(edition&&edition.scenes)||{}};
   delete scenes[sceneId];
@@ -105,11 +163,13 @@ export function clearAllOverrides(){
 export function mergeEditions(base,local){
   const out={version:EDITION_VERSION,scenes:{}};
   for(const source of [base,local]){
-    const scenes=source&&source.scenes;
+    // Both shapes: a full edition ({version, scenes}) and the raw scene map
+    // published as world.sceneEditions in data.js.
+    const scenes=source&&(source.scenes||source);
     if(!scenes||typeof scenes!=='object')continue;
     for(const [sceneId,entry] of Object.entries(scenes)){
       const clean=sceneEntry(entry);
-      if(!clean.text&&!clean.image&&!clean.dialogue)continue;
+      if(!clean.text&&!clean.image&&!clean.dialogue&&!clean.title&&!clean.kicker&&!clean.location&&!clean.caption&&!clean.choiceLabels)continue;
       out.scenes[sceneId]={...(out.scenes[sceneId]||{}),...clean};
     }
   }
@@ -135,7 +195,7 @@ export function applyEdition(world,edition){
   for(const [missionId,mission] of Object.entries(world&&world.missions?world.missions:{})){
     (mission.scenes||[]).forEach((scene,index)=>{
       const key=typeof scene.id==='string'&&scene.id?scene.id:`${missionId}:${index}`;
-      if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video,dialogue:scene.dialogue});
+      if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video,dialogue:scene.dialogue,title:scene.title,kicker:scene.kicker,location:scene.location,caption:scene.caption,choices:Array.isArray(scene.choices)?scene.choices.map(choice=>({...choice})):scene.choices});
       const original=pristine.get(key);
       const override=overrides[scene.id];
       scene.text=override&&override.text?override.text:original.text;
@@ -148,6 +208,18 @@ export function applyEdition(world,edition){
       scene.dialogue=override&&override.dialogue&&override.dialogue.text
         ? {speaker:override.dialogue.speaker||(original.dialogue&&original.dialogue.speaker)||'',text:override.dialogue.text}
         : original.dialogue;
+      // Nagłówek: nadpis tylko gdy podany, w przeciwnym razie oryginał.
+      for(const [field] of HEADER_FIELDS){
+        scene[field]=override&&override[field]?override[field]:original[field];
+      }
+      // Etykiety wyborów: kopia oryginalnej tablicy, potem nadpis po id.
+      scene.choices=Array.isArray(original.choices)?original.choices.map(choice=>({...choice})):original.choices;
+      const labels=override&&override.choiceLabels;
+      if(labels&&Array.isArray(scene.choices)){
+        for(const choice of scene.choices){
+          if(typeof labels[choice.id]==='string'&&labels[choice.id])choice.label=labels[choice.id];
+        }
+      }
     });
   }
 }

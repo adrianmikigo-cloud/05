@@ -437,7 +437,8 @@ function fakeAudio(src) {
 test('the score file names are real and both stems exist in the studio audio folder', () => {
   const score = world.score;
   assert.ok(score.calm && score.tense && score.volume > 0);
-  for (const file of [score.calm, score.tense]) assert.ok(fs.existsSync(path.join('story-studio/assets/audio', file)), `missing music ${file}`);
+  const resolveStem = file => file.startsWith('./') ? path.join('cinematic', file) : path.join('story-studio/assets/audio', file);
+  for (const file of [score.calm, score.tense]) assert.ok(fs.existsSync(resolveStem(file)), `missing music ${file}`);
   assert.ok(score.volume < (world.soundscape?.volume ?? 0.16) + 0.001, 'the score sits under the ambience');
 });
 

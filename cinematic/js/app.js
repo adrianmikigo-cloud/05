@@ -1,12 +1,12 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=11';
+import { world, layouts, palettes, fonts, media, validateWorld } from './data.js?v=12';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
-import { StoryEngine } from './engines/story-engine.js?v=6';
-import { SliderEngine } from './engines/slider-engine.js?v=8';
-import { AudioEngine } from './engines/audio-engine.js?v=7';
+import { StoryEngine } from './engines/story-engine.js?v=7';
+import { SliderEngine } from './engines/slider-engine.js?v=9';
+import { AudioEngine } from './engines/audio-engine.js?v=8';
 import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=6';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=7';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
@@ -27,10 +27,10 @@ import { normalizeCatalog, pickPlate, bridgeOffer, archiveDeepLink, variantOf, p
 import { buildEndingCard, renderEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
 import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, sceneAt } from './engines/director-engine.js?v=1';
 import { buildDossier } from './engines/dossier-engine.js?v=1';
-import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride } from './engines/edition-engine.js?v=2';
+import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride, setSceneHeader, setChoiceLabel } from './engines/edition-engine.js?v=3';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','fontMainSelect','fontHandSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','editionHeadTitle','editionHeadKicker','editionHeadLocation','editionHeadCaption','editionChoices','editionCustomFrame','editionAddFrame','editionUndo','editionRedo','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -44,6 +44,10 @@ let activeDrawer = null;
 let localEdition = loadEdition();
 let edition = mergeEditions(world.sceneEditions, localEdition);
 const editor = { sceneId: null, image: '', dirty: false };
+// Historia edycji (undo/redo): snapshots lokalnej warstwy, maksymalnie 60 kroków.
+let editionHistory = [localEdition];
+let editionHistoryAt = 0;
+let previewTimer = 0;
 let shotCatalog = null; // null = jeszcze nie wczytano, [] = katalog niedostępny
 let editionTiles = [];
 let toastTimer = 0;
@@ -788,6 +792,10 @@ function setTheme() {
       microHome.prepend(el.microControls);
     }
   }
+  const mainFont = fonts.main[engine.state.preferences.fontMain] || fonts.main.manrope;
+  const handFont = fonts.hand[engine.state.preferences.fontHand] || fonts.hand.caveat;
+  document.documentElement.style.setProperty('--sans', mainFont.stack);
+  document.documentElement.style.setProperty('--hand', handFont.stack);
   if (el.layoutNote) {
     const preset = layouts[engine.state.preferences.layout];
     el.layoutNote.textContent = preset?.toggles
@@ -1130,7 +1138,7 @@ function openDrawer(id) {
   closeDrawer(); activeDrawer=id; uiSound.setEnabled(sfxEnabled()); uiSound.play('drawer'); const drawer=$(id); drawer.hidden=false; drawerBackdrop(id).hidden=false; document.body.classList.add('drawer-open'); if(id==='missionDrawer')renderMissionDrawer(); else if(id==='atlasDrawer')renderAtlas(); else if(id==='endingsDrawer')renderEndings(); else if(id==='codexDrawer')renderCodex(); else if(id==='directorDrawer')renderDirector(); else if(id==='editionDrawer')renderEditionDrawer(); drawer.querySelector('.close-button')?.focus();
   syncModalState();
 }
-function closeDrawer() { if(!activeDrawer)return; $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); syncModalState(); }
+function closeDrawer() { if(!activeDrawer)return; if(activeDrawer==='editionDrawer'&&editor.dirty){applyEdition(world,edition);render();announce('Podgląd porzucony — niezapisane zmiany zostały odrzucone.');} $(activeDrawer).hidden=true; activeDrawer=null; el.drawerBackdrop.hidden=true; el.endingsBackdrop.hidden=true; document.body.classList.remove('drawer-open'); syncModalState(); }
 // ── Case dossier: the run as a printable document ──────────────────────────
 function printSection(title, body, className = ''){
   const section=document.createElement('section'); section.className=`print-section ${className}`.trim();
@@ -1387,6 +1395,27 @@ function renderEditionDrawer() {
   const line = resolveSceneDialogue(scene, engine.state);
   el.editionDialogue.hidden = !line;
   if (line) { el.editionSpeaker.value = line.speaker || ''; el.editionLine.value = line.text || ''; }
+  el.editionHeadTitle.value = scene.title || '';
+  el.editionHeadKicker.value = scene.kicker || '';
+  el.editionHeadLocation.value = scene.location || '';
+  el.editionHeadCaption.value = scene.caption || '';
+  el.editionCustomFrame.value = '';
+  const choices = scene.choices || [];
+  el.editionChoices.hidden = !choices.length;
+  el.editionChoices.querySelectorAll('.edition-choice-row').forEach(row => row.remove());
+  if (!el.editionChoices.hidden) el.editionChoices.append(...choices.map(choice => {
+    const row = document.createElement('label');
+    row.className = 'edition-choice-row';
+    const id = document.createElement('small');
+    id.textContent = choice.id;
+    const input = document.createElement('input');
+    input.type = 'text'; input.maxLength = 160; input.value = choice.label || '';
+    input.dataset.choiceId = choice.id;
+    input.setAttribute('aria-label', `Etykieta wyboru ${choice.id}`);
+    input.oninput = editionTouched;
+    row.append(id, input);
+    return row;
+  }));
   renderEditionScenes();
   renderEditionCurrent();
   renderShotGrid();
@@ -1456,7 +1485,9 @@ async function renderShotGrid() {
   editionTiles = [];
   if (shotCatalog === null) el.editionGridNote.textContent = 'Odczytuję katalog kadrów…';
   const shots = await loadShotCatalog();
-  const tiles = [editionTile(original, 'Oryginał — kadr z tej sceny'), ...shots.map(shot => editionTile(shot.image, shot.label))];
+  const custom = editor.image && editor.image !== original && !shots.some(shot => shot.image === editor.image)
+    ? [editionTile(editor.image, 'Własny kadr — z adresu lub ścieżki')] : [];
+  const tiles = [...custom, editionTile(original, 'Oryginał — kadr z tej sceny'), ...shots.map(shot => editionTile(shot.image, shot.label))];
   editionTiles = tiles;
   el.editionGrid.replaceChildren(...tiles.map(tile => tile.button));
   if (shots.length) el.editionGridNote.textContent = `${shots.length} kadrów w katalogu · kliknij, aby zmienić tło — potem „Zapisz”.`;
@@ -1467,30 +1498,88 @@ function updateEditionStatus() {
   el.editionStatus.textContent = editor.dirty
     ? 'Niezapisane zmiany — naciśnij Zapisz'
     : `Zapis lokalny · scen zmienionych: ${countOverrides(localEdition)}`;
+  if (el.editionUndo) {
+    el.editionUndo.disabled = editionHistoryAt <= 0;
+    el.editionRedo.disabled = editionHistoryAt >= editionHistory.length - 1;
+  }
 }
-function commitEdition(next, message) {
+function applyEditionState(next) {
   const stored = saveEdition(next);
   localEdition = next;
   edition = mergeEditions(world.sceneEditions, localEdition);
   applyEdition(world, edition);
   render();
   if (activeDrawer === 'editionDrawer') renderEditionDrawer();
+  return stored;
+}
+function recordEditionHistory(next) {
+  editionHistory.splice(editionHistoryAt + 1);
+  editionHistory.push(next);
+  if (editionHistory.length > 60) editionHistory.shift();
+  editionHistoryAt = editionHistory.length - 1;
+}
+function commitEdition(next, message) {
+  const stored = applyEditionState(next);
+  recordEditionHistory(next);
   announce(stored ? message : `${message} Pamięć przeglądarki zablokowana — edycja obowiązuje tylko w tej sesji.`);
 }
-function saveEditionDraft() {
+function undoEdition() {
+  if (editionHistoryAt <= 0) { announce('Brak wcześniejszych zmian do cofnięcia.'); return; }
+  editionHistoryAt -= 1;
+  applyEditionState(editionHistory[editionHistoryAt]);
+  announce('Cofnięto ostatnią zmianę.');
+}
+function redoEdition() {
+  if (editionHistoryAt >= editionHistory.length - 1) { announce('Brak zmian do ponowienia.'); return; }
+  editionHistoryAt += 1;
+  applyEditionState(editionHistory[editionHistoryAt]);
+  announce('Ponowiono zmianę.');
+}
+// Formularz edytora -> warstwa edycji: pole równe oryginałowi kasuje nadpis.
+function applyFormToEdition(base) {
   const scene = editionTargetScene();
-  if (!scene) return;
-  if (editor.sceneId && editor.sceneId !== scene.id) { announce('Scena się zmieniła — zamknij edytor i otwórz go ponownie.'); return; }
-  const text = el.editionText.value.replace(/\r\n?/g, '\n').trim();
-  const originalImage = editionOriginalImage(scene.id);
-  let next = setSceneText(localEdition, scene.id, text); // pusty tekst = usunięcie pola
+  if (!scene) return base;
+  const original = originalOf(scene.id) || {};
+  let next = setSceneText(base, scene.id, el.editionText.value.replace(/\r\n?/g, '\n').trim());
   if (!el.editionDialogue.hidden) {
     const speaker = el.editionSpeaker.value.replace(/\s+/g, ' ').trim().slice(0, 40);
     const spoken = el.editionLine.value.replace(/\r\n?/g, '\n').trim();
     next = setSceneDialogue(next, scene.id, spoken ? { speaker, text: spoken } : null);
   }
   // Kadr równy oryginałowi kasuje pole — dzięki temu wraca też klip sceny.
-  next = editor.image && editor.image !== originalImage ? setSceneImage(next, scene.id, editor.image) : setSceneImage(next, scene.id, '');
+  next = editor.image && editor.image !== (original.image || '') ? setSceneImage(next, scene.id, editor.image) : setSceneImage(next, scene.id, '');
+  const header = {};
+  for (const [field, element] of [['title', el.editionHeadTitle], ['kicker', el.editionHeadKicker], ['location', el.editionHeadLocation], ['caption', el.editionHeadCaption]]) {
+    const value = (element.value || '').replace(/\s+/g, ' ').trim();
+    const origin = String(original[field] || '').replace(/\s+/g, ' ').trim();
+    header[field] = value === origin ? '' : value;
+  }
+  next = setSceneHeader(next, scene.id, header);
+  for (const input of el.editionChoices.querySelectorAll('input[data-choice-id]')) {
+    const id = input.dataset.choiceId;
+    const origin = ((original.choices || []).find(choice => choice.id === id) || {}).label || '';
+    const value = input.value.replace(/\s+/g, ' ').trim();
+    next = setChoiceLabel(next, scene.id, id, value === origin ? '' : value);
+  }
+  return next;
+}
+// Podgląd na żywo: formularz nakładany na world bez zapisu; zamknięcie
+// szuflady bez zapisu przywraca zapisaną wersję (closeDrawer).
+function queueEditionPreview() {
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(() => {
+    if (activeDrawer !== 'editionDrawer') return;
+    const draft = applyFormToEdition(localEdition);
+    applyEdition(world, mergeEditions(world.sceneEditions, draft));
+    render();
+  }, 300);
+}
+function editionTouched() { editor.dirty = true; updateEditionStatus(); queueEditionPreview(); }
+function saveEditionDraft() {
+  const scene = editionTargetScene();
+  if (!scene) return;
+  if (editor.sceneId && editor.sceneId !== scene.id) { announce('Scena się zmieniła — zamknij edytor i otwórz go ponownie.'); return; }
+  const next = applyFormToEdition(localEdition);
   commitEdition(next, `Zapisano scenę „${scene.title}” · scen zmienionych: ${countOverrides(next)}.`);
 }
 function resetEditionScene() {
@@ -1599,7 +1688,10 @@ function renderControls() {
 function populateSettings() {
   for(const [value,item] of Object.entries(layouts)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.layoutSelect.append(opt);}
   for(const [value,item] of Object.entries(palettes)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.paletteSelect.append(opt);}
+  for(const [value,item] of Object.entries(fonts.main)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.fontMainSelect.append(opt);}
+  for(const [value,item] of Object.entries(fonts.hand)){const opt=document.createElement('option');opt.value=value;opt.textContent=item.label;el.fontHandSelect.append(opt);}
   el.layoutSelect.value=engine.state.preferences.layout;el.paletteSelect.value=engine.state.preferences.palette;
+  el.fontMainSelect.value=engine.state.preferences.fontMain||'manrope';el.fontHandSelect.value=engine.state.preferences.fontHand||'caveat';
 }
 function bind() {
   el.projectionButton.onclick = openProjection;
@@ -1663,9 +1755,23 @@ function bind() {
   el.editionExport.onclick=()=>exportEditions();
   el.editionExportData.onclick=()=>exportDataJs();
   el.editionClearAll.onclick=()=>clearAllEditions();
-  el.editionText.oninput=()=>{editor.dirty=true;updateEditionStatus();};
-  el.editionSpeaker.oninput=()=>{editor.dirty=true;updateEditionStatus();};
-  el.editionLine.oninput=()=>{editor.dirty=true;updateEditionStatus();};
+  el.editionText.oninput=editionTouched;
+  el.editionSpeaker.oninput=editionTouched;
+  el.editionLine.oninput=editionTouched;
+  for(const element of [el.editionHeadTitle,el.editionHeadKicker,el.editionHeadLocation,el.editionHeadCaption]) element.oninput=editionTouched;
+  el.editionAddFrame.onclick=()=>{
+    const value=el.editionCustomFrame.value.trim();
+    if(!value){announce('Wklej adres obrazu (https://…) albo ścieżkę pliku.');return;}
+    const isUrl=/^https?:\/\//i.test(value);
+    const isPath=/^[a-zA-Z0-9/._-]+$/.test(value)&&!value.includes('..');
+    if(!isUrl&&!isPath){announce('To nie wygląda na obraz — dozwolone adresy https:// oraz ścieżki bez spacji i „..”.');return;}
+    editor.image=value; editor.dirty=true; el.editionCustomFrame.value='';
+    renderEditionCurrent(); updateEditionStatus(); queueEditionPreview();
+    renderShotGrid();
+    announce('Kadr dodany do podglądu — naciśnij Zapisz, aby zostać.');
+  };
+  el.editionUndo.onclick=()=>undoEdition();
+  el.editionRedo.onclick=()=>redoEdition();
   el.directorShare.onclick=copyPreviewLink;
   // From the intro: open the scene browser over a silent prologue preview; leaving
   // the preview puts the intro back exactly as it was.
@@ -1698,6 +1804,8 @@ function bind() {
     render();
   };
   el.paletteSelect.onchange=()=>{engine.updatePreference('palette',el.paletteSelect.value);render();};
+  el.fontMainSelect.onchange=()=>{engine.updatePreference('fontMain',el.fontMainSelect.value);render();announce('Główna czcionka zmieniona.');};
+  el.fontHandSelect.onchange=()=>{engine.updatePreference('fontHand',el.fontHandSelect.value);render();announce('Czcionka odręczna zmieniona.');};
   el.motionToggle.onchange=()=>{engine.updatePreference('reducedMotion',el.motionToggle.checked);render();};
   el.narrationSelect.onchange=()=>{
     engine.updatePreference('narration', normalisePreference(el.narrationSelect.value));

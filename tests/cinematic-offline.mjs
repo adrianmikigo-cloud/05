@@ -87,7 +87,7 @@ check('every declared face exists on disk', faces.every(face => exists(`fonts/${
 check('every declared face is precached', faces.every(face => precache.includes(`./fonts/${face}`)), faces.filter(face => !precache.includes(`./fonts/${face}`)).join(', '));
 check('no face file is precached without a rule', fs.readdirSync(path.join(root, 'fonts')).every(face => faces.includes(face)), fs.readdirSync(path.join(root, 'fonts')).filter(face => !faces.includes(face)).join(', '));
 check('the page no longer asks Google for fonts', !/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(page));
-check('the page loads the local stylesheet', /<link rel="stylesheet" href="fonts\.css\?v=1">/.test(page));
+check('the page loads the local stylesheet', /<link rel="stylesheet" href="fonts\.css\?v=2">/.test(page));
 check('the two most used faces are preloaded', /rel="preload" href="fonts\/manrope-latin-400-normal\.woff2"/.test(page) && /rel="preload" href="fonts\/cormorant-garamond-latin-500-normal\.woff2"/.test(page));
 check('every face carries a unicode range', (fontsCss.match(/unicode-range:/g) || []).length === faces.length);
 check('the faces use font-display swap', (fontsCss.match(/font-display: swap/g) || []).length === faces.length);
