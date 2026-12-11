@@ -29,8 +29,10 @@ const rawPhoto = async (p) => `data:image/jpeg;base64,${(await readFile(asset(p)
 const PHOTOS = {};
 for (const name of [
   'public/media/hero-real.jpg',
+  'public/media/og-real.jpg',
   'public/media/live-01.jpg',
   'public/media/live-02.jpg',
+  'public/media/live-03.jpg',
   'public/media/real/live-green-room.jpg',
   'public/media/real/live-lineup.jpg',
   'public/media/real/live-spotlight.jpg',
@@ -352,6 +354,188 @@ const lockup = () => `
   </div>
 </div>`;
 
+/* ------------------------------------------------------- 09 · poster / live
+   1080 × 1350 — the "tour poster" cut: hard type, poster grid, real faces. */
+
+const livePoster = () => `
+<div class="frame" style="width:1080px;height:1350px">
+  <img class="photo" src="${pic('public/media/hero-real.jpg')}" style="object-position: 62% 34%">
+  <div style="position:absolute;inset:0;background:
+      linear-gradient(180deg, rgba(11,10,8,.95) 0%, rgba(11,10,8,.12) 30%, rgba(11,10,8,.22) 50%, rgba(11,10,8,.95) 82%),
+      radial-gradient(70% 60% at 80% 10%, rgba(232,185,49,.22), rgba(11,10,8,0) 70%)"></div>
+  <div class="spine"><i></i><i></i><i></i></div>
+
+  <div class="mono" style="position:absolute;left:64px;top:60px;font-size:11px;letter-spacing:.42em;color:rgba(239,231,214,.6)">
+    London · 2010 — 2026
+  </div>
+  <div style="position:absolute;right:64px;top:46px">${badge(52)}</div>
+
+  <div style="position:absolute;left:64px;right:64px;top:250px">
+    <h1 class="display" style="font-size:212px;line-height:.8;letter-spacing:-.006em">
+      <span style="display:block">LIVE</span>
+      <span style="display:block;-webkit-text-stroke:2px rgba(239,231,214,.62);color:transparent">ROOTS</span>
+      <span style="display:block;color:var(--gold)">REGGAE</span>
+    </h1>
+  </div>
+
+  <div style="position:absolute;left:64px;right:64px;bottom:64px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid rgba(239,231,214,.22);padding-bottom:22px;margin-bottom:22px">
+      <div class="serif" style="font-size:52px;line-height:1.05;max-width:600px">the Marley songbook, played not mimed</div>
+      <div class="display" style="font-size:96px;color:var(--gold);line-height:.8">’26</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div class="contact"><b>${BAND.email}</b><br>+44 757 058 9781</div>
+      <div class="mono" style="font-size:11px;color:rgba(239,231,214,.6);text-align:right;letter-spacing:.2em">11-piece · 136 songs<br>UK · Europe</div>
+    </div>
+  </div>
+</div>`;
+
+/* --------------------------------------------------------- 10 · line-up card
+   1080 × 1350 — who is on stage. Names in a poster grid. */
+
+const lineup = () => `
+<div class="frame" style="width:1080px;height:1350px;background:#0b0a08">
+  <img class="photo" src="${pic('public/media/real/live-lineup.jpg')}" style="object-position: 50% 30%;opacity:.42">
+  <div style="position:absolute;inset:0;background:
+      linear-gradient(180deg, rgba(11,10,8,.92) 0%, rgba(11,10,8,.72) 34%, rgba(11,10,8,.86) 68%, #0b0a08 100%)"></div>
+  <div class="spine"><i></i><i></i><i></i></div>
+
+  <div style="position:absolute;left:64px;top:56px">${wordmark(1.4)}</div>
+  <div class="kicker" style="position:absolute;left:64px;top:212px">On stage</div>
+  <h2 class="display" style="position:absolute;left:64px;top:252px;font-size:118px;line-height:.82">
+    eleven<br><span style="color:var(--gold)">pieces</span>
+  </h2>
+
+  <div style="position:absolute;left:64px;right:64px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:0 28px">
+    ${[
+      ['Lead vocal', 'Tanni Browne'],
+      ['Lead vocal', 'Oli Greety'],
+      ['Founder · Lead guitar', 'Marcin Bobkowski'],
+      ['Bass', 'Errol Dunn'],
+      ['Drums', 'Gabbi Dan Souljah'],
+      ['Keys', 'Anders Grys'],
+      ['Keys', 'Roberto Vianello'],
+      ['Backing vocals', 'Nana Genesis'],
+      ['Backing vocals', 'Mitsy June'],
+      ['Backing vocals', 'Audrey Litchmore'],
+      ['Trumpet', 'Gareth John'],
+      ['Saxophone', 'Richard Harding'],
+    ]
+      .map(
+        ([role, name], i) => `
+      <div style="display:flex;flex-direction:column;gap:3px;padding:13px 0;border-top:1px solid rgba(239,231,214,${i < 2 ? '.2' : '.09'})">
+        <span class="mono" style="font-size:9.5px;color:var(--gold);letter-spacing:.24em">${role}</span>
+        <span style="font-family:var(--ui);font-weight:600;font-size:19px;letter-spacing:-.005em">${name}</span>
+      </div>`,
+      )
+      .join('')}
+  </div>
+
+  <div style="position:absolute;left:64px;right:64px;top:1080px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid rgba(239,231,214,.2);padding-top:22px">
+    <div class="serif" style="font-size:38px;line-height:1.1;color:var(--bone)">
+      Four voices, two horns,<br><span style="color:var(--gold)">one heartbeat.</span>
+    </div>
+    <div class="mono" style="font-size:10px;color:rgba(239,231,214,.5);letter-spacing:.22em;text-align:right;line-height:1.9">
+      9-piece without brass<br>also available
+    </div>
+  </div>
+  <div style="position:absolute;left:64px;right:64px;bottom:42px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div class="contact"><b>${BAND.email}</b> · +44 757 058 9781</div>
+    <div class="mono" style="font-size:10px;color:rgba(239,231,214,.45);letter-spacing:.22em">oneloveorchestra.com</div>
+  </div>
+</div>`;
+
+/* ------------------------------------------------------ 11 · setlist poster
+   1080 × 1350 — a wall of titles from the 136-song repertoire. */
+
+const SETLIST_PICK = [
+  'One Love',
+  'Buffalo Soldier',
+  'Could You Be Loved',
+  'No Woman No Cry',
+  'Redemption Song',
+  'Stir It Up',
+  'Three Little Birds',
+  'Is This Love',
+  'Jamming',
+  'Get Up, Stand Up',
+  'Exodus',
+  'Simmer Down',
+  'Waiting In Vain',
+  'Positive Vibration',
+  'Roots, Rock, Reggae',
+  'The Heathen',
+  'Sun Is Shining',
+  'Small Axe',
+  'Lively Up Yourself',
+  'Natty Dread',
+  'Iron Lion Zion',
+  'Kaya',
+  'Soul Rebel',
+  'Punky Reggae Party',
+];
+
+const setlist = () => `
+<div class="frame" style="width:1080px;height:1350px;background:
+    radial-gradient(90% 70% at 12% 0%, rgba(217,74,51,.18) 0%, rgba(11,10,8,0) 58%),
+    radial-gradient(90% 80% at 100% 100%, rgba(47,158,91,.16) 0%, rgba(11,10,8,0) 60%),
+    #0b0a08">
+  <img class="photo" src="${pic('public/media/real/live-green-room.jpg')}" style="object-position:50% 45%;opacity:.16">
+  <div class="spine"><i></i><i></i><i></i></div>
+
+  <div style="position:absolute;left:64px;top:56px">${wordmark(1.35)}</div>
+  <div class="kicker" style="position:absolute;left:64px;top:206px">The repertoire</div>
+
+  <div style="position:absolute;left:64px;right:64px;top:250px;display:flex;align-items:flex-end;gap:26px">
+    <h2 class="display" style="font-size:170px;line-height:.8">136</h2>
+    <div style="padding-bottom:14px">
+      <div class="display" style="font-size:52px;line-height:.9">songs</div>
+      <div class="serif" style="font-size:30px;color:var(--gold-soft)">from Simmer Down to Redemption Song</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:64px;right:64px;top:520px;display:flex;flex-wrap:wrap;gap:9px 10px;align-content:flex-start">
+    ${SETLIST_PICK.map(
+      (title, i) => `<span class="mono" style="font-size:${i < 6 ? '13px' : '11.5px'};letter-spacing:.16em;padding:${i < 6 ? '10px 15px' : '8px 12px'};border-radius:999px;border:1px solid rgba(239,231,214,${i < 6 ? '.34' : '.16'});${i < 6 ? 'background:rgba(232,185,49,.1);color:var(--gold-soft)' : 'color:rgba(239,231,214,.8)'}">${title}</span>`,
+    ).join('')}
+    <span class="mono" style="font-size:12px;letter-spacing:.16em;padding:8px 12px;color:var(--gold)">+ 112 more</span>
+  </div>
+
+  <div style="position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid rgba(239,231,214,.18);padding-top:20px">
+    <div class="contact">Two 45’ sets or one 90’<br><b>${BAND.email}</b></div>
+    <div class="mono" style="font-size:10px;color:rgba(239,231,214,.5);letter-spacing:.22em;text-align:right">Bob Marley &amp; The Wailers<br>tribute · London</div>
+  </div>
+</div>`;
+
+/* ----------------------------------------------------- 12 · wide photo banner
+   1600 × 640 — site header / e-mail banner, the full frontline. */
+
+const wideBanner = () => `
+<div class="frame" style="width:1600px;height:640px;background:#0b0a08">
+  <img class="photo" src="${pic('public/media/real/live-green-room.jpg')}" style="object-position: 50% 30%">
+  <div style="position:absolute;inset:0;background:
+      linear-gradient(90deg, rgba(11,10,8,.96) 0%, rgba(11,10,8,.84) 34%, rgba(11,10,8,.22) 58%, rgba(11,10,8,.72) 88%, rgba(11,10,8,.9) 100%),
+      linear-gradient(0deg, rgba(11,10,8,.8) 0%, rgba(11,10,8,0) 42%)"></div>
+  <div class="spine"><i></i><i></i><i></i></div>
+
+  <div style="position:absolute;left:64px;top:56px">${wordmark(1.3)}</div>
+
+  <div style="position:absolute;left:64px;bottom:60px;width:830px">
+    <div class="kicker" style="margin-bottom:20px;font-size:12px">${BAND.tagline}</div>
+    <h2 class="display" style="font-size:132px;line-height:.8">
+      <span style="display:block">ONE LOVE</span>
+      <span style="display:block;font-family:var(--serif);font-style:italic;text-transform:none;font-size:96px;color:var(--gold)">orchestra</span>
+    </h2>
+  </div>
+
+  <div style="position:absolute;right:56px;top:58px;text-align:right">
+    <div class="contact" style="font-size:15px"><b>${BAND.email}</b><br>+44 757 058 9781</div>
+    <div class="mono" style="font-size:10.5px;color:rgba(239,231,214,.6);letter-spacing:.24em;margin-top:12px">
+      LONDON · EST. 2010 · UK &amp; EUROPE
+    </div>
+  </div>
+</div>`;
+
 /* ------------------------------------------------------------------ fonts */
 
 const FONTS = {
@@ -370,6 +554,10 @@ const PIECES = [
   { file: '06-gigs.jpg', width: 1080, height: 1350, use: 'Trasa — lista koncertów 2026/27', html: gigs() },
   { file: '07-quote-square.jpg', width: 1080, height: 1080, use: 'Cytat / opinia o zespole — kwadrat', html: quote() },
   { file: '08-logo-lockup.png', width: 1080, height: 1080, flat: true, use: 'Logo — czysty lockup na awatar / druk', html: lockup() },
+  { file: '09-live-poster.jpg', width: 1080, height: 1350, use: 'Plakat koncertowy (4:5) — LIVE / ROOTS / REGGAE', html: livePoster() },
+  { file: '10-lineup.jpg', width: 1080, height: 1350, use: 'Skład zespołu — 11 osób na scenie', html: lineup() },
+  { file: '11-setlist.jpg', width: 1080, height: 1350, use: 'Repertuar — 136 piosenek', html: setlist() },
+  { file: '12-wide-banner.jpg', width: 1600, height: 640, use: 'Baner 1600×640 — nagłówek strony / e-mail', html: wideBanner() },
 ];
 
 const page = (body) => `<!doctype html>
@@ -382,6 +570,7 @@ const SOURCES = [
   'public/media/hero-real.jpg',
   'public/media/live-01.jpg',
   'public/media/live-02.jpg',
+  'public/media/live-03.jpg',
   'public/media/real/live-green-room.jpg',
   'public/media/real/live-lineup.jpg',
   'public/media/real/live-spotlight.jpg',
@@ -445,6 +634,8 @@ async function main() {
   }
 
   // Index of the set — one page listing every graphic with its intended use.
+  // Clicking a piece opens it full-screen; in that viewer you can move through
+  // the whole set with the arrow keys or the buttons.
   const index = `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One Love Orchestra — grafiki promocyjne</title>
 <style>
@@ -456,35 +647,118 @@ async function main() {
     .grid { grid-template-columns:1fr; gap:32px; }
   }
   h1 { font-size:26px; letter-spacing:.02em; margin:0 0 6px; }
-  p.lead { color:#8f8778; margin:0 0 40px; max-width:70ch; }
+  p.lead { color:#8f8778; margin:0 0 14px; max-width:70ch; }
+  p.hint { color:#8f8778; margin:0 0 40px; font-size:12.5px; letter-spacing:.06em; }
+  p.hint kbd { font:inherit; border:1px solid rgba(239,231,214,.22); border-radius:3px; padding:1px 6px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:28px; }
   figure { margin:0; }
   figure img { width:100%; height:auto; display:block; border-radius:4px; background:#151310;
-               box-shadow:0 18px 44px rgba(0,0,0,.55); }
+               box-shadow:0 18px 44px rgba(0,0,0,.55); cursor:zoom-in;
+               transition:transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s; }
+  figure:hover img { transform:translateY(-4px) scale(1.012); box-shadow:0 28px 60px rgba(0,0,0,.7); }
   figcaption { margin-top:12px; font-size:12.5px; color:#cfc6b3; }
   figcaption b { display:block; color:#e8b931; letter-spacing:.12em; text-transform:uppercase;
                  font-size:10.5px; margin-bottom:4px; }
   figcaption span { color:#8f8778; }
+
+  /* ------------------------------------------------------------------ viewer */
+  .viewer { position:fixed; inset:0; z-index:10; display:none; flex-direction:column;
+            align-items:center; justify-content:center; gap:12px;
+            background:rgba(6,5,4,.93); backdrop-filter:blur(14px); padding:52px 20px 60px; }
+  .viewer.is-open { display:flex; animation:fade .28s ease both; }
+  @keyframes fade { from { opacity:0; } }
+  .viewer img { max-width:100%; max-height:calc(100vh - 172px); width:auto; height:auto; border-radius:4px;
+                box-shadow:0 40px 90px rgba(0,0,0,.7);
+                animation:pop .45s cubic-bezier(.22,1,.36,1) both; }
+  @keyframes pop { from { transform:scale(.94); opacity:0; } }
+  .viewer__bar { display:flex; align-items:center; justify-content:space-between; gap:16px;
+                 width:100%; max-width:1100px; color:#cfc6b3;
+                 font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+  .viewer__bar b { color:#e8b931; font-weight:600; }
+  .viewer__close { position:absolute; top:14px; right:16px; width:40px; height:40px; border-radius:50%;
+                   border:1px solid rgba(239,231,214,.25); background:rgba(11,10,8,.5); color:#efe7d6;
+                   font-size:20px; line-height:1; cursor:pointer; display:grid; place-items:center; }
+  .viewer__nav { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px;
+                 border-radius:50%; border:1px solid rgba(239,231,214,.25); background:rgba(11,10,8,.5);
+                 color:#efe7d6; font-size:18px; cursor:pointer; display:grid; place-items:center; }
+  .viewer__nav:hover, .viewer__close:hover { background:#e8b931; border-color:#e8b931; color:#0b0a08; }
+  .viewer__nav--prev { left:16px; }
+  .viewer__nav--next { right:16px; }
+  @media (max-width:700px) {
+    .viewer { padding:52px 10px 20px; }
+    .viewer img { max-height:calc(100vh - 140px); }
+    .viewer__nav { display:none; }
+    .viewer__bar { font-size:10.5px; }
+  }
 </style></head>
 <body>
   <h1>One Love Orchestra — grafiki promocyjne</h1>
   <p class="lead">Prawdziwe zdjęcia zespołu z galerii + logo, typografia i kolory strony.
      Żadnych obrazów generowanych przez AI. Każdy plik jest w podwójnej rozdzielczości (2×).</p>
+  <p class="hint">Kliknij grafikę, żeby otworzyć ją na pełnym ekranie — <kbd>←</kbd> <kbd>→</kbd>
+     przechodzą po całym zestawie, <kbd>Esc</kbd> zamyka.</p>
   <div class="grid">
   ${PIECES.map(
-    (p) => `<figure>
+    (p, i) => `<figure data-index="${i}">
       <img src="${p.file}" alt="${p.file}" loading="lazy">
       <figcaption><b>${p.file}</b>${p.use}<br><span>${p.width} × ${p.height} px · @2x</span></figcaption>
     </figure>`,
   ).join('\n')}
   </div>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Podgląd grafiki">
+    <button class="viewer__close" aria-label="Zamknij">×</button>
+    <button class="viewer__nav viewer__nav--prev" aria-label="Poprzednia">‹</button>
+    <img id="viewer-img" alt="">
+    <button class="viewer__nav viewer__nav--next" aria-label="Następna">›</button>
+    <div class="viewer__bar"><span id="viewer-name"></span><span id="viewer-count"></span></div>
+  </div>
+
+<script>
+  const files = ${JSON.stringify(PIECES.map((p) => ({ file: p.file, use: p.use })))};
+  const viewer = document.getElementById('viewer');
+  const img = document.getElementById('viewer-img');
+  const name = document.getElementById('viewer-name');
+  const count = document.getElementById('viewer-count');
+  let at = 0;
+
+  function show(i) {
+    at = (i + files.length) % files.length;
+    img.src = files[at].file;
+    img.alt = files[at].file;
+    name.textContent = files[at].file + ' — ' + files[at].use;
+    count.textContent = (at + 1) + ' / ' + files.length;
+    // restart the pop animation
+    img.style.animation = 'none';
+    void img.offsetWidth;
+    img.style.animation = '';
+  }
+  function open(i) {
+    show(i);
+    viewer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    viewer.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.grid figure').forEach((fig) => {
+    fig.addEventListener('click', () => open(Number(fig.dataset.index)));
+  });
+  viewer.querySelector('.viewer__close').addEventListener('click', close);
+  viewer.querySelector('.viewer__nav--prev').addEventListener('click', (e) => { e.stopPropagation(); show(at - 1); });
+  viewer.querySelector('.viewer__nav--next').addEventListener('click', (e) => { e.stopPropagation(); show(at + 1); });
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (!viewer.classList.contains('is-open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(at + 1);
+    if (e.key === 'ArrowLeft') show(at - 1);
+  });
+</script>
 </body></html>`;
   await writeFile(join(outDir, 'index.html'), index);
-  await writeFile(
-    join(outDir, 'manifest.json'),
-    `${JSON.stringify(PIECES.map(({ file, width, height, use }) => ({ file, width: width * 2, height: height * 2, use })), null, 2)}\n`,
-  );
-
   if (serve) {
     const { createServer } = await import('node:http');
     const server = createServer(async (req, res) => {
