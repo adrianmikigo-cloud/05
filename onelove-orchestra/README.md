@@ -22,13 +22,13 @@ npm run preview  # serve the production build
 
 | Section | What it does |
 |---|---|
-| **Hero** | Full-bleed stage photo with a live countdown to the next show and a playable **One Drop** groove (Web Audio, synthesised in the browser — no copyrighted audio). |
+| **Hero** | Full-bleed **real photograph** of the band on stage, a live countdown to the next show and a playable **One Drop** groove (Web Audio, synthesised in the browser — no copyrighted audio). |
 | **Shows** | Upcoming + 2026 played listings with expandable line-ups, ticket links and source credits; a next-show ticker; venue strip; verified customer quotes. |
 | **Songs** | Searchable filter over 26+ Marley anthems with eras, each linking to a YouTube search. |
 | **Vibe** | Parallax quote banner with band stats. |
 | **Band** | Story, "shared stages with" legends, guest vocalists, timeline and the 12-piece line-up. |
 | **Videos** | All 9 videos from the band's YouTube channel, with a custom player and sticky playlist. |
-| **Gallery** | Photo wall with keyboard-navigable lightbox. |
+| **Gallery** | The 17 photographs published in the band's own [gallery](https://www.oneloveorchestra.com/gallery-videos), laid out as a masonry photo wall with a keyboard-navigable lightbox. |
 | **Booking** | Line-up/set options, FAQ, and an enquiry builder that composes a mailto with your details (nothing is stored server-side). |
 | **Footer** | Sitemap, contacts, socials, credits. |
 
@@ -62,8 +62,16 @@ Any static host works because `base` is relative.
   listings; confirm with the venue before travelling.
 - Instagram and Facebook links in `src/components/Social.tsx` are placeholders
   until the band's profiles are confirmed — update the URLs there.
-- All copy lives in `src/data.ts`; images in `public/media/` are either live
-  photos of the band (credit in the lightbox) or AI-generated stage visuals.
+- All copy lives in `src/data.ts`. **Every photograph on the site is a real,
+  unedited photo of One Love Orchestra** — no AI imagery is used.
+- `scripts/fetch-gallery.mjs` downloads the gallery originals from the band's
+  Wix bucket into `public/media/orig/` (run automatically by the Pages
+  workflow; the folder is git-ignored). `src/gallery-photos.ts` then serves
+  the local original, falls back to the band's CDN URL, and finally to the
+  real photos bundled in `public/media/` and `public/media/real/` — so the
+  photo wall shows genuine band photos even on networks that block the bucket.
+- The hero background is `public/media/hero-real.jpg`, a 2400 × 1600 original
+  downloaded from the band's own CDN.
 
 Photography by the band / FixTheMusic, used for this concept. Screenshots of
 the brand are illustrative.

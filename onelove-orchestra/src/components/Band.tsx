@@ -49,14 +49,14 @@ export function Band() {
 
           <Reveal className="band__visual" delay={80}>
             <figure>
-              <img src="media/live-01.jpg" alt="One Love Orchestra vocalists on stage" loading="lazy" />
+              <img src="media/live-01.jpg" alt="One Love Orchestra live" loading="lazy" />
               <figcaption>
                 <span>Live at the club</span>
                 <span>4 voices / 2 horns / 1 drop</span>
               </figcaption>
             </figure>
             <figure className="band__visual-small">
-              <img src="media/stage-portrait.jpg" alt="Guitar and amp on stage" loading="lazy" />
+              <img src="media/live-03.jpg" alt="One Love Orchestra live at a club" loading="lazy" />
             </figure>
             <div className="band__stamp" aria-hidden="true">
               <svg viewBox="0 0 120 120">

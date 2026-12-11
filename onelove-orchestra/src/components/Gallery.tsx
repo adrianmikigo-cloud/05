@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { GALLERY } from '../data';
+import { GALLERY_PHOTOS, handlePhotoError, photoSrc } from '../gallery-photos';
 import { useParallax } from '../hooks';
 import { Reveal, SectionHead } from './Reveal';
 import { ArrowUpRight } from './Separator';
@@ -11,8 +11,9 @@ export function Gallery() {
     if (open === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(null);
-      if (e.key === 'ArrowRight') setOpen((v) => (v === null ? v : (v + 1) % GALLERY.length));
-      if (e.key === 'ArrowLeft') setOpen((v) => (v === null ? v : (v - 1 + GALLERY.length) % GALLERY.length));
+      if (e.key === 'ArrowRight') setOpen((v) => (v === null ? v : (v + 1) % GALLERY_PHOTOS.length));
+      if (e.key === 'ArrowLeft')
+        setOpen((v) => (v === null ? v : (v - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length));
     };
     document.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
@@ -37,16 +38,24 @@ export function Gallery() {
         />
 
         <div className="gallery__grid">
-          {GALLERY.map((image, index) => (
-            <Reveal
-              key={image.src}
-              delay={Math.min(index * 60, 300)}
-              className={`gallery__item gallery__item--${image.span ?? 'normal'}`}
-            >
+          {GALLERY_PHOTOS.map((image, index) => (
+            <Reveal key={image.src} delay={Math.min(index * 45, 260)} className="gallery__item">
               <button onClick={() => setOpen(index)} aria-label={`Open photo: ${image.alt}`}>
-                <img src={image.src} alt={image.alt} loading="lazy" />
+                <img
+                  src={photoSrc(image)}
+                  alt={image.alt}
+                  width={1200}
+                  height={800}
+                  loading={index < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  onError={(event) => handlePhotoError(event, image)}
+                />
                 <span className="gallery__zoom" aria-hidden="true"><ArrowUpRight size={14} /></span>
               </button>
+              <span className="gallery__meta">
+                <span>Live · One Love Orchestra</span>
+                <span>Photo {String(index + 1).padStart(2, '0')}</span>
+              </span>
             </Reveal>
           ))}
         </div>
@@ -61,21 +70,27 @@ export function Gallery() {
             className="lightbox__nav lightbox__nav--prev"
             onClick={(e) => {
               e.stopPropagation();
-              setOpen((open - 1 + GALLERY.length) % GALLERY.length);
+              setOpen((open - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length);
             }}
             aria-label="Previous photo"
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
           <figure onClick={(e) => e.stopPropagation()}>
-            <img src={GALLERY[open].src} alt={GALLERY[open].alt} />
+            <img
+              key={open}
+              src={photoSrc(GALLERY_PHOTOS[open])}
+              alt={GALLERY_PHOTOS[open].alt}
+              decoding="async"
+              onError={(event) => handlePhotoError(event, GALLERY_PHOTOS[open])}
+            />
             <figcaption>
               <span>
-                {GALLERY[open].alt}
-                {GALLERY[open].credit ? ` — ${GALLERY[open].credit}` : ''}
+                {GALLERY_PHOTOS[open].alt}
+                {GALLERY_PHOTOS[open].credit ? ` — ${GALLERY_PHOTOS[open].credit}` : ''}
               </span>
               <span>
-                {open + 1} / {GALLERY.length}
+                {open + 1} / {GALLERY_PHOTOS.length}
               </span>
             </figcaption>
           </figure>
@@ -83,7 +98,7 @@ export function Gallery() {
             className="lightbox__nav lightbox__nav--next"
             onClick={(e) => {
               e.stopPropagation();
-              setOpen((open + 1) % GALLERY.length);
+              setOpen((open + 1) % GALLERY_PHOTOS.length);
             }}
             aria-label="Next photo"
           >
@@ -100,7 +115,7 @@ export function VibeQuote() {
   return (
     <section className="vibe" aria-label="The vibe">
       <div className="vibe__bg" ref={ref as React.RefObject<HTMLDivElement>}>
-        <img src="media/texture-vibe.jpg" alt="" loading="lazy" />
+        <img src="media/real/live-green-room.jpg" alt="One Love Orchestra live under green stage light" loading="lazy" />
       </div>
       <div className="vibe__scrim" />
       <div className="wrap vibe__inner">

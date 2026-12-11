@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BAND, UPCOMING } from '../data';
+import { BAND, HERO_IMAGE_REMOTE, UPCOMING } from '../data';
+import { HERO_PHOTO } from '../gallery-photos';
 import { createGroove } from '../audio';
 import { pad, scrollToId, useCountdown, useParallax } from '../hooks';
 
@@ -14,7 +15,23 @@ export function Hero() {
   return (
     <section className="hero" id="top" aria-label="One Love Orchestra">
       <div className="hero__bg" ref={bgRef as React.RefObject<HTMLDivElement>}>
-        <img src="media/hero.jpg" alt="" />
+        <img
+          src={HERO_PHOTO}
+          fetchPriority="high"
+          decoding="async"
+          alt="One Love Orchestra live — four voices, two horns, one heartbeat"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.dataset.stage === 'remote') return;
+            if (img.dataset.stage !== 'local') {
+              img.dataset.stage = 'local';
+              img.src = HERO_IMAGE_REMOTE;
+              return;
+            }
+            img.dataset.stage = 'remote';
+            img.src = 'media/live-01.jpg';
+          }}
+        />
         <div className="hero__scrim" />
       </div>
       <div className="hero__stripes" aria-hidden="true">

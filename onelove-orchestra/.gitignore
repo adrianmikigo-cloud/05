@@ -3,3 +3,6 @@ dist/
 *.local
 *.tsbuildinfo
 .DS_Store
+
+# Gallery originals downloaded by scripts/fetch-gallery.mjs (CI fetch, not committed)
+public/media/orig/
