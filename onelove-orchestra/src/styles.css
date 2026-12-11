@@ -1428,3 +1428,28 @@ html { scrollbar-gutter: stable; }
 .song__go .glyph, .gallery__zoom .glyph, .video__arrow .glyph { margin-left: 0; }
 .link-arrow .glyph, .btn .glyph { transition: transform 0.3s var(--ease); }
 .link-arrow:hover .glyph, .btn:hover .glyph { transform: translate(2px, -2px); }
+
+/* Song-era dot: hollow when the release year is not verified. */
+.song__year-dot.is-empty { background: transparent; border: 1px solid var(--muted); }
+.eras__note { margin-top: 30px; font-size: 12.5px; line-height: 1.6; color: var(--muted); max-width: 52ch; }
+
+.songs__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.songs__more:hover { border-color: rgba(232, 185, 49, 0.55); color: var(--gold-soft); background: rgba(232, 185, 49, 0.05); }
+
+/* Keep the period labels clear of the note below the bar. */
+.eras .eras__start, .eras .eras__end { top: 12px; }
+.eras .eras__note { margin-top: 46px; }

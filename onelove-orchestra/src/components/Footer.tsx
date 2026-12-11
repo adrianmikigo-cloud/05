@@ -53,7 +53,7 @@ export function Footer() {
           </div>
           <div className="footer__stats">
             <h3>In numbers</h3>
-            <p><strong>{SETLIST.length}+</strong> songs in the book</p>
+            <p><strong>{SETLIST.length}</strong> songs in the book</p>
             <p><strong>{VIDEOS.length}</strong> live videos</p>
             <p><strong>{RECENT.length + UPCOMING.length}</strong> listed 2026–27 shows</p>
           </div>
