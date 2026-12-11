@@ -68,6 +68,10 @@ async function alreadyDownloaded() {
 const run = promisify(execFile);
 let hasMagick = null;
 
+// Diagnostics travel with the deployed site (public/media/orig/build-report.json)
+// so a build can be inspected from the live URL without runner log access.
+const report = { startedAt: new Date().toISOString(), tool: null, notes: [], failures: 0 };
+
 /**
  * Wix serves some of these photos at 7 MB. ImageMagick ships on GitHub's
  * runners, so shrink anything heavy to a crisp 2000 px wide JPEG — the photo
@@ -135,9 +139,6 @@ async function main() {
 
   const manifest = [];
   let failures = 0;
-  // Diagnostics travel with the deployed site, so the build can be inspected
-  // from the live URL without access to runner logs.
-  const report = { startedAt: new Date().toISOString(), tool: null, notes: [], failures: 0 };
 
   for (const [index, url] of URLS.entries()) {
     const name = `photo-${String(index + 1).padStart(2, '0')}`;
