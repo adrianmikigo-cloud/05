@@ -3,11 +3,12 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "One Love Orchestra — Bob Marley & The Wailers tribute band. A dynamic React site with live shows, songs, band and booking.",
+  "description": "One Love Orchestra \u2014 Bob Marley & The Wailers tribute band. A dynamic React site with live shows, songs, band and booking.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "promos": "node scripts/promos.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
@@ -17,10 +18,12 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@sparticuz/chromium": "^129.0.0",
     "@types/node": "^22.20.8",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "puppeteer-core": "^23.11.1",
     "sharp": "^0.35.6",
     "typescript": "^5.5.3",
     "vite": "^5.4.0"
