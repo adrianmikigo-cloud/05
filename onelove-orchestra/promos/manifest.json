@@ -46,5 +46,29 @@
     "width": 2160,
     "height": 2160,
     "use": "Logo — czysty lockup na awatar / druk"
+  },
+  {
+    "file": "09-live-poster.jpg",
+    "width": 2160,
+    "height": 2700,
+    "use": "Plakat koncertowy (4:5) — LIVE / ROOTS / REGGAE"
+  },
+  {
+    "file": "10-lineup.jpg",
+    "width": 2160,
+    "height": 2700,
+    "use": "Skład zespołu — 11 osób na scenie"
+  },
+  {
+    "file": "11-setlist.jpg",
+    "width": 2160,
+    "height": 2700,
+    "use": "Repertuar — 136 piosenek"
+  },
+  {
+    "file": "12-wide-banner.jpg",
+    "width": 3200,
+    "height": 1280,
+    "use": "Baner 1600×640 — nagłówek strony / e-mail"
   }
 ]
