@@ -1,6 +1,6 @@
 // The soundtrack library.
 //
-// Eight styles, each a real arrangement: chord progression, bass line, melody,
+// Thirteen styles, each a real arrangement: chord progression, bass line, melody,
 // drum pattern and a set of per-bar variations, so no two loops are identical.
 // Every track exports its own tempo, key and palette — the visualisers read
 // them, so the picture follows the genre instead of always looking the same.

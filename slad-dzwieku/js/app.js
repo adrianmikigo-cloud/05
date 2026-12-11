@@ -1,6 +1,6 @@
 // Ślad dźwięku — application shell.
 //
-// Wires the sequencer (js/sequencer.js), the instruments and the sixteen
+// Wires the sequencer (js/sequencer.js), the instruments and the twenty-seven
 // visualisers together: pick a track, pick a picture, play, tweak, export.
 
 import { createRig, Player } from './sequencer.js';
