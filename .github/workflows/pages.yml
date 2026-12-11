@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05]
   workflow_dispatch:
 
 permissions:
@@ -48,13 +48,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$PAGES_ARTIFACT"
-          for site in warsaw-map city-reborn studio cinematic book book02 library keyframes flow ANIMATION_TEST anim/demo demo flow-test heroes story-studio wallpapers_arcane_oil; do
+          for site in warsaw-map city-reborn studio book book02 library keyframes flow ANIMATION_TEST anim/demo demo flow-test heroes story-studio wallpapers_arcane_oil; do
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "warsaw-source/$site/." "$PAGES_ARTIFACT/$site/"
           done
           # Publish the maintained modifier from this repository, not the read-only legacy checkout.
           mkdir -p "$PAGES_ARTIFACT/universal-website-modifier"
           cp -R universal-website-modifier/. "$PAGES_ARTIFACT/universal-website-modifier/"
+          # FIVE VOICES (cinematic/) now lives in this repository — publish it from here,
+          # the same way as the modifier; the legacy checkout keeps only the other sites.
+          mkdir -p "$PAGES_ARTIFACT/cinematic"
+          cp -R cinematic/. "$PAGES_ARTIFACT/cinematic/"
           mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
           cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"

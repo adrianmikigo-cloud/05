@@ -1,0 +1,35 @@
+/* Print styles for the case dossier — loaded with media="print", so the
+ stage never pays for them. Paper is black on white: colour here is ink,
+ not paint, and the screen palette does not apply. */
+@page { margin: 16mm 15mm 18mm }
+html, body { width: auto; height: auto; background: #fff !important; color: #14110c }
+body { overflow: visible !important; font-family: Georgia, 'Times New Roman', serif }
+.app, .skip-link, .toast, .floating-clue, .chapter-card, .scene-video, .drawer, .drawer-backdrop { display: none !important }
+.print-sheet { display: block; color: #14110c; font: 10.5pt/1.5 Georgia, 'Times New Roman', serif }
+.print-sheet * { color: #14110c !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important }
+.print-head { padding-bottom: 8pt; border-bottom: 1.6pt solid #14110c; margin-bottom: 10pt }
+.print-eyebrow { margin: 0 0 4pt; font: 7.5pt/1.3 'Courier New', monospace; letter-spacing: .14em; text-transform: uppercase }
+.print-head h1 { margin: 0 0 4pt; font: 500 24pt/1.05 Georgia, serif; letter-spacing: -.01em }
+.print-meta { margin: 0; font: 7.5pt/1.4 'Courier New', monospace; letter-spacing: .03em; word-break: break-all }
+.print-section { margin: 0 0 11pt; break-inside: avoid }
+.print-section h2 { margin: 0 0 5pt; padding-bottom: 2pt; border-bottom: .6pt solid #6b6156; font: 8pt/1.2 'Courier New', monospace; letter-spacing: .16em; text-transform: uppercase }
+.print-ending { margin: 0; font-size: 12pt }
+.print-ending b { display: block; font: 500 15pt/1.2 Georgia, serif }
+.print-ending span { display: block; margin-top: 3pt; font-style: italic }
+.print-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt 12pt; margin: 0 }
+.print-stats dt { font: 7pt/1.2 'Courier New', monospace; letter-spacing: .1em; text-transform: uppercase; color: #4b433a !important }
+.print-stats dd { margin: 1pt 0 0; font-size: 11pt }
+.print-list { display: grid; gap: 4pt; margin: 0; padding: 0; list-style: none }
+.print-route, .print-decision, .print-clue, .print-voice, .print-source { display: grid; grid-template-columns: 14pt 1fr; gap: 6pt; align-items: baseline }
+.print-route i { font-style: normal; grid-row: span 2 }
+.print-route b, .print-decision b, .print-clue b, .print-voice b, .print-source b { font-weight: 600 }
+.print-route small, .print-decision small, .print-clue small, .print-voice small, .print-source small { grid-column: 2; font-size: 8.5pt; color: #4b433a !important }
+.print-empty { margin: 0; font-style: italic }
+.print-lead { margin: 0 0 5pt; font: 7.5pt/1.4 'Courier New', monospace; letter-spacing: .05em; color: #4b433a !important }
+.print-inventory { margin: 0 }
+.print-card { margin: 0 0 12pt; break-inside: avoid }
+.print-card img { width: 100%; max-width: 96mm; border: .6pt solid #14110c }
+.print-foot { margin-top: 14pt; padding-top: 6pt; border-top: .6pt solid #6b6156; font: 7pt/1.4 'Courier New', monospace; letter-spacing: .05em }
+.print-source b { font-size: 8.5pt }
+a[href]:after { content: '' }
+@media print{.dialogue-play{display:none!important}}
