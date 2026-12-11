@@ -1,0 +1,96 @@
+name: Fetch original gallery photos
+
+# One-off helper: downloads the original photos from the band's Wix storage.
+# Some sandboxes cannot reach storage.googleapis.com directly, but GitHub
+# runners can. The download is uploaded as an artifact; nothing is deployed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download originals
+        run: |
+          set -euo pipefail
+          OUT=onelove-orchestra/public/media/orig
+          mkdir -p "$OUT"
+          cat > urls.txt <<'URLS'
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/702424a953054de796772a286f5cbb0f
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/b056739900214195a63dc7b74b67e321
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/d1edce4664f045aba77e30f10a3729ed
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/f6661ca9477b435fa8bee63abc869258
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/fca746018a924f25b570ceda7b452f32
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/d148e00dc6e84391880be92f62448fc9
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/c3dc884a880647d099411621fa34683e
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/87b63a6954ac4a8a86bde6813fc819a5
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/5341b81aca3d4b9489e3366b7fd229a4
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/acf8a473f93c4120b13f73b55b7d5767
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/c548adb9961241459b7c9d0b4134e982
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/6513e881058942ae966775a7e59f0efa
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/1e0b4b3b5f9d42d3993ec9f7c40fc525
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/2026b65969584265908f3642bce2f421
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/03e9ca94211142cd9dc6586496b0384f
+          https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/c734a84582294455b1595bc3d9d0b3bc
+          https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/9f8169786873498b927c95ef9db10382
+          URLS
+          i=0
+          while read -r url; do
+            [ -z "$url" ] && continue
+            i=$((i+1))
+            n=$(printf "%02d" "$i")
+            echo "→ $n $url"
+            curl -sSL --retry 3 --max-time 90 -o "$OUT/raw-$n.bin" -w "  status=%{http_code} type=%{content_type} bytes=%{size_download}\n" "$url" || echo "  download failed"
+            sleep 1
+          done < urls.txt
+
+      - name: Normalise photos
+        run: |
+          set -euo pipefail
+          OUT=onelove-orchestra/public/media/orig
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
+          cd "$OUT"
+          for f in raw-*.bin; do
+            [ -e "$f" ] || continue
+            n=${f#raw-}; n=${n%.bin}
+            file "$f" | sed "s/^/$n: /"
+            if convert "$f" -auto-orient -strip "photo-$n.jpg" 2>/dev/null; then
+              identify -format "%f %wx%h %b\n" "photo-$n.jpg"
+            else
+              cp "$f" "photo-$n.raw" || true
+            fi
+          done
+          rm -f raw-*.bin
+
+      - name: Write manifest
+        run: |
+          set -euo pipefail
+          OUT=onelove-orchestra/public/media/orig
+          cd "$OUT"
+          {
+            echo '['
+            first=1
+            for f in $(ls photo-* | sort); do
+              dims=$(identify -format "%w %h" "$f" 2>/dev/null || echo "0 0")
+              size=$(stat -c%s "$f")
+              [ $first -eq 0 ] && echo ','
+              first=0
+              printf '  {"file":"%s","width":%s,"height":%s,"bytes":%s}' "$f" ${dims% *} ${dims#* } "$size"
+            done
+            echo
+            echo ']'
+          } > manifest.json
+          cat manifest.json
+
+      - name: Upload originals
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery-originals
+          path: onelove-orchestra/public/media/orig
+          retention-days: 7
