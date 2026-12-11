@@ -91,7 +91,12 @@ function describeTrack() {
   $('[data-track-blurb]').textContent = track.blurb;
   $('[data-track-meta]').textContent = `${track.bpm} BPM · ${track.key} · ${track.voices.join(' · ')}`;
   document.documentElement.dataset.track = track.id;
-  document.body.dataset.palette = state.palette === 'track' ? track.palette : 'mono';
+  document.body.dataset.palette = state.palette === 'track' ? track.palette : state.palette;
+  // the tricolour frame is a signature of that one track, not a default decoration
+  const palette = paletteFor(track);
+  document.body.dataset.third = palette.third ? 'on' : 'off';
+  if (palette.third) document.body.style.setProperty('--accent-3', palette.third);
+  else document.body.style.removeProperty('--accent-3');
 }
 
 function selectTrack(id) {
@@ -275,24 +280,24 @@ function startLoop() {
 /* ----------------------------------------------------------------- palette --- */
 
 const PALETTES = {
-  // three colours wherever it makes sense — reggae needs all three at once
+  // Two colours per track; the reggae palettes add the third.
   roots: { accent: '#e8b931', secondary: '#2f9e5b', third: '#d94a33' },
   tricolour: { accent: '#e8b931', secondary: '#2f9e5b', third: '#d94a33' },
-  dub: { accent: '#4ad4ff', secondary: '#8f7bff', third: '#2f9e5b' },
-  afro: { accent: '#ff8a3c', secondary: '#ffd166', third: '#d94a33' },
-  lofi: { accent: '#d3a9ff', secondary: '#ffb38a', third: '#8f7bff' },
-  drill: { accent: '#7cf5c8', secondary: '#4ad4ff', third: '#8f7bff' },
-  ambient: { accent: '#b9e6ff', secondary: '#ffd6f2', third: '#e8b931' },
-  soul: { accent: '#ffcf5c', secondary: '#ff7a8a', third: '#2f9e5b' },
-  cinema: { accent: '#f2e8d0', secondary: '#d94a33', third: '#e8b931' },
-  skank: { accent: '#ffd23f', secondary: '#ff6b35', third: '#2f9e5b' },
-  trip: { accent: '#b8a6ff', secondary: '#7fb3ff', third: '#ff8a3c' },
-  rave: { accent: '#6bffb8', secondary: '#b06bff', third: '#ffd23f' },
-  jazz: { accent: '#ffc9a3', secondary: '#a3d5ff', third: '#e8b931' },
-  mono: { accent: '#efe7d6', secondary: '#8f8778', third: '#cfc6b3' },
-  neon: { accent: '#39ffd4', secondary: '#ff3fb4', third: '#f6d77a' },
-  gold: { accent: '#e8b931', secondary: '#f6d77a', third: '#2f9e5b' },
-  ice: { accent: '#9be8ff', secondary: '#d8f3ff', third: '#ffd6f2' },
+  dub: { accent: '#4ad4ff', secondary: '#8f7bff' },
+  afro: { accent: '#ff8a3c', secondary: '#ffd166' },
+  lofi: { accent: '#d3a9ff', secondary: '#ffb38a' },
+  drill: { accent: '#7cf5c8', secondary: '#4ad4ff' },
+  ambient: { accent: '#b9e6ff', secondary: '#ffd6f2' },
+  soul: { accent: '#ffcf5c', secondary: '#ff7a8a' },
+  cinema: { accent: '#f2e8d0', secondary: '#d94a33' },
+  skank: { accent: '#ffd23f', secondary: '#ff6b35' },
+  trip: { accent: '#b8a6ff', secondary: '#7fb3ff' },
+  rave: { accent: '#6bffb8', secondary: '#b06bff' },
+  jazz: { accent: '#ffc9a3', secondary: '#a3d5ff' },
+  mono: { accent: '#efe7d6', secondary: '#8f8778' },
+  neon: { accent: '#39ffd4', secondary: '#ff3fb4' },
+  gold: { accent: '#e8b931', secondary: '#f6d77a' },
+  ice: { accent: '#9be8ff', secondary: '#d8f3ff' },
   reggae: { accent: '#e8b931', secondary: '#2f9e5b', third: '#d94a33' },
 };
 
