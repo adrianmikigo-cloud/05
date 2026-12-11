@@ -57,6 +57,14 @@
         <section class="panel-block hidden" id="browserWrap" aria-live="polite">
           <h2 class="panel-title">Project browser</h2>
           <div class="sub-label">Detected website projects</div>
+          <label class="project-sort-row" for="projectSort">Sort by
+            <select id="projectSort" class="ctrl-text">
+              <option value="name">Name (A–Z)</option>
+              <option value="recent">Last updated (newest)</option>
+              <option value="oldest">Last updated (oldest)</option>
+            </select>
+          </label>
+          <p class="note" id="dateSortStatus">GitHub update dates are fetched only when date sorting is selected.</p>
           <div id="detectedList" class="proj-list"></div>
           <div class="sub-label">Folder structure <span class="muted" id="fileCount"></span></div>
           <div id="treeList" class="tree"></div>

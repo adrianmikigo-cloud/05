@@ -63,6 +63,17 @@
     };
   }
 
+  /* Fetch the latest commit affecting a project directory (read-only). */
+  async function getLatestCommitDate(full, directory, branch) {
+    const p = parseRepo(full);
+    if (!p) throw new Error('Enter a repository as owner/repo.');
+    const params = new URLSearchParams({ path: directory, per_page: '1' });
+    if (branch) params.set('sha', branch);
+    const commits = await api('/repos/' + p.owner + '/' + p.repo + '/commits?' + params.toString());
+    const commit = commits && commits[0] && commits[0].commit;
+    return commit && ((commit.committer && commit.committer.date) || (commit.author && commit.author.date)) || null;
+  }
+
   /* fetch the full recursive tree for a branch */
   async function getTree(full, branch) {
     const p = parseRepo(full);
@@ -174,7 +185,7 @@
   }
 
   UWM.gh = {
-    parseRepo, getRepo, getTree, buildTree, detectWebsiteProjects,
+    parseRepo, getRepo, getTree, getLatestCommitDate, buildTree, detectWebsiteProjects,
     flatten, isWebFile, INDEX_FILES,
   };
 })(window);

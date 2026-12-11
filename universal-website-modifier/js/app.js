@@ -10,6 +10,8 @@
   let treeRoot = null;        // current directory tree from GitHub
   let flatList = [];          // flattened structure for display
   let detectedProjects = [];  // detected website projects
+  let projectDates = {};       // latest GitHub commit timestamp by project path
+  let dateLookupInProgress = false;
   let promptManualEdit = false;
 
   function $(id) { return document.getElementById(id); }
@@ -57,6 +59,9 @@
     UWM.config.project.selectedPaths = [];
     UWM.config.project.structure = [];
     UWM.config.project.fileCount = 0;
+    detectedProjects = [];
+    projectDates = {};
+    dateLookupInProgress = false;
     const status = $('ghStatus');
     status.innerHTML = '<span class="dot busy"></span> Loading repository…';
     $('browserWrap').classList.add('hidden');
@@ -84,27 +89,72 @@
   }
 
   function renderBrowser() {
-    const wrap = $('browserWrap');
-    // detected projects
+    renderDetectedProjects();
+    $('treeList').innerHTML = renderTreeNode(treeRoot, 0);
+    $('fileCount').textContent = UWM.config.project.fileCount;
+    renderSelectedProject();
+  }
+
+  function renderDetectedProjects() {
     const dp = $('detectedList');
-    if (detectedProjects.length) {
-      dp.innerHTML = detectedProjects.map(p => `
-        <div class="proj-card">
+    const sort = $('projectSort') ? $('projectSort').value : 'name';
+    const projects = [...detectedProjects].sort((a, b) => {
+      if (sort === 'name') return a.path.localeCompare(b.path);
+      const aTime = projectDates[a.path] ? Date.parse(projectDates[a.path]) : NaN;
+      const bTime = projectDates[b.path] ? Date.parse(projectDates[b.path]) : NaN;
+      if (!Number.isFinite(aTime)) return Number.isFinite(bTime) ? 1 : a.path.localeCompare(b.path);
+      if (!Number.isFinite(bTime)) return -1;
+      return sort === 'oldest' ? aTime - bTime : bTime - aTime;
+    });
+    if (projects.length) {
+      dp.innerHTML = projects.map(p => {
+        const date = projectDates[p.path];
+        const dateLine = date
+          ? ` · Updated ${new Date(date).toLocaleDateString()}`
+          : (sort === 'name' ? '' : ' · Date unavailable');
+        return `<div class="proj-card">
           <div class="proj-card-top">
             <button type="button" class="btn-mini select-proj" data-path="${esc(p.path)}">Select</button>
             <code>${esc(p.path)}</code>
           </div>
-          <div class="proj-meta">${p.webFiles} web files · ${p.fileCount} files${p.indexFiles.length ? ' · index: ' + esc(p.indexFiles[0]) : ''}</div>
-        </div>`).join('');
+          <div class="proj-meta">${p.webFiles} web files · ${p.fileCount} files${p.indexFiles.length ? ' · index: ' + esc(p.indexFiles[0]) : ''}${dateLine}</div>
+        </div>`;
+      }).join('');
       dp.classList.remove('hidden');
     } else {
-      dp.classList.add('hidden');
+      dp.innerHTML = '<p class="note">No website-shaped folders were detected. Use the folder tree below to select one manually.</p>';
+      dp.classList.remove('hidden');
     }
+  }
 
-    // tree
-    $('treeList').innerHTML = renderTreeNode(treeRoot, 0);
-    $('fileCount').textContent = UWM.config.project.fileCount;
-    renderSelectedProject();
+  async function sortProjectsByDate() {
+    if (dateLookupInProgress || !$('projectSort') || $('projectSort').value === 'name') {
+      renderDetectedProjects();
+      return;
+    }
+    const missing = detectedProjects.filter(p => !Object.prototype.hasOwnProperty.call(projectDates, p.path));
+    if (!missing.length) { renderDetectedProjects(); return; }
+    dateLookupInProgress = true;
+    $('dateSortStatus').textContent = `Fetching latest GitHub update dates for ${missing.length} project(s). This uses one read-only API request per project.`;
+    const repo = UWM.config.project.repo;
+    const branch = UWM.config.project.branch;
+    for (let i = 0; i < missing.length; i += 4) {
+      const batch = missing.slice(i, i + 4);
+      await Promise.all(batch.map(async project => {
+        try {
+          projectDates[project.path] = await UWM.gh.getLatestCommitDate(repo, project.path, branch);
+        } catch (err) {
+          projectDates[project.path] = null;
+        }
+      }));
+      renderDetectedProjects();
+    }
+    dateLookupInProgress = false;
+    const dated = detectedProjects.filter(p => projectDates[p.path]).length;
+    $('dateSortStatus').textContent = dated === detectedProjects.length
+      ? `Sorted by most recent commit affecting each project (${dated} projects).`
+      : `Dates found for ${dated} of ${detectedProjects.length} projects. Others may have no commits or the GitHub API may be rate-limited.`;
+    renderDetectedProjects();
   }
 
   function renderTreeNode(node, depth) {
@@ -161,6 +211,7 @@
 
   function initBrowserEvents() {
     const treeList = $('treeList');
+    $('projectSort').addEventListener('change', sortProjectsByDate);
     treeList.addEventListener('click', e => {
       const proj = e.target.closest('.select-proj');
       if (proj) {
