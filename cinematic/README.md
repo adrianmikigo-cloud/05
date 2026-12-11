@@ -14,7 +14,7 @@ Nazwa i zasady nazewnictwa: [`PROJECTS.md`](../PROJECTS.md) (FIVE VOICES należy
 | Warstwa | Plik | Odpowiada za |
 |---|---|---|
 | Dane | `js/data.js` | graf misji i scen, postacie, dowody, dedukcje, presety wyglądu, walidacja grafu |
-| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu), **kontrola** (arkusz skrótów + progi gestów), **edytor scen** (tekst + key frame) |
+| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu), **kontrola** (arkusz skrótów + progi gestów), **edytor scen** (tekst, dialog, key frame + eksport data.js) |
 | UI | `js/app.js` | wyłącznie okablowanie widoku — stan zmieniają silniki |
 | Styl | `cinematic.css` | HUD, intro, ekran gry, panel misji, ustawienia |
 | Architektura | [`ARCHITECTURE.md`](ARCHITECTURE.md) | opis modułów, kształt stanu, jak dodawać treść |
@@ -305,32 +305,43 @@ ekranie (wtedy podgląd otwiera się nad prologiem i nie tworzy zapisu).
   oglądany na świeżym zapisie pokazuje uczciwy wariant („kolejność pozostaje niepewna”), a nie
   wyobrażoną wersję.
 
-## Edytor scen (Twój tekst i Twój kadr)
+## Edytor scen (tekst, dialog, key frame)
 
-Szuflada, w której zmieniasz to, co widać na ekranie wybranej sceny: **tekst narracji**
-i **key frame w tle**. Wejście: *Ustawienia → Edytor sceny — Twój tekst i Twój kadr*, albo
-przycisk **Edytuj** na pasku trybu reżysera (scena podglądu = scena do edycji).
+Szuflada, w której zmieniasz to, co widać na ekranie wybranej sceny: **tekst narracji**,
+**kwestię dialogową** i **key frame w tle** — dla dowolnie wielu scen naraz. Wejście:
+*Ustawienia → Edytor sceny — Twój tekst i Twój kadr*, albo przycisk **Edytuj** na pasku
+trybu reżysera (scena podglądu = scena do edycji).
 
 - **Tekst na ekranie** — pole uzupełnia się tym, co gracz właśnie widzi (wraz z wariantem
   warunkowym), a zapis kasuje `conditionText` na tej scenie: Twoja wersja wygrywa z wariantem.
-  Tytuł, napisy, dialogi i nagranie lektora zostają oryginalne — to świadoma granica edytora.
+  Tytuł, napisy i nagranie lektora zostają oryginalne — to świadoma granica edytora.
+- **Dialog postaci** — sekcja pojawia się tylko przy scenach z dialogiem: *Kto mówi* +
+  *Kwestia*. Zapis podmienia całą linję (bez wariantów warunkowych), więc Twoja kwestia
+  pokaże się zawsze, niezależnie od flag; *Przywróć oryginał* wraca z wariantami.
+  Lektor dalej czyta oryginalne nagranie.
 - **Kadr w tle** — siatka miniaturek z katalogu `../assets/data/shots.json` (112 kadrów
   `keyframes/*`) plus kafelek *Oryginał*. Wybrany kadr zastępuje też klip video tej sceny
   (inaczej film zasłaniałby tło); po *Przywróć oryginał* klip wraca. Brak katalogu
-  (offline, pierwsze wejście) = siatka gaśnie, edycja tekstu działa dalej.
+  (offline, pierwsze wejście) = siatka gaśnie, edycja tekstu i dialogu działa dalej.
+- **Wiele scen naraz** — na górze szuflady jest lista *Twoje edycje (N)* z oznaczeniami
+  (tekst · dialog · kadr); klik przenosi podgląd i odświeża edytor na wskazanej scenie.
+  Wszystkie edycje akumulują się lokalnie, dopóki ich nie wyeksportujesz.
 - **Zapis i warstwy** — *Zapisz zmiany* trafia do `localStorage` (`fv-edition-v1`,
   `edition-engine.js`), *Przywróć oryginał* czyści jedną scenę, *Wyczyść wszystkie* (z potwierdzeniem)
-  całą lokalną warstwę. Wszystkie powierzchnie czytają te same dane — story, slider, kadry atlasu,
-  zwiastun i karty miejsc pokazują edycję bez osobnych haków.
-- **Publikacja** — *Eksport do data.js ↓* pobiera `scene-editions.js` z gotowym polem
-  `sceneEditions:`; wklejone do `world` w `js/data.js` obowiązują wszystkich graczy
-  (walidator sprawdza id scen i czystość ścieżek). Warstwa lokalna nadal wygrywa pole po polu,
-  więc edytujesz dalej bez kasowania publikacji.
+  całą lokalną warstwę. Wszystkie powierzchnie czytają te same dane — story, slider, dialogi,
+  kadry atlasu, zwiastun i karty miejsc pokazują edycję bez osobnych haków.
+- **Eksport: cały plik `data.js`** — *Cały data.js ↓* pobiera kompletny plik z edycjami
+  wbitymi w pola scen (nagłówek i walidator ze źródła, `world` jako JSON, `sceneEditions`
+  puste — edycje są już w scenach). Podmień `cinematic/js/data.js` i **zbij wersję `?v=`**
+  w czterech importach (`data.js?v=9` → `10`); wygenerowany plik przechodzi `validateWorld()`.
+  Alternatywnie *Fragment sceneEditions ↓* daje tylko pole do wklejenia obok `missionOrder`
+  (bez podmiany pliku — warstwa lokalna dalej wygrywa pole po polu).
 - **Oznaczenia** — w liście scen reżysera edytowane sceny dostają `✎`; stopka szuflady mówi
   zawsze, czy scena żyje na *Twoja wersja*, *edycja opublikowana* czy *oryginał*.
 
-Testy: `node --test tests/cinematic-edition.mjs` (normalizacja, czystość funkcji, scalanie
-warstw, nakładanie na world, localStorage, eksport, walidacja publikacji).
+Testy: `node --test tests/cinematic-edition.mjs` (normalizacja tekstu/dialogu/kadru, czystość
+funkcji, scalanie warstw, nakładanie na world, warianty dialogu, localStorage, eksport fragmentu
+i całego `data.js` z walidacją wygenerowanego pliku, walidacja publikacji).
 
 ## Udostępnianie przebiegu (karta PNG + linki głębokie)
 

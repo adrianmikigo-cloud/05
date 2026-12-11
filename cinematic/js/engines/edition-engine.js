@@ -20,13 +20,29 @@ function sanitizeText(value){
   return value.replace(/\r\n?/g,'\n').trim().slice(0,TEXT_LIMIT);
 }
 
+function sanitizeSpeaker(value){
+  if(typeof value!=='string')return '';
+  return value.replace(/\s+/g,' ').trim().slice(0,40);
+}
+
+// Dialog to zawsze pełne zastąpienie linii: bez wariantów warunkowych
+// (ich teksty i tak nadpisywałyby pole base w resolveDialogue).
+function sanitizeDialogue(raw){
+  if(!raw||typeof raw!=='object')return null;
+  const text=sanitizeText(raw.text);
+  if(!text)return null;
+  return {speaker:sanitizeSpeaker(raw.speaker),text};
+}
+
 function sceneEntry(raw){
   const entry={};
   if(!raw||typeof raw!=='object')return entry;
   const text=sanitizeText(raw.text);
   const image=sanitizeImage(raw.image);
+  const dialogue=sanitizeDialogue(raw.dialogue);
   if(text)entry.text=text;
   if(image)entry.image=image;
+  if(dialogue)entry.dialogue=dialogue;
   return entry;
 }
 
@@ -39,7 +55,7 @@ export function normalizeEdition(raw){
     // id musi wyglądać jak prawdziwy identyfikator sceny: litera + [a-z0-9._-].
     if(typeof sceneId!=='string'||sceneId.length>100||!/^[a-z0-9][a-z0-9._-]*$/i.test(sceneId)||!/[a-z]/i.test(sceneId))continue;
     const clean=sceneEntry(entry);
-    if(clean.text||clean.image)out.scenes[sceneId]=clean;
+    if(clean.text||clean.image||clean.dialogue)out.scenes[sceneId]=clean;
   }
   return out;
 }
@@ -52,7 +68,7 @@ function withScene(edition,sceneId,mutate){
   const scenes={...(edition&&edition.scenes)||{}};
   const entry={...(scenes[sceneId]||{})};
   mutate(entry);
-  if(entry.text||entry.image)scenes[sceneId]=entry;
+  if(entry.text||entry.image||entry.dialogue)scenes[sceneId]=entry;
   else delete scenes[sceneId];
   return {version:EDITION_VERSION,scenes};
 }
@@ -65,6 +81,12 @@ export function setSceneText(edition,sceneId,text){
 export function setSceneImage(edition,sceneId,image){
   const clean=sanitizeImage(image);
   return withScene(edition,sceneId,entry=>{if(clean)entry.image=clean;else delete entry.image;});
+}
+
+// Pusta kwestia kasuje tylko pole dialogu (tekst i kadr sceny zostają).
+export function setSceneDialogue(edition,sceneId,line){
+  const clean=sanitizeDialogue(line);
+  return withScene(edition,sceneId,entry=>{if(clean)entry.dialogue=clean;else delete entry.dialogue;});
 }
 
 export function clearSceneOverride(edition,sceneId){
@@ -87,7 +109,7 @@ export function mergeEditions(base,local){
     if(!scenes||typeof scenes!=='object')continue;
     for(const [sceneId,entry] of Object.entries(scenes)){
       const clean=sceneEntry(entry);
-      if(!clean.text&&!clean.image)continue;
+      if(!clean.text&&!clean.image&&!clean.dialogue)continue;
       out.scenes[sceneId]={...(out.scenes[sceneId]||{}),...clean};
     }
   }
@@ -113,7 +135,7 @@ export function applyEdition(world,edition){
   for(const [missionId,mission] of Object.entries(world&&world.missions?world.missions:{})){
     (mission.scenes||[]).forEach((scene,index)=>{
       const key=typeof scene.id==='string'&&scene.id?scene.id:`${missionId}:${index}`;
-      if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video});
+      if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video,dialogue:scene.dialogue});
       const original=pristine.get(key);
       const override=overrides[scene.id];
       scene.text=override&&override.text?override.text:original.text;
@@ -121,6 +143,11 @@ export function applyEdition(world,edition){
       scene.image=override&&override.image?override.image:original.image;
       // Wybrany kadr zastępuje też klip: inaczej video zasłaniałoby tło.
       scene.video=override&&override.image?undefined:original.video;
+      // Dialog: linia bez wariantów — resolveDialogue nie ma już z czego wybierać,
+      // więc edycja pokaże się niezależnie od flag; bez edycji wraca oryginał.
+      scene.dialogue=override&&override.dialogue&&override.dialogue.text
+        ? {speaker:override.dialogue.speaker||(original.dialogue&&original.dialogue.speaker)||'',text:override.dialogue.text}
+        : original.dialogue;
     });
   }
 }
@@ -149,4 +176,23 @@ export function saveEdition(edition){
 export function editionSnippet(edition){
   const scenes=(edition&&edition.scenes)||{};
   return `// FIVE VOICES — edycje scen wygenerowane z edytora w szufladzie reżysera.\n// Wklej poniższe pole do world w js/data.js (obok missionOrder), aby edycje\n// obowiązywały wszystkich graczy — lokalna warstwa przeglądarki nadal wygrywa.\nsceneEditions: ${JSON.stringify(scenes,null,2)},\n`;
+}
+
+// Cały plik data.js z wbitymi edycjami: nagłówek i walidator zostają ze
+// źródła szablonu (znaczniki `export const world` / `export function validateWorld`),
+// a world leci jako JSON — edycje są już w polach scen (conditionText/video
+// zniknęły przy nadpisaniu), więc sceneEditions wraca puste.
+export function buildDataJs(source,world){
+  if(typeof source!=='string'||!world||typeof world!=='object')return '';
+  const start=source.indexOf('export const world');
+  const end=source.indexOf('export function validateWorld');
+  if(start<0||end<=start)return '';
+  const middle=source.slice(start,end);
+  if(!/^export const world = \{[\s\S]*\};\s*$/.test(middle))return '';
+  const exportWorld={...world,sceneEditions:{}};
+  return '// FIVE VOICES — data.js z edytora scen (wersja gracza, edycje w polach scen).\n'
+    +'// Po podmianie pliku zbij wersję ?v= we wszystkich importach data.js.\n'
+    +source.slice(0,start)
+    +'export const world = '+JSON.stringify(exportWorld,null,2)+';\n\n'
+    +source.slice(end);
 }
