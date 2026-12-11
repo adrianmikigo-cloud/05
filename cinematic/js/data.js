@@ -21,6 +21,10 @@ export const world = {
   title: 'Ulica Pięciu Głosów',
   startMission: 'prologue',
   missionOrder: ['prologue', 'archive', 'depot', 'cipher', 'dawn'],
+  // Trwałe edycje scen (tekst narracji + kadr key frame). Wkleja się je tutaj
+  // z eksportu edytora w szufladzie reżysera — obowiązują wszystkich graczy,
+  // a lokalna warstwa przeglądarki (localStorage) nakłada się na nią na starcie.
+  sceneEditions: {},
   characters: {
     zosia: { name: 'Zosia', image: 'characters/portraits/zosia-wisniewska-portrait.webp' },
     kuba: { name: 'Kuba', image: 'characters/portraits/kuba-nowak-portrait.webp' },
@@ -165,16 +169,26 @@ export function validateWorld(data = world) {
     else if (!mission.scenes.some(scene => scene.id === place.scene)) errors.push(`atlas ${place.id}: unknown scene ${place.scene}`);
     if (place.map && (!place.map.id || !place.map.label)) errors.push(`atlas ${place.id}: city link needs an id and a label`);
   }
+  const allSceneIds = new Set();
   for (const [id, mission] of Object.entries(data.missions)) {
     if (!mission.title || !mission.scenes?.length) errors.push(`${id}: missing title/scenes`);
     const sceneIds = new Set(mission.scenes.map(scene => scene.id));
     for (const scene of mission.scenes) {
+      allSceneIds.add(scene.id);
       if (!scene.image) errors.push(`${scene.id}: missing image`);
       if (scene.inspect && !evidenceFlags.has(scene.inspect.flag)) errors.push(`${scene.id}: unknown evidence ${scene.inspect.flag}`);
       if (scene.next && !sceneIds.has(scene.next)) errors.push(`${scene.id}: invalid next ${scene.next}`);
       for (const choice of scene.choices || []) {
         if (!data.missions[choice.nextMission]) errors.push(`${scene.id}: invalid mission ${choice.nextMission}`);
       }
+    }
+  }
+  for (const [sceneId, entry] of Object.entries(data.sceneEditions || {})) {
+    if (!allSceneIds.has(sceneId)) errors.push(`sceneEditions: unknown scene ${sceneId}`);
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) errors.push(`sceneEditions ${sceneId}: not an object`);
+    else {
+      if ('text' in entry && (typeof entry.text !== 'string' || !entry.text.trim() || entry.text.length > 800)) errors.push(`sceneEditions ${sceneId}: text must be a non-empty string of at most 800 characters`);
+      if ('image' in entry && (typeof entry.image !== 'string' || !entry.image.trim() || entry.image.includes('..'))) errors.push(`sceneEditions ${sceneId}: image must be a clean relative path`);
     }
   }
   return errors;

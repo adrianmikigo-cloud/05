@@ -14,7 +14,7 @@ Nazwa i zasady nazewnictwa: [`PROJECTS.md`](../PROJECTS.md) (FIVE VOICES należy
 | Warstwa | Plik | Odpowiada za |
 |---|---|---|
 | Dane | `js/data.js` | graf misji i scen, postacie, dowody, dedukcje, presety wyglądu, walidacja grafu |
-| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu), **kontrola** (arkusz skrótów + progi gestów) |
+| Silniki | `js/engines/*.js` | story, slider (crossfade + parallax + swipe), misje, sceny, dialogi, dowody, relacje, wybory, stan, zapis, audio, **sytuacja** (pasek + atlas), **reveal** (animacja tekstu), **kontrola** (arkusz skrótów + progi gestów), **edytor scen** (tekst + key frame) |
 | UI | `js/app.js` | wyłącznie okablowanie widoku — stan zmieniają silniki |
 | Styl | `cinematic.css` | HUD, intro, ekran gry, panel misji, ustawienia |
 | Architektura | [`ARCHITECTURE.md`](ARCHITECTURE.md) | opis modułów, kształt stanu, jak dodawać treść |
@@ -81,6 +81,7 @@ python3 -m http.server 5300            # z katalogu repo
 
 node tests/run-all.mjs                # wszystko naraz: 74 testy jednostkowe + 11 suit (532 asercje)
 node --test tests/cinematic.test.mjs   # graf, stan, dowody, dialogi, audio, zapis, sytuacja, reveal
+node --test tests/cinematic-edition.mjs # edytor scen: tekst + key frame, warstwy, walidacja
 node tests/cinematic-ui.mjs            # jsdom: pasek sytuacji, atlas, animacja tekstu (wymaga jsdom)
 node tests/cinematic-controls.mjs      # arkusz skrótów vs. prawdziwy handler klawiszy (jsdom)
 node tests/cinematic-a11y.mjs          # kontrast, inert, pułapka fokusu, poster klipu
@@ -303,6 +304,33 @@ ekranie (wtedy podgląd otwiera się nad prologiem i nie tworzy zapisu).
   nie zmienia `localStorage` ani galerii zakończeń. Silnik czyta stan gracza, więc finał
   oglądany na świeżym zapisie pokazuje uczciwy wariant („kolejność pozostaje niepewna”), a nie
   wyobrażoną wersję.
+
+## Edytor scen (Twój tekst i Twój kadr)
+
+Szuflada, w której zmieniasz to, co widać na ekranie wybranej sceny: **tekst narracji**
+i **key frame w tle**. Wejście: *Ustawienia → Edytor sceny — Twój tekst i Twój kadr*, albo
+przycisk **Edytuj** na pasku trybu reżysera (scena podglądu = scena do edycji).
+
+- **Tekst na ekranie** — pole uzupełnia się tym, co gracz właśnie widzi (wraz z wariantem
+  warunkowym), a zapis kasuje `conditionText` na tej scenie: Twoja wersja wygrywa z wariantem.
+  Tytuł, napisy, dialogi i nagranie lektora zostają oryginalne — to świadoma granica edytora.
+- **Kadr w tle** — siatka miniaturek z katalogu `../assets/data/shots.json` (112 kadrów
+  `keyframes/*`) plus kafelek *Oryginał*. Wybrany kadr zastępuje też klip video tej sceny
+  (inaczej film zasłaniałby tło); po *Przywróć oryginał* klip wraca. Brak katalogu
+  (offline, pierwsze wejście) = siatka gaśnie, edycja tekstu działa dalej.
+- **Zapis i warstwy** — *Zapisz zmiany* trafia do `localStorage` (`fv-edition-v1`,
+  `edition-engine.js`), *Przywróć oryginał* czyści jedną scenę, *Wyczyść wszystkie* (z potwierdzeniem)
+  całą lokalną warstwę. Wszystkie powierzchnie czytają te same dane — story, slider, kadry atlasu,
+  zwiastun i karty miejsc pokazują edycję bez osobnych haków.
+- **Publikacja** — *Eksport do data.js ↓* pobiera `scene-editions.js` z gotowym polem
+  `sceneEditions:`; wklejone do `world` w `js/data.js` obowiązują wszystkich graczy
+  (walidator sprawdza id scen i czystość ścieżek). Warstwa lokalna nadal wygrywa pole po polu,
+  więc edytujesz dalej bez kasowania publikacji.
+- **Oznaczenia** — w liście scen reżysera edytowane sceny dostają `✎`; stopka szuflady mówi
+  zawsze, czy scena żyje na *Twoja wersja*, *edycja opublikowana* czy *oryginał*.
+
+Testy: `node --test tests/cinematic-edition.mjs` (normalizacja, czystość funkcji, scalanie
+warstw, nakładanie na world, localStorage, eksport, walidacja publikacji).
 
 ## Udostępnianie przebiegu (karta PNG + linki głębokie)
 

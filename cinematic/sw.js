@@ -11,7 +11,7 @@
 // Scope is `/cinematic/`: the rest of the portfolio is untouched. Bump CACHE
 // when the shell changes; the old caches are deleted on activate.
 
-const CACHE = 'fv-v7';
+const CACHE = 'fv-v8';
 const SHELL = `${CACHE}-shell`;
 const DATA = `${CACHE}-data`;
 const MEDIA = `${CACHE}-media`;
@@ -62,6 +62,7 @@ const PRECACHE = [
   './js/engines/dialogue-engine.js',
   './js/engines/director-engine.js',
   './js/engines/dossier-engine.js',
+  './js/engines/edition-engine.js',
   './js/engines/ending-card-engine.js',
   './js/engines/endings-engine.js',
   './js/engines/evidence-engine.js',
