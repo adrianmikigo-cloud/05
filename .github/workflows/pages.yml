@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05]
   workflow_dispatch:
 
 permissions:
@@ -67,6 +67,14 @@ jobs:
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
           mkdir -p "$PAGES_ARTIFACT/my-ai-universe"
           cp -R dist/. "$PAGES_ARTIFACT/my-ai-universe/"
+          # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
+          # No other site in the artifact references these files.
+          cd onelove-orchestra
+          npm ci
+          npm run build
+          cd ..
+          mkdir -p "$PAGES_ARTIFACT/onelove-orchestra"
+          cp -R onelove-orchestra/dist/. "$PAGES_ARTIFACT/onelove-orchestra/"
       - uses: actions/configure-pages@v5
         with:
           enablement: true
