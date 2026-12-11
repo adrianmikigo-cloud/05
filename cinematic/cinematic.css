@@ -430,6 +430,16 @@ body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .sc
 /* ------------------------------ edytor scen ------------------------------ */
 .edition-drawer{width:min(520px,94vw)}
 .setting-field textarea{width:100%;padding:11px;border:1px solid #e5d7ba38;background:#0d1119;color:var(--paper);resize:vertical;min-height:150px;line-height:1.55}
+.setting-field input{width:100%;padding:11px;border:1px solid #e5d7ba38;background:#0d1119;color:var(--paper)}
+.edition-dialogue{margin:0 0 18px;padding:14px;border:1px solid var(--line);background:rgba(13,17,25,.72)}
+.edition-dialogue h3{margin-top:0}
+.edition-dialogue .setting-field{margin-bottom:12px}
+.edition-dialogue .setting-field:last-of-type{margin-bottom:6px}
+.edition-scenes{margin:0 0 14px;padding:10px 12px;border:1px dashed rgba(232,173,96,.4);background:rgba(13,17,25,.6)}
+.edition-scenes .setting-note{margin-top:0}
+.edition-jump{display:block;width:100%;padding:7px 10px;margin-top:6px;border:1px solid var(--line);background:#0d1119;color:#e1d8c6;font-size:12px;text-align:left;cursor:pointer}
+.edition-jump:hover{border-color:var(--accent)}
+.edition-jump:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .edition-current{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center;margin:0 0 14px;padding:10px;border:1px solid var(--line);background:rgba(13,17,25,.72)}
 .edition-current img{width:118px;aspect-ratio:16/10;object-fit:cover;border:1px solid rgba(229,215,186,.24)}
 .edition-current figcaption{margin:0;color:#c9b99d;font-size:11px;word-break:break-all}

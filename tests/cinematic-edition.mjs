@@ -2,12 +2,17 @@
 // Uruchomienie: node --test tests/cinematic-edition.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { world, validateWorld } from '../cinematic/js/data.js';
 import { resolveConditionalText } from '../cinematic/js/engines/scene-engine.js';
+import { resolveDialogue } from '../cinematic/js/engines/dialogue-engine.js';
 import {
   EDITION_KEY, normalizeEdition, getOverride, setSceneText, setSceneImage,
-  clearSceneOverride, clearAllOverrides, mergeEditions, countOverrides,
-  applyEdition, originalOf, loadEdition, saveEdition, editionSnippet,
+  setSceneDialogue, clearSceneOverride, clearAllOverrides, mergeEditions, countOverrides,
+  applyEdition, originalOf, loadEdition, saveEdition, editionSnippet, buildDataJs,
 } from '../cinematic/js/engines/edition-engine.js';
 
 // Node nie ma localStorage — podmieniamy je tak jak w latach testów zapisu.
@@ -134,6 +139,78 @@ test('editionSnippet produces a paste-ready sceneEditions fragment', () => {
   assert.deepEqual(JSON.parse(json), edition.scenes);
 });
 
+test('dialogue overrides are normalised, pure, and merge field by field', () => {
+  const dirty = normalizeEdition({ scenes: { 'intro-2': { dialogue: { speaker: '  ZOSIA  ', text: '  Moja kwestia.  ' } } } });
+  assert.deepEqual(dirty.scenes['intro-2'].dialogue, { speaker: 'ZOSIA', text: 'Moja kwestia.' });
+  assert.deepEqual(normalizeEdition({ scenes: { 'intro-2': { dialogue: { speaker: 'X', text: '   ' } } } }).scenes, {}, 'pusta kwestia wyrzucana');
+  const base = normalizeEdition(null);
+  const withLine = setSceneDialogue(base, 'intro-2', { speaker: 'KUBA', text: 'Słowa.' });
+  assert.equal(countOverrides(base), 0, 'wejście nietknięte');
+  assert.deepEqual(withLine.scenes['intro-2'].dialogue, { speaker: 'KUBA', text: 'Słowa.' });
+  const withBoth = setSceneText(withLine, 'intro-2', 'Tekst obok');
+  assert.deepEqual(Object.keys(withBoth.scenes['intro-2']).sort(), ['dialogue', 'text']);
+  const lineless = setSceneDialogue(withBoth, 'intro-2', null);
+  assert.deepEqual(lineless.scenes['intro-2'], { text: 'Tekst obok' }, 'pusta kwestia kasuje tylko dialog');
+  const merged = mergeEditions(normalizeEdition({ scenes: { 'intro-2': { dialogue: { text: 'Z data.js' }, image: 'a.webp' } } }), normalizeEdition({ scenes: { 'intro-2': { dialogue: { speaker: 'NINA', text: 'Lokalna' } } } }));
+  assert.equal(merged.scenes['intro-2'].dialogue.text, 'Lokalna', 'lokalna kwestia wygrywa');
+  assert.equal(merged.scenes['intro-2'].image, 'a.webp', 'kadr z data.js zostaje');
+});
+
+test('applyEdition replaces the whole dialogue line and restores the variants', () => {
+  const scene = findScene('dawn-1');
+  const original = { ...originalOf('dawn-1') };
+  assert.ok(original.dialogue?.variants?.length, 'dawn-1 ma warianty dialogu');
+  const flagState = { flags: { cipher_solved: true, deduction_future: true }, inventory: [], relationships: {} };
+  assert.equal(resolveDialogue(scene, flagState).variantIndex > 0, true, 'przed edycją wariant wygrywa');
+  applyEdition(world, normalizeEdition({ scenes: { 'dawn-1': { dialogue: { speaker: 'HALINA', text: 'To nasza ulica.' } } } }));
+  const shown = resolveDialogue(scene, flagState);
+  assert.equal(shown.text, 'To nasza ulica.');
+  assert.equal(shown.speaker, 'HALINA');
+  assert.equal(shown.variantIndex, 0, 'edycja nie ma już wariantów — linia jest zawsze ta sama');
+  assert.equal(scene.video, original.video, 'sam dialog nie kasuje klipu');
+  applyEdition(world, EMPTY);
+  assert.equal(scene.dialogue.text, original.dialogue.text, 'oryginalna kwestia wraca');
+  assert.equal(scene.dialogue.variants.length, original.dialogue.variants.length, 'warianty wracają');
+  assert.equal(resolveDialogue(scene, flagState).variantIndex > 0, true, 'znów wygrywa wariant');
+});
+
+test('buildDataJs emits the whole data.js with the edits baked into scenes', async () => {
+  const template = fs.readFileSync(path.join('cinematic', 'js', 'data.js'), 'utf8');
+  assert.equal(buildDataJs('', world), '', 'bez szablonu nie ma pliku');
+  assert.equal(buildDataJs('const x = 1;', world), '', 'bez znaczników nie ma pliku');
+  applyEdition(world, normalizeEdition({ scenes: {
+    'intro-1': { text: 'Wygenerowany tekst.', image: 'keyframes/keyframe-31-city-grid-at-night.webp' },
+    'dawn-1': { dialogue: { speaker: 'ZOSIA', text: 'Wygenerowana kwestia.' } },
+  } }));
+  try {
+    const file = buildDataJs(template, world);
+    assert.match(file, /^\/\/ FIVE VOICES — data\.js z edytora scen/);
+    assert.match(file, /const MEDIA_ROOT/);
+    assert.match(file, /export const layouts/);
+    assert.match(file, /export function validateWorld/);
+    assert.ok(file.indexOf('export const world') < file.indexOf('export function validateWorld'), 'kolejność części zachowana');
+    assert.match(file, /Wygenerowany tekst\./);
+    assert.match(file, /Wygenerowana kwestia\./);
+    assert.match(file, /"sceneEditions": \{\}/, 'edycje są w polach scen, nie w warstwie');
+    assert.ok(!file.includes('Latarnie mrugają raz'), 'oryginał nadpisany tekstem');
+    assert.ok(!file.includes('act1-anim06-keyframe-cinema.mp4'), 'klip zniknął razem z kafelkiem');
+    const tmp = path.join(os.tmpdir(), `fv-data-${Date.now()}.mjs`);
+    fs.writeFileSync(tmp, file, 'utf8');
+    try {
+      const generated = await import(pathToFileURL(tmp).href);
+      assert.deepEqual(generated.validateWorld(), [], 'wygenerowany plik przechodzi walidację');
+      assert.equal(generated.world.missions.prologue.scenes[0].text, 'Wygenerowany tekst.');
+      assert.equal(generated.world.missions.dawn.scenes[0].dialogue.text, 'Wygenerowana kwestia.');
+      assert.equal(generated.world.missions.prologue.scenes[0].conditionText, undefined, 'brak skasowanych pól w JSON');
+      assert.deepEqual(generated.world.sceneEditions, {});
+      assert.equal(generated.media.image('x.webp'), generated.media.image('x.webp'));
+    } finally { fs.rmSync(tmp, { force: true }); }
+  } finally {
+    applyEdition(world, EMPTY);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
 test('validateWorld rejects baked editions that point at unknown scenes', () => {
   const backup = world.sceneEditions;
   try {
@@ -143,6 +220,10 @@ test('validateWorld rejects baked editions that point at unknown scenes', () => 
     assert.ok(validateWorld().some(error => /sceneEditions intro-1/.test(error)), 'pusty tekst jest odrzucany');
     world.sceneEditions = { 'intro-1': { image: '../secret.webp' } };
     assert.ok(validateWorld().some(error => /clean relative path/.test(error)), 'ścieżka z .. jest odrzucana');
+    world.sceneEditions = { 'intro-2': { dialogue: { text: '   ' } } };
+    assert.ok(validateWorld().some(error => /dialogue needs a non-empty text/.test(error)), 'pusta kwestia jest odrzucana');
+    world.sceneEditions = { 'intro-2': { dialogue: { text: 'OK', speaker: 'x'.repeat(41) } } };
+    assert.ok(validateWorld().some(error => /dialogue speaker/.test(error)), 'zbyt długi mówca jest odrzucany');
     world.sceneEditions = { 'intro-1': { text: 'W porządku', image: 'keyframes/keyframe-14-the-ghost-stop.webp' } };
     assert.deepEqual(validateWorld(), [], 'poprawna edycja przechodzi');
   } finally {

@@ -1,12 +1,12 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=8';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=9';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
-import { StoryEngine } from './engines/story-engine.js?v=3';
-import { SliderEngine } from './engines/slider-engine.js?v=5';
-import { AudioEngine } from './engines/audio-engine.js?v=4';
+import { StoryEngine } from './engines/story-engine.js?v=4';
+import { SliderEngine } from './engines/slider-engine.js?v=6';
+import { AudioEngine } from './engines/audio-engine.js?v=5';
 import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=3';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=4';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
@@ -27,10 +27,10 @@ import { normalizeCatalog, pickPlate, bridgeOffer, archiveDeepLink, variantOf, p
 import { buildEndingCard, renderEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
 import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, sceneAt } from './engines/director-engine.js?v=1';
 import { buildDossier } from './engines/dossier-engine.js?v=1';
-import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, getOverride } from './engines/edition-engine.js?v=1';
+import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride } from './engines/edition-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionClearAll','editionStatus','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -1356,6 +1356,10 @@ function renderEditionDrawer() {
   el.editionMeta.textContent = [mission?.title, scene.id, `źródło: ${editionSource(scene.id)}`].filter(Boolean).join(' · ');
   // WYSIWYG: to, co widać na ekranie (wariant warunkowy albo tekst), trafia do pola.
   el.editionText.value = resolveConditionalText(scene.conditionText, engine.state) || scene.text || '';
+  const line = resolveSceneDialogue(scene, engine.state);
+  el.editionDialogue.hidden = !line;
+  if (line) { el.editionSpeaker.value = line.speaker || ''; el.editionLine.value = line.text || ''; }
+  renderEditionScenes();
   renderEditionCurrent();
   renderShotGrid();
   updateEditionStatus();
@@ -1452,6 +1456,11 @@ function saveEditionDraft() {
   const text = el.editionText.value.replace(/\r\n?/g, '\n').trim();
   const originalImage = editionOriginalImage(scene.id);
   let next = setSceneText(localEdition, scene.id, text); // pusty tekst = usunięcie pola
+  if (!el.editionDialogue.hidden) {
+    const speaker = el.editionSpeaker.value.replace(/\s+/g, ' ').trim().slice(0, 40);
+    const spoken = el.editionLine.value.replace(/\r\n?/g, '\n').trim();
+    next = setSceneDialogue(next, scene.id, spoken ? { speaker, text: spoken } : null);
+  }
   // Kadr równy oryginałowi kasuje pole — dzięki temu wraca też klip sceny.
   next = editor.image && editor.image !== originalImage ? setSceneImage(next, scene.id, editor.image) : setSceneImage(next, scene.id, '');
   commitEdition(next, `Zapisano scenę „${scene.title}” · scen zmienionych: ${countOverrides(next)}.`);
@@ -1473,6 +1482,61 @@ function exportEditions() {
   if (!Object.keys(scenes).length) { announce('Brak edycji do eksportu — najpierw zmień tekst lub kadr.'); return; }
   downloadText('scene-editions.js', editionSnippet(edition));
   announce('Pobrano scene-editions.js — wklej pole sceneEditions do world w data.js, aby edycje obowiązywały wszystkich.');
+}
+// Cały plik data.js z edycjami wbitymi w pola scen — szablon (nagłówek +
+// walidator) bierzemy z serwowanego źródła, world leci jako JSON.
+async function exportDataJs() {
+  if (!countOverrides(edition)) { announce('Brak edycji do zapisu — najpierw zmień tekst, dialog lub kadr.'); return; }
+  try {
+    const response = await fetch('./js/data.js');
+    if (!response.ok) throw new Error('template');
+    const source = await response.text();
+    const file = buildDataJs(source, world);
+    if (!file) throw new Error('markers');
+    downloadText('data.js', file);
+    announce('Pobrano data.js z Twoimi edycjami — podmień cinematic/js/data.js i zbij ?v= w importach (sekcja Edytor scen w README).');
+  } catch {
+    announce('Nie udało się odczytać szablonu data.js — spróbuj ponownie przy działającej sieci.');
+  }
+}
+function sceneLocationById(sceneId) {
+  for (const [missionId, mission] of Object.entries(world.missions)) {
+    const index = mission.scenes.findIndex(item => item.id === sceneId);
+    if (index >= 0) return { missionId, index, scene: mission.scenes[index] };
+  }
+  return null;
+}
+// Lista wszystkich edytowanych scen (wielu klatek/dialogów naraz) — klik
+// przenosi podgląd i odświeża edytor na wskazanej scenie.
+function renderEditionScenes() {
+  const box = el.editionScenes;
+  if (!box) return;
+  const ids = Object.keys((edition && edition.scenes) || {});
+  box.replaceChildren();
+  box.hidden = ids.length === 0;
+  if (!ids.length) return;
+  const label = document.createElement('p');
+  label.className = 'setting-note';
+  label.textContent = `Twoje edycje (${ids.length}) — kliknij, aby przejść do sceny:`;
+  box.append(label);
+  for (const sceneId of ids) {
+    const at = sceneLocationById(sceneId);
+    if (!at) continue;
+    const override = edition.scenes[sceneId];
+    const marks = [override.text && 'tekst', override.dialogue && 'dialog', override.image && 'kadr'].filter(Boolean).join(' · ') || 'edycja';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'edition-jump';
+    button.textContent = `${at.scene.title} — ${marks}`;
+    button.addEventListener('click', () => jumpToEditedScene(sceneId));
+    box.append(button);
+  }
+}
+function jumpToEditedScene(sceneId) {
+  const at = sceneLocationById(sceneId);
+  if (!at) return;
+  enterPreview(at.missionId, at.index);
+  openDrawer('editionDrawer');
 }
 function showMissionTab(tab) { uiSound.setEnabled(sfxEnabled()); uiSound.play('paper'); const board=tab==='evidence'; el.missionJournal.hidden=board; el.evidenceBoard.hidden=!board; el.journalTab.classList.toggle('is-active',!board); el.evidenceTab.classList.toggle('is-active',board); el.journalTab.setAttribute('aria-selected',String(!board)); el.evidenceTab.setAttribute('aria-selected',String(board)); if(board)renderEvidenceBoard(); }
 function togglePause(value=!paused) { paused=value; el.pauseOverlay.hidden=!paused; el.pauseButton.setAttribute('aria-pressed',String(paused)); el.storyScreen.classList.toggle('is-paused',paused); if(paused){slider.stopAuto();audioEngine.pause();el.dialogueAudio.pause();sfx.pause();score.pause();uiSound.stop();uiSound.setEnabled(false);el.sceneVideo.pause();} else {uiSound.setEnabled(sfxEnabled());render();sfx.resume();score.resume();const scene=getScene(world,engine.state);if(scene?.video)el.sceneVideo.play().catch(()=>{});} }
@@ -1569,8 +1633,11 @@ function bind() {
   el.editionSave.onclick=()=>saveEditionDraft();
   el.editionReset.onclick=()=>resetEditionScene();
   el.editionExport.onclick=()=>exportEditions();
+  el.editionExportData.onclick=()=>exportDataJs();
   el.editionClearAll.onclick=()=>clearAllEditions();
   el.editionText.oninput=()=>{editor.dirty=true;updateEditionStatus();};
+  el.editionSpeaker.oninput=()=>{editor.dirty=true;updateEditionStatus();};
+  el.editionLine.oninput=()=>{editor.dirty=true;updateEditionStatus();};
   el.directorShare.onclick=copyPreviewLink;
   // From the intro: open the scene browser over a silent prologue preview; leaving
   // the preview puts the intro back exactly as it was.

@@ -189,6 +189,11 @@ export function validateWorld(data = world) {
     else {
       if ('text' in entry && (typeof entry.text !== 'string' || !entry.text.trim() || entry.text.length > 800)) errors.push(`sceneEditions ${sceneId}: text must be a non-empty string of at most 800 characters`);
       if ('image' in entry && (typeof entry.image !== 'string' || !entry.image.trim() || entry.image.includes('..'))) errors.push(`sceneEditions ${sceneId}: image must be a clean relative path`);
+      if ('dialogue' in entry) {
+        const dialogue = entry.dialogue;
+        if (!dialogue || typeof dialogue !== 'object' || Array.isArray(dialogue) || typeof dialogue.text !== 'string' || !dialogue.text.trim() || dialogue.text.length > 800) errors.push(`sceneEditions ${sceneId}: dialogue needs a non-empty text of at most 800 characters`);
+        else if ('speaker' in dialogue && (typeof dialogue.speaker !== 'string' || dialogue.speaker.length > 40)) errors.push(`sceneEditions ${sceneId}: dialogue speaker must be a string of at most 40 characters`);
+      }
     }
   }
   return errors;
