@@ -13,7 +13,7 @@ i eksport WAV, PNG oraz wideo — bez plików audio, bez serwera, bez zależnoś
 | `index.html` | układ: scena, lista utworów, efekty, obraz, eksport |
 | `style.css` | wygląd; każdy utwór przynosi własną parę kolorów (`[data-track]`) |
 | `js/instruments.js` | wszystkie głosy: organy, gitara, Rhodes, pad, dzwonki, marimba, bas, dub bass, Reese, sekcja dęta, melodica i perkusja |
-| `js/tracks.js` | dwanaście utworów: tempo, tonacja, progresja, bas, melodia, perkusja |
+| `js/tracks.js` | trzynaście utworów: tempo, tonacja, progresja, bas, melodia, perkusja |
 | `js/sequencer.js` | zegar sekwencera, łańcuch master (kompresor + limiter), pogłos i delay |
 | `js/visuals.js` | dwadzieścia siedem efektów rysowania |
 | `js/export-wav.js` | render offline do 16-bitowego WAV |
