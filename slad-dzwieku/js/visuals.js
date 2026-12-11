@@ -7,6 +7,7 @@
 //   frame = {
 //     pen, w, h,            canvas + context (already scaled for DPR)
 //     accent, secondary,    track palette
+//     third,                third colour (reggae tricolour needs all three)
 //     bass, mid, high,      smoothed 0..1 band energy
 //     wave,                 Uint8Array time-domain data (128 = silence)
 //     spectrum,             Uint8Array frequency data
@@ -546,6 +547,361 @@ export const EFFECTS = {
       pen.globalAlpha = 1;
     },
   },
+  kaleidoscope: {
+    name: 'Kalejdoskop',
+    hint: 'Jedna fala rozłożona na osiem luster — symetria rośnie z basem.',
+    draw({ pen, w, h, accent, secondary, third, wave, bass, playing, phase }) {
+      const x = w / 2;
+      const y = h / 2;
+      const radius = Math.min(w, h) * 0.42;
+      const slices = 8;
+      pen.save();
+      pen.translate(x, y);
+      pen.rotate(phase * Math.PI * 0.5);
+      for (const mirror of [1, -1]) {
+        for (let s = 0; s < slices; s++) {
+          pen.save();
+          pen.scale(1, mirror);
+          pen.rotate((s / slices) * Math.PI * 2);
+          pen.beginPath();
+          for (let i = 0; i <= 64; i++) {
+            const t = i / 64;
+            const sample = playing ? (wave[Math.floor(t * (wave.length - 1))] - 128) / 128 : Math.sin(t * 8) * 0.1;
+            const r = radius * (0.28 + t * 0.72) * (1 + sample * (0.22 + bass * 0.3));
+            const a = t * (Math.PI / slices);
+            const px = Math.cos(a) * r;
+            const py = Math.sin(a) * r;
+            if (i === 0) pen.moveTo(px, py);
+            else pen.lineTo(px, py);
+          }
+          pen.globalAlpha = 0.32 + 0.45 * Math.abs(Math.sin(s * 0.9 + phase * 6));
+          pen.strokeStyle = [accent, secondary, third][s % 3];
+          pen.lineWidth = 1.5;
+          pen.stroke();
+          pen.restore();
+        }
+      }
+      pen.restore();
+      pen.globalAlpha = 1;
+    },
+  },
+
+  lissajous: {
+    name: 'Lissajous',
+    hint: 'Dwie częstotliwości rysują figurę — kształt zmienia się z każdym pasmem.',
+    draw({ pen, w, h, accent, secondary, third, bass, mid, high, wave, playing, phase }) {
+      const x = w / 2;
+      const y = h / 2;
+      const size = Math.min(w, h) * 0.4;
+      const a = 2 + Math.round(mid * 5);
+      const b = 3 + Math.round(high * 6);
+      for (let layer = 0; layer < 3; layer++) {
+        pen.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const t = (i / 360) * Math.PI * 2;
+          const mod = playing ? ((wave[Math.floor((i / 360) * (wave.length - 1))] - 128) / 128) * 0.14 : 0;
+          const px = x + Math.sin(a * t + phase * Math.PI * 2 + layer * 0.5) * size * (1 + mod + bass * 0.15);
+          const py = y + Math.sin(b * t + layer * 0.8) * size * (1 + mod);
+          if (i === 0) pen.moveTo(px, py);
+          else pen.lineTo(px, py);
+        }
+        pen.globalAlpha = 0.72 - layer * 0.17;
+        pen.strokeStyle = [accent, secondary, third][layer];
+        pen.lineWidth = 1.7 - layer * 0.3;
+        pen.stroke();
+      }
+      pen.globalAlpha = 1;
+    },
+  },
+
+  aurora: {
+    name: 'Zorza',
+    hint: 'Miękkie wstęgi światła płyną nad horyzontem jak zorza polarna.',
+    draw({ pen, w, h, accent, secondary, third, spectrum, playing, phase, high }) {
+      const bands = 6;
+      for (let b = bands - 1; b >= 0; b--) {
+        const base = h * (0.3 + b * 0.085);
+        const amp = h * (0.05 + 0.05 * Math.abs(Math.sin(b + phase)));
+        const grad = pen.createLinearGradient(0, base - amp, 0, base + amp * 2);
+        grad.addColorStop(0, 'transparent');
+        grad.addColorStop(0.5, [accent, secondary, third][b % 3]);
+        grad.addColorStop(1, 'transparent');
+        pen.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const t = i / 120;
+          const energy = playing ? spectrum[Math.floor(t * 90) + b * 10] / 255 : 0.2;
+          const px = t * w;
+          const py = base + Math.sin(t * 6 + phase * 4 + b) * amp + Math.sin(t * 17 + phase * 9) * amp * 0.3 * energy;
+          if (i === 0) pen.moveTo(px, py);
+          else pen.lineTo(px, py);
+        }
+        pen.lineTo(w, h);
+        pen.lineTo(0, h);
+        pen.closePath();
+        pen.globalAlpha = 0.1 + (playing ? 0.16 : 0.04) + high * 0.08;
+        pen.fillStyle = grad;
+        pen.fill();
+      }
+      pen.globalAlpha = 1;
+    },
+  },
+
+  fireworks: {
+    name: 'Fajerwerki',
+    hint: 'Wybuchy w rytm stopy — iskry rozchodzą się promieniście i gasną.',
+    sparks: [],
+    reset() { this.sparks = []; },
+    draw({ pen, w, h, accent, secondary, third, bass, punch, playing, dt }) {
+      if (playing && (punch > 0.5 || this.sparks.length === 0) && this.sparks.length < 700) {
+        const cx = w * (0.2 + Math.random() * 0.6);
+        const cy = h * (0.2 + Math.random() * 0.4);
+        const count = 22 + Math.round(bass * 30);
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * TAU;
+          const speed = 60 + Math.random() * 250 * (0.6 + bass);
+          this.sparks.push({
+            x: cx, y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            color: [accent, secondary, third][i % 3],
+            size: 1 + Math.random() * 2.2,
+          });
+        }
+      }
+      pen.globalAlpha = 1;
+      this.sparks = this.sparks.filter((s) => {
+        const step = Math.min(dt, 0.05);
+        s.vx *= 0.985;
+        s.vy = s.vy * 0.985 + 120 * step;
+        s.x += s.vx * step;
+        s.y += s.vy * step;
+        s.life -= step * 0.85;
+        if (s.life <= 0) return false;
+        pen.beginPath();
+        pen.globalAlpha = s.life;
+        pen.fillStyle = s.color;
+        pen.arc(s.x, s.y, s.size, 0, TAU);
+        pen.fill();
+        return true;
+      });
+      pen.globalAlpha = 1;
+    },
+  },
+
+  vortex: {
+    name: 'Wir',
+    hint: 'Spirala kręci się coraz szybciej, gdy rośnie bas.',
+    draw({ pen, w, h, accent, secondary, third, bass, spectrum, playing, phase }) {
+      const x = w / 2;
+      const y = h / 2;
+      const maxR = Math.min(w, h) * 0.46;
+      const arms = 5;
+      for (let arm = 0; arm < arms; arm++) {
+        pen.beginPath();
+        for (let i = 0; i <= 90; i++) {
+          const t = i / 90;
+          const energy = playing ? spectrum[Math.floor(t * 160) + arm * 4] / 255 : 0.15;
+          const angle = t * Math.PI * 4 + phase * Math.PI * 2 + (arm / arms) * TAU;
+          const r = maxR * (0.15 + t * 0.85) * (0.85 + energy * 0.35 + bass * 0.1);
+          const px = x + Math.cos(angle) * r;
+          const py = y + Math.sin(angle) * r;
+          if (i === 0) pen.moveTo(px, py);
+          else pen.lineTo(px, py);
+        }
+        pen.globalAlpha = 0.28 + arm * 0.11;
+        pen.strokeStyle = [accent, secondary, third][arm % 3];
+        pen.lineWidth = 1.4;
+        pen.stroke();
+      }
+      pen.globalAlpha = 1;
+    },
+  },
+
+  gridwave: {
+    name: 'Siatka',
+    hint: 'Druciana membrana faluje wraz z przebiegiem sygnału.',
+    draw({ pen, w, h, accent, secondary, third, wave, spectrum, playing, phase, high }) {
+      const cols = 22;
+      const rows = 12;
+      const point = (c, r) => {
+        const t = c / cols;
+        const u = r / rows;
+        const energy = playing ? spectrum[Math.floor(t * 140) + r * 2] / 255 : 0.1;
+        const sample = playing ? (wave[Math.floor(t * (wave.length - 1))] - 128) / 128 : 0.1;
+        return [
+          20 + t * (w - 40),
+          h * 0.24 + u * h * 0.52 + Math.sin(t * 10 + phase * 6 + u * 3) * h * 0.04 * (1 + energy * 2) + sample * h * 0.06,
+        ];
+      };
+      for (let r = 0; r <= rows; r++) {
+        pen.beginPath();
+        for (let c = 0; c <= cols; c++) {
+          const [x, y] = point(c, r);
+          if (c === 0) pen.moveTo(x, y);
+          else pen.lineTo(x, y);
+        }
+        pen.globalAlpha = 0.16 + 0.5 * (r / rows);
+        pen.strokeStyle = r % 3 === 0 ? third : accent;
+        pen.lineWidth = 1;
+        pen.stroke();
+      }
+      for (let c = 0; c <= cols; c += 2) {
+        pen.beginPath();
+        for (let r = 0; r <= rows; r++) {
+          const [x, y] = point(c, r);
+          if (r === 0) pen.moveTo(x, y);
+          else pen.lineTo(x, y);
+        }
+        pen.globalAlpha = 0.12 + high * 0.22;
+        pen.strokeStyle = secondary;
+        pen.lineWidth = 1;
+        pen.stroke();
+      }
+      pen.globalAlpha = 1;
+    },
+  },
+
+  glitch: {
+    name: 'Glitch',
+    hint: 'Cyfrowe zacięcia i przesunięcia — im głośniej, tym więcej błędów.',
+    draw({ pen, w, h, accent, secondary, third, spectrum, playing, phase, high, bass }) {
+      pen.globalAlpha = 0.06;
+      pen.fillStyle = secondary;
+      for (let y = 0; y < h; y += 4) pen.fillRect(0, y, w, 1);
+
+      const blocks = playing ? 5 + Math.round(high * 20) : 4;
+      for (let i = 0; i < blocks; i++) {
+        const seed = Math.sin(i * 12.9898 + phase * 78.233) * 43758.5453;
+        const rnd = seed - Math.floor(seed);
+        const bx = rnd * w;
+        const by = ((rnd * 7.13) % 1) * h;
+        const bw = (0.04 + rnd * 0.25) * w;
+        const bh = 2 + rnd * 10;
+        pen.globalAlpha = 0.14 + rnd * 0.45;
+        pen.fillStyle = [accent, secondary, third][i % 3];
+        pen.fillRect(bx, by, bw, bh);
+      }
+
+      const bars = 40;
+      for (let i = 0; i < bars; i++) {
+        const energy = playing ? spectrum[Math.floor((i / bars) * 200) + 3] / 255 : 0;
+        const bh = energy * h * 0.5 * (0.4 + (0.5 + 0.5 * Math.sin(i + phase * 40)));
+        pen.globalAlpha = 0.1 + energy * 0.6;
+        pen.fillStyle = i % 2 ? accent : third;
+        pen.fillRect((i / bars) * w, h - bh, w / bars - 2, bh);
+      }
+      pen.globalAlpha = 1;
+    },
+  },
+
+  bloom: {
+    name: 'Kwiat',
+    hint: 'Płatki otwierają się z każdym akordem — więcej środka, więcej płatków.',
+    draw({ pen, w, h, accent, secondary, third, bass, mid, high, playing, phase }) {
+      const x = w / 2;
+      const y = h / 2;
+      const petals = 6 + Math.round(mid * 8);
+      const radius = Math.min(w, h) * (0.14 + bass * 0.1);
+      for (let p = 0; p < petals; p++) {
+        const angle = (p / petals) * TAU + phase * 0.6;
+        const len = radius * (1.5 + high * 1.6 + Math.sin(p * 1.7 + phase * 4) * 0.3);
+        pen.beginPath();
+        pen.moveTo(x, y);
+        pen.quadraticCurveTo(
+          x + Math.cos(angle - 0.35) * len * 0.7,
+          y + Math.sin(angle - 0.35) * len * 0.7,
+          x + Math.cos(angle) * len,
+          y + Math.sin(angle) * len,
+        );
+        pen.quadraticCurveTo(
+          x + Math.cos(angle + 0.35) * len * 0.7,
+          y + Math.sin(angle + 0.35) * len * 0.7,
+          x,
+          y,
+        );
+        pen.globalAlpha = 0.1 + 0.28 * Math.abs(Math.sin(p + phase * 3));
+        pen.fillStyle = [accent, secondary, third][p % 3];
+        pen.fill();
+        pen.globalAlpha = 0.38;
+        pen.strokeStyle = [accent, secondary, third][(p + 1) % 3];
+        pen.lineWidth = 1;
+        pen.stroke();
+      }
+      pen.beginPath();
+      pen.globalAlpha = 0.85;
+      pen.fillStyle = accent;
+      pen.arc(x, y, radius * 0.4 + (playing ? bass * radius * 0.5 : 0), 0, TAU);
+      pen.fill();
+      pen.globalAlpha = 1;
+    },
+  },
+
+  ripple: {
+    name: 'Krople',
+    hint: 'Każde uderzenie stopy upuszcza kroplę — kręgi rozchodzą się i gasną.',
+    drops: [],
+    reset() { this.drops = []; },
+    draw({ pen, w, h, accent, secondary, third, punch, playing }) {
+      if (playing && (punch > 0.55 || this.drops.length === 0) && this.drops.length < 24) {
+        this.drops.push({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: h * (0.25 + Math.random() * 0.5),
+          r: 0,
+          life: 1,
+          color: [accent, secondary, third][Math.floor(Math.random() * 3)],
+        });
+      }
+      pen.globalAlpha = 1;
+      this.drops = this.drops.filter((d) => {
+        d.r += Math.min(w, h) * 0.011;
+        d.life -= 0.018;
+        if (d.life <= 0) return false;
+        pen.beginPath();
+        pen.globalAlpha = d.life * 0.8;
+        pen.strokeStyle = d.color;
+        pen.lineWidth = 1.2 + d.life * 2;
+        pen.arc(d.x, d.y, d.r, 0, TAU);
+        pen.stroke();
+        return true;
+      });
+      pen.globalAlpha = 1;
+    },
+  },
+
+  comet: {
+    name: 'Komety',
+    hint: 'Komety krążą wokół środka — ogon drga wraz z górą pasma.',
+    draw({ pen, w, h, accent, secondary, third, bass, high, playing, phase }) {
+      const x = w / 2;
+      const y = h / 2;
+      const base = Math.min(w, h) * 0.34;
+      for (let i = 0; i < 5; i++) {
+        const angle = phase * TAU * (0.5 + i * 0.12) + i * 1.3;
+        const r = base * (0.7 + i * 0.1 + (playing ? bass * 0.12 : 0));
+        const px = x + Math.cos(angle) * r;
+        const py = y + Math.sin(angle) * r * 0.8;
+        for (let t = 0; t < 14; t++) {
+          const tr = r * (1 - t * 0.02);
+          const ta = angle - t * 0.06;
+          const tx = x + Math.cos(ta) * tr;
+          const ty = y + Math.sin(ta) * tr * 0.8;
+          pen.beginPath();
+          pen.globalAlpha = (1 - t / 14) * 0.5;
+          pen.fillStyle = [accent, secondary, third][i % 3];
+          pen.arc(tx, ty, Math.max(1, (6 - t * 0.4) * (1 + high * 0.3)), 0, TAU);
+          pen.fill();
+        }
+        pen.beginPath();
+        pen.globalAlpha = 0.95;
+        pen.fillStyle = accent;
+        pen.arc(px, py, 3 + high * 4, 0, TAU);
+        pen.fill();
+      }
+      pen.globalAlpha = 1;
+    },
+  },
+
 };
 
 export const EFFECT_ORDER = Object.keys(EFFECTS);

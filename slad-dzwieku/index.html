@@ -24,8 +24,8 @@
         </span>
       </div>
       <nav class="masthead__nav" aria-label="Skróty">
-        <a href="#utwory">Utwory <b>12</b></a>
-        <a href="#efekty">Efekty <b>16</b></a>
+        <a href="#utwory">Utwory <b data-count-tracks>13</b></a>
+        <a href="#efekty">Efekty <b data-count-effects>27</b></a>
         <a href="#eksport">Eksport</a>
       </nav>
       <button class="ghost" type="button" data-fullscreen>
@@ -77,7 +77,7 @@
         <section id="efekty" class="group group--effects">
           <div class="group__head">
             <h2>Efekt</h2>
-            <span class="count">16</span>
+            <span class="count" data-count-effects>27</span>
           </div>
           <div class="effects" data-effects></div>
           <p class="blurb" data-effect-hint></p>
@@ -96,6 +96,30 @@
           </label>
         </section>
 
+        <section class="group">
+          <div class="group__head"><h2>Tło</h2></div>
+          <div class="bg">
+            <button class="bg__opt is-active" type="button" data-background="transparent" data-background-clear>
+              <span class="bg__swatch bg__swatch--transparent" aria-hidden="true"></span>
+              Ciemne
+            </button>
+            <button class="bg__opt" type="button" data-background="image" data-background-pick>
+              <span class="bg__swatch bg__swatch--image" aria-hidden="true"></span>
+              Wczytaj obraz
+            </button>
+          </div>
+          <input type="file" accept="image/*" data-background-file hidden>
+          <p class="blurb">Zdjęcie z dysku leży pod wizualizacją — dopasuje się do kadru i zostanie przygaszone, żeby linie były czytelne. „Zapisz PNG” zapisuje klatkę z przezroczystym tłem (alfa), a „Nagraj wideo” nagrywa scenę razem z muzyką.</p>
+          <button class="ghost ghost--wide" type="button" data-frame-png>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="9" cy="10" r="1.6" fill="currentColor"/>
+              <path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            Zapisz PNG (alpha)
+          </button>
+        </section>
+
         <section id="eksport" class="group group--export">
           <div class="group__head"><h2>Eksport</h2></div>
           <label class="select">
@@ -108,13 +132,40 @@
             </select>
           </label>
           <button class="primary" type="button" data-export>Pobierz WAV</button>
+
+          <div class="export__split" aria-hidden="true"></div>
+          <div class="export__row">
+            <label class="select select--inline">
+              <span>Wideo</span>
+              <select data-video-length>
+                <option value="10">10 s</option>
+                <option value="20" selected>20 s</option>
+                <option value="30">30 s</option>
+                <option value="60">60 s</option>
+              </select>
+            </label>
+            <label class="select select--inline">
+              <span>Klatki</span>
+              <select data-video-fps>
+                <option value="30">30 fps</option>
+                <option value="60" selected>60 fps</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary primary--ghost" type="button" data-video>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none">
+              <rect x="3" y="6" width="13" height="12" rx="2.4" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M16 11l4.2-2.6v7.2L16 13z" fill="currentColor"/>
+            </svg>
+            Nagraj wideo
+          </button>
           <p class="status" data-status role="status">Gotowe. Wybierz utwór i naciśnij play.</p>
         </section>
       </aside>
     </main>
 
     <footer class="footnote">
-      <p>Każdy dźwięk powstaje w przeglądarce — bez plików audio i bez serwera. Dwanaście gatunków, szesnaście wizualizacji, eksport WAV offline.</p>
+      <p>Każdy dźwięk powstaje w przeglądarce — bez plików audio i bez serwera. Trzynaście gatunków, dwadzieścia siedem wizualizacji, eksport WAV i wideo.</p>
       <p>Audio: Web Audio API · Obraz: Canvas 2D</p>
     </footer>
   </div>

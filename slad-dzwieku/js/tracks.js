@@ -355,6 +355,33 @@ export const TRACKS = [
     bassVoice: 'bass',
     leadVoice: 'marimba',
   },
+  {
+    id: 'tricolour',
+    name: 'Trójkolor',
+    blurb: 'Żółty, zielony, czerwony — one-drop z dęciakami i basem w barwach Jamajki.',
+    bpm: 80,
+    steps: 16,
+    swing: 0.05,
+    root: 44,
+    stepsScale: MINOR,
+    key: 'G# minor',
+    palette: 'tricolour',
+    voices: ['organ', 'brass', 'guitar', 'dubBass', 'melodica'],
+    chords: [[1, 4, 1], [5, 4, 6], [9, 4, 4], [13, 4, 5]],
+    drums: {
+      kick: [[8, 1], [14, 0.85]],
+      snare: [[4, 0.75], [12, 0.85]],
+      hat: hats(8, { every: 2 }),
+      rim: [[7, 0.5], [15, 0.6]],
+      shaker: [[2, 0.32], [6, 0.3], [10, 0.32], [14, 0.3]],
+    },
+    bass: figure(44, MINOR, [[1, 0, 3], [1, 4, 2], [3, 7, 1], [1, 8, 3], [5, 12, 2], [4, 14, 2]], -1),
+    lead: figure(44, MINOR, [[3, 0, 1], [5, 2, 1], [6, 4, 2], [5, 7, 1], [3, 8, 1], [5, 10, 1], [8, 12, 2], [6, 14, 1]], 1),
+    comp: 'organ',
+    arp: figure(44, MINOR, [[3, 1, 1], [5, 3, 1], [8, 5, 1], [5, 9, 1], [3, 11, 1], [1, 13, 1], [3, 15, 1]], 0),
+    bassVoice: 'dubBass',
+    leadVoice: 'brass',
+  },
 ];
 
 export const TRACK_BY_ID = Object.fromEntries(TRACKS.map((track) => [track.id, track]));
