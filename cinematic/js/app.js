@@ -1,12 +1,12 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=9';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=10';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
-import { StoryEngine } from './engines/story-engine.js?v=4';
-import { SliderEngine } from './engines/slider-engine.js?v=6';
-import { AudioEngine } from './engines/audio-engine.js?v=5';
+import { StoryEngine } from './engines/story-engine.js?v=5';
+import { SliderEngine } from './engines/slider-engine.js?v=7';
+import { AudioEngine } from './engines/audio-engine.js?v=6';
 import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=4';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=5';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';

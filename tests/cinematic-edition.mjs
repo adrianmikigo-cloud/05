@@ -30,6 +30,14 @@ const findScene = id => {
   }
   return null;
 };
+// Testy nie mogą zakładać konkretnej treści data.js (plik bywa wersją gracza
+// z wbitymi edycjami) — szukamy scen o właściwościach, których potrzebujemy.
+const findSceneWhere = predicate => {
+  for (const mission of Object.values(world.missions)) {
+    for (const scene of mission.scenes) if (predicate(scene)) return scene;
+  }
+  return null;
+};
 const EMPTY = normalizeEdition(null);
 // Pierwsze wywołanie robi kopię oryginałów świata (pristine snapshot).
 applyEdition(world, EMPTY);
@@ -80,14 +88,18 @@ test('mergeEditions lets the local layer win field by field', () => {
 });
 
 test('applyEdition replaces text and keyframe everywhere and restores originals', () => {
-  const scene = findScene('intro-1');
-  const original = { ...originalOf('intro-1') };
-  assert.ok(original.image && original.video, 'intro-1 ma oryginalny kadr i klip');
-  const edited = normalizeEdition({ scenes: { 'intro-1': { text: 'Moja nocna linia.', image: 'keyframes/keyframe-31-city-grid-at-night.webp' } } });
+  const scene = findSceneWhere(item => Boolean(item.video && item.image));
+  assert.ok(scene, 'graf ma scenę z klipem');
+  const original = { ...originalOf(scene.id) };
+  assert.ok(original.image && original.video, `${scene.id} ma oryginalny kadr i klip`);
+  const otherImage = original.image === 'keyframes/keyframe-31-city-grid-at-night.webp'
+    ? 'keyframes/keyframe-14-the-ghost-stop.webp'
+    : 'keyframes/keyframe-31-city-grid-at-night.webp';
+  const edited = normalizeEdition({ scenes: { [scene.id]: { text: 'Moja nocna linia.', image: otherImage } } });
   applyEdition(world, edited);
   applyEdition(world, edited); // idempotentne
   assert.equal(scene.text, 'Moja nocna linia.');
-  assert.equal(scene.image, 'keyframes/keyframe-31-city-grid-at-night.webp');
+  assert.equal(scene.image, otherImage);
   assert.equal(scene.video, undefined, 'wybrany kadr zastępuje klip w tej scenie');
   assert.equal(resolveConditionalText(scene.conditionText, { flags: {}, inventory: [] }), '', 'edycja tekstu wygrywa z wariantem warunkowym');
   assert.deepEqual(validateWorld(), [], 'warstwa edycji nie psuje walidacji świata');
@@ -157,12 +169,13 @@ test('dialogue overrides are normalised, pure, and merge field by field', () => 
 });
 
 test('applyEdition replaces the whole dialogue line and restores the variants', () => {
-  const scene = findScene('dawn-1');
-  const original = { ...originalOf('dawn-1') };
-  assert.ok(original.dialogue?.variants?.length, 'dawn-1 ma warianty dialogu');
-  const flagState = { flags: { cipher_solved: true, deduction_future: true }, inventory: [], relationships: {} };
+  const scene = findSceneWhere(item => (item.dialogue?.variants || []).some(v => v.when?.flags && !v.when?.relationships));
+  assert.ok(scene, 'graf ma dialog z wariantem tylko-flagowym');
+  const original = { ...originalOf(scene.id) };
+  const variant = scene.dialogue.variants.find(v => v.when?.flags && !v.when?.relationships);
+  const flagState = { flags: { ...variant.when.flags }, inventory: [], relationships: {} };
   assert.equal(resolveDialogue(scene, flagState).variantIndex > 0, true, 'przed edycją wariant wygrywa');
-  applyEdition(world, normalizeEdition({ scenes: { 'dawn-1': { dialogue: { speaker: 'HALINA', text: 'To nasza ulica.' } } } }));
+  applyEdition(world, normalizeEdition({ scenes: { [scene.id]: { dialogue: { speaker: 'HALINA', text: 'To nasza ulica.' } } } }));
   const shown = resolveDialogue(scene, flagState);
   assert.equal(shown.text, 'To nasza ulica.');
   assert.equal(shown.speaker, 'HALINA');

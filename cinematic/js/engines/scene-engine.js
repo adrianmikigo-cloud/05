@@ -1,4 +1,4 @@
-import { media } from '../data.js?v=9';
+import { media } from '../data.js?v=10';
 export function getMission(world, state) { return world.missions[state.missionId]; }
 export function getScene(world, state) { const mission = getMission(world, state); return mission?.scenes[Math.min(state.sceneIndex, mission.scenes.length - 1)] || null; }
 export function getSceneImage(scene) { return scene?.image ? media.image(scene.image) : ''; }
