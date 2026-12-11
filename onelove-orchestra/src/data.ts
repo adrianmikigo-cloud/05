@@ -2,6 +2,12 @@
 // (home, about, gallery, contact), the band's YouTube channel, Bandsintown and
 // Ticketmaster. Dates marked "source" are external event listings.
 
+// Real, unedited live photograph of the band (2592×1728), downloaded from the
+// band's own CDN and bundled locally so it always loads instantly.
+export const HERO_IMAGE = 'media/hero-real.jpg';
+export const HERO_IMAGE_REMOTE =
+  'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/e0f4908499554a28a3d1e57385c94902';
+
 export const BAND = {
   name: 'One Love Orchestra',
   tagline: 'Bob Marley & The Wailers Tribute',
@@ -296,14 +302,24 @@ export const OFFER = [
   { title: 'Backing band', text: 'Backing band for reggae artists and festival lineups across the UK and Europe.' },
 ];
 
-export const GALLERY: { src: string; alt: string; span?: string; credit?: string }[] = [
-  { src: 'media/live-01.jpg', alt: 'One Love Orchestra vocalists live', span: 'tall', credit: 'One Love Orchestra' },
-  { src: 'media/live-02.jpg', alt: 'One Love Orchestra on stage with green and gold lights', credit: 'One Love Orchestra' },
-  { src: 'media/live-03.jpg', alt: 'One Love Orchestra live at a club', credit: 'One Love Orchestra' },
-  { src: 'media/stage.jpg', alt: 'Guitar, amp and vinyl waiting backstage' },
-  { src: 'media/hero.jpg', alt: 'Festival crowd at a One Love Orchestra show', span: 'wide' },
-  { src: 'media/texture-vibe.jpg', alt: 'Guitar and amp close-up on stage', span: 'wide' },
-  { src: 'media/texture-vinyl.jpg', alt: 'Spinning vinyl on a turntable' },
+export const GALLERY: { src: string; remote?: string; alt: string; credit?: string }[] = [
+  { src: 'media/orig/photo-01.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/702424a953054de796772a286f5cbb0f', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-02.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/b056739900214195a63dc7b74b67e321', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-03.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/d1edce4664f045aba77e30f10a3729ed', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-04.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/f6661ca9477b435fa8bee63abc869258', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-05.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/fca746018a924f25b570ceda7b452f32', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-06.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/d148e00dc6e84391880be92f62448fc9', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-07.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/c3dc884a880647d099411621fa34683e', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-08.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/87b63a6954ac4a8a86bde6813fc819a5', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-09.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/5341b81aca3d4b9489e3366b7fd229a4', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-10.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/acf8a473f93c4120b13f73b55b7d5767', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-11.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/c548adb9961241459b7c9d0b4134e982', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-12.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/6513e881058942ae966775a7e59f0efa', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-13.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/1e0b4b3b5f9d42d3993ec9f7c40fc525', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-14.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/2026b65969584265908f3642bce2f421', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-15.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/03e9ca94211142cd9dc6586496b0384f', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-16.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-1/201/2049201/P8wQqmMX/c734a84582294455b1595bc3d9d0b3bc', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
+  { src: 'media/orig/photo-17.jpg', remote: 'https://storage.googleapis.com/production-domaincom-v1-0-0/080/707080/iCSaURXT/9f8169786873498b927c95ef9db10382', alt: 'One Love Orchestra live', credit: 'One Love Orchestra' },
 ];
 
 // Editorial "press desk" quotes — the band's own words plus verified booking

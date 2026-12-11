@@ -6,7 +6,7 @@ import { ArrowUpRight, PlayGlyph } from './Separator';
 
 // i.ytimg.com is not reachable from every network (and ad blockers block it),
 // so each thumbnail gets a graceful local fallback.
-const FALLBACK_SRC = 'media/hero.jpg';
+const FALLBACK_SRC = 'media/live-01.jpg';
 
 export function Videos() {
   const [playing, setPlaying] = useState<string | null>(null);

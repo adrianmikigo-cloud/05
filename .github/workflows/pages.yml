@@ -71,6 +71,10 @@ jobs:
           # No other site in the artifact references these files.
           cd onelove-orchestra
           npm ci
+          # The band's original gallery photos live on a Wix bucket that does
+          # not answer from every network. Pull them on the runner (which has
+          # open internet) so the build serves real, local photographs.
+          node scripts/fetch-gallery.mjs || echo "gallery download skipped"
           npm run build
           cd ..
           mkdir -p "$PAGES_ARTIFACT/onelove-orchestra"
