@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BAND, SETLIST, VIDEOS, UPCOMING } from '../data';
 import { scrollToId } from '../hooks';
+import { ArrowUpRight } from './Separator';
 
 const SECTIONS = [
   { id: 'shows', label: 'Shows' },
@@ -107,7 +108,7 @@ export function Header({ scrolled, progress }: { scrolled: boolean; progress: nu
             {BAND.email}
           </a>
           <a href={BAND.youtube} target="_blank" rel="noreferrer">
-            {VIDEOS.length} live videos on YouTube ↗
+            {VIDEOS.length} live videos on YouTube <ArrowUpRight />
           </a>
           <p className="mobile-menu__meta">
             {BAND.city} · est. {BAND.founded} · {SETLIST.length}+ songs in the book

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BAND, VIDEOS } from '../data';
 import { playSting } from '../audio-extra';
 import { Reveal, SectionHead } from './Reveal';
+import { ArrowUpRight, PlayGlyph } from './Separator';
 
 // i.ytimg.com is not reachable from every network (and ad blockers block it),
 // so each thumbnail gets a graceful local fallback.
@@ -92,7 +93,7 @@ export function Videos() {
                     <strong>{video.title}</strong>
                     <span>{video.artist}</span>
                   </span>
-                  <span className="video__arrow" aria-hidden="true">▶</span>
+                  <span className="video__arrow" aria-hidden="true"><PlayGlyph size={9} /></span>
                 </button>
               ))}
             </div>
@@ -101,7 +102,7 @@ export function Videos() {
 
         <Reveal className="videos__cta" delay={80}>
           <a className="link-arrow" href={BAND.youtube} target="_blank" rel="noreferrer">
-            Full channel on YouTube <span aria-hidden="true">↗</span>
+            Full channel on YouTube <ArrowUpRight />
           </a>
         </Reveal>
       </div>

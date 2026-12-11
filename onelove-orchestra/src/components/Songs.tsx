@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { SETLIST } from '../data';
 import { Reveal, SectionHead } from './Reveal';
+import { ArrowUpRight } from './Separator';
 
 export function Songs() {
   const [query, setQuery] = useState('');
@@ -61,7 +62,7 @@ export function Songs() {
                   {song.era}
                   <span className="song__year-dot" />
                 </span>
-                <span className="song__go" aria-hidden="true">↗</span>
+                <span className="song__go" aria-hidden="true"><ArrowUpRight /></span>
               </a>
             </Reveal>
           ))}

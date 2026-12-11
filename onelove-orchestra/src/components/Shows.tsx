@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BAND, PRESS, RECENT, Show, UPCOMING, VENUES } from '../data';
 import { Reveal, SectionHead } from './Reveal';
 import { useCountdown } from '../hooks';
+import { ArrowUpRight } from './Separator';
 
 export function Shows() {
   const [past, setPast] = useState(false);
@@ -49,7 +50,7 @@ export function Shows() {
             Always confirm details with the venue before travelling.
           </p>
           <a className="link-arrow" href={BAND.bandsintown} target="_blank" rel="noreferrer">
-            Follow on Bandsintown <span aria-hidden="true">↗</span>
+            Follow on Bandsintown <ArrowUpRight />
           </a>
         </Reveal>
 
@@ -145,12 +146,12 @@ function ShowRow({ show, index, past }: { show: Show; index: number; past: boole
           <div className="show__panel-actions">
             {show.tickets ? (
               <a className="btn btn--solid btn--sm" href={show.tickets} target="_blank" rel="noreferrer">
-                Get tickets ↗
+                Get tickets <ArrowUpRight />
               </a>
             ) : null}
             {show.sourceUrl ? (
               <a className="link-arrow" href={show.sourceUrl} target="_blank" rel="noreferrer">
-                Listed on {show.source} ↗
+                Listed on {show.source} <ArrowUpRight />
               </a>
             ) : null}
             <a className="link-arrow" href={`mailto:${BAND.email}?subject=${encodeURIComponent(`One Love Orchestra — ${show.city}`)}`}>

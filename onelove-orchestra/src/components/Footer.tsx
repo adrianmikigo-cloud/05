@@ -2,6 +2,7 @@ import { BAND, RECENT, SETLIST, UPCOMING, VIDEOS } from '../data';
 import { Marquee } from './Reveal';
 import { SocialIcons } from './Social';
 import { PrivacyLink } from './Privacy';
+import { ArrowUpRight } from './Separator';
 import { scrollToId } from '../hooks';
 
 export function Footer() {
@@ -43,11 +44,11 @@ export function Footer() {
           </div>
           <div>
             <h3>Connect</h3>
-            <a href={BAND.youtube} target="_blank" rel="noreferrer">YouTube ↗</a>
-            <a href={BAND.bandsintown} target="_blank" rel="noreferrer">Bandsintown ↗</a>
+            <a href={BAND.youtube} target="_blank" rel="noreferrer">YouTube <ArrowUpRight /></a>
+            <a href={BAND.bandsintown} target="_blank" rel="noreferrer">Bandsintown <ArrowUpRight /></a>
             <a href={`mailto:${BAND.email}`}>{BAND.email}</a>
             <a href={`tel:${BAND.phoneHref}`}>{BAND.phone}</a>
-            <a href={BAND.site} target="_blank" rel="noreferrer">Original site ↗</a>
+            <a href={BAND.site} target="_blank" rel="noreferrer">Original site <ArrowUpRight /></a>
             <PrivacyLink />
           </div>
           <div className="footer__stats">

@@ -8,6 +8,23 @@ export function Heart({ size = 12, className = '' }: { size?: number; className?
   );
 }
 
+
+export function ArrowUpRight({ size = 13 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="none" className="glyph" aria-hidden="true">
+      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function PlayGlyph({ size = 10 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 16 16" fill="currentColor" className="glyph" aria-hidden="true">
+      <path d="M4 2.8v10.4L13 8 4 2.8Z" />
+    </svg>
+  );
+}
+
 export function Diamond({ size = 10, className = '' }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" className={className} aria-hidden="true" fill="currentColor">

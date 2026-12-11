@@ -1422,3 +1422,9 @@ html { scrollbar-gutter: stable; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .hero__bg img { animation: none; }
 }
+
+/* Inline arrow glyphs sit on the text baseline. */
+.glyph { display: inline-block; vertical-align: -0.12em; margin-left: 2px; }
+.song__go .glyph, .gallery__zoom .glyph, .video__arrow .glyph { margin-left: 0; }
+.link-arrow .glyph, .btn .glyph { transition: transform 0.3s var(--ease); }
+.link-arrow:hover .glyph, .btn:hover .glyph { transform: translate(2px, -2px); }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { GALLERY } from '../data';
 import { useParallax } from '../hooks';
 import { Reveal, SectionHead } from './Reveal';
+import { ArrowUpRight } from './Separator';
 
 export function Gallery() {
   const [open, setOpen] = useState<number | null>(null);
@@ -44,9 +45,7 @@ export function Gallery() {
             >
               <button onClick={() => setOpen(index)} aria-label={`Open photo: ${image.alt}`}>
                 <img src={image.src} alt={image.alt} loading="lazy" />
-                <span className="gallery__zoom" aria-hidden="true">
-                  ↗
-                </span>
+                <span className="gallery__zoom" aria-hidden="true"><ArrowUpRight size={14} /></span>
               </button>
             </Reveal>
           ))}
