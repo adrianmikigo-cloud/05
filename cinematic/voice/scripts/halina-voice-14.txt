@@ -1,0 +1,24 @@
+# Halina — Voice 14 (voice-14)
+# żeński, starszy. 7 linii, 7 gotowych, 0 do nagrania.
+# Tekst pochodzi z cinematic/js/data.js — nie edytuj tego pliku ręcznie, wygeneruj ponownie:
+#   node tools/voice-cast.mjs script halina
+== undefined archive-1 -> assets/audio/dialogue/halina-archive-1.mp3
+Ten znak widziałam na kopii, którą ktoś wyniósł stąd w 1988 roku.
+
+== undefined archive-1#v1 -> assets/audio/dialogue/halina-archive-1-v1.mp3
+Połączyliście bilet z linią na szkicu. „Właśnie tak odtworzyliśmy trasę w 1988 roku. Ktoś chciał, byście ją odnaleźli.”
+
+== undefined archive-1#v2 -> assets/audio/dialogue/halina-archive-1-v2.mp3
+„Wróciliście z dowodami, nie z oskarżeniami. Dobrze. Ten znak widziałam na kopii z 1988 roku.”
+
+== undefined archive-2 -> assets/audio/dialogue/halina-archive-2.mp3
+Wybierzcie: zabierzecie zdjęcie, czy przepiszecie plan i zostawicie oryginał?
+
+== undefined archive-2#v1 -> assets/audio/dialogue/halina-archive-2-v1.mp3
+„Połączyliście datę z rytmem. Macie rację — zdjęcie ostrzega przed jutrem. Wybierzcie, co zachowamy.”
+
+== undefined dawn-1#v3 -> assets/audio/dialogue/halina-dawn-1-v3.mp3
+Halina staje obok Zosi. „Ta kopia jest już nasza wspólna. Żaden rejestr nie wymaże waszej wersji.”
+
+== undefined dawn-choice#v1 -> assets/audio/dialogue/halina-dawn-choice-v1.mp3
+Halina podaje wam oryginalny rejestr. „Jeśli teraz go ujawnicie, nikt już nie wymaże tej ulicy.”

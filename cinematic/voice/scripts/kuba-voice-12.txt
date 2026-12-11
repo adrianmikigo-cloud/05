@@ -1,0 +1,12 @@
+# Kuba — Voice 12 (voice-12)
+# męski. 3 linii, 3 gotowych, 0 do nagrania.
+# Tekst pochodzi z cinematic/js/data.js — nie edytuj tego pliku ręcznie, wygeneruj ponownie:
+#   node tools/voice-cast.mjs script kuba
+== undefined depot-1 -> assets/audio/dialogue/kuba-depot-1.mp3
+Ten dzwonek jest podłączony. Ale do czego, skoro tory urywają się w ścianie?
+
+== undefined dawn-1#v4 -> assets/audio/dialogue/kuba-dawn-1-v4.mp3
+Kuba rozkłada księgę dziadka na moście. „Zostawił ją nam, żebyśmy dokończyli mapę razem.”
+
+== undefined dawn-choice#v2 -> assets/audio/dialogue/kuba-dawn-choice-v2.mp3
+Kuba trzyma księgę dziadka pod pachą. „Zaufaliście mi z żetonem. Czas, żebym wam pokazał, co naprawdę ukrywał.”

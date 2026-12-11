@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIVE VOICES — obsada</title>
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 40px 24px 90px; background: radial-gradient(120% 90% at 50% 0%, #131a26 0%, #080b11 60%);
+         color: #efe6d4; font-family: Georgia, 'Times New Roman', serif; line-height: 1.55 }
+  .wrap { max-width: 900px; margin: 0 auto }
+  .eyebrow { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #c9a961 }
+  h1 { font-size: 30px; font-weight: 400; margin: 10px 0 6px }
+  p.lede { color: #b9ae99; margin: 0 0 30px; font-size: 15px; max-width: 62ch }
+  .summary { display: flex; gap: 22px; flex-wrap: wrap; margin: 0 0 34px; padding: 14px 16px;
+             border: 1px solid #ffffff12; border-radius: 10px; background: #0d121b;
+             font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; letter-spacing: .06em; color: #9c927f }
+  .summary b { color: #efe6d4; font-weight: 400; font-variant-numeric: tabular-nums }
+  .role { border: 1px solid #ffffff12; border-radius: 12px; background: #0d121b; padding: 18px 18px 14px; margin: 0 0 16px }
+  .role header { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap }
+  .role h2 { font-size: 20px; font-weight: 400; margin: 0 }
+  .role .state { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8f8674 }
+  .state.ok { color: #8fc9a0 }
+  .state.partial { color: #d9b064 }
+  .state.open { color: #b5766b }
+  .role p.desc { color: #a89f8b; font-size: 14px; margin: 6px 0 14px }
+  .who { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px; color: #d8cdb8; letter-spacing: .04em; margin: 0 0 12px }
+  .who b { color: #c9a961; font-weight: 400 }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+  li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 8px 10px;
+       border: 1px solid #ffffff10; border-radius: 8px; background: #0a0f17 }
+  li.cast { border-color: #c9a96166; background: #121a26 }
+  .meta { min-width: 0 }
+  .name { font-size: 15px }
+  .tag { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #9c927f }
+  button { font: inherit; cursor: pointer; border-radius: 999px; border: 1px solid #c9a96166; background: #141b26;
+           color: #efe6d4; padding: 6px 13px; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11px;
+           letter-spacing: .08em; text-transform: uppercase }
+  button:hover { border-color: #c9a961; background: #1b2330 }
+  button:focus-visible { outline: 2px solid #c9a961; outline-offset: 3px }
+  button[aria-pressed="true"] { background: #1b2330; border-color: #c9a961 }
+  .lines { margin: 12px 0 0; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11.5px; color: #8f8674 }
+  .lines span { color: #d8cdb8 }
+  .note { margin-top: 34px; padding-top: 18px; border-top: 1px solid #ffffff10; font-size: 13px; color: #928975; max-width: 70ch }
+  .note strong { color: #d8cdb8; font-weight: 400 }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: #d8cdb8 }
+  audio { display: none }
+  @media (max-width: 560px) { li { grid-template-columns: 1fr } li button { justify-self: start } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">FIVE VOICES · OBSADA · SEZON 01</p>
+  <h1>Kto mówi w tej historii</h1>
+  <p class="lede">Pięć ról, jedna pula aktorów. Odsłuchajcie próbkę, wybierzcie głos — narzędzie w repo przeliczy linie i powie, czego jeszcze brakuje na dysku. Karta roli jest tylko podglądem: źródłem prawdy jest <code>cinematic/voice/cast.json</code>.</p>
+  <div class="summary" id="summary"></div>
+  <div id="roles"></div>
+  <p class="note"><strong>Archiwum przesłuchań:</strong> wszystkie próbki obok siebie — <a href="auditions/index.html" style="color:#c9a961">odsłuchiwacz</a>.</p>
+  <p class="note"><strong>Jak to się nagrywa:</strong> <code>node tools/voice-cast.mjs status</code> pokazuje obsadę i braki, <code>script &lt;rola&gt;</code> pisze gotowy tekst do nagrania (numer, klucz sceny, docelowa nazwa pliku), a <code>verify</code> pilnuje, żeby żadna próbka nie wisiała bez właściciela. Test <code>tests/cinematic-cast.mjs</code> sprawdza to samo w CI.</p>
+</div>
+<audio id="player" preload="metadata"></audio>
+<script type="module">
+  import { world } from '../js/data.js';
+
+  const scenes = Object.values(world.missions).flatMap(mission => mission.scenes);
+  const cast = await fetch('cast.json').then(response => response.json());
+  const player = document.getElementById('player');
+  const rolesBox = document.getElementById('roles');
+  const summary = document.getElementById('summary');
+
+  const linesFor = role => {
+    if (role.kind === 'scene-text') {
+      const files = cast.productions?.[role.id]?.files || {};
+      return scenes.map(scene => ({ key: scene.id, text: scene.text, file: files[scene.id] || null }));
+    }
+    const lines = [];
+    for (const scene of scenes) {
+      const dialogue = scene.dialogue;
+      if (!dialogue) continue;
+      if (dialogue.speaker === role.speaker) lines.push({ key: scene.id, text: dialogue.text });
+      (dialogue.variants || []).forEach((variant, i) => {
+        if ((variant.speaker || dialogue.speaker) !== role.speaker) return;
+        lines.push({ key: `${scene.id}#v${i + 1}`, text: variant.text });
+      });
+    }
+    return lines;
+  };
+
+  const actorById = new Map(cast.actors.map(actor => [actor.id, actor]));
+  const totalLines = cast.roles.reduce((sum, role) => sum + linesFor(role).length, 0);
+  const castRoles = cast.roles.filter(role => role.assigned).length;
+  summary.innerHTML = `
+    <span>Role <b>${cast.roles.length}</b></span>
+    <span>Obsadzone <b>${castRoles}</b></span>
+    <span>Linie w sezonie <b>${totalLines}</b></span>
+    <span>Aktorzy w puli <b>${cast.actors.length}</b></span>`;
+
+  // A sample lives either in the auditions folder or — once the actor has real lines — at a
+  // repo-relative path such as assets/audio/dialogue/zosia-intro-2.mp3.
+  const sampleUrl = src => src.startsWith('assets/')
+    ? `https://adrianmikigo-cloud.github.io/04/${src}`
+    : `https://adrianmikigo-cloud.github.io/05/cinematic/voice/auditions/${src}`;
+  const play = (src, button) => {
+    document.querySelectorAll('button[aria-pressed="true"]').forEach(other => other.setAttribute('aria-pressed', 'false'));
+    player.src = sampleUrl(src);
+    player.play().catch(() => {});
+    button?.setAttribute('aria-pressed', 'true');
+  };
+  player.addEventListener('ended', () => {
+    document.querySelectorAll('button[aria-pressed="true"]').forEach(other => other.setAttribute('aria-pressed', 'false'));
+  });
+
+  for (const role of cast.roles) {
+    const lines = linesFor(role);
+    const dir = cast.productions?.[role.id]?.dir;
+    const recorded = role.wired ? lines.filter(line => line.file).length : 0;
+    const state = !role.assigned ? 'open' : role.wired ? (recorded === lines.length ? 'ok' : 'partial') : 'partial';
+    const stateText = !role.assigned ? 'nieobsadzona'
+      : role.wired ? `${recorded}/${lines.length} nagrane`
+      : `${lines.length} linii do nagrania`;
+
+    const card = document.createElement('section');
+    card.className = 'role';
+    card.innerHTML = `
+      <header>
+        <h2>${role.name}</h2>
+        <span class="state ${state}">${stateText}</span>
+      </header>
+      <p class="desc">${role.description}</p>
+      <p class="who">${role.assigned
+        ? `Gra: <b>${actorById.get(role.assigned)?.label || role.assigned}</b> · ${actorById.get(role.assigned)?.register || ''}`
+        : 'Nikt jeszcze nie czyta tej roli — poniżej cała pula.'}</p>`;
+
+    const list = document.createElement('ul');
+    const shortlist = (role.shortlist || []).map(id => actorById.get(id)).filter(Boolean);
+    const rest = cast.actors.filter(actor => !(role.shortlist || []).includes(actor.id));
+    for (const actor of [...shortlist, ...rest]) {
+      const item = document.createElement('li');
+      if (actor.id === role.assigned) item.className = 'cast';
+      item.innerHTML = `
+        <div class="meta">
+          <div class="name">${actor.label}${actor.id === role.assigned ? ' · obecna obsada' : ''}</div>
+          <div class="tag">${actor.register}${actor.note ? ` · ${actor.note}` : ''}</div>
+        </div>`;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Odsłuchaj';
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-label', `Odsłuchaj próbkę: ${actor.label}, ${actor.register}`);
+      button.addEventListener('click', () => play(actor.sample, button));
+      item.append(button);
+      list.append(item);
+    }
+    card.append(list);
+
+    if (role.wired && dir) {
+      const ready = lines.filter(line => line.file);
+      const info = document.createElement('p');
+      info.className = 'lines';
+      info.innerHTML = ready.length
+        ? `Nagrane: <span>${ready.map(line => line.key).join(', ')}</span>`
+        : 'Brak nagrań — rola jest wpięta w grę, ale nie ma ani jednego klipu.';
+      card.append(info);
+      if (ready.length) {
+        const first = document.createElement('button');
+        first.type = 'button';
+        first.textContent = 'Odsłuchaj pierwszą scenę';
+        first.style.marginTop = '12px';
+        first.setAttribute('aria-pressed', 'false');
+        first.addEventListener('click', () => {
+          // ścieżka względem repo, nie kartoteki strony
+          player.src = `../../${dir}/${ready[0].file}`;
+          player.play().catch(() => {});
+          first.setAttribute('aria-pressed', 'true');
+        });
+        card.append(first);
+      }
+    }
+    rolesBox.append(card);
+  }
+</script>
+</body>
+</html>

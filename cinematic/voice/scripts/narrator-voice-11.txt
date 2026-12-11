@@ -1,0 +1,39 @@
+# Lektor — Voice 11 (voice-11)
+# męski, niski, spokojny. 12 linii, 10 gotowych, 2 do nagrania.
+# Tekst pochodzi z cinematic/js/data.js — nie edytuj tego pliku ręcznie, wygeneruj ponownie:
+#   node tools/voice-cast.mjs script narrator
+== 01 intro-1 -> assets/audio/narration/scene-01-intro-1.mp3
+Latarnie mrugają raz. Na mokrym przystanku, którego nie pokazuje żaden telefon, szyny drżą, zanim rozlegnie się dzwonek.
+
+== 02 intro-2 -> assets/audio/narration/scene-02-intro-2.mp3
+W starym szkicowniku Zosi pojawia się nowa linia, choć nikt nie dotykał ołówka. Prowadzi od przystanku wprost pod zamkniętą bramę dawnej zajezdni.
+
+== 03 intro-choice -> assets/audio/narration/scene-03-intro-choice.mp3
+Z kieszeni wypada mosiężny żeton. Na odwrocie ktoś wyrył: „Nie szukaj ulicy. Zapytaj tych, którzy ją pamiętają”. Mgła rozdziela się na dwie strony miasta.
+
+== 04 archive-1 -> assets/audio/narration/scene-04-archive-1.mp3
+W czytelni pachnie kurzem i mokrym papierem. Starszy archiwista rozpoznaje żeton, ale przez chwilę nie odpowiada.
+
+== 05 archive-2 -> assets/audio/narration/scene-05-archive-2.mp3
+W środku leży plan zaginionej ulicy i fotografia pięciorga dzieci. Jedno z nich ma twarz archiwistki. Na odwrocie widnieje data: jutro.
+
+== 06 depot-1 -> assets/audio/narration/scene-06-depot-1.mp3
+Brama ustępuje pod naciskiem, choć od lat nie ma tu prądu. W środku stoi tramwaj z mokrymi liśćmi na dachu.
+
+== 07 depot-2 -> assets/audio/narration/scene-07-depot-2.mp3
+Antek uruchamia dzwonek. Z tunelu odpowiadają trzy uderzenia, pauza, dwa, pauza i cztery. Kuba dostrzega świeży odcisk na pulpicie.
+
+== 08 depot-choice -> assets/audio/narration/scene-08-depot-choice.mp3
+Na pulpicie leży mosiężny żeton. Tunel czeka na odpowiedź. Możecie zagrać rytm albo położyć żeton na torach.
+
+== 09 cipher-1 -> assets/audio/narration/scene-09-cipher-1.mp3
+W bębnie tramwaju ktoś wystukał rytm. Z tunelu wraca echo, krótsze o jedno uderzenie. Na drzwiach widnieją cyfry, których nie ma na żadnym planie.
+
+== 10 cipher-choice -> assets/audio/narration/scene-10-cipher-choice.mp3
+Zegar zatrzymał się na 3:24. Wskażcie kolejność. Jeśli znaleźliście rytm albo zapisaliście go wcześniej, Zosia podpowie wam właściwą sekwencję.
+
+== 11 dawn-1 -> assets/audio/narration/scene-11-dawn-1.mp3
+Żeton dotyka mapy. Tusz rozlewa się światłem, a dwie drogi łączą w Ulicę Pięciu Głosów.
+
+== 12 dawn-choice -> assets/audio/narration/scene-12-dawn-choice.mp3
+Warszawa wygląda zwyczajnie. Każde z was pamięta tę samą ulicę, ale jej przyszłość wciąż możecie wybrać.
