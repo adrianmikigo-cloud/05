@@ -8,9 +8,7 @@
 //
 // Usage: node scripts/fetch-gallery.mjs [--force]
 
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
-import { readdir, mkdir, writeFile, readFile, access } from 'node:fs/promises';
+import { readdir, mkdir, writeFile, readFile, access, rename, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -65,54 +63,43 @@ async function alreadyDownloaded() {
   }
 }
 
-const run = promisify(execFile);
-let hasMagick = null;
-
 // Diagnostics travel with the deployed site (public/media/orig/build-report.json)
 // so a build can be inspected from the live URL without runner log access.
-const report = { startedAt: new Date().toISOString(), tool: null, notes: [], failures: 0 };
+const report = { startedAt: new Date().toISOString(), optimiser: null, notes: [], failures: 0 };
+
+let sharp = null;
 
 /**
- * Wix serves some of these photos at 7 MB. ImageMagick ships on GitHub's
- * runners, so shrink anything heavy to a crisp 2000 px wide JPEG — the photo
- * wall and the lightbox never need more, and the whole gallery stays ~4 MB.
+ * Wix serves some of these photos at 7 MB. Shrink anything heavy to a crisp
+ * 2200 px JPEG — the photo wall and the lightbox never need more, and the
+ * whole gallery lands around 4 MB.
  */
 async function optimise(path, file) {
-  if (hasMagick === null) {
+  if (sharp === null) {
     try {
-      await run('magick', ['-version']);
-      hasMagick = 'magick';
-    } catch {
-      try {
-        await run('convert', ['-version']);
-        hasMagick = 'convert';
-      } catch {
-        hasMagick = '';
-      }
+      sharp = (await import('sharp')).default;
+      report.optimiser = `sharp ${sharp.versions.sharp}`;
+    } catch (error) {
+      sharp = false;
+      report.notes.push(`sharp unavailable: ${error.message.split('\n')[0]}`);
     }
   }
-  if (!hasMagick) {
-    report.notes.push(`no ImageMagick on this runner`);
-    return;
-  }
+  if (!sharp) return;
+
+  const meta = await sharp(path).metadata();
   const tmp = `${path}.tmp.jpg`;
   try {
-    await run(hasMagick, [
-      path,
-      '-auto-orient',
-      '-resize', '2000x2000>',
-      '-strip',
-      '-interlace', 'Plane',
-      '-quality', '82',
-      tmp,
-    ]);
-    await run('mv', [tmp, path]);
-    const { size } = await import('node:fs').then((fs) => fs.promises.stat(path));
-    console.log(`     optimised ${file} → ${(size / 1024).toFixed(0)} KB`);
+    await sharp(path)
+      .rotate()
+      .resize({ width: 2200, height: 2200, fit: 'inside', withoutEnlargement: true })
+      .jpeg({ quality: 82, progressive: true, mozjpeg: true })
+      .toFile(tmp);
+    await rename(tmp, path);
+    const { size } = await stat(path);
+    console.log(`     optimised ${file} ${meta.width}x${meta.height} → ${(size / 1024).toFixed(0)} KB`);
   } catch (error) {
-    const message = error.message.split('\n')[0];
-    report.notes.push(`optimise failed for ${file}: ${message}`);
-    console.log(`     optimise skipped for ${file} (${message})`);
+    report.notes.push(`optimise failed for ${file}: ${error.message.split('\n')[0]}`);
+    console.log(`     optimise skipped for ${file} (${error.message.split('\n')[0]})`);
   }
 }
 
@@ -148,7 +135,6 @@ async function main() {
       const path = join(outDir, file);
       await writeFile(path, buf);
       await optimise(path, file);
-      report.tool = hasMagick;
       const bytes = (await readFile(path)).length;
       manifest.push({ file, bytes, source: url });
       console.log(`ok   ${file}  ${(bytes / 1024).toFixed(0)} KB`);
