@@ -121,7 +121,9 @@ onelove-orchestra/
   src/audio-extra.ts     ← dźwięk „sting” przy filmach
   src/components/*.tsx   ← sekcje strony (Hero, Shows, Songs, Band, Videos, Gallery, Booking)
   src/styles.css         ← cały wygląd i animacje
-  public/media/          ← zdjęcia (live-01..03 z oryginału + wizualizacje)
+  public/media/          ← prawdziwe zdjęcia zespołu (hero-real.jpg + real/*.jpg)
+  src/gallery-photos.ts  ← galeria: oryginał z media/orig/ → CDN zespołu → zdjęcie lokalne
+  scripts/fetch-gallery.mjs ← pobiera 17 oryginałów galerii (uruchamiane w CI)
 .github/workflows/pages.yml ← publikuje na /05/onelove-orchestra/
 ```
 
