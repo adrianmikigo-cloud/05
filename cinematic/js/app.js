@@ -1,12 +1,12 @@
-import { world, layouts, palettes, media, validateWorld } from './data.js?v=10';
+import { world, layouts, palettes, media, validateWorld } from './data.js?v=11';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
-import { StoryEngine } from './engines/story-engine.js?v=5';
-import { SliderEngine } from './engines/slider-engine.js?v=7';
-import { AudioEngine } from './engines/audio-engine.js?v=6';
+import { StoryEngine } from './engines/story-engine.js?v=6';
+import { SliderEngine } from './engines/slider-engine.js?v=8';
+import { AudioEngine } from './engines/audio-engine.js?v=7';
 import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=5';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=6';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
@@ -30,7 +30,7 @@ import { buildDossier } from './engines/dossier-engine.js?v=1';
 import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride } from './engines/edition-engine.js?v=2';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','paletteSelect','motionToggle','autoSetting','autoSpeed','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -762,10 +762,38 @@ engine = new StoryEngine(world, initial, saveChanged);
 let pendingLink = parseDeepLink(globalThis.location?.search || '', world);
 const mediaURL = image => media.image(image);
 
+// Presety 09–13: wszystkie menu na górze — przyciski Narracja/CC/Auto wędrują
+// z paska narracji do górnego HUD-u, a zestaw przełączników presetu jest stosowany
+// raz, przy wyborze układu (potem użytkownik może je zmieniać swobodnie).
+const TOP_MENU_LAYOUTS = new Set(['topMenu', 'topLektor', 'topCC', 'topAuto', 'topAll']);
+const TOGGLE_LABELS = {
+  captions: value => `napisy ${value ? 'włączone' : 'wyłączone'}`,
+  autoPlay: value => `auto przewijanie ${value ? 'włączone' : 'wyłączone'}`,
+  autoSpeed: value => `tempo ${Math.round(value / 1000)} s`,
+  narration: value => value === 'ai' ? 'lektor AI' : value === 'mission' ? 'nagranie misji' : 'bez lektora',
+};
+let microHome = null;
+
 function setTheme() {
   document.documentElement.dataset.layout = engine.state.preferences.layout;
   document.documentElement.dataset.palette = engine.state.preferences.palette;
   document.documentElement.classList.toggle('reduced-motion', Boolean(engine.state.preferences.reducedMotion));
+  const menusTop = TOP_MENU_LAYOUTS.has(engine.state.preferences.layout);
+  document.documentElement.classList.toggle('menus-top', menusTop);
+  if (el.microControls && el.hudMicro) {
+    if (!microHome) microHome = el.microControls.parentElement;
+    if (menusTop) {
+      if (el.microControls.parentElement !== el.hudMicro) el.hudMicro.append(el.microControls);
+    } else if (el.microControls.parentElement !== microHome) {
+      microHome.prepend(el.microControls);
+    }
+  }
+  if (el.layoutNote) {
+    const preset = layouts[engine.state.preferences.layout];
+    el.layoutNote.textContent = preset?.toggles
+      ? `Ten układ ustawia: ${Object.entries(preset.toggles).map(([key, value]) => TOGGLE_LABELS[key]?.(value) ?? `${key}: ${value}`).join(', ')}. Przyciski Narracja/CC/Auto są wtedy na górze, przy menu.`
+      : 'Układy 01–08 zmieniają tylko układ tekstu na scenie — bez zmian przełączników.';
+  }
   el.captionsButton.setAttribute('aria-pressed', String(engine.state.preferences.captions));
   el.autoButton.setAttribute('aria-pressed', String(engine.state.preferences.autoPlay));
   el.motionToggle.checked = Boolean(engine.state.preferences.reducedMotion);
@@ -1660,7 +1688,15 @@ function bind() {
   el.autoButton.onclick=()=>{engine.updatePreference('autoPlay',!engine.state.preferences.autoPlay);render();announce(engine.state.preferences.autoPlay?'Automatyczne przewijanie włączone.':'Automatyczne przewijanie wyłączone.');};
   el.autoSetting.onchange=()=>{engine.updatePreference('autoPlay',el.autoSetting.checked);render();};
   el.autoSpeed.onchange=()=>{engine.updatePreference('autoSpeed',Number(el.autoSpeed.value));render();};
-  el.layoutSelect.onchange=()=>{engine.updatePreference('layout',el.layoutSelect.value);render();};
+  el.layoutSelect.onchange=()=>{
+    engine.updatePreference('layout',el.layoutSelect.value);
+    const preset=layouts[el.layoutSelect.value];
+    if(preset?.toggles){
+      for(const [key,value] of Object.entries(preset.toggles)) engine.updatePreference(key,value);
+      announce(`Układ ${preset.label} — preset włączył swoje przełączniki.`);
+    }
+    render();
+  };
   el.paletteSelect.onchange=()=>{engine.updatePreference('palette',el.paletteSelect.value);render();};
   el.motionToggle.onchange=()=>{engine.updatePreference('reducedMotion',el.motionToggle.checked);render();};
   el.narrationSelect.onchange=()=>{

@@ -17,6 +17,11 @@ export const palettes = {
 };
 export const layouts = {
   cinema: { label: '01 · Cinematic fullscreen' }, editorial: { label: '02 · Redakcyjny' }, left: { label: '03 · Narracja z lewej' }, right: { label: '04 · Narracja z prawej' }, lower: { label: '05 · Dolny pas' }, minimal: { label: '06 · Minimal' }, dossier: { label: '07 · Akta misji' }, dialogue: { label: '08 · Dialog' },
+  topMenu: { label: '09 · Menu u góry', toggles: { captions: true, autoPlay: false } },
+  topLektor: { label: '10 · Menu u góry + lektor', toggles: { narration: 'ai', captions: true, autoPlay: false } },
+  topCC: { label: '11 · Menu u góry + napisy CC', toggles: { captions: true, narration: 'off', autoPlay: false } },
+  topAuto: { label: '12 · Menu u góry + auto', toggles: { autoPlay: true, autoSpeed: 11000, captions: true } },
+  topAll: { label: '13 · Menu u góry + wszystko', toggles: { narration: 'ai', captions: true, autoPlay: true, autoSpeed: 11000 } },
 };
 
 export const world = {
