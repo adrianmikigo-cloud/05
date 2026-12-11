@@ -17,6 +17,10 @@ import { fileURLToPath } from 'node:url';
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = join(root, 'public', 'media', 'orig');
 const force = process.argv.includes('--force');
+// Test hook: point the script at a local mirror (e.g. a tiny static server)
+// instead of the band's bucket.
+const baseOverride = process.env.GALLERY_SOURCE_BASE;
+const source = (url) => (baseOverride ? `${baseOverride}/${url.split('/').pop()}` : url);
 
 // The 17 photographs published in the band's gallery, in page order.
 const URLS = [
@@ -83,7 +87,10 @@ async function optimise(path, file) {
       }
     }
   }
-  if (!hasMagick) return;
+  if (!hasMagick) {
+    report.notes.push(`no ImageMagick on this runner`);
+    return;
+  }
   const tmp = `${path}.tmp.jpg`;
   try {
     await run(hasMagick, [
@@ -99,7 +106,9 @@ async function optimise(path, file) {
     const { size } = await import('node:fs').then((fs) => fs.promises.stat(path));
     console.log(`     optimised ${file} → ${(size / 1024).toFixed(0)} KB`);
   } catch (error) {
-    console.log(`     optimise skipped for ${file} (${error.message.split('\n')[0]})`);
+    const message = error.message.split('\n')[0];
+    report.notes.push(`optimise failed for ${file}: ${message}`);
+    console.log(`     optimise skipped for ${file} (${message})`);
   }
 }
 
@@ -126,25 +135,35 @@ async function main() {
 
   const manifest = [];
   let failures = 0;
+  // Diagnostics travel with the deployed site, so the build can be inspected
+  // from the live URL without access to runner logs.
+  const report = { startedAt: new Date().toISOString(), tool: null, notes: [], failures: 0 };
 
   for (const [index, url] of URLS.entries()) {
     const name = `photo-${String(index + 1).padStart(2, '0')}`;
     try {
-      const buf = await download(url);
+      const buf = await download(source(url));
       const file = `${name}.${extensionOf(buf)}`;
       const path = join(outDir, file);
       await writeFile(path, buf);
       await optimise(path, file);
+      report.tool = hasMagick;
       const bytes = (await readFile(path)).length;
       manifest.push({ file, bytes, source: url });
       console.log(`ok   ${file}  ${(bytes / 1024).toFixed(0)} KB`);
     } catch (error) {
       failures += 1;
+      report.failures = failures;
+      report.notes.push(`${name}: ${error.message}`);
       console.log(`skip ${name}  (${error.message})`);
     }
   }
 
   await writeFile(join(outDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
+  await writeFile(
+    join(outDir, 'build-report.json'),
+    `${JSON.stringify({ ...report, downloaded: manifest.length, bytes: manifest.reduce((sum, m) => sum + m.bytes, 0) }, null, 2)}\n`,
+  );
   console.log(`gallery: ${manifest.length} downloaded, ${failures} skipped`);
   if (manifest.length === 0) {
     console.log('gallery: bucket unreachable from this network — remote URLs + bundled photos stay in use');
