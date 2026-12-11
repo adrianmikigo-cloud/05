@@ -1,0 +1,50 @@
+[
+  {
+    "file": "01-poster-feed.jpg",
+    "width": 2160,
+    "height": 2700,
+    "use": "Post do feedu (4:5) — ogłoszenie zespołu"
+  },
+  {
+    "file": "02-next-show.jpg",
+    "width": 2160,
+    "height": 2700,
+    "use": "Najbliższy koncert — Rum & Reggae Fest 2027"
+  },
+  {
+    "file": "03-hero-square.jpg",
+    "width": 2160,
+    "height": 2160,
+    "use": "Kwadrat na feed / profil — „faces, horns & gold light”"
+  },
+  {
+    "file": "04-banner-wide.jpg",
+    "width": 2400,
+    "height": 1260,
+    "use": "Baner 1200×630 — link preview / nagłówek strony"
+  },
+  {
+    "file": "05-story.jpg",
+    "width": 2160,
+    "height": 3840,
+    "use": "Story (9:16) — relacja / rolka"
+  },
+  {
+    "file": "06-gigs.jpg",
+    "width": 2160,
+    "height": 2700,
+    "use": "Trasa — lista koncertów 2026/27"
+  },
+  {
+    "file": "07-quote-square.jpg",
+    "width": 2160,
+    "height": 2160,
+    "use": "Cytat / opinia o zespole — kwadrat"
+  },
+  {
+    "file": "08-logo-lockup.png",
+    "width": 2160,
+    "height": 2160,
+    "use": "Logo — czysty lockup na awatar / druk"
+  }
+]
