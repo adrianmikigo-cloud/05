@@ -16,7 +16,9 @@ AI coding agent.
 - **GitHub project selection** — connect to any `owner/repo` via the GitHub
   API, dynamically discover folders and files, auto-detect website projects,
   browse nested directories, select a project/subdirectory, and multi-select
-  scopes. Folders are discovered at runtime — nothing is hardcoded.
+  scopes. Folders are discovered at runtime — nothing is hardcoded. Detected
+  projects can be sorted A–Z or by the newest/oldest commit affecting each
+  folder; date sorting fetches one read-only GitHub API result per detected site.
 - **Visual configurator** — main layout, backgrounds, menus, sidebars, footer,
   header, design presets, additional modifications and custom instructions.
 - **8 layout variants + 8 color themes** with full override controls.
