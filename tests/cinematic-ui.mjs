@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
+import { world } from '../cinematic/js/data.js';
 
 const html = fs.readFileSync(path.join('cinematic', 'index.html'), 'utf8');
 const dom = new JSDOM(html, { url: 'http://localhost/cinematic/', pretendToBeVisual: true });
@@ -314,7 +315,8 @@ try {
 
   // ── dynamic score ─────────────────────────────────────────────────────────
   await sleep(700);
-  const calm = audioLog.find(audio => audio.src.endsWith('music-the-map.mp3'));
+  const calmFile = world.score.calm.split('/').pop();
+  const calm = audioLog.find(audio => audio.src.endsWith(calmFile));
   check('the calm stem starts with the story', Boolean(calm) && calm.paused === false, calm ? calm.src : 'no music');
   check('the score is mixed under the ambience', calm ? calm.volume > 0.02 && calm.volume <= 0.13 : false, calm ? calm.volume.toFixed(3) : '');
   check('the tension stem stays silent in the calm opening', !audioLog.some(audio => audio.src.endsWith('music-tension-pulse.mp3') && audio.paused === false));

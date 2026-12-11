@@ -13,6 +13,7 @@ import {
   EDITION_KEY, normalizeEdition, getOverride, setSceneText, setSceneImage,
   setSceneDialogue, clearSceneOverride, clearAllOverrides, mergeEditions, countOverrides,
   applyEdition, originalOf, loadEdition, saveEdition, editionSnippet, buildDataJs,
+  setSceneHeader, setChoiceLabel,
 } from '../cinematic/js/engines/edition-engine.js';
 
 // Node nie ma localStorage — podmieniamy je tak jak w latach testów zapisu.
@@ -242,6 +243,91 @@ test('validateWorld rejects baked editions that point at unknown scenes', () => 
   } finally {
     world.sceneEditions = backup;
     applyEdition(world, EMPTY);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+// --- nagłówek sceny, etykiety wyborów, własny kadr z URL (rozwój edytora) ---
+
+test('scene header fields normalise, apply, and restore the original', () => {
+  const scene = findScene('intro-1');
+  const before = { title: scene.title, kicker: scene.kicker, location: scene.location, caption: scene.caption };
+  try {
+    let next = setSceneHeader({}, 'intro-1', { title: '  Mój   tytuł ', kicker: ' NOWC ', location: 'ŚRÓDMIEŚCIE · 02:00', caption: 'Podpis  kadru' });
+    assert.equal(countOverrides(next), 1);
+    assert.deepEqual(normalizeEdition(next).scenes['intro-1'],
+      { title: 'Mój tytuł', kicker: 'NOWC', location: 'ŚRÓDMIEŚCIE · 02:00', caption: 'Podpis kadru' });
+
+    applyEdition(world, next);
+    assert.equal(scene.title, 'Mój tytuł');
+    assert.equal(scene.kicker, 'NOWC');
+    assert.equal(scene.location, 'ŚRÓDMIEŚCIE · 02:00');
+    assert.equal(scene.caption, 'Podpis kadru');
+
+    // Puste pole kasuje nadpis (app.js porównuje z oryginałem i wysyła '');
+    // puste wszystkie pola = scena wraca do wersji z data.js.
+    next = setSceneHeader(next, 'intro-1', { title: '', kicker: '', location: '', caption: '' });
+    assert.equal(countOverrides(next), 0, 'sam nagłówek równy oryginałowi nie zostawia edycji');
+    applyEdition(world, next);
+    assert.equal(scene.title, before.title);
+    assert.equal(scene.kicker, before.kicker);
+    assert.equal(scene.location, before.location);
+    assert.equal(scene.caption, before.caption);
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.equal(scene.title, before.title);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('choice labels override one button and restore the authored text', () => {
+  const scene = findScene('intro-choice');
+  assert.ok(scene.choices?.length >= 2, 'scena intro-choice ma wybory');
+  const [first, second] = scene.choices;
+  const before = first.label;
+  try {
+    let next = setChoiceLabel({}, 'intro-choice', first.id, '  Zaufajmy Halinie — inaczej!  ');
+    assert.equal(countOverrides(next), 1);
+    assert.equal(normalizeEdition(next).scenes['intro-choice'].choiceLabels[first.id], 'Zaufajmy Halinie — inaczej!');
+
+    applyEdition(world, next);
+    assert.equal(scene.choices[0].label, 'Zaufajmy Halinie — inaczej!');
+    assert.equal(scene.choices[1].label, second.label, 'drugi wybór nietknięty');
+
+    next = setChoiceLabel(next, 'intro-choice', first.id, '');
+    assert.equal(countOverrides(next), 0, 'pusta etykieta kasuje nadpis');
+    applyEdition(world, next);
+    assert.equal(scene.choices[0].label, before);
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.equal(scene.choices[0].label, before);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('a custom frame URL passes through while hostile strings are rejected', () => {
+  const url = 'https://cdn.example.com/frames/kadr-01.webp';
+  const ok = setSceneImage({}, 'intro-1', url);
+  assert.equal(ok.scenes['intro-1'].image, url);
+  assert.equal(normalizeEdition(ok).scenes['intro-1'].image, url, 'URL przeżywa normalizację');
+
+  const spaced = setSceneImage({}, 'intro-1', 'https://cdn.example.com/a b.webp');
+  assert.equal(countOverrides(spaced), 0, 'spacja w adresie = odrzucone');
+  const quoted = setSceneImage({}, 'intro-1', 'https://cdn.example.com/x"onerror="alert(1)');
+  assert.equal(countOverrides(quoted), 0, 'cudzysłowy = odrzucone');
+  const dotted = setSceneImage({}, 'intro-1', '../../etc/passwd');
+  assert.equal(countOverrides(dotted), 0, 'ścieżka z .. = odrzucone');
+
+  try {
+    world.sceneEditions = { 'intro-1': { image: url } };
+    applyEdition(world, mergeEditions(world.sceneEditions, null));
+    assert.equal(findScene('intro-1').image, url, 'kadr z URL działa po nałożeniu');
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    world.sceneEditions = {};
+    applyEdition(world, normalizeEdition(null));
     assert.deepEqual(validateWorld(), []);
   }
 });
