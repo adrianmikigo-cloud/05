@@ -19,7 +19,8 @@ import chromium from '@sparticuz/chromium';
 import puppeteer from 'puppeteer-core';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, 'promos');
+const outArg = process.argv.indexOf('--out');
+const outDir = outArg > -1 ? resolve(root, process.argv[outArg + 1]) : join(root, 'promos');
 const asset = (p) => join(root, p);
 const font = async (p) => (await readFile(asset(p))).toString('base64');
 
@@ -376,8 +377,38 @@ const page = (body) => `<!doctype html>
 <body>${body}</body></html>`;
 
 
+const SOURCES = [
+  'scripts/promos.mjs',
+  'public/media/hero-real.jpg',
+  'public/media/live-01.jpg',
+  'public/media/live-02.jpg',
+  'public/media/real/live-green-room.jpg',
+  'public/media/real/live-lineup.jpg',
+  'public/media/real/live-spotlight.jpg',
+  'public/media/real/live-crowd.jpg',
+];
+
+/** Skip the render when every graphic is newer than every source file. */
+async function upToDate() {
+  if (process.argv.includes('--force')) return false;
+  try {
+    const newest = Math.max(...(await Promise.all(SOURCES.map(async (f) => (await stat(join(root, f))).mtimeMs))));
+    for (const piece of PIECES) {
+      const info = await stat(join(outDir, piece.file));
+      if (info.mtimeMs < newest) return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function main() {
   const serve = process.argv.includes('--serve');
+  if (!serve && (await upToDate())) {
+    console.log('promos: graphics are up to date, skipping render');
+    return;
+  }
   await mkdir(outDir, { recursive: true });
 
   const browser = await puppeteer.launch({
@@ -415,10 +446,15 @@ async function main() {
 
   // Index of the set — one page listing every graphic with its intended use.
   const index = `<!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><title>One Love Orchestra — grafiki promocyjne</title>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One Love Orchestra — grafiki promocyjne</title>
 <style>
   body { margin:0; padding:48px; background:#0b0a08; color:#efe7d6;
          font:15px/1.55 -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+  @media (max-width:700px) {
+    body { padding:24px 18px 40px; }
+    h1 { font-size:21px; }
+    .grid { grid-template-columns:1fr; gap:32px; }
+  }
   h1 { font-size:26px; letter-spacing:.02em; margin:0 0 6px; }
   p.lead { color:#8f8778; margin:0 0 40px; max-width:70ch; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:28px; }
@@ -444,6 +480,10 @@ async function main() {
   </div>
 </body></html>`;
   await writeFile(join(outDir, 'index.html'), index);
+  await writeFile(
+    join(outDir, 'manifest.json'),
+    `${JSON.stringify(PIECES.map(({ file, width, height, use }) => ({ file, width: width * 2, height: height * 2, use })), null, 2)}\n`,
+  );
 
   if (serve) {
     const { createServer } = await import('node:http');

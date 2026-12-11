@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><title>One Love Orchestra — grafiki promocyjne</title>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One Love Orchestra — grafiki promocyjne</title>
 <style>
   body { margin:0; padding:48px; background:#0b0a08; color:#efe7d6;
          font:15px/1.55 -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+  @media (max-width:700px) {
+    body { padding:24px 18px 40px; }
+    h1 { font-size:21px; }
+    .grid { grid-template-columns:1fr; gap:32px; }
+  }
   h1 { font-size:26px; letter-spacing:.02em; margin:0 0 6px; }
   p.lead { color:#8f8778; margin:0 0 40px; max-width:70ch; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:28px; }

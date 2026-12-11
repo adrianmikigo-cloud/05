@@ -6,7 +6,7 @@
   "description": "One Love Orchestra \u2014 Bob Marley & The Wailers tribute band. A dynamic React site with live shows, songs, band and booking.",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/publish-promos.mjs",
     "preview": "vite preview",
     "promos": "node scripts/promos.mjs"
   },

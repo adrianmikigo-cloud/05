@@ -49,6 +49,7 @@ export function Footer() {
             <a href={`mailto:${BAND.email}`}>{BAND.email}</a>
             <a href={`tel:${BAND.phoneHref}`}>{BAND.phone}</a>
             <a href={BAND.site} target="_blank" rel="noreferrer">Original site <ArrowUpRight /></a>
+            <a href="promos/" target="_blank" rel="noreferrer">Press kit — grafiki <ArrowUpRight /></a>
             <PrivacyLink />
           </div>
           <div className="footer__stats">
