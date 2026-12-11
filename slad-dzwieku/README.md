@@ -41,6 +41,11 @@ i eksport WAV, PNG oraz wideo — bez plików audio, bez serwera, bez zależnoś
 Każdy utwór ma własną progresję akordów, linię basu i melodię — nie tylko inny
 podkład perkusyjny. Zmiana utworu zmienia też paletę interfejsu i skali.
 
+**Trójkolor** to jedyny utwór w barwach Jamajki: żółty, zielony i czerwony.
+Pozostałe dwanaście zachowuje swoje oryginalne dwukolorowe palety, a trójkolorowa
+ramka sceny pojawia się tylko przy Trójkolorze (albo po wybraniu palety
+„Żółty · zielony · czerwony”).
+
 ## Efekty
 
 Ślad dźwięku · Widmo · Fala · Rezonans · Wstęgi · Konstelacja · Tunel ·
