@@ -52,7 +52,11 @@ export async function createRig(ctx) {
 
   master.connect(compressor).connect(limiter).connect(ctx.destination);
 
-  return { master, reverb, delay, compressor, limiter,
+  // Parallel tap used by the video recorder; silent until something listens.
+  const recordDest = ctx.createMediaStreamDestination();
+  limiter.connect(recordDest);
+
+  return { master, reverb, delay, compressor, limiter, recordDest,
     // Chain the master through a node that already ends at the destination,
     // so the WAV export can insert its own fade without a second destination.
     reconnect(node) {

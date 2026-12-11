@@ -7,8 +7,13 @@ import { createRig, Player } from './sequencer.js';
 import { TRACKS, TRACK_BY_ID } from './tracks.js';
 import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js';
 import { renderTrack, download } from './export-wav.js';
+import { recordCanvas, downloadBlob } from './export-video.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
+const setStatus = (text) => {
+  const node = $('[data-status]');
+  if (node) node.textContent = text;
+};
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
 const state = {
@@ -181,6 +186,30 @@ const pauseIcon = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="
 
 const canvas = $('[data-canvas]');
 let view = resize(canvas);
+const backdrop = new Image();
+let backdropReady = false;
+backdrop.addEventListener('load', () => {
+  backdropReady = true;
+});
+backdrop.addEventListener('error', () => {
+  backdropReady = false;
+  setStatus('Nie udało się wczytać tego obrazu — spróbuj innego pliku.');
+});
+
+function setBackdrop(url) {
+  state.background = url ? 'image' : 'transparent';
+  state.backgroundUrl = url;
+  backdropReady = false;
+  if (url) {
+    backdrop.src = url;
+    document.body.dataset.background = 'image';
+  } else {
+    backdrop.removeAttribute('src');
+    document.body.dataset.background = 'transparent';
+  }
+  document.body.dataset.background = url ? 'image' : 'transparent';
+  draw(performance.now());
+}
 
 function draw(now) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000 || 0.016);
@@ -201,6 +230,19 @@ function draw(now) {
   const { pen, w, h } = view;
   pen.clearRect(0, 0, w, h);
 
+  if (state.background === 'image' && backdropReady) {
+    // cover-fit the uploaded picture, then dim it so the lines stay readable
+    const ratio = Math.max(w / backdrop.naturalWidth, h / backdrop.naturalHeight);
+    const dw = backdrop.naturalWidth * ratio;
+    const dh = backdrop.naturalHeight * ratio;
+    pen.globalAlpha = 0.55;
+    pen.drawImage(backdrop, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    pen.globalAlpha = 0.45;
+    pen.fillStyle = '#05070c';
+    pen.fillRect(0, 0, w, h);
+    pen.globalAlpha = 1;
+  }
+
   const effect = EFFECTS[state.effect] ?? EFFECTS[DEFAULT_EFFECT];
   pen.save();
   pen.globalCompositeOperation = state.glow > 0.2 ? 'screen' : 'source-over';
@@ -208,6 +250,7 @@ function draw(now) {
     pen, w, h, dt,
     accent: palette.accent,
     secondary: palette.secondary,
+    third: palette.third ?? palette.secondary,
     bass: Math.min(1, bands.bass * state.sensitivity * 1.35),
     mid: Math.min(1, bands.mid * state.sensitivity * 1.4),
     high: Math.min(1, bands.high * state.sensitivity * 1.6),
@@ -232,22 +275,25 @@ function startLoop() {
 /* ----------------------------------------------------------------- palette --- */
 
 const PALETTES = {
-  roots: { accent: '#e8b931', secondary: '#2f9e5b' },
-  dub: { accent: '#4ad4ff', secondary: '#8f7bff' },
-  afro: { accent: '#ff8a3c', secondary: '#ffd166' },
-  lofi: { accent: '#d3a9ff', secondary: '#ffb38a' },
-  drill: { accent: '#7cf5c8', secondary: '#4ad4ff' },
-  ambient: { accent: '#b9e6ff', secondary: '#ffd6f2' },
-  soul: { accent: '#ffcf5c', secondary: '#ff7a8a' },
-  cinema: { accent: '#f2e8d0', secondary: '#d94a33' },
-  skank: { accent: '#ffd23f', secondary: '#ff6b35' },
-  trip: { accent: '#b8a6ff', secondary: '#7fb3ff' },
-  rave: { accent: '#6bffb8', secondary: '#b06bff' },
-  jazz: { accent: '#ffc9a3', secondary: '#a3d5ff' },
-  mono: { accent: '#efe7d6', secondary: '#8f8778' },
-  neon: { accent: '#39ffd4', secondary: '#ff3fb4' },
-  gold: { accent: '#e8b931', secondary: '#f6d77a' },
-  ice: { accent: '#9be8ff', secondary: '#d8f3ff' },
+  // three colours wherever it makes sense — reggae needs all three at once
+  roots: { accent: '#e8b931', secondary: '#2f9e5b', third: '#d94a33' },
+  tricolour: { accent: '#e8b931', secondary: '#2f9e5b', third: '#d94a33' },
+  dub: { accent: '#4ad4ff', secondary: '#8f7bff', third: '#2f9e5b' },
+  afro: { accent: '#ff8a3c', secondary: '#ffd166', third: '#d94a33' },
+  lofi: { accent: '#d3a9ff', secondary: '#ffb38a', third: '#8f7bff' },
+  drill: { accent: '#7cf5c8', secondary: '#4ad4ff', third: '#8f7bff' },
+  ambient: { accent: '#b9e6ff', secondary: '#ffd6f2', third: '#e8b931' },
+  soul: { accent: '#ffcf5c', secondary: '#ff7a8a', third: '#2f9e5b' },
+  cinema: { accent: '#f2e8d0', secondary: '#d94a33', third: '#e8b931' },
+  skank: { accent: '#ffd23f', secondary: '#ff6b35', third: '#2f9e5b' },
+  trip: { accent: '#b8a6ff', secondary: '#7fb3ff', third: '#ff8a3c' },
+  rave: { accent: '#6bffb8', secondary: '#b06bff', third: '#ffd23f' },
+  jazz: { accent: '#ffc9a3', secondary: '#a3d5ff', third: '#e8b931' },
+  mono: { accent: '#efe7d6', secondary: '#8f8778', third: '#cfc6b3' },
+  neon: { accent: '#39ffd4', secondary: '#ff3fb4', third: '#f6d77a' },
+  gold: { accent: '#e8b931', secondary: '#f6d77a', third: '#2f9e5b' },
+  ice: { accent: '#9be8ff', secondary: '#d8f3ff', third: '#ffd6f2' },
+  reggae: { accent: '#e8b931', secondary: '#2f9e5b', third: '#d94a33' },
 };
 
 function paletteFor(track) {
@@ -257,7 +303,14 @@ function paletteFor(track) {
 
 function buildPaletteList() {
   const list = $('[data-palettes]');
-  const entries = [['track', 'Z utworu'], ['gold', 'Złoto'], ['neon', 'Neon'], ['ice', 'Lód'], ['mono', 'Mono']];
+  const entries = [
+    ['track', 'Z utworu'],
+    ['reggae', 'Żółty · zielony · czerwony'],
+    ['gold', 'Złoto'],
+    ['neon', 'Neon'],
+    ['ice', 'Lód'],
+    ['mono', 'Mono'],
+  ];
   list.innerHTML = entries
     .map(
       ([key, label]) => `
@@ -304,6 +357,32 @@ function bindControls() {
     $('[data-glow-out]').textContent = `${event.target.value}%`;
   });
 
+  // --- background: none / uploaded image
+  const fileInput = $('[data-background-file]');
+  $('[data-background-pick]')?.addEventListener('click', () => fileInput?.click());
+  fileInput?.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setStatus('To nie jest plik obrazu.');
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    setBackdrop(url);
+    $$('[data-background]').forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.background === 'image');
+    });
+    setStatus(`Tło: ${file.name}.`);
+  });
+  $('[data-background-clear]')?.addEventListener('click', () => {
+    setBackdrop(null);
+    if (fileInput) fileInput.value = '';
+    $$('[data-background]').forEach((button) => {
+      button.classList.toggle('is-active', button.dataset.background === 'transparent');
+    });
+    setStatus('Tło przezroczyste — w wideo zobaczysz czarne tło, a w PNG alfa.');
+  });
+
   const random = $('[data-random]');
   random.addEventListener('click', () => {
     const track = TRACKS[Math.floor(Math.random() * TRACKS.length)];
@@ -326,6 +405,48 @@ function bindControls() {
       $('[data-status]').textContent = `Gotowe — ${(blob.size / 1048576).toFixed(1)} MB WAV.`;
     } catch (error) {
       $('[data-status]').textContent = `Eksport nie wyszedł: ${error.message}`;
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+
+  // Single frame as a transparent PNG — the stage canvas keeps its alpha.
+  $('[data-frame-png]')?.addEventListener('click', () => {
+    try {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setStatus('Nie udało się zapisać klatki.');
+          return;
+        }
+        downloadBlob(blob, `slad-dzwieku-${state.trackId}-${state.effect}.png`);
+        setStatus(`Klatka zapisana — ${(blob.size / 1024).toFixed(0)} KB PNG z alfą.`);
+      }, 'image/png');
+    } catch (error) {
+      setStatus(`Zapis klatki nie wyszedł: ${error.message}`);
+    }
+  });
+
+  $('[data-video]').addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const seconds = Number($('[data-video-length]').value);
+    const label = button.textContent;
+    button.disabled = true;
+    try {
+      if (!state.playing) await play();
+      await ensureAudio();
+      const { blob, extension, seconds: actual } = await recordCanvas(canvas, ctx, rig.recordDest, {
+        seconds,
+        fps: Number($('[data-video-fps]').value),
+        onProgress: (progress) => {
+          button.textContent = `Nagrywam… ${Math.round(progress * 100)}%`;
+        },
+      });
+      const size = (blob.size / 1048576).toFixed(1);
+      downloadBlob(blob, `slad-dzwieku-${state.trackId}-${Math.round(actual)}s.${extension}`);
+      setStatus(`Wideo gotowe — ${size} MB, ${Math.round(actual)} s (${extension.toUpperCase()}).`);
+    } catch (error) {
+      setStatus(`Eksport wideo nie wyszedł: ${error.message}`);
     } finally {
       button.disabled = false;
       button.textContent = label;
@@ -392,9 +513,15 @@ document.addEventListener('pointerdown', warmAudio, { once: true });
 
 buildTrackList();
 buildEffectList();
+// counters come from the data, so they can never drift again
+const navTracks = $('[data-count-tracks]');
+const navEffects = $('[data-count-effects]');
+if (navTracks) navTracks.textContent = String(TRACKS.length);
+if (navEffects) navEffects.textContent = String(EFFECT_ORDER.length);
 buildPaletteList();
 bindControls();
 describeTrack();
+document.body.dataset.background = 'transparent';
 const hashEffect = location.hash.replace(/^#/, '');
 selectEffect(EFFECTS[hashEffect] ? hashEffect : DEFAULT_EFFECT);
 startLoop();
