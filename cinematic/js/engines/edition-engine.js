@@ -83,6 +83,18 @@ const HEADER_FIELDS=[['title',80],['kicker',80],['location',80],['caption',400]]
 // Pola karty misji (rozdział): to, co widać na karcie „ROZDZIAŁ 01".
 const MISSION_FIELDS=[['title',80],['chapter',80],['location',80],['description',400]];
 
+// Cele misji (journal/HUD): mapa id → tekst; id i reszta struktury z data.js.
+function sanitizeMissionObjectives(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const out={};
+  for(const [id,text] of Object.entries(raw)){
+    if(typeof id!=='string'||id.length>60||!/^[a-z0-9][a-z0-9._-]*$/i.test(id))continue;
+    const clean=sanitizeLine(text,200);
+    if(clean)out[id]=clean;
+  }
+  return Object.keys(out).length?out:null;
+}
+
 function sanitizeMission(raw){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
   const out={};
@@ -90,6 +102,8 @@ function sanitizeMission(raw){
     const clean=sanitizeLine(raw[field],max);
     if(clean)out[field]=clean;
   }
+  const objectives=sanitizeMissionObjectives(raw.objectives);
+  if(objectives)out.objectives=objectives;
   return Object.keys(out).length?out:null;
 }
 
@@ -259,6 +273,20 @@ export function setMissionHeader(edition,missionId,values){
   });
 }
 
+// Tekst jednego celu misji: puste pole kasuje nadpis (wraca oryginał).
+export function setMissionObjective(edition,missionId,objectiveId,text){
+  if(typeof missionId!=='string'||missionId.length>40||!/^[a-z0-9][a-z0-9._-]*$/i.test(missionId))return edition;
+  if(typeof objectiveId!=='string'||objectiveId.length>60||!/^[a-z0-9][a-z0-9._-]*$/i.test(objectiveId))return edition;
+  return withMission(edition,missionId,entry=>{
+    const clean=sanitizeLine(text,200);
+    const objectives={...(entry.objectives||{})};
+    if(clean)objectives[objectiveId]=clean;
+    else delete objectives[objectiveId];
+    if(Object.keys(objectives).length)entry.objectives=objectives;
+    else delete entry.objectives;
+  });
+}
+
 // Oryginał karty misji (przed nałożeniem edycji) — do clear-if-equal w UI.
 export function originalMission(missionId){
   return pristine.get(`mission:${missionId}`)||null;
@@ -286,7 +314,13 @@ export function mergeEditions(base,local){
       for(const [missionId,entry] of Object.entries(sourceMissions)){
         if(typeof missionId!=='string'||missionId.length>40||!/^[a-z0-9][a-z0-9._-]*$/i.test(missionId))continue;
         const clean=sanitizeMission(entry);
-        if(clean)missions[missionId]={...(missions[missionId]||{}),...clean};
+        if(clean){
+          const merged={...(missions[missionId]||{}),...clean};
+          if(clean.objectives&&missions[missionId]&&missions[missionId].objectives){
+            merged.objectives={...missions[missionId].objectives,...clean.objectives};
+          }
+          missions[missionId]=merged;
+        }
       }
     }
     // Both shapes: a full edition ({version, scenes}) and the raw scene map
@@ -327,13 +361,21 @@ export function applyEdition(world,edition){
   const localMissions=edition&&edition.missions&&typeof edition.missions==='object'?edition.missions:{};
   for(const [missionId,mission] of Object.entries(world&&world.missions?world.missions:{})){
     const mKey=`mission:${missionId}`;
-    if(!pristine.has(mKey))pristine.set(mKey,{title:mission.title,chapter:mission.chapter,location:mission.location,description:mission.description});
+    if(!pristine.has(mKey))pristine.set(mKey,{title:mission.title,chapter:mission.chapter,location:mission.location,description:mission.description,objectives:Array.isArray(mission.objectives)?mission.objectives.map(objective=>({...objective})):mission.objectives});
     const mOriginal=pristine.get(mKey);
     const mOverride=(publishedMissions[missionId]&&localMissions[missionId])
       ?{...publishedMissions[missionId],...localMissions[missionId]}
       :(localMissions[missionId]||publishedMissions[missionId]||null);
     for(const [field] of MISSION_FIELDS){
       mission[field]=mOverride&&mOverride[field]?mOverride[field]:mOriginal[field];
+    }
+    // Cele: zawsze odbudowane z oryginału + nadpis po id (pusty nadpis = oryginał).
+    if(Array.isArray(mOriginal.objectives)){
+      const oOverrides=mOverride&&mOverride.objectives&&typeof mOverride.objectives==='object'?mOverride.objectives:null;
+      mission.objectives=mOriginal.objectives.map(objective=>{
+        const text=oOverrides&&typeof oOverrides[objective.id]==='string'&&oOverrides[objective.id]?oOverrides[objective.id]:objective.text;
+        return text===objective.text?objective:{...objective,text};
+      });
     }
     (mission.scenes||[]).forEach((scene,index)=>{
       const key=typeof scene.id==='string'&&scene.id?scene.id:`${missionId}:${index}`;

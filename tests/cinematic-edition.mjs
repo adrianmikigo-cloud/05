@@ -14,7 +14,7 @@ import {
   setSceneDialogue, clearSceneOverride, clearAllOverrides, mergeEditions, countOverrides,
   applyEdition, originalOf, loadEdition, saveEdition, editionSnippet, buildDataJs,
   setSceneHeader, setChoiceLabel, setDialogueVariant, setSceneInspect,
-  setMissionHeader, originalMission, parseEdition,
+  setMissionHeader, originalMission, parseEdition, setMissionObjective,
 } from '../cinematic/js/engines/edition-engine.js';
 
 // Node nie ma localStorage — podmieniamy je tak jak w latach testów zapisu.
@@ -476,8 +476,12 @@ test('mission header edits apply to the chapter card and restore', () => {
     assert.equal(mission.location, before.location, 'pozostałe pola nietknięte');
     assert.equal(mission.description, before.description);
 
-    // Oryginał do porównania w UI.
-    assert.deepEqual(originalMission('prologue'), before);
+    // Oryginał do porównania w UI (cele w pristine też są, ale tu sprawdzamy pola karty).
+    const missionOriginalNow = originalMission('prologue');
+    assert.deepEqual(
+      { title: missionOriginalNow.title, chapter: missionOriginalNow.chapter, location: missionOriginalNow.location, description: missionOriginalNow.description },
+      before,
+    );
 
     // Puste pola = powrót do data.js.
     next = setMissionHeader(next, 'prologue', { title: '', chapter: '' });
@@ -524,5 +528,49 @@ test('mergeEditions combines mission maps with the later source winning', () => 
   // Bzdurne kształty odrzucone przy normalizacji.
   const clean = normalizeEdition({ missions: { prologue: 'x', 'BAD ID!': { title: 'nope' } } });
   assert.equal(clean.missions, undefined);
+  assert.deepEqual(validateWorld(), []);
+});
+
+// --- cele misji (rozwój edytora) ---
+
+test('mission objective text overrides one entry and restores', () => {
+  const mission = world.missions.prologue;
+  const before = JSON.parse(JSON.stringify(mission.objectives));
+  assert.ok(before.length >= 2, 'prologue ma cele');
+  try {
+    let next = setMissionObjective({}, 'prologue', 'clue-stop', '  Sprawdź przystanek dokładnie  ');
+    assert.equal(countOverrides(next), 1, 'cel liczy się do edycji');
+    assert.deepEqual(next.missions.prologue.objectives, { 'clue-stop': 'Sprawdź przystanek dokładnie' });
+
+    applyEdition(world, next);
+    assert.equal(mission.objectives[0].text, 'Sprawdź przystanek dokładnie');
+    assert.equal(mission.objectives[0].id, before[0].id, 'id nietknięte');
+    assert.equal(mission.objectives[0].type, before[0].type, 'typ nietknięty');
+    assert.equal(mission.objectives[1].text, before[1].text, 'drugi cel nietknięty');
+
+    // Puste pole = powrót do oryginału.
+    next = setMissionObjective(next, 'prologue', 'clue-stop', '');
+    assert.equal(countOverrides(next), 0);
+    applyEdition(world, next);
+    assert.deepEqual(mission.objectives, before);
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.deepEqual(mission.objectives, before);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('mission entries merge objectives per key with the later source winning', () => {
+  const merged = mergeEditions(
+    { scenes: {}, missions: { prologue: { objectives: { 'clue-stop': 'A', 'choose-route': 'B' } } } },
+    { scenes: {}, missions: { prologue: { title: 'T', objectives: { 'clue-stop': 'Lokalna' } } } },
+  );
+  assert.equal(merged.missions.prologue.title, 'T');
+  assert.deepEqual(merged.missions.prologue.objectives, { 'clue-stop': 'Lokalna', 'choose-route': 'B' },
+    'cele merge po kluczu — lokalny wygrywa ten klucz, drugi zostaje');
+  // Normalizacja odrzuca bzdury.
+  assert.equal(normalizeEdition({ missions: { prologue: { objectives: 'x' } } }).missions, undefined);
+  assert.equal(normalizeEdition({ missions: { prologue: { objectives: { 'BAD ID!': 't' } } } }).missions, undefined);
   assert.deepEqual(validateWorld(), []);
 });

@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FIVE VOICES">
-  <link rel="stylesheet" href="cinematic.css?v=31">
+  <link rel="stylesheet" href="cinematic.css?v=32">
   <link rel="stylesheet" href="print.css?v=1" media="print">
 </head>
 <body>
@@ -95,6 +95,7 @@
             <label class="setting-field">Rozdział<input id="editionMissionChapter" type="text" maxlength="80" placeholder="np. NOCNA LINIA"></label>
             <label class="setting-field">Lokacja<input id="editionMissionLocation" type="text" maxlength="80" placeholder="np. Śródmieście · 01:17"></label>
             <label class="setting-field">Opis karty<textarea id="editionMissionDescription" rows="2" maxlength="400" placeholder="Tekst pod tytułem na karcie rozdziału…"></textarea></label>
+            <div class="edition-objectives" id="editionObjectives" aria-label="Cele misji"></div>
             <p class="setting-note">Puste pole = oryginał z data.js. Edycja dotyczy całej misji (wszystkie jej sceny).</p>
           </div>
           <label class="setting-field">Tekst na ekranie<textarea id="editionText" rows="7" maxlength="800" placeholder="Napisz własny tekst tej sceny…"></textarea></label>
@@ -239,6 +240,6 @@
         <div class="drawer-foot"><span>Galeria liczona lokalnie</span><span id="endingsFoot"></span></div>
       </aside>
 
-  <script type="module" src="js/app.js?v=36"></script>
+  <script type="module" src="js/app.js?v=37"></script>
 </body>
 </html>
