@@ -19,6 +19,7 @@
 //   }
 
 import { EXTRA_EFFECTS } from './visuals-extra.js?v=1';
+import { ADVANCED_EFFECTS } from './visuals-advanced.js?v=1';
 
 const TAU = Math.PI * 2;
 
@@ -907,7 +908,7 @@ export const EFFECTS = {
 
 };
 
-Object.assign(EFFECTS, EXTRA_EFFECTS);
+Object.assign(EFFECTS, EXTRA_EFFECTS, ADVANCED_EFFECTS);
 export const EFFECT_ORDER = Object.keys(EFFECTS);
 
 export const DEFAULT_EFFECT = 'trail';
