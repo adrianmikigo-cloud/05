@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="FIVE VOICES">
-  <link rel="stylesheet" href="cinematic.css?v=30">
+  <link rel="stylesheet" href="cinematic.css?v=31">
   <link rel="stylesheet" href="print.css?v=1" media="print">
 </head>
 <body>
@@ -103,6 +103,15 @@
             <label class="setting-field">Kto mówi<input id="editionSpeaker" type="text" maxlength="40" placeholder="np. ZOSIA"></label>
             <label class="setting-field">Kwestia<textarea id="editionLine" rows="3" maxlength="800" placeholder="Wpisz kwestię postaci…"></textarea></label>
             <p class="setting-note">Twoja kwestia zastępuje warianty warunkowe tej linii — pokaże się zawsze. Lektor czyta oryginalne nagranie.</p>
+          </div>
+          <div class="edition-variants" id="editionVariants" hidden>
+            <h3>Warianty warunkowe</h3>
+            <p class="setting-note">Warunki (flagi i relacje) są tylko do odczytu — edytujesz brzmienie linii. Pusta kwestia przywraca oryginał.</p>
+          </div>
+          <div class="edition-inspect" id="editionInspect" hidden>
+            <h3>Ślad do zbadania</h3>
+            <label class="setting-field">Przedmiot<input id="editionInspectItem" type="text" maxlength="60" placeholder="np. Skasowany bilet"></label>
+            <label class="setting-field">Treść śladu<textarea id="editionInspectClue" rows="2" maxlength="300" placeholder="Co widać po kliknięciu „ZBADAJ ŚLAD”…"></textarea></label>
           </div>
           <div class="edition-choices" id="editionChoices" hidden>
             <h3>Etykiety wyborów</h3>
@@ -220,6 +229,6 @@
         <div class="drawer-foot"><span>Galeria liczona lokalnie</span><span id="endingsFoot"></span></div>
       </aside>
 
-  <script type="module" src="js/app.js?v=34"></script>
+  <script type="module" src="js/app.js?v=35"></script>
 </body>
 </html>

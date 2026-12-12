@@ -27,10 +27,10 @@ import { normalizeCatalog, pickPlate, bridgeOffer, archiveDeepLink, variantOf, p
 import { buildEndingCard, renderEndingCard, downloadEndingCard, parseDeepLink, seedDeepLinkState } from './engines/ending-card-engine.js?v=1';
 import { buildSceneIndex, previewTarget, stepPreview, describePreview, previewState, isPreviewing, sceneAt } from './engines/director-engine.js?v=1';
 import { buildDossier } from './engines/dossier-engine.js?v=1';
-import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride, setSceneHeader, setChoiceLabel } from './engines/edition-engine.js?v=3';
+import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride, setSceneHeader, setChoiceLabel, setDialogueVariant, setSceneInspect } from './engines/edition-engine.js?v=4';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','fontMainSelect','fontHandSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','editionSceneSearch','editionHeadTitle','editionHeadKicker','editionHeadLocation','editionHeadCaption','editionChoices','editionCustomFrame','editionAddFrame','editionUndo','editionRedo','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','fontMainSelect','fontHandSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','editionSceneSearch','editionVariants','editionInspect','editionInspectItem','editionInspectClue','editionHeadTitle','editionHeadKicker','editionHeadLocation','editionHeadCaption','editionChoices','editionCustomFrame','editionAddFrame','editionUndo','editionRedo','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -1400,6 +1400,49 @@ function renderEditionDrawer() {
   el.editionHeadLocation.value = scene.location || '';
   el.editionHeadCaption.value = scene.caption || '';
   el.editionCustomFrame.value = '';
+  // Warianty warunkowe: struktura z oryginału, wartości z nadpisów.
+  const original = originalOf(scene.id) || {};
+  const origVariants = (original.dialogue && original.dialogue.variants) || [];
+  el.editionVariants.hidden = !origVariants.length;
+  el.editionVariants.querySelectorAll('.edition-variant').forEach(row => row.remove());
+  if (!el.editionVariants.hidden) {
+    const patches = new Map((((edition.scenes || {})[scene.id] || {}).dialogueVariants || []).map(item => [item.i, item]));
+    el.editionVariants.append(...origVariants.map((variant, i) => {
+      const patch = patches.get(i);
+      const row = document.createElement('div');
+      row.className = 'edition-variant';
+      row.dataset.variantIndex = String(i);
+      const chip = document.createElement('small');
+      chip.className = 'edition-when';
+      chip.textContent = describeWhen(variant.when);
+      const input = document.createElement('input');
+      input.type = 'text'; input.maxLength = 800;
+      input.value = patch && patch.text ? patch.text : variant.text || '';
+      input.dataset.role = 'text';
+      input.setAttribute('aria-label', `Wariant ${i + 1} — tekst`);
+      input.oninput = editionTouched;
+      row.append(chip, input);
+      if (variant.speaker) {
+        const speaker = document.createElement('input');
+        speaker.type = 'text'; speaker.maxLength = 40;
+        speaker.value = patch && patch.speaker ? patch.speaker : variant.speaker;
+        speaker.dataset.role = 'speaker';
+        speaker.placeholder = 'mówca';
+        speaker.setAttribute('aria-label', `Wariant ${i + 1} — mówca`);
+        speaker.oninput = editionTouched;
+        row.append(speaker);
+      }
+      return row;
+    }));
+  }
+  // Ślad do zbadania.
+  const origInspect = original.inspect || null;
+  el.editionInspect.hidden = !origInspect;
+  if (origInspect) {
+    const insp = (((edition.scenes || {})[scene.id] || {}).inspect) || {};
+    el.editionInspectItem.value = insp.item !== undefined ? insp.item : origInspect.item || '';
+    el.editionInspectClue.value = insp.clue !== undefined ? insp.clue : origInspect.clue || '';
+  }
   const choices = scene.choices || [];
   el.editionChoices.hidden = !choices.length;
   el.editionChoices.querySelectorAll('.edition-choice-row').forEach(row => row.remove());
@@ -1407,7 +1450,7 @@ function renderEditionDrawer() {
     const row = document.createElement('label');
     row.className = 'edition-choice-row';
     const id = document.createElement('small');
-    id.textContent = choice.id;
+    id.textContent = choice.nextMission ? `${choice.id} → ${choice.nextMission}` : `${choice.id} → koniec`;
     const input = document.createElement('input');
     input.type = 'text'; input.maxLength = 160; input.value = choice.label || '';
     input.dataset.choiceId = choice.id;
@@ -1544,7 +1587,47 @@ function applyFormToEdition(base) {
   if (!el.editionDialogue.hidden) {
     const speaker = el.editionSpeaker.value.replace(/\s+/g, ' ').trim().slice(0, 40);
     const spoken = el.editionLine.value.replace(/\r\n?/g, '\n').trim();
-    next = setSceneDialogue(next, scene.id, spoken ? { speaker, text: spoken } : null);
+    // Linia bazowa: nie twórz nadpisu, gdy pole pokuje oryginał albo tekst
+    // istniejącego wariantu (WYSIWYG) — inaczej zapis zabiłby warianty.
+    const origin = original.dialogue || {};
+    const originText = String(origin.text || '').replace(/\r\n?/g, '\n').trim();
+    const variantTexts = (origin.variants || []).map(v => String(v.text || '').replace(/\r\n?/g, '\n').trim());
+    const originSpeaker = String(origin.speaker || '').replace(/\s+/g, ' ').trim();
+    const variantSpeakers = (origin.variants || []).map(v => String(v.speaker || '').replace(/\s+/g, ' ').trim());
+    const textIsOriginal = spoken === originText || variantTexts.includes(spoken);
+    const speakerIsOriginal = speaker === originSpeaker || variantSpeakers.includes(speaker);
+    const keepOriginalLine = textIsOriginal && speakerIsOriginal;
+    next = setSceneDialogue(next, scene.id, !spoken || keepOriginalLine ? null : { speaker, text: spoken });
+  }
+  // Warianty: pole równe oryginałowi kasuje nadpis tego wariantu.
+  if (!el.editionVariants.hidden) {
+    const origVars = (original.dialogue && original.dialogue.variants) || [];
+    for (const row of el.editionVariants.querySelectorAll('.edition-variant')) {
+      const i = Number(row.dataset.variantIndex);
+      const origVariant = origVars[i];
+      if (!origVariant) continue;
+      const textInput = row.querySelector('input[data-role="text"]');
+      const speakerInput = row.querySelector('input[data-role="speaker"]');
+      const textValue = (textInput && textInput.value || '').replace(/\r\n?/g, '\n').trim();
+      const speakerValue = (speakerInput && speakerInput.value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+      const sameText = textValue === String(origVariant.text || '').replace(/\r\n?/g, '\n').trim();
+      const sameSpeaker = !speakerInput || speakerValue === String(origVariant.speaker || '').replace(/\s+/g, ' ').trim();
+      next = setDialogueVariant(next, scene.id, i, {
+        text: sameText ? '' : textValue,
+        speaker: sameSpeaker ? '' : speakerValue,
+      });
+    }
+  }
+  // Ślad: pole równe oryginałowi kasuje nadpis.
+  if (!el.editionInspect.hidden && original.inspect) {
+    const itemValue = el.editionInspectItem.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    const clueValue = el.editionInspectClue.value.replace(/\s+/g, ' ').trim().slice(0, 300);
+    const sameItem = itemValue === String(original.inspect.item || '').replace(/\s+/g, ' ').trim();
+    const sameClue = clueValue === String(original.inspect.clue || '').replace(/\s+/g, ' ').trim();
+    next = setSceneInspect(next, scene.id, {
+      item: sameItem ? '' : itemValue,
+      clue: sameClue ? '' : clueValue,
+    });
   }
   // Kadr równy oryginałowi kasuje pole — dzięki temu wraca też klip sceny.
   next = editor.image && editor.image !== (original.image || '') ? setSceneImage(next, scene.id, editor.image) : setSceneImage(next, scene.id, '');
@@ -1625,6 +1708,12 @@ function sceneLocationById(sceneId) {
 }
 // Lista wszystkich edytowanych scen (wielu klatek/dialogów naraz) — klik
 // przenosi podgląd i odświeża edytor na wskazanej scenie.
+function describeWhen(when) {
+  const bits = [];
+  for (const [key, value] of Object.entries((when && when.flags) || {})) bits.push(value === true ? key : `${key}=${value}`);
+  for (const [key, value] of Object.entries((when && when.relationships) || {})) bits.push(`${key}${value && value.min != null ? ' ≥' + value.min : ''}`);
+  return bits.join(' · ') || 'bez warunku';
+}
 function renderEditionScenes() {
   const box = el.editionScenes;
   if (!box) return;
@@ -1800,6 +1889,8 @@ function bind() {
     announce('Kadr dodany do podglądu — naciśnij Zapisz, aby zostać.');
   };
   el.editionSceneSearch.oninput=()=>renderEditionScenes();
+  el.editionInspectItem.oninput=editionTouched;
+  el.editionInspectClue.oninput=editionTouched;
   el.editionUndo.onclick=()=>undoEdition();
   el.editionRedo.onclick=()=>redoEdition();
   el.directorShare.onclick=copyPreviewLink;
