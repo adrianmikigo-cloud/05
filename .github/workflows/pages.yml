@@ -62,6 +62,12 @@ jobs:
           # ŚLAD DŹWIĘKU — static audio lab (Web Audio + Canvas), no build step.
           mkdir -p "$PAGES_ARTIFACT/slad-dzwieku"
           cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
+          # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
+          # Everything is plain ES modules, so the app ships as-is; the test
+          # harness (puppeteer) is deliberately not published.
+          mkdir -p "$PAGES_ARTIFACT/animation-studio"
+          cp -R animation-studio/. "$PAGES_ARTIFACT/animation-studio/"
+          rm -rf "$PAGES_ARTIFACT/animation-studio/tests"
           mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
           cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
