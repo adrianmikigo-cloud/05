@@ -80,6 +80,18 @@ function sanitizeDialogue(raw){
 }
 
 const HEADER_FIELDS=[['title',80],['kicker',80],['location',80],['caption',400]];
+// Pola karty misji (rozdział): to, co widać na karcie „ROZDZIAŁ 01".
+const MISSION_FIELDS=[['title',80],['chapter',80],['location',80],['description',400]];
+
+function sanitizeMission(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const out={};
+  for(const [field,max] of MISSION_FIELDS){
+    const clean=sanitizeLine(raw[field],max);
+    if(clean)out[field]=clean;
+  }
+  return Object.keys(out).length?out:null;
+}
 
 function sanitizeChoiceLabels(raw){
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
@@ -124,6 +136,15 @@ export function normalizeEdition(raw){
     if(typeof sceneId!=='string'||sceneId.length>100||!/^[a-z0-9][a-z0-9._-]*$/i.test(sceneId)||!/[a-z]/i.test(sceneId))continue;
     const clean=sceneEntry(entry);
     if(clean.text||clean.image||clean.dialogue||clean.title||clean.kicker||clean.location||clean.caption||clean.choiceLabels||clean.dialogueVariants||clean.inspect)out.scenes[sceneId]=clean;
+  }
+  const missions=raw.missions&&typeof raw.missions==='object'&&!Array.isArray(raw.missions)?raw.missions:{};
+  for(const [missionId,entry] of Object.entries(missions)){
+    if(typeof missionId!=='string'||missionId.length>40||!/^[a-z0-9][a-z0-9._-]*$/i.test(missionId))continue;
+    const clean=sanitizeMission(entry);
+    if(clean){
+      if(!out.missions)out.missions={};
+      out.missions[missionId]=clean;
+    }
   }
   return out;
 }
@@ -213,6 +234,36 @@ export function setSceneInspect(edition,sceneId,values){
   });
 }
 
+function withMission(edition,missionId,mutate){
+  const out={...(edition&&typeof edition==='object'?edition:{version:EDITION_VERSION,scenes:{}})};
+  if(!out.scenes)out.scenes={};
+  const missions={...(out.missions||{})};
+  const entry={...(missions[missionId]||{})};
+  mutate(entry);
+  if(Object.keys(entry).length)missions[missionId]=entry;
+  else delete missions[missionId];
+  if(Object.keys(missions).length)out.missions=missions;
+  else delete out.missions;
+  return out;
+}
+
+// Karta misji (tytuł/rozdział/lokacja/opis): puste pole kasuje nadpis.
+export function setMissionHeader(edition,missionId,values){
+  if(typeof missionId!=='string'||missionId.length>40||!/^[a-z0-9][a-z0-9._-]*$/i.test(missionId))return edition;
+  return withMission(edition,missionId,entry=>{
+    for(const [field,max] of MISSION_FIELDS){
+      const clean=sanitizeLine(values&&values[field],max);
+      if(clean)entry[field]=clean;
+      else delete entry[field];
+    }
+  });
+}
+
+// Oryginał karty misji (przed nałożeniem edycji) — do clear-if-equal w UI.
+export function originalMission(missionId){
+  return pristine.get(`mission:${missionId}`)||null;
+}
+
 export function clearSceneOverride(edition,sceneId){
   const scenes={...(edition&&edition.scenes)||{}};
   delete scenes[sceneId];
@@ -228,7 +279,16 @@ export function clearAllOverrides(){
 // odsłaniało edycję opublikowaną, a nie wymazywało ją.
 export function mergeEditions(base,local){
   const out={version:EDITION_VERSION,scenes:{}};
+  const missions={};
   for(const source of [base,local]){
+    const sourceMissions=source&&source.missions&&typeof source.missions==='object'?source.missions:null;
+    if(sourceMissions){
+      for(const [missionId,entry] of Object.entries(sourceMissions)){
+        if(typeof missionId!=='string'||missionId.length>40||!/^[a-z0-9][a-z0-9._-]*$/i.test(missionId))continue;
+        const clean=sanitizeMission(entry);
+        if(clean)missions[missionId]={...(missions[missionId]||{}),...clean};
+      }
+    }
     // Both shapes: a full edition ({version, scenes}) and the raw scene map
     // published as world.sceneEditions in data.js.
     const scenes=source&&(source.scenes||source);
@@ -239,11 +299,14 @@ export function mergeEditions(base,local){
       out.scenes[sceneId]={...(out.scenes[sceneId]||{}),...clean};
     }
   }
+  if(Object.keys(missions).length)out.missions=missions;
   return out;
 }
 
 export function countOverrides(edition){
-  return edition&&edition.scenes?Object.keys(edition.scenes).length:0;
+  const scenes=edition&&edition.scenes?Object.keys(edition.scenes).length:0;
+  const missions=edition&&edition.missions?Object.keys(edition.missions).length:0;
+  return scenes+missions;
 }
 
 // Oryginał z data.js (sprzed nałożenia edycji) — do kafelka „Oryginał"
@@ -258,7 +321,20 @@ export function originalOf(sceneId){
 // storyboard atlasu, trailery, karty miejsc — bez modyfikowania silników.
 export function applyEdition(world,edition){
   const overrides=edition&&edition.scenes?edition.scenes:{};
+  // Karty misji: published warstwa world.missionEditions + lokalna edition.missions
+  // (lokalna wygrywa) — tak samo jak sceny przez world.sceneEditions.
+  const publishedMissions=world&&world.missionEditions&&typeof world.missionEditions==='object'?world.missionEditions:{};
+  const localMissions=edition&&edition.missions&&typeof edition.missions==='object'?edition.missions:{};
   for(const [missionId,mission] of Object.entries(world&&world.missions?world.missions:{})){
+    const mKey=`mission:${missionId}`;
+    if(!pristine.has(mKey))pristine.set(mKey,{title:mission.title,chapter:mission.chapter,location:mission.location,description:mission.description});
+    const mOriginal=pristine.get(mKey);
+    const mOverride=(publishedMissions[missionId]&&localMissions[missionId])
+      ?{...publishedMissions[missionId],...localMissions[missionId]}
+      :(localMissions[missionId]||publishedMissions[missionId]||null);
+    for(const [field] of MISSION_FIELDS){
+      mission[field]=mOverride&&mOverride[field]?mOverride[field]:mOriginal[field];
+    }
     (mission.scenes||[]).forEach((scene,index)=>{
       const key=typeof scene.id==='string'&&scene.id?scene.id:`${missionId}:${index}`;
       if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video,dialogue:scene.dialogue,title:scene.title,kicker:scene.kicker,location:scene.location,caption:scene.caption,choices:Array.isArray(scene.choices)?scene.choices.map(choice=>({...choice})):scene.choices,inspect:scene.inspect&&{...scene.inspect}});
@@ -334,7 +410,59 @@ export function saveEdition(edition){
 // Fragment gotowy do wklejenia w world (data.js) — trwała publikacja edycji.
 export function editionSnippet(edition){
   const scenes=(edition&&edition.scenes)||{};
-  return `// FIVE VOICES — edycje scen wygenerowane z edytora w szufladzie reżysera.\n// Wklej poniższe pole do world w js/data.js (obok missionOrder), aby edycje\n// obowiązywały wszystkich graczy — lokalna warstwa przeglądarki nadal wygrywa.\nsceneEditions: ${JSON.stringify(scenes,null,2)},\n`;
+  const missions=(edition&&edition.missions)||{};
+  let out=`// FIVE VOICES — edycje scen wygenerowane z edytora w szufladzie reżysera.\n// Wklej poniższe pole do world w js/data.js (obok missionOrder), aby edycje\n// obowiązywały wszystkich graczy — lokalna warstwa przeglądarki nadal wygrywa.\nsceneEditions: ${JSON.stringify(scenes,null,2)},\n`;
+  if(Object.keys(missions).length)out+=`missionEditions: ${JSON.stringify(missions,null,2)},\n`;
+  return out;
+}
+
+// Wczytanie eksportu z edytora: surowy JSON ({scenes, missions} albo sama mapa
+// scen) albo fragment `sceneEditions: {...}` z editionSnippet(). Zwraca
+// znormalizowaną edycję albo null dla śmieci.
+export function parseEdition(text){
+  if(typeof text!=='string'||!text.trim())return null;
+  const trimmed=text.trim();
+  const extract=(pattern)=>{
+    const at=trimmed.search(pattern);
+    if(at<0)return null;
+    const start=trimmed.indexOf('{',at);
+    if(start<0)return null;
+    let depth=0,end=-1,inString=false,escaped=false;
+    for(let i=start;i<trimmed.length;i++){
+      const ch=trimmed[i];
+      if(inString){
+        if(escaped)escaped=false;
+        else if(ch==='\\')escaped=true;
+        else if(ch==='"')inString=false;
+        continue;
+      }
+      if(ch==='"'){inString=true;continue;}
+      if(ch==='{')depth++;
+      else if(ch==='}'){depth--;if(depth===0){end=i+1;break;}}
+    }
+    if(end<0)return null;
+    try{return JSON.parse(trimmed.slice(start,end));}catch{return null;}
+  };
+  let raw=null;
+  let fromJson=false;
+  if(trimmed.startsWith('{')){
+    try{raw=JSON.parse(trimmed);fromJson=true;}catch{raw=null;}
+  }
+  if(fromJson&&raw&&typeof raw==='object'){
+    // JSON: pełna edycja albo sama mapa scen ({"intro-1": {...}}).
+    if(!raw.scenes&&!raw.missions)raw={scenes:raw};
+  }else{
+    const scenes=extract(/sceneEditions\s*:/);
+    const missions=extract(/missionEditions\s*:/);
+    if(!scenes&&!missions)return null;
+    raw={};
+    if(scenes&&typeof scenes==='object'&&!Array.isArray(scenes))raw.scenes=scenes;
+    if(missions&&typeof missions==='object'&&!Array.isArray(missions))raw.missions=missions;
+  }
+  const edition=normalizeEdition(raw);
+  const sceneCount=Object.keys(edition.scenes).length;
+  const missionCount=edition.missions?Object.keys(edition.missions).length:0;
+  return sceneCount||missionCount?edition:null;
 }
 
 // Cały plik data.js z wbitymi edycjami: nagłówek i walidator zostają ze
