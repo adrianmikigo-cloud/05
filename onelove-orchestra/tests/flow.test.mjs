@@ -74,3 +74,40 @@ test('catalog build recursively indexes supported formats and safe relative URLs
     assert.ok(data.some(x=>x.url==='../promos/film.webm'));assert.ok(data.some(x=>x.url==='./media/clip.mp4'));
   } finally {await rm(root,{recursive:true,force:true});}
 });
+
+test('publishes media from flow including nested and Unicode filenames, without copying scripts',async()=>{
+  const root=await mkdtemp(join(tmpdir(),'flow-copy-'));
+  try {
+    const source=join(root,'source'), dist=join(root,'dist');
+    await mkdir(join(source,'album'),{recursive:true});await mkdir(join(dist,'flow'),{recursive:true});
+    await Promise.all([
+      writeFile(join(source,'album','wideo … 1.mp4'),'video fixture'),
+      writeFile(join(source,'obraz.jpg'),'image fixture'),
+      writeFile(join(source,'dzwiek.mp3'),'audio fixture'),
+      writeFile(join(source,'index.html'),'<script>do not publish</script>'),
+      writeFile(join(dist,'flow','index.html'),'the real app'),
+    ]);
+    await promisify(execFile)(process.execPath,[resolve('scripts/publish-flow-media.mjs'),source,join(dist,'flow','biblioteka')]);
+    assert.equal(await readFile(join(dist,'flow','index.html'),'utf8'),'the real app');
+    assert.equal(await readFile(join(dist,'flow','biblioteka','album','wideo … 1.mp4'),'utf8'),'video fixture');
+    await assert.rejects(readFile(join(dist,'flow','biblioteka','index.html')),{code:'ENOENT'});
+    await promisify(execFile)(process.execPath,[resolve('scripts/flow-catalog.mjs'),dist]);
+    const data=JSON.parse(await readFile(join(dist,'flow','catalog.json'),'utf8'));
+    assert.equal(data.length,3);
+    assert.ok(data.some(x=>x.url==='./biblioteka/album/wideo%20%E2%80%A6%201.mp4' && x.type==='video'));
+    assert.ok(data.some(x=>x.url==='./biblioteka/dzwiek.mp3' && x.type==='audio'));
+    assert.ok(data.some(x=>x.url==='./biblioteka/obraz.jpg' && x.type==='image'));
+    // Existing published assets must not be overwritten on collision.
+    await assert.rejects(promisify(execFile)(process.execPath,[resolve('scripts/publish-flow-media.mjs'),source,join(dist,'flow','biblioteka')]));
+  } finally {await rm(root,{recursive:true,force:true});}
+});
+
+test('gallery accepts files published from the flow folder',async()=>{
+  const catalog=[{name:'film.mp4',type:'video',url:'./biblioteka/film.mp4',path:'Katalog strony / flow'}];
+  const {w,doc}=await setup(catalog);
+  assert.equal(doc.querySelector('[data-count="video"]').textContent,'1');
+  doc.querySelector('.media-thumb').click();
+  assert.equal(doc.querySelector('#viewer-stage video').getAttribute('src'),'./biblioteka/film.mp4');
+  assert.equal(doc.querySelector('#viewer-title').textContent,'film.mp4');
+  w.close();
+});

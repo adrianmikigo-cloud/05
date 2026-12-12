@@ -8,7 +8,8 @@ const root = resolve(process.argv[2] ?? 'dist');
 const sources = [
   {dir: join(root, 'media'), url:'../media/', label:'Katalog strony / media'},
   {dir: join(root, 'promos'), url:'../promos/', label:'Katalog strony / promos'},
-  {dir: join(root, 'flow', 'media'), url:'./media/', label:'Katalog strony / flow'},
+  {dir: join(root, 'flow', 'media'), url:'./media/', label:'Katalog strony / flow / media'},
+  {dir: join(root, 'flow', 'biblioteka'), url:'./biblioteka/', label:'Katalog strony / flow'},
 ];
 const extensions = {jpg:'image',jpeg:'image',png:'image',webp:'image',gif:'image',avif:'image',svg:'image',mp4:'video',webm:'video',mov:'video',m4v:'video',ogv:'video',mp3:'audio',wav:'audio',ogg:'audio',opus:'audio',m4a:'audio',flac:'audio',aac:'audio'};
 const entries=[];

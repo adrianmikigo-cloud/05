@@ -175,7 +175,7 @@
     try {
       const response=await fetch('./catalog.json'); if(!response.ok) throw new Error('Brak katalogu');
       const data=await response.json(); if(!Array.isArray(data)) throw new Error('Nieprawidłowy katalog');
-      const items=data.filter(x=>x && ['image','video','audio'].includes(x.type) && typeof x.name==='string' && typeof x.url==='string' && (x.url.startsWith('../media/') || x.url.startsWith('../promos/') || x.url.startsWith('./media/')))
+      const items=data.filter(x=>x && ['image','video','audio'].includes(x.type) && typeof x.name==='string' && typeof x.url==='string' && (x.url.startsWith('../media/') || x.url.startsWith('../promos/') || x.url.startsWith('./media/') || x.url.startsWith('./biblioteka/')))
         .map(x=>({name:x.name,path:typeof x.path==='string'?x.path:'Katalog strony',type:x.type,url:x.url,modified:Number(x.modified)||0,local:false}));
       all.push(...items); catalogMessage=`Katalog strony: ${items.length}`;
     } catch {catalogMessage='Katalog strony niedostępny — możesz dodać własne pliki';}
