@@ -1,12 +1,12 @@
-import { world, layouts, palettes, fonts, media, validateWorld } from './data.js?v=14';
+import { world, layouts, palettes, fonts, media, validateWorld } from './data.js?v=15';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=3';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
 import { StoryEngine } from './engines/story-engine.js?v=8';
-import { SliderEngine } from './engines/slider-engine.js?v=10';
-import { AudioEngine } from './engines/audio-engine.js?v=9';
+import { SliderEngine } from './engines/slider-engine.js?v=11';
+import { AudioEngine } from './engines/audio-engine.js?v=10';
 import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=8';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=9';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
@@ -393,7 +393,10 @@ function closeTrailer() {
 let projectionLoaded = false;
 let projectionMix = { music: true, sfx: true };
 // Repository-relative paths, resolved from `cinematic/js/`.
-const projectionURL = path => new URL(`../../${path}`, import.meta.url).href;
+// Projekcja (8,7 MB z ludzkim lektorem) i jej poster żyją w repo04 —
+// ścieżka względna resolve'owana z cinematic/js lądowała na /05/assets/media/…,
+// którego workflow Pages nie kopiuje →404. media.asset skleja z MEDIA_ROOT.
+const projectionURL = path => media.asset(path);
 
 function fillProjection() {
   const meta = projectionMeta();

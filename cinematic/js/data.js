@@ -12,7 +12,10 @@ export const media = {
   video: (path) => MEDIA_ROOT + `assets/media/acts/${path}`,
   sfx: (path) => MEDIA_ROOT + `assets/audio/sfx/${path}`,
   music: (path) => /^(https?:\/\/|\.\/)/i.test(String(path)) ? path : MEDIA_ROOT + `story-studio/assets/audio/${path}`,
-  asset: (path) => MEDIA_ROOT + path.replace(/^\/+/, ''),
+  // Ścieżki bezwzględne (https://...) przechodzą bez sklejania — locations.json
+  // i katalog city-reborn trzymają pełne URL-e; sklejenie dawało
+  // `04/https://...` i 404 na zdjęciach archiwum miasta.
+  asset: (path) => /^(https?:\/\/)/i.test(String(path)) ? path : MEDIA_ROOT + path.replace(/^\/+/, ''),
 };
 
 export const palettes = {
