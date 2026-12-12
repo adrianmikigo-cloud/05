@@ -44,6 +44,9 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
   bliżej oryginału, skrypt `build_face_sheet_v3.py`, źródła `_src5/`
 - `REKSIO_plansza_twarzy_4K.png` — edycja jasna (papierowa), skrypt `build_face_sheet.py`
 
+- `REKSIO_2D_animation_sheet_4K.png` — model sheet **2D / pozytywna postać** (30 kadrów:
+  obrót, mimika, pozy, style 2D, sceny), skrypt `build_2d_sheet.py`, źródła `_src2d/`
+
 Galeria online: `ReksioProms/plansze.html` → https://adrianmikigo-cloud.github.io/05/ReksioProms/plansze.html
 
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
