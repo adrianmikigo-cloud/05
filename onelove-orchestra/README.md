@@ -80,8 +80,10 @@ the brand are illustrative.
 
 Niezależna, statyczna galeria działa pod adresem
 `/05/onelove-orchestra/flow/` na GitHub Pages. Pokazuje obsługiwane obrazy,
-wideo i audio z katalogów `public/media/`, `promos/` oraz opcjonalnego
-`public/flow/media/` (również w podkatalogach). Po dodaniu plików trzeba
+wideo i audio z katalogów `public/media/`, `promos/`, `flow/` oraz opcjonalnego
+`public/flow/media/` (również w podkatalogach). Pliki z `flow/` są kopiowane
+do wydzielonego katalogu `dist/flow/biblioteka/`, bez publikowania innych
+typów plików z tego folderu. Po dodaniu plików trzeba
 ponownie zbudować i opublikować stronę — `npm run build` automatycznie tworzy
 `dist/flow/catalog.json`. W trybie developerskim domyślny katalog
 `public/flow/catalog.json` można odświeżyć poleceniem
