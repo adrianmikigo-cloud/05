@@ -32,6 +32,9 @@ try {
   const createPage = async () => {
     const page=await browser.newPage();
     await page.evaluateOnNewDocument(port => {
+      const create = URL.createObjectURL.bind(URL);
+      URL.createObjectURL = blob => { window.exportedBlob = blob; return create(blob); };
+      document.addEventListener('click', e => { if(e.target.matches('a[download]')) e.preventDefault(); }, true);
       const NativeWS=window.WebSocket;
       window.WebSocket = class extends NativeWS {
         constructor(url) { if (url !== 'wss://hack.chat/chat-ws') throw Error('unexpected gateway'); super(`ws://127.0.0.1:${port}`); }
@@ -52,12 +55,16 @@ try {
   await b.waitForFunction(()=>document.querySelector('#chat-messages').textContent.includes('Czesc'));
   assert.equal(await b.$eval('.chat__message p',e=>e.textContent),'Czesc <img src=x onerror=alert(1)>');
   assert.equal(await b.$('.chat__message img'),null);
+  assert.equal(await b.$eval('#chat-export',e=>e.disabled),false);
+  await b.click('#chat-export');
+  assert.match(await b.evaluate(()=>window.exportedBlob.text()),/Ala: Czesc <img src=x onerror=alert\(1\)>/);
   await b.type('#chat-text','Witaj!'); await b.click('#chat-send [type=submit]');
   await a.waitForFunction(()=>document.querySelector('#chat-messages').textContent.includes('Witaj!'));
   await a.type('#chat-text','/ban Bob'); await a.click('#chat-send [type=submit]');
   assert.match(await a.$eval('#chat-status',e=>e.textContent),/nie może zaczynać/);
   await a.click('#chat-leave');
   assert.equal(await a.$eval('#chat-messages',e=>e.querySelectorAll('.chat__message').length),0);
+  assert.equal(await a.$eval('#chat-export',e=>e.disabled),true);
   await b.reload({waitUntil:'domcontentloaded'});
   assert.equal(await b.$eval('#chat-messages',e=>e.querySelectorAll('.chat__message').length),0);
   await b.setViewport({width:375,height:812});

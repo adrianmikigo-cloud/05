@@ -12,6 +12,7 @@
   const leaveButton = document.querySelector('#chat-leave');
   const status = document.querySelector('#chat-status');
   const messages = document.querySelector('#chat-messages');
+  const exportButton = document.querySelector('#chat-export');
   let socket = null;
   let ready = false;
   let requestedJoin = false;
@@ -31,6 +32,7 @@
     empty.className = 'chat__empty';
     empty.textContent = 'Dołącz, żeby zobaczyć nowe wiadomości.';
     messages.append(empty);
+    exportButton.disabled = true;
   }
   function disconnect(message) {
     const previous = socket;
@@ -59,6 +61,7 @@
     text.textContent = packet.text.slice(0, 500);
     row.append(time, name, text);
     messages.append(row);
+    exportButton.disabled = false;
     while (messages.children.length > 100) messages.firstElementChild.remove();
     messages.scrollTop = messages.scrollHeight;
   }
@@ -67,7 +70,23 @@
     messages.querySelectorAll('[data-received-at]').forEach(row => {
       if (Number(row.dataset.receivedAt) < cutoff) row.remove();
     });
+    exportButton.disabled = !messages.querySelector('.chat__message');
   }
+  exportButton.addEventListener('click', () => {
+    prune();
+    const rows = Array.from(messages.querySelectorAll('.chat__message'));
+    if (!rows.length) return;
+    const lines = rows.map(row => `[${row.querySelector('time').dateTime}] ${row.querySelector('strong').textContent}: ${row.querySelector('p').textContent}`);
+    const blob = new Blob([`Czat XDZAPER — wiadomości widoczne w tej sesji\n\n${lines.join('\n')}\n`], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'xdzaper-czat.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
   joinForm.addEventListener('submit', event => {
     event.preventDefault();
     const nick = nickInput.value.trim();
