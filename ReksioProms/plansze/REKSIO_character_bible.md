@@ -25,6 +25,21 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 
 ---
 
+## 1a. FACE LOCK (plansza twarzy — `REKSIO_plansza_twarzy_4K.png`)
+
+> **Identical man, do NOT beautify.** Bald shaved scalp with sheen, broad domed forehead with
+> four deep horizontal wrinkles, very heavy protruding brow ridge with a permanent frown crease,
+> small deep-set pale grey-blue eyes with hooded lids, heavy under-eye bags, crow's feet,
+> large fleshy broad nose with a rounded reddish bulbous tip, wide flared nostrils and a slight
+> bend to his left, thick fleshy cheeks and heavy jowls, deep nasolabial folds, wide mouth with
+> thin lips, big protruding ears, sun-damaged freckled skin with visible pores and age spots,
+> very dense full dark-brown beard streaked with grey + thick moustache, natural uneven line.
+
+Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
+podawaj go jako **pierwszy obraz referencyjny** do kolejnych arkuszy — to trzyma tożsamość.
+
+---
+
 ## 2. Lista 30 ujęć
 
 | # | Ujęcie | Blok |
@@ -59,6 +74,23 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 | 28 | Detal: tatuaż TRUGOT | E |
 | 29 | Detal: bandaż na pięści | E |
 | 30 | Profil 3/4, rim light | E |
+
+---
+
+## 2a. Plansza twarzy — 30 ujęć (light sheet)
+
+| # | Ujęcie | Blok |
+|---|--------|------|
+| 01 | przód | A — kąty |
+| 02 | 3/4 w lewo | A |
+| 03 | 3/4 w prawo | A |
+| 04 | profil lewy | A |
+| 05 | profil prawy | A |
+| 06 | z dołu (hero) | A |
+| 07–12 | neutral / złość / ryk / półuśmiech / zmęczenie / gryzak | B — mimika |
+| 13–18 | determinacja / ból / oczy zamknięte / śmiech / ostre spojrzenie / zaskoczenie | C — emocje |
+| 19–24 | hard key / low-key / soft front / ciepły spot / rim / światło księżyca | D — światło |
+| 25–30 | oczy / nos+usta / ucho+skroń / policzek / broda / 3/4 z potem | E — detale |
 
 ---
 
