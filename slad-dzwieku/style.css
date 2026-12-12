@@ -270,6 +270,30 @@ body[data-third='on'] .stage::after { display: block; }
 }
 .dice:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); transform: rotate(-12deg); }
 
+/* Game switches: three on/off toggles, dotted like a stompbox. */
+.switches { display: flex; flex-wrap: wrap; gap: 5px; }
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.switch:hover { color: var(--bone); border-color: var(--line-strong); }
+.switch__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(190, 210, 255, 0.22);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.switch.is-on { color: var(--bone); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.switch.is-on .switch__dot { background: var(--accent); box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 70%, transparent); }
+
 .tracks {
   display: grid;
   gap: 4px;
