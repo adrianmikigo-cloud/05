@@ -1,12 +1,12 @@
-import { world, layouts, palettes, fonts, media, validateWorld } from './data.js?v=12';
+import { world, layouts, palettes, fonts, media, validateWorld } from './data.js?v=13';
 import { createInitialState, objectiveProgress } from './engines/state-engine.js?v=2';
 import { loadState, clearSave } from './engines/save-engine.js?v=2';
-import { StoryEngine } from './engines/story-engine.js?v=7';
-import { SliderEngine } from './engines/slider-engine.js?v=9';
-import { AudioEngine } from './engines/audio-engine.js?v=8';
+import { StoryEngine } from './engines/story-engine.js?v=8';
+import { SliderEngine } from './engines/slider-engine.js?v=10';
+import { AudioEngine } from './engines/audio-engine.js?v=9';
 import { presentDialogue, resolveDialogue as resolveSceneDialogue } from './engines/dialogue-engine.js?v=3';
 import { getMissionStatus, isMissionUnlocked } from './engines/mission-engine.js?v=2';
-import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=7';
+import { getMission, getScene, resolveConditionalText } from './engines/scene-engine.js?v=8';
 import { canChoose } from './engines/choice-engine.js?v=2';
 import { getFoundEvidence, canDeduce } from './engines/evidence-engine.js?v=2';
 import { relationshipTier, meetsRelationship } from './engines/relationship-engine.js?v=2';
@@ -30,7 +30,7 @@ import { buildDossier } from './engines/dossier-engine.js?v=1';
 import { loadEdition, saveEdition, mergeEditions, setSceneText, setSceneImage, setSceneDialogue, clearSceneOverride, clearAllOverrides, countOverrides, applyEdition, originalOf, editionSnippet, buildDataJs, getOverride, setSceneHeader, setChoiceLabel } from './engines/edition-engine.js?v=3';
 
 const $ = id => document.getElementById(id);
-const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','fontMainSelect','fontHandSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','editionHeadTitle','editionHeadKicker','editionHeadLocation','editionHeadCaption','editionChoices','editionCustomFrame','editionAddFrame','editionUndo','editionRedo','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
+const el = Object.fromEntries(['introScreen','storyScreen','introImage','startButton','continueButton','missionLabel','sceneCounter','chapterNumber','chapterName','sceneCaption','captionKicker','captionText','narrative','sceneLocation','storyProgressLabel','sceneTitle','storyText','dialogue','dialogueSpeaker','dialogueText','choiceList','endingActions','endingSummary','endingDetails','replayButton','continueButtonStory','continueLabel','progressFill','previousButton','nextButton','inspectButton','clueNotice','missionDrawer','settingsDrawer','drawerBackdrop','journalTab','evidenceTab','evidenceCount','missionJournal','evidenceBoard','boardClues','boardInstruction','boardConnection','connectionFirst','connectionSecond','deductionOptions','deductionFeedback','missionDescription','missionLocation','missionCast','objectiveList','clueList','inventoryList','relationshipList','missionMap','saveStatus','layoutSelect','layoutNote','paletteSelect','fontMainSelect','fontHandSelect','motionToggle','autoSetting','autoSpeed','microControls','hudMicro','audioButton','captionsButton','autoButton','pauseButton','pauseOverlay','resumeButton','fullscreenButton','openMission','openSettings','restartButton','narrationAudio','dialogueAudio','dialoguePlay','toast','sceneImageA','sceneImageB','sceneVideo','sfxToggle','musicToggle','bridgeSection','bridgeCopy','bridgeStage','bridgeBefore','bridgeAfter','bridgeSlider','bridgeModes','bridgeNote','bridgeLink','bridgeHeading','situationStrip','sitPlace','sitPlaceValue','sitTime','sitTimeValue','sitPhase','sitPhaseIcon','sitPhaseValue','sitTension','sitTensionBars','sitTensionValue','sitEvidence','sitEvidenceValue','sitObjectives','sitObjectivesValue','openAtlas','atlasDrawer','atlasPins','atlasNow','atlasPlaces','storyboard','atlasFrame','atlasFrameImage','atlasFrameMeta','atlasFrameTitle','atlasFrameText','atlasFrameCity','atlasCityShot','atlasCityShotImage','atlasCityShotMeta','atlasCityShotCaption','clueNoticeText','mediaNotice','cluePhoto','cluePhotoImage','cluePhotoCaption','sceneArchive','sceneArchiveImage','sceneArchiveMeta','sceneArchiveCaption','sceneArchiveLink','sceneArchiveGallery','atlasCityShotGallery','trailerButton','trailerScreen','trailerShot','trailerKicker','trailerTitle','trailerText','trailerMeta','trailerFill','trailerPause','trailerNext','trailerCredits','trailerClose','openCodex','codexDrawer','codexTabs','codexSearch','codexSummary','codexBody','codexFoot','chapterCard','chapterCardKicker','chapterCardTitle','chapterCardCopy','chapterCardMeta','chapterCardSkip','creditsButton','creditsScreen','creditsVideo','creditsScroll','creditsClose','endingCardButton','shareRunButton','linkPreviewButton','directorShare','offlineNote','printSheet','printDossierButton','codexPrintButton','directorBar','introDirector','directorLabel','directorNote','directorPrev','directorNext','directorCounter','directorBrowse','directorExit','directorDrawer','directorList','directorFoot','openDirector','openEdition','editionDrawer','editionTitle','editionMeta','editionText','editionCurrent','editionCurrentImage','editionCurrentLabel','editionGrid','editionGridNote','editionSave','editionReset','editionExport','editionExportData','editionClearAll','editionStatus','editionDialogue','editionSpeaker','editionLine','editionScenes','editionSceneSearch','editionHeadTitle','editionHeadKicker','editionHeadLocation','editionHeadCaption','editionChoices','editionCustomFrame','editionAddFrame','editionUndo','editionRedo','directorEdit','introLink','introLinkText','linkReplayButton','linkIgnoreButton','cinemaToggle','openEndings','endingsCount','galleryButton','endingsDrawer','endingsSummary','runGraph','runGraphLegend','endingsList','exportSave','importSave','importFile','saveTransferStatus','endingsFoot','endingsBackdrop','controlsList','introHint','narrationSelect','narrationNote','projectionScreen','projectionVideo','projectionButton','projectionClose','projectionPlay','projectionKicker','projectionTitle','projectionNote','projectionMeta','projectionClock','projectionBar'].map(id => [id, $(id)]));
 
 const initial = loadState() || createInitialState();
 const hasSavedRun = Boolean(loadState());
@@ -1628,24 +1628,53 @@ function sceneLocationById(sceneId) {
 function renderEditionScenes() {
   const box = el.editionScenes;
   if (!box) return;
-  const ids = Object.keys((edition && edition.scenes) || {});
+  const edited = (edition && edition.scenes) || {};
+  const marksOf = override => [override.text && 'tekst', override.dialogue && 'dialog', override.image && 'kadr',
+    (override.title || override.kicker || override.location || override.caption) && 'nagłówek',
+    override.choiceLabels && 'wybory'].filter(Boolean).join(' · ') || 'edycja';
+  const query = (el.editionSceneSearch?.value || '').trim().toLowerCase();
+  let entries;
+  if (query) {
+    // Wyszukiwarka obejmuje WSZYSTKIE sceny — skocz do dowolnej, nie tylko edytowanej.
+    entries = [];
+    const seen = new Set();
+    for (const missionId of [...(world.missionOrder || []), ...Object.keys(world.missions)]) {
+      if (seen.has(missionId)) continue;
+      seen.add(missionId);
+      for (const scene of (world.missions[missionId]?.scenes) || []) {
+        if (!`${scene.title} ${scene.id}`.toLowerCase().includes(query)) continue;
+        entries.push({ sceneId: scene.id, title: scene.title, marks: edited[scene.id] ? marksOf(edited[scene.id]) : null });
+      }
+    }
+  } else {
+    entries = Object.keys(edited).map(sceneId => {
+      const at = sceneLocationById(sceneId);
+      return at ? { sceneId, title: at.scene.title, marks: marksOf(edited[sceneId]) } : null;
+    }).filter(Boolean);
+  }
   box.replaceChildren();
-  box.hidden = ids.length === 0;
-  if (!ids.length) return;
+  box.hidden = entries.length === 0 && !query;
+  if (!entries.length) {
+    if (query) {
+      const none = document.createElement('p');
+      none.className = 'setting-note';
+      none.textContent = 'Brak scen pasujących do zapytania.';
+      box.append(none);
+    }
+    return;
+  }
   const label = document.createElement('p');
   label.className = 'setting-note';
-  label.textContent = `Twoje edycje (${ids.length}) — kliknij, aby przejść do sceny:`;
+  label.textContent = query
+    ? `Sceny pasujące (${entries.length}) — kliknij, aby przejść:`
+    : `Twoje edycje (${entries.length}) — kliknij, aby przejść do sceny:`;
   box.append(label);
-  for (const sceneId of ids) {
-    const at = sceneLocationById(sceneId);
-    if (!at) continue;
-    const override = edition.scenes[sceneId];
-    const marks = [override.text && 'tekst', override.dialogue && 'dialog', override.image && 'kadr'].filter(Boolean).join(' · ') || 'edycja';
+  for (const entry of entries) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'edition-jump';
-    button.textContent = `${at.scene.title} — ${marks}`;
-    button.addEventListener('click', () => jumpToEditedScene(sceneId));
+    button.textContent = entry.marks ? `${entry.title} — ${entry.marks}` : entry.title;
+    button.addEventListener('click', () => jumpToEditedScene(entry.sceneId));
     box.append(button);
   }
 }
@@ -1770,6 +1799,7 @@ function bind() {
     renderShotGrid();
     announce('Kadr dodany do podglądu — naciśnij Zapisz, aby zostać.');
   };
+  el.editionSceneSearch.oninput=()=>renderEditionScenes();
   el.editionUndo.onclick=()=>undoEdition();
   el.editionRedo.onclick=()=>redoEdition();
   el.directorShare.onclick=copyPreviewLink;
@@ -1785,6 +1815,9 @@ function bind() {
   el.sitObjectives.onclick=()=>{openDrawer('missionDrawer');showMissionTab('journal');};
   el.storyText.addEventListener('click',()=>{if(revealStory.isTyping)revealStory.finish();});
   el.journalTab.onclick=()=>showMissionTab('journal');el.evidenceTab.onclick=()=>showMissionTab('evidence');
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+  }
   document.querySelectorAll('[data-close]').forEach(button=>button.onclick=closeDrawer);el.drawerBackdrop.onclick=closeDrawer;el.endingsBackdrop.onclick=closeDrawer;
   el.pauseButton.onclick=()=>togglePause();el.resumeButton.onclick=()=>togglePause(false);
   el.fullscreenButton.onclick=()=>{ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{}); else document.exitFullscreen?.(); };

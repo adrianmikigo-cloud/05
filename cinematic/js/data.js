@@ -171,7 +171,7 @@ export const world = {
   ],
   "score": {
     "calm": "./assets/music/piano-ambient.ogg",
-    "tense": "music-tension-pulse.mp3",
+    "tense": "./assets/music/tension-pulse.ogg",
     "volume": 0.12
   },
   "soundscape": {

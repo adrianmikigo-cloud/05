@@ -319,7 +319,8 @@ try {
   const calm = audioLog.find(audio => audio.src.endsWith(calmFile));
   check('the calm stem starts with the story', Boolean(calm) && calm.paused === false, calm ? calm.src : 'no music');
   check('the score is mixed under the ambience', calm ? calm.volume > 0.02 && calm.volume <= 0.13 : false, calm ? calm.volume.toFixed(3) : '');
-  check('the tension stem stays silent in the calm opening', !audioLog.some(audio => audio.src.endsWith('music-tension-pulse.mp3') && audio.paused === false));
+  const tenseFile = world.score.tense.split('/').pop();
+  check('the tension stem stays silent in the calm opening', !audioLog.some(audio => audio.src.endsWith(tenseFile) && audio.paused === false));
 
   // jsdom cannot report real playback state, so the narration transition itself
   // is covered by the engine test; here we check the level the app actually sets.
@@ -337,6 +338,7 @@ try {
   musicToggle.dispatchEvent(new window.Event('change', { bubbles: true }));
   await sleep(300);
   check('switching music back on restarts the blend', calm.paused === false);
+  check('the editor can search every scene', Boolean(document.getElementById('editionSceneSearch')));
 
   // ── moving on updates the strip live ──────────────────────────────────────
   click(document.getElementById('nextButton'));
