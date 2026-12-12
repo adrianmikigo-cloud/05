@@ -35,6 +35,11 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 > thin lips, big protruding ears, sun-damaged freckled skin with visible pores and age spots,
 > very dense full dark-brown beard streaked with grey + thick moustache, natural uneven line.
 
+**Wersje planszy twarzy**
+- `REKSIO_plansza_twarzy_dark_4K.png` — edycja ciemna (rekomendowana, zgodna z zatwierdzonym kierunkiem;
+  referencje: `_approved/image-1.png`, `_approved/image-2.png`), skrypt `build_face_sheet_dark.py`
+- `REKSIO_plansza_twarzy_4K.png` — edycja jasna (papierowa), skrypt `build_face_sheet.py`
+
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
 podawaj go jako **pierwszy obraz referencyjny** do kolejnych arkuszy — to trzyma tożsamość.
 
