@@ -11,7 +11,7 @@
 // Scope is `/cinematic/`: the rest of the portfolio is untouched. Bump CACHE
 // when the shell changes; the old caches are deleted on activate.
 
-const CACHE = 'fv-v19';
+const CACHE = 'fv-v20';
 const SHELL = `${CACHE}-shell`;
 const DATA = `${CACHE}-data`;
 const MEDIA = `${CACHE}-media`;
@@ -72,6 +72,18 @@ const PRECACHE = [
   './fonts/kalam-latin-ext-400-normal.woff2',
   './fonts/shadows-into-light-latin-400-normal.woff2',
   './fonts/shadows-into-light-latin-ext-400-normal.woff2',
+ './fonts/patrick-hand-latin-400-normal.woff2',
+ './fonts/patrick-hand-latin-ext-400-normal.woff2',
+ './fonts/caveat-brush-latin-400-normal.woff2',
+ './fonts/caveat-brush-latin-ext-400-normal.woff2',
+ './fonts/pacifico-latin-400-normal.woff2',
+ './fonts/pacifico-latin-ext-400-normal.woff2',
+ './fonts/yellowtail-latin-400-normal.woff2',
+ './fonts/yellowtail-latin-ext-400-normal.woff2',
+ './fonts/shadows-into-light-two-latin-400-normal.woff2',
+ './fonts/shadows-into-light-two-latin-ext-400-normal.woff2',
+ './fonts/courgette-latin-400-normal.woff2',
+ './fonts/courgette-latin-ext-400-normal.woff2',
  './js/app.js',
   './js/data.js',
   './js/engines/audio-engine.js',

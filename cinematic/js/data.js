@@ -40,6 +40,12 @@ export const fonts = {
     kalam: { label: 'Kalam', stack: "'Kalam','Segoe Print','Bradley Hand',cursive" },
     shadows: { label: 'Shadows Into Light', stack: "'Shadows Into Light','Segoe Print','Bradley Hand',cursive" },
     indie: { label: 'Indie Flower', stack: "'Indie Flower','Segoe Print','Bradley Hand',cursive" },
+    patrick: { label: 'Patrick Hand — drukowana', stack: "'Patrick Hand','Segoe Print','Bradley Hand',cursive" },
+    brush: { label: 'Caveat Brush — pędzel', stack: "'Caveat Brush','Segoe Print','Bradley Hand',cursive" },
+    pacifico: { label: 'Pacifico — retro', stack: "'Pacifico','Segoe Print','Bradley Hand',cursive" },
+    yellowtail: { label: 'Yellowtail — kursywa', stack: "'Yellowtail','Segoe Print','Bradley Hand',cursive" },
+    shadowsTwo: { label: 'Shadows Into Light Two — miękka', stack: "'Shadows Into Light Two','Segoe Print','Bradley Hand',cursive" },
+    courgette: { label: 'Courgette — okrągła', stack: "'Courgette','Segoe Print','Bradley Hand',cursive" },
   },
 };
 
