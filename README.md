@@ -98,6 +98,16 @@ existing WARSAW MAP site at the Pages root and publishes MY AI UNIVERSE separate
 asset paths (`base: './'`), so the app works under that repository sub-path.
 No API keys or secrets are committed.
 
+### REKSIO PROMS
+
+The independent promotional graphics gallery is published at
+`https://adrianmikigo-cloud.github.io/05/ReksioProms/`. Its static page and
+images live in `ReksioProms/`; to add a graphic, place it in
+`ReksioProms/grafiki/` and add a card to `ReksioProms/index.html`. The Pages
+workflow copies the directory into the existing site without changing its root.
+The ten Full HD images were upscaled from AI-generated images; generated details
+can differ from the original photographs.
+
 ## Status / roadmap
 
 - ✅ Auth (register/login/logout), per-user isolated data, export/import
