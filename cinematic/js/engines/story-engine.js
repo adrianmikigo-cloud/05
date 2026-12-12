@@ -1,5 +1,5 @@
 import { applyChoice, canChoose } from './choice-engine.js?v=2';
-import { getScene, getMission } from './scene-engine.js?v=7';
+import { getScene, getMission } from './scene-engine.js?v=8';
 import { snapshotState } from './state-engine.js?v=2';
 import { saveState } from './save-engine.js?v=2';
 import { applyDeduction, canDeduce } from './evidence-engine.js?v=2';

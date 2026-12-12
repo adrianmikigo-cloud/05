@@ -1,5 +1,5 @@
-import { getSceneImage } from './scene-engine.js?v=7';
-import { media } from '../data.js?v=12';
+import { getSceneImage } from './scene-engine.js?v=8';
+import { media } from '../data.js?v=13';
 import { SWIPE } from './controls-engine.js?v=1';
 export class SliderEngine {
   constructor(elements, onAdvance) { this.el = elements; this.onAdvance = onAdvance; this.active = 0; this.sequence = 0; this.autoTimer = 0; this.down = null; this.el.video.addEventListener('error', () => { this.el.video.classList.remove('is-active'); this.el.status.textContent = 'Wideo niedostępne — wyświetlamy kadr statyczny.'; this.el.status.hidden = false; }); }
