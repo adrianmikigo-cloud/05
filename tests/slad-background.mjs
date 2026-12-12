@@ -39,8 +39,11 @@ try {
   await page.waitForFunction(() => window.slad.state.background === 'video' && window.testVideos[0].currentTime > 0.15, { timeout: 15000 });
   assert.deepEqual(await page.evaluate(() => ({ muted: testVideos[0].muted, loop: testVideos[0].loop, active: document.querySelector('[data-background="video"]').getAttribute('aria-pressed') })), { muted: true, loop: true, active: 'true' });
   console.log('Film załadowany');
-  // Verify the real video element is drawn directly into the stage canvas.
-  assert.ok(await page.evaluate(() => window.backgroundDraws > 0));
+  // Advanced effects must retain the same real video background.
+  await page.$eval('[data-effect="jellyfish"]', button => button.click());
+  assert.equal(await page.evaluate(() => window.slad.state.effect), 'jellyfish');
+  const draws = await page.evaluate(() => window.backgroundDraws || 0);
+  await page.waitForFunction(n => window.backgroundDraws > n, {}, draws);
   await page.evaluate(() => { testVideos[0].currentTime = Math.max(0, testVideos[0].duration - 0.2); });
   await page.waitForFunction(() => testVideos[0].currentTime < 1 && !testVideos[0].paused, { timeout: 7000 });
   console.log('Przełączanie pętli');

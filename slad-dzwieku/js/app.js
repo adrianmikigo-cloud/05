@@ -5,7 +5,7 @@
 
 import { createRig, Player } from './sequencer.js';
 import { TRACKS, TRACK_BY_ID } from './tracks.js';
-import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js?v=3';
+import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js?v=4';
 import { renderTrack, download } from './export-wav.js';
 import { recordCanvas, downloadBlob } from './export-video.js';
 import { newSeed } from './random.js';
@@ -82,7 +82,7 @@ function buildTrackList() {
 
 function buildEffectList() {
   const list = $('[data-effects]');
-  const packs = ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły'];
+  const packs = ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły', 'Wymiar 3D', 'Żywe struktury', 'Kosmiczne podróże'];
   list.innerHTML = packs.map((pack) => `
     <div class="effect-pack">
       <h3>${pack}</h3>
@@ -146,23 +146,36 @@ function selectEffect(key) {
 
 /* ------------------------------------------------------------------- audio --- */
 
+let audioSetup = null;
 async function ensureAudio() {
-  if (ctx) return;
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) throw new Error('Ten browser nie obsługuje Web Audio');
-  ctx = new Audio({ latencyHint: 'interactive' });
-  rig = await createRig(ctx);
-  const analyserNode = ctx.createAnalyser();
-  analyserNode.fftSize = 2048;
-  analyserNode.smoothingTimeConstant = 0.78;
-  const input = ctx.createGain();
-  input.gain.value = 0.92;
-  // Analyser sits on a parallel tap of the master so muting doesn't stop the picture.
-  rig.master.connect(input);
-  input.connect(analyserNode);
-  analyser = analyserNode;
-  spectrum = new Uint8Array(analyser.frequencyBinCount);
-  wave = new Uint8Array(analyser.fftSize);
+  // First-pointer prewarming and the play button can arrive together. Share
+  // their setup promise so the player never sees a half-initialised rig.
+  if (!audioSetup) {
+    audioSetup = (async () => {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) throw new Error('Ten browser nie obsługuje Web Audio');
+      ctx = new Audio({ latencyHint: 'interactive' });
+      rig = await createRig(ctx);
+      const analyserNode = ctx.createAnalyser();
+      analyserNode.fftSize = 2048;
+      analyserNode.smoothingTimeConstant = 0.78;
+      const input = ctx.createGain();
+      input.gain.value = 0.92;
+      // Analyser sits on a parallel tap of the master so muting doesn't stop the picture.
+      rig.master.connect(input);
+      input.connect(analyserNode);
+      analyser = analyserNode;
+      spectrum = new Uint8Array(analyser.frequencyBinCount);
+      wave = new Uint8Array(analyser.fftSize);
+    })();
+  }
+  try { await audioSetup; }
+  catch (error) {
+    audioSetup = null;
+    if (ctx) ctx.close().catch(() => {});
+    ctx = rig = analyser = null;
+    throw error;
+  }
 }
 
 async function play() {
@@ -626,8 +639,8 @@ function bindControls() {
   stage.addEventListener('pointerdown', () => {
     dragged = false;
   });
-  stage.addEventListener('pointerup', () => {
-    if (dragged) return;
+  stage.addEventListener('pointerup', (event) => {
+    if (dragged || event.target.closest('[data-play]')) return;
     if (state.playing) stop();
     else $('[data-play]').click();
   });

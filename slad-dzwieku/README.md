@@ -2,7 +2,7 @@
 
 Niezależna, statyczna aplikacja **Web Audio + Canvas 2D**. Trzynaście gatunków
 syntezowanych na żywo w przeglądarce, melodie generowane z akordów, humanizowany
-groove, trzydzieści dziewięć wizualizacji, własne tło i eksport WAV, PNG oraz wideo
+groove, pięćdziesiąt jeden wizualizacji, własne tło i eksport WAV, PNG oraz wideo
 — bez plików audio, bez serwera, bez zależności.
 
 **Adres:** [`/05/slad-dzwieku/`](https://adrianmikigo-cloud.github.io/05/slad-dzwieku/)
@@ -18,6 +18,7 @@ groove, trzydzieści dziewięć wizualizacji, własne tło i eksport WAV, PNG or
 | `js/sequencer.js` | zegar sekwencera, łańcuch master (kompresor + limiter), pogłos i delay |
 | `js/visuals.js` | bazowe efekty rysowania i rejestr wszystkich efektów |
 | `js/visuals-extra.js` | 12 dodatkowych efektów w pakietach Kosmos, Neon i rytm oraz Żywioły |
+| `js/visuals-advanced.js` | 12 wielowarstwowych efektów: projekcje 3D/4D, organiczne struktury i podróże kosmiczne |
 | `js/export-wav.js` | render offline do 16-bitowego WAV |
 | `js/export-video.js` | nagrywanie sceny + dźwięku do WebM/MP4 (MediaRecorder) |
 | `js/composer.js` | generowanie melodii z akordów, humanizacja, kontr-melodia |
@@ -62,6 +63,12 @@ Dodatkowe pakiety:
 - **Kosmos:** Galaktyka · Zaćmienie · Deszcz meteorów · Mgławica
 - **Neon i rytm:** Neonowe miasto · Lasery · Fraktal · Dyskoteka
 - **Żywioły:** Płomienie · Deszcz · Woda · Liście na wietrze
+- **Wymiar 3D:** Hiperkostka 4D · Kryształ 3D · Sfera harmoniczna · Torus spektralny
+- **Żywe struktury:** Drzewo życia · Pole przepływu · Meduza · Płynny marmur
+- **Kosmiczne podróże:** Przelot przez kosmos · Portal przestrzenny · Sieć neuronowa · Mandala widma
+
+Efekty przestrzenne to projekcje rysowane na Canvas 2D, bez WebGL. Wszystkie
+pozostawiają widoczne tło obrazu lub wideo i reagują na muzykę.
 
 Wszystkie czytają ten sam zestaw danych (pasma bas/środek/góra, przebieg fali,
 faza taktu, licznik uderzeń), więc każdy gra inaczej na każdym utworze.
@@ -137,7 +144,7 @@ Po `npm ci --prefix onelove-orchestra` uruchom serwer jak powyżej, a następnie
 `SLAD_VIDEO=/ścieżka/do/pliku.mp4 node tests/slad-background.mjs` z katalogu
 repozytorium. Test sprawdza prawdziwe wideo, pętlę, zmianę tła i obsługę błędu.
 `node tests/slad-effects.mjs` sprawdza wybieranie pakietów, reagowanie na
-dźwięk, rysowanie i przezroczystość nowych efektów.
+dźwięk, rysowanie i przezroczystość dodatkowych efektów, również na małym ekranie.
 
 ## Uwaga
 
