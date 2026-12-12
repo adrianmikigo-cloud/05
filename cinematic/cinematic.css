@@ -528,3 +528,23 @@ body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .sc
 @media(max-width:760px){
   .top-hud .side-rail{order:5}
 }
+
+/* --- Rozmiar tekstu (Ustawienia): skala powierzchni czytania --- */
+html.text-s .narrative>p{font-size:clamp(24px,2.4vw,34px)}
+html.text-s .dialogue>p{font-size:clamp(27px,2.7vw,37px)}
+html.text-s .narrative h2{font-size:clamp(24px,2.7vw,37px)}
+html.text-s .scene-caption>span:last-child{font-size:clamp(19px,2.8vw,36px)}
+html.text-s .chapter-card h2{font-size:clamp(32px,5.3vw,65px)}
+html.text-s .choice-button{font-size:11px}
+html.text-l .narrative>p{font-size:clamp(35px,3.4vw,48px)}
+html.text-l .dialogue>p{font-size:clamp(38px,3.8vw,53px)}
+html.text-l .narrative h2{font-size:clamp(34px,3.8vw,53px)}
+html.text-l .scene-caption>span:last-child{font-size:clamp(26px,4vw,50px)}
+html.text-l .chapter-card h2{font-size:clamp(45px,7.4vw,91px)}
+html.text-l .choice-button{font-size:14px}
+html.text-xl .narrative>p{font-size:clamp(40px,3.9vw,56px)}
+html.text-xl .dialogue>p{font-size:clamp(45px,4.5vw,62px)}
+html.text-xl .narrative h2{font-size:clamp(39px,4.5vw,62px)}
+html.text-xl .scene-caption>span:last-child{font-size:clamp(31px,4.6vw,58px)}
+html.text-xl .chapter-card h2{font-size:clamp(53px,8.7vw,106px)}
+html.text-xl .choice-button{font-size:16px}
