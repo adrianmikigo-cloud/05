@@ -496,3 +496,9 @@ body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .sc
 .edition-variant .edition-when{flex:0 1 auto;max-width:100%;font:9px var(--mono);letter-spacing:.04em;color:var(--accent);overflow-wrap:anywhere}
 .edition-variant input{flex:1 1 160px;min-width:0;padding:8px 9px;border:1px solid #e5d7ba38;background:#0d1119;color:var(--paper);font:12px var(--sans)}
 .edition-variant input[data-role="speaker"]{flex:0 1 110px}
+
+/* --- edytor sceny: aktywny wariant i cele misji --- */
+.edition-variant.is-now{border-left:2px solid var(--accent);padding-left:6px}
+.edition-objective{display:flex;gap:8px;align-items:center;margin:6px 0}
+.edition-objective small{flex:0 0 96px;font:9px var(--mono);letter-spacing:.04em;color:var(--accent);overflow-wrap:anywhere}
+.edition-objective input{flex:1 1 160px;min-width:0;padding:8px 9px;border:1px solid #e5d7ba38;background:#0d1119;color:var(--paper);font:12px var(--sans)}
