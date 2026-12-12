@@ -44,6 +44,11 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
   bliżej oryginału, skrypt `build_face_sheet_v3.py`, źródła `_src5/`
 - `REKSIO_plansza_twarzy_4K.png` — edycja jasna (papierowa), skrypt `build_face_sheet.py`
 
+- `REKSIO_plansza_twarzy_v5_4K.png` — wersja v5 (najnowsza, **najbliżej oryginału**): ~33 lata,
+  wąska twarz, ostra żuchwa, smukłe policzki, **minimalne cienie pod oczami** (gładka dolna powieka,
+  bez worków), zachowany duży mięsisty nos, ciężki wał brwiowy, odstające uszy; generowana na bazie
+  oryginalnych zdjęć (`928941313_...jpg`, `841544844_...jpg`), skrypt `build_face_sheet_v5.py`,
+  źródła `_src9/`
 - `REKSIO_plansza_twarzy_v4_4K.png` — wersja v4 (najnowsza twarz): ~33 lata, wąska twarz,
   ostra żuchwa, smukłe policzki, policzki bez worków pod oczami, **gruba szyja, mocne kaptury,
   szerokie barki** (szczuplejsza, ale umięśniona), skrypt `build_face_sheet_v4.py`, źródła `_src7/`
