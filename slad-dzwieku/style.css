@@ -331,7 +331,9 @@ body[data-third='on'] .stage::after { display: block; }
 .track__body span { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.1em; color: var(--muted); margin-top: 2px; }
 .track.is-active .track__body span { color: color-mix(in srgb, var(--accent) 78%, var(--muted)); }
 
-.effects { display: flex; flex-wrap: wrap; gap: 5px; }
+.effects { display: grid; gap: 13px; }
+.effect-pack h3 { margin: 0 0 6px; color: var(--muted); font-family: var(--mono); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
+.effect-pack__items { display: flex; flex-wrap: wrap; gap: 5px; }
 .effect {
   padding: 6px 10px;
   font-size: 11.5px;
