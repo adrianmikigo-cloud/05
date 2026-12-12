@@ -40,8 +40,8 @@ try {
   assert.deepEqual(await page.evaluate(() => ({ muted: testVideos[0].muted, loop: testVideos[0].loop, active: document.querySelector('[data-background="video"]').getAttribute('aria-pressed') })), { muted: true, loop: true, active: 'true' });
   console.log('Film załadowany');
   // Advanced effects must retain the same real video background.
-  await page.$eval('[data-effect="jellyfish"]', button => button.click());
-  assert.equal(await page.evaluate(() => window.slad.state.effect), 'jellyfish');
+  await page.$eval('[data-effect="knot3d"]', button => button.click());
+  assert.equal(await page.evaluate(() => window.slad.state.effect), 'knot3d');
   const draws = await page.evaluate(() => window.backgroundDraws || 0);
   await page.waitForFunction(n => window.backgroundDraws > n, {}, draws);
   await page.evaluate(() => { testVideos[0].currentTime = Math.max(0, testVideos[0].duration - 0.2); });
