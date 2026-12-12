@@ -67,6 +67,14 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 - każda plansza 4K = 6 ujęć (przód, 3/4, profil, ryk, uśmiech, półpostać) + paleta i nota stylu
 - przegląd: `REKSIO_style_board_4K.png/.jpg` (`build_style_overview.py`), galeria `ReksioProms/style.html`
 
+**Kampania odzieżowa — TEAM REKSIO (styl 07, komiks)** (`build_ad_boards.py`, źródła `_src_ad/`)
+- 10 plansz reklamowych 3840×2160: 01 rashguard, 02 spodenie do walki, 03 owijacze, 04 bluza treningowa,
+  05 t-shirt, 06 hoodie, 07 kurtka varsity, 08 czapka, 09 cargo joggers, 10 lookbook
+- layout: nagłówek (TEAM REKSIO), kategoria (SPORTOWO / NA CODZIEŃ), nazwa produktu, hasło, 3 cechy, CTA, stopka
+- logo: tarcza — czarna, czerwony obrys, monogram `TR`; wariant „official apparel" w pasku podpisu artworku
+- typografia: Bangers (nagłówki) + Anton (reszta), SIL OFL 1.1, pliki `_src_fonts/`
+- przegląd: `REKSIO_ad_campaign_board_4K.jpg`, galeria `ReksioProms/kolekcja.html`
+
 Galeria online: `ReksioProms/plansze.html` → https://adrianmikigo-cloud.github.io/05/ReksioProms/plansze.html
 
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
