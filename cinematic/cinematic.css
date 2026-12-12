@@ -502,3 +502,14 @@ body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .sc
 .edition-objective{display:flex;gap:8px;align-items:center;margin:6px 0}
 .edition-objective small{flex:0 0 96px;font:9px var(--mono);letter-spacing:.04em;color:var(--accent);overflow-wrap:anywhere}
 .edition-objective input{flex:1 1 160px;min-width:0;padding:8px 9px;border:1px solid #e5d7ba38;background:#0d1119;color:var(--paper);font:12px var(--sans)}
+
+/* --- pasek sytuacji przeniesiony do góry ekranu (top-hud) --- */
+.top-hud .situation{margin:0;flex:1 1 auto;justify-content:center;min-width:0}
+@media(max-width:760px){
+  .top-hud{flex-wrap:wrap}
+  .brand-mark{order:0}
+  .hud-actions{order:1}
+  .top-hud .situation{order:2;flex:1 0 100%;justify-content:flex-start}
+  .mission-chip{order:3}
+  .hud-micro{order:4}
+}
