@@ -38,7 +38,11 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 **Wersje planszy twarzy**
 - `REKSIO_plansza_twarzy_dark_4K.png` — edycja ciemna (rekomendowana, zgodna z zatwierdzonym kierunkiem;
   referencje: `_approved/image-1.png`, `_approved/image-2.png`), skrypt `build_face_sheet_dark.py`
+- `REKSIO_plansza_twarzy_mlodsza_4K.png` — wersja młodsza / szczuplejsza (~38 lat),
+  skrypt `build_face_sheet_young.py`, źródła `_src4/`
 - `REKSIO_plansza_twarzy_4K.png` — edycja jasna (papierowa), skrypt `build_face_sheet.py`
+
+Galeria online: `ReksioProms/plansze.html` → https://adrianmikigo-cloud.github.io/05/ReksioProms/plansze.html
 
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
 podawaj go jako **pierwszy obraz referencyjny** do kolejnych arkuszy — to trzyma tożsamość.
