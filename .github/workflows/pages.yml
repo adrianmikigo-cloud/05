@@ -73,6 +73,9 @@ jobs:
           mkdir -p "$PAGES_ARTIFACT/animation-studio"
           cp -R animation-studio/. "$PAGES_ARTIFACT/animation-studio/"
           rm -rf "$PAGES_ARTIFACT/animation-studio/tests"
+          # XDZAPER — original gaming artwork gallery, separate from other sites.
+          mkdir -p "$PAGES_ARTIFACT/XDZAPER"
+          cp -R XDZAPER-galeria/. "$PAGES_ARTIFACT/XDZAPER/"
           mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
           cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
