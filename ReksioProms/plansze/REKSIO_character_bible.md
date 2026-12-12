@@ -61,6 +61,12 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 - `REKSIO_2D_animation_sheet_4K.png` — model sheet **2D / pozytywna postać** (30 kadrów:
   obrót, mimika, pozy, style 2D, sceny), skrypt `build_2d_sheet.py`, źródła `_src2d/`
 
+**Seria stylistyczna — 10 wersji animowanych** (`build_style_sheets.py`, źródła `_src_style/`)
+- 01 `2D FLAT` · 02 `2D ARCANE` · 03 `2D SITCOM` (żółta skóra, wielkie oczy) · 04 `2.5D CUT-OUT`
+- 05 `3D ANIMACJA` · 06 `ANIME` · 07 `KOMIKS` · 08 `2D KLASYKA` · 09 `CLAYMATION` · 10 `GRA 3D`
+- każda plansza 4K = 6 ujęć (przód, 3/4, profil, ryk, uśmiech, półpostać) + paleta i nota stylu
+- przegląd: `REKSIO_style_board_4K.png/.jpg` (`build_style_overview.py`), galeria `ReksioProms/style.html`
+
 Galeria online: `ReksioProms/plansze.html` → https://adrianmikigo-cloud.github.io/05/ReksioProms/plansze.html
 
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
