@@ -511,6 +511,9 @@ body[data-third='on'] .stage::after { display: block; }
   background-position: 0 0, 4px 4px;
   background-color: #12161f;
 }
+.bg__swatch--video { background: linear-gradient(135deg, #295a61, #3d4988 55%, #ae5d70); }
+.bg__loop { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--muted); font-size: 12px; cursor: pointer; }
+.bg__loop input { accent-color: var(--accent); }
 .bg__swatch--image { background: linear-gradient(135deg, #2b4a6b, #6b3a8a 55%, #a8632b); }
 
 /* Transparent mode shows the checkerboard through the canvas. */
@@ -519,7 +522,7 @@ body[data-third='on'] .stage::after { display: block; }
 body[data-background='transparent'] .stage {
   background: linear-gradient(160deg, #0a0e16, #05070b);
 }
-body[data-background='image'] .stage { background: #05070c; }
+body[data-background='image'] .stage, body[data-background='video'] .stage { background: #05070c; }
 
 /* --------------------------------------------------------------------- video --- */
 .export__split { height: 1px; margin: 15px 0 13px; background: var(--line); }

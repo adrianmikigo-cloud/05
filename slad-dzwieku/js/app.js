@@ -19,6 +19,7 @@ const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selec
 
 const state = {
   trackId: 'roots',
+  background: 'transparent',
   effect: DEFAULT_EFFECT,
   playing: false,
   palette: 'track',
@@ -209,29 +210,84 @@ const pauseIcon = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="
 
 const canvas = $('[data-canvas]');
 let view = resize(canvas);
-const backdrop = new Image();
-let backdropReady = false;
-backdrop.addEventListener('load', () => {
-  backdropReady = true;
-});
-backdrop.addEventListener('error', () => {
-  backdropReady = false;
-  setStatus('Nie udało się wczytać tego obrazu — spróbuj innego pliku.');
-});
+let backdrop = null;
+let pendingBackdrop = null;
+let backgroundLoop = true;
 
-function setBackdrop(url) {
-  state.background = url ? 'image' : 'transparent';
-  state.backgroundUrl = url;
-  backdropReady = false;
-  if (url) {
-    backdrop.src = url;
-    document.body.dataset.background = 'image';
+function disposeBackdrop(item) {
+  if (!item) return;
+  item.element.onload = null;
+  item.element.onerror = null;
+  item.element.onloadeddata = null;
+  if (item.type === 'video') {
+    item.element.pause();
+    item.element.removeAttribute('src');
+    item.element.load();
   } else {
-    backdrop.removeAttribute('src');
-    document.body.dataset.background = 'transparent';
+    item.element.removeAttribute('src');
   }
-  document.body.dataset.background = url ? 'image' : 'transparent';
-  draw(performance.now());
+  URL.revokeObjectURL(item.url);
+}
+
+function activateBackdrop(item) {
+  if (pendingBackdrop !== item) return;
+  disposeBackdrop(backdrop);
+  backdrop = item;
+  pendingBackdrop = null;
+  state.background = item.type;
+  document.body.dataset.background = item.type;
+  $$('[data-background]').forEach((button) => {
+    const active = button.dataset.background === item.type;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  setStatus(item.playFailed ? 'Nie udało się uruchomić wideo w tle. Spróbuj wybrać plik ponownie.' : `Tło: ${item.name}.`);
+}
+
+function clearBackdrop() {
+  disposeBackdrop(pendingBackdrop);
+  disposeBackdrop(backdrop);
+  pendingBackdrop = backdrop = null;
+  state.background = 'transparent';
+  document.body.dataset.background = 'transparent';
+  $$('[data-background]').forEach((button) => {
+    const active = button.dataset.background === 'transparent';
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+function loadBackdrop(file, type) {
+  disposeBackdrop(pendingBackdrop);
+  const element = type === 'image' ? new Image() : document.createElement('video');
+  const item = { element, type, url: URL.createObjectURL(file), name: file.name };
+  pendingBackdrop = item;
+  const fail = () => {
+    if (pendingBackdrop !== item) return;
+    disposeBackdrop(item);
+    pendingBackdrop = null;
+    setStatus(`Nie udało się wczytać ${type === 'video' ? 'wideo' : 'obrazu'} — sprawdź format pliku.`);
+  };
+  element.onerror = fail;
+  if (type === 'image') {
+    element.onload = () => activateBackdrop(item);
+  } else {
+    element.muted = true;
+    element.defaultMuted = true;
+    element.playsInline = true;
+    element.loop = backgroundLoop;
+    element.preload = 'auto';
+    element.onloadeddata = () => activateBackdrop(item);
+  }
+  element.src = item.url;
+  if (type === 'video') {
+    element.play().catch(() => {
+      if (pendingBackdrop === item || backdrop === item) {
+        item.playFailed = true;
+        setStatus('Nie udało się uruchomić wideo w tle. Spróbuj wybrać plik ponownie.');
+      }
+    });
+  }
 }
 
 function draw(now) {
@@ -253,17 +309,22 @@ function draw(now) {
   const { pen, w, h } = view;
   pen.clearRect(0, 0, w, h);
 
-  if (state.background === 'image' && backdropReady) {
-    // cover-fit the uploaded picture, then dim it so the lines stay readable
-    const ratio = Math.max(w / backdrop.naturalWidth, h / backdrop.naturalHeight);
-    const dw = backdrop.naturalWidth * ratio;
-    const dh = backdrop.naturalHeight * ratio;
-    pen.globalAlpha = 0.55;
-    pen.drawImage(backdrop, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    pen.globalAlpha = 0.45;
-    pen.fillStyle = '#05070c';
-    pen.fillRect(0, 0, w, h);
-    pen.globalAlpha = 1;
+  if (backdrop) {
+    const media = backdrop.element;
+    const width = backdrop.type === 'image' ? media.naturalWidth : media.videoWidth;
+    const height = backdrop.type === 'image' ? media.naturalHeight : media.videoHeight;
+    if (width && height && (backdrop.type === 'image' || media.readyState >= 2)) {
+      // Cover-fit and dim either type; drawing into the canvas includes it in exports.
+      const ratio = Math.max(w / width, h / height);
+      const dw = width * ratio;
+      const dh = height * ratio;
+      pen.globalAlpha = 0.55;
+      pen.drawImage(media, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      pen.globalAlpha = 0.45;
+      pen.fillStyle = '#05070c';
+      pen.fillRect(0, 0, w, h);
+      pen.globalAlpha = 1;
+    }
   }
 
   const effect = EFFECTS[state.effect] ?? EFFECTS[DEFAULT_EFFECT];
@@ -380,30 +441,44 @@ function bindControls() {
     $('[data-glow-out]').textContent = `${event.target.value}%`;
   });
 
-  // --- background: none / uploaded image
+  // Background files stay on this device; video is intentionally silent.
   const fileInput = $('[data-background-file]');
+  const videoInput = $('[data-background-video-file]');
   $('[data-background-pick]')?.addEventListener('click', () => fileInput?.click());
-  fileInput?.addEventListener('change', () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setStatus('To nie jest plik obrazu.');
-      return;
-    }
-    const url = URL.createObjectURL(file);
-    setBackdrop(url);
-    $$('[data-background]').forEach((button) => {
-      button.classList.toggle('is-active', button.dataset.background === 'image');
+  $('[data-background-video-pick]')?.addEventListener('click', () => videoInput?.click());
+  for (const [input, type] of [[fileInput, 'image'], [videoInput, 'video']]) {
+    input?.addEventListener('change', () => {
+      const file = input.files?.[0];
+      input.value = ''; // permit choosing the same file again
+      if (!file) return;
+      if (file.type && !file.type.startsWith(`${type}/`)) {
+        setStatus(type === 'image' ? 'To nie jest plik obrazu.' : 'To nie jest plik wideo.');
+        return;
+      }
+      loadBackdrop(file, type);
     });
-    setStatus(`Tło: ${file.name}.`);
+  }
+  $('[data-background-loop]')?.addEventListener('change', (event) => {
+    backgroundLoop = event.target.checked;
+    for (const item of [backdrop, pendingBackdrop]) {
+      if (item?.type !== 'video') continue;
+      const wasEnded = item.element.ended;
+      item.element.loop = backgroundLoop;
+      if (backgroundLoop && wasEnded) {
+        item.element.currentTime = 0;
+        item.element.play().catch(() => setStatus('Nie udało się wznowić wideo w tle.'));
+      }
+    }
   });
   $('[data-background-clear]')?.addEventListener('click', () => {
-    setBackdrop(null);
-    if (fileInput) fileInput.value = '';
-    $$('[data-background]').forEach((button) => {
-      button.classList.toggle('is-active', button.dataset.background === 'transparent');
-    });
+    clearBackdrop();
     setStatus('Tło przezroczyste — w wideo zobaczysz czarne tło, a w PNG alfa.');
+  });
+  window.addEventListener('pagehide', (event) => {
+    if (event.persisted) return;
+    disposeBackdrop(pendingBackdrop);
+    disposeBackdrop(backdrop);
+    pendingBackdrop = backdrop = null;
   });
 
   const random = $('[data-random]');
@@ -482,7 +557,7 @@ function bindControls() {
           return;
         }
         downloadBlob(blob, `slad-dzwieku-${state.trackId}-${state.effect}.png`);
-        setStatus(`Klatka zapisana — ${(blob.size / 1024).toFixed(0)} KB PNG z alfą.`);
+        setStatus(`Klatka zapisana — ${(blob.size / 1024).toFixed(0)} KB PNG${state.background === 'transparent' ? ' z alfą' : ' z tłem'}.`);
       }, 'image/png');
     } catch (error) {
       setStatus(`Zapis klatki nie wyszedł: ${error.message}`);

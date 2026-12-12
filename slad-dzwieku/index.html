@@ -6,7 +6,7 @@
   <meta name="description" content="Ślad dźwięku — generator śladu dźwięku: trzynaście gatunków granych na żywo w przeglądarce, dwadzieścia siedem wizualizacji, eksport WAV i wideo.">
   <meta name="theme-color" content="#080a12">
   <title>Ślad dźwięku — generator muzyki i wizualizacji</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <div class="app">
@@ -126,17 +126,23 @@
         <section class="group">
           <div class="group__head"><h2>Tło</h2></div>
           <div class="bg">
-            <button class="bg__opt is-active" type="button" data-background="transparent" data-background-clear>
+            <button class="bg__opt is-active" type="button" data-background="transparent" data-background-clear aria-pressed="true">
               <span class="bg__swatch bg__swatch--transparent" aria-hidden="true"></span>
               Ciemne
             </button>
-            <button class="bg__opt" type="button" data-background="image" data-background-pick>
+            <button class="bg__opt" type="button" data-background="image" data-background-pick aria-pressed="false">
               <span class="bg__swatch bg__swatch--image" aria-hidden="true"></span>
               Wczytaj obraz
             </button>
+            <button class="bg__opt" type="button" data-background="video" data-background-video-pick aria-pressed="false">
+              <span class="bg__swatch bg__swatch--video" aria-hidden="true"></span>
+              Wczytaj wideo
+            </button>
           </div>
           <input type="file" accept="image/*" data-background-file hidden>
-          <p class="blurb">Zdjęcie z dysku leży pod wizualizacją — dopasuje się do kadru i zostanie przygaszone, żeby linie były czytelne. „Zapisz PNG” zapisuje klatkę z przezroczystym tłem (alfa), a „Nagraj wideo” nagrywa scenę razem z muzyką.</p>
+          <input type="file" accept="video/*" data-background-video-file hidden>
+          <label class="bg__loop"><input type="checkbox" data-background-loop checked> Zapętl wideo w tle</label>
+          <p class="blurb">Obraz lub wyciszone wideo z urządzenia leży pod wizualizacją, dopasowane do kadru i przygaszone. Pliki nie są wysyłane na serwer. PNG zapisuje bieżącą klatkę; przy ciemnym tle zachowuje przezroczystość. Nagranie zawiera scenę i generowaną muzykę, bez dźwięku z wideo w tle.</p>
           <button class="ghost ghost--wide" type="button" data-frame-png>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true">
               <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.5"/>
@@ -196,6 +202,6 @@
       <p>Audio: Web Audio API · Obraz: Canvas 2D</p>
     </footer>
   </div>
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
