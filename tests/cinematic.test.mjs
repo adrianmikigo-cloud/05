@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { world, layouts, palettes, validateWorld } from '../cinematic/js/data.js';
+import { world, layouts, palettes, validateWorld, media } from '../cinematic/js/data.js';
 import { createInitialState } from '../cinematic/js/engines/state-engine.js';
 import { StoryEngine } from '../cinematic/js/engines/story-engine.js';
 import { getMissionStatus, getObjectives } from '../cinematic/js/engines/mission-engine.js';
@@ -35,6 +35,13 @@ test('all referenced scene, portrait, and audio assets exist', () => {
     if (mission.audio) checkAudio(mission.audio);
     for (const scene of mission.scenes) { checkImage(scene.image); if(scene.video) assert.ok(fs.existsSync(path.join('assets/media/acts',scene.video)), `missing video ${scene.video}`); }
   }
+});
+test('media helpers never double-prefix absolute URLs', () => {
+  const absolute = 'https://adrianmikigo-cloud.github.io/04/assets/img-webp/x.webp';
+  assert.equal(media.asset(absolute), absolute, 'asset: pełny URL bez sklejania');
+  assert.equal(media.image(absolute), absolute, 'image: pełny URL bez sklejania');
+  assert.ok(media.asset('city-reborn/source/x.png').startsWith('https://adrianmikigo-cloud.github.io/04/'), 'asset: ścieżka względna pod MEDIA_ROOT');
+  assert.ok(media.image('scenes/scene-01.webp').includes('/assets/img-webp/'), 'image: względna pod assets/img-webp');
 });
 test('narration playback starts, resumes without rewinding, and can be toggled off', async () => {
   const audio={paused:true,currentTime:0,src:'',playCount:0,play(){this.paused=false;this.playCount++;return Promise.resolve();},pause(){this.paused=true;},removeAttribute(){this.src='';},load(){}};
