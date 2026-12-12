@@ -62,6 +62,9 @@ jobs:
           # ŚLAD DŹWIĘKU — static audio lab (Web Audio + Canvas), no build step.
           mkdir -p "$PAGES_ARTIFACT/slad-dzwieku"
           cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
+          # REKSIO PROMS — independent static gallery of promotional graphics.
+          mkdir -p "$PAGES_ARTIFACT/ReksioProms"
+          cp -R ReksioProms/. "$PAGES_ARTIFACT/ReksioProms/"
           # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
           # Everything is plain ES modules, so the app ships as-is; the test
           # harness (puppeteer) is deliberately not published.
