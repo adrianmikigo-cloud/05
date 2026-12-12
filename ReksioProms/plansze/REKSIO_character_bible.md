@@ -75,6 +75,14 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
 - typografia: Bangers (nagłówki) + Anton (reszta), SIL OFL 1.1, pliki `_src_fonts/`
 - przegląd: `REKSIO_ad_campaign_board_4K.jpg`, galeria `ReksioProms/kolekcja.html`
 
+**Propozycje reklamy — 10 stylów (zawsze z logo)** (`build_style_ads.py`, źródła `_src_ads2/`)
+- 01 2D FLAT (rashguard) · 02 2D ARCANE (hoodie) · 03 2D SITCOM (t-shirt) · 04 2.5D CUT-OUT (cargo)
+- 05 3D ANIMACJA (varsity) · 06 ANIME (spodenie do walki) · 07 KOMIKS INK (bluza) · 08 2D KLASYKA (t-shirt + czapka)
+- 09 CLAYMATION (top treningowy) · 10 GRA 3D (pełny strój)
+- **logo** — oryginalny plik `logo/RTLogo.jpg`, przetworzony na `_src_logo/logo_rgba.png` (alfa z bieli),
+  zawsze na kremowej tabliczce 620 px w tym samym miejscu planszy
+- przegląd: `REKSIO_style_ads_board_4K.jpg`, galeria `ReksioProms/propozycje.html`
+
 Galeria online: `ReksioProms/plansze.html` → https://adrianmikigo-cloud.github.io/05/ReksioProms/plansze.html
 
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
