@@ -75,3 +75,24 @@ Any static host works because `base` is relative.
 
 Photography by the band / FixTheMusic, used for this concept. Screenshots of
 the brand are illustrative.
+
+## FLOW — galeria multimediów
+
+Niezależna, statyczna galeria działa pod adresem
+`/05/onelove-orchestra/flow/` na GitHub Pages. Pokazuje obsługiwane obrazy,
+wideo i audio z katalogów `public/media/`, `promos/` oraz opcjonalnego
+`public/flow/media/` (również w podkatalogach). Po dodaniu plików trzeba
+ponownie zbudować i opublikować stronę — `npm run build` automatycznie tworzy
+`dist/flow/catalog.json`. W trybie developerskim domyślny katalog
+`public/flow/catalog.json` można odświeżyć poleceniem
+`node scripts/flow-catalog.mjs public`.
+
+Przycisk **Otwórz folder**, wybór pojedynczych plików i przeciąganie folderów
+pozwalają również przeglądać materiały bezpośrednio z urządzenia; pliki nie są
+wysyłane na serwer i znikają z widoku po przeładowaniu strony. Dostępność
+wyboru folderu oraz obsługa formatów/kodeków zależy od przeglądarki. Galeria nie
+może przeglądać dysku bez wskazania plików przez użytkownika. Przy katalogu
+strony trafiającym na GitHub Pages należy pamiętać, że opublikowane pliki są
+publiczne i muszą być przeznaczone do udostępnienia.
+
+Testy logiki i indeksowania: `npm run test:flow`.

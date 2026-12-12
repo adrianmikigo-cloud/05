@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Flow — multimedialna galeria One Love Orchestra. Przeglądaj zdjęcia, wideo i muzykę z katalogu lub własnego urządzenia.">
+  <title>FLOW — Multimedia / One Love Orchestra</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#biblioteka">Przejdź do biblioteki</a>
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="One Love Orchestra — strona główna"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ONE LOVE <b>ORCHESTRA</b><small>MUZYKA ŁĄCZY LUDZI</small></span></a>
+    <div class="top-center"><span></span> THE CREATIVE SPACE</div>
+    <a class="home-link" href="../">STRONA ZESPOŁU <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="dot"></span> ONE LOVE ORCHESTRA / MULTIMEDIA</p>
+        <h1 id="hero-heading">DOBRY RYTM.<br><span>DOBRY</span> FLOW<span class="period">.</span></h1>
+        <p class="hero-copy">Obrazy, dźwięki i chwile, do których chce się wracać. Wszystkie Twoje media — w jednym miejscu.</p>
+        <div class="hero-actions"><button class="button button-gold choose-folder" type="button">OTWÓRZ FOLDER <span aria-hidden="true">↗</span></button><a class="button button-outline" href="#biblioteka">PRZEGLĄDAJ GALERIĘ <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-foot"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>OBRAZ · WIDEO · AUDIO</span><span class="hero-foot-line"></span><span>ONE LOVE, ALWAYS</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Zdjęcie koncertowe One Love Orchestra"><div class="hero-photo"></div><div class="hero-overlay"><span>THE SOUND OF<br><b>TOGETHER</b></span><span class="hero-stamp">● &nbsp; LIVE & DIRECT</span></div><div class="hero-index">01 — 03 &nbsp; / &nbsp; THE COLLECTION</div></div>
+    </section>
+    <div class="color-line" aria-hidden="true"><span></span><span></span><span></span></div>
+    <section class="library wrap" id="biblioteka" aria-labelledby="library-heading">
+      <div class="section-top"><div><p class="eyebrow"><span class="dot"></span> KOLEKCJA / MEDIA LIBRARY</p><h2 id="library-heading">TWOJA <em>PRZESTRZEŃ.</em></h2><p class="section-copy">Przeglądaj materiały z katalogu strony lub dodaj własne z urządzenia.</p></div><div class="collection-count"><strong id="total-count">—</strong><span>PLIKÓW<br>W BIBLIOTECE</span></div></div>
+      <div class="workspace">
+        <aside class="sidebar" aria-label="Filtry galerii">
+          <div class="sidebar-top"><span>BIBLIOTEKA</span><span class="side-no">01 / 03</span></div>
+          <nav class="categories" aria-label="Rodzaj multimediów">
+            <button class="category active" data-type="all" type="button" aria-pressed="true"><span><span class="cat-icon">▦</span> Wszystkie media</span><b data-count="all">0</b></button>
+            <button class="category" data-type="image" type="button" aria-pressed="false"><span><span class="cat-icon">◫</span> Obrazy</span><b data-count="image">0</b></button>
+            <button class="category" data-type="video" type="button" aria-pressed="false"><span><span class="cat-icon">▷</span> Wideo</span><b data-count="video">0</b></button>
+            <button class="category" data-type="audio" type="button" aria-pressed="false"><span><span class="cat-icon">♫</span> Audio</span><b data-count="audio">0</b></button>
+          </nav>
+          <div class="sidebar-note"><span class="note-icon">✳</span><p><b>Twoja przestrzeń.</b><br>Dodane pliki zostają na Twoim urządzeniu. Nie wysyłamy ich na serwer.</p></div>
+          <a class="side-home" href="../">← POWRÓT DO STRONY</a>
+        </aside>
+        <div class="content-area">
+          <div class="upload-panel" id="dropzone">
+            <div class="upload-icon" aria-hidden="true">↗</div><div class="upload-copy"><h3>MASZ COŚ SWOJEGO?</h3><p>Przeciągnij pliki lub folder tutaj albo wybierz je z urządzenia.</p><span>JPG, PNG, WEBP, GIF · MP4, WEBM · MP3, WAV I INNE</span></div>
+            <div class="upload-actions"><button class="button button-gold choose-folder" type="button">WYBIERZ FOLDER <span>↗</span></button><button class="button button-soft choose-files" type="button">WYBIERZ PLIKI <span>+</span></button></div>
+          </div>
+          <input id="folder-input" type="file" multiple webkitdirectory hidden><input id="file-input" type="file" multiple accept="image/*,video/*,audio/*" hidden>
+          <div class="mobile-categories" aria-label="Rodzaj multimediów"><button data-mobile-type="all" aria-pressed="true">Wszystkie</button><button data-mobile-type="image" aria-pressed="false">Obrazy</button><button data-mobile-type="video" aria-pressed="false">Wideo</button><button data-mobile-type="audio" aria-pressed="false">Audio</button></div>
+          <div class="toolbar"><div><span class="eyebrow small-label">TWOJA KOLEKCJA</span><h3 id="results-title">WSZYSTKIE MEDIA <span id="result-count">0</span></h3></div><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><span class="visually-hidden">Szukaj plików</span><input id="search" type="search" placeholder="Szukaj w galerii…"></label><label class="sort"><span class="visually-hidden">Sortuj</span><select id="sort"><option value="name">Nazwa A–Z</option><option value="newest">Najnowsze</option><option value="oldest">Najstarsze</option></select></label></div></div>
+          <div class="source-line"><span id="source-status" role="status" aria-live="polite">Ładowanie katalogu strony…</span><button id="clear-local" type="button" hidden>USUŃ DODANE PLIKI ×</button></div>
+          <div id="gallery" class="gallery" aria-live="polite"></div>
+          <div id="empty" class="empty" hidden><div class="empty-icon">✳</div><h3>NIC TU JESZCZE NIE GRA.</h3><p id="empty-text">Wybierz inny filtr lub dodaj własne multimedia.</p><button class="button button-outline choose-files" type="button">DODAJ PLIKI +</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="footer-logo" href="../">ONE LOVE <span>ORCHESTRA</span></a><p>MUZYKA. LUDZIE. JEDEN RYTM.</p><a href="#" class="back-top">DO GÓRY ↑</a></div></footer>
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-shell"><div class="viewer-top"><span>ONE LOVE / <b>FLOW</b></span><button id="viewer-close" aria-label="Zamknij podgląd" type="button">✕</button></div><div id="viewer-stage" class="viewer-stage"></div><div class="viewer-bottom"><div><p id="viewer-counter" aria-live="polite"></p><h2 id="viewer-title"></h2><p id="viewer-path"></p></div><a id="viewer-download" download>POBIERZ ↓</a></div><div class="viewer-nav"><button id="viewer-prev" type="button">← WSTECZ</button><button id="viewer-next" type="button">NASTĘPNY →</button></div></div>
+  </dialog>
+</body></html>

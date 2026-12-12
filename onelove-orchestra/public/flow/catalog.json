@@ -1,0 +1,62 @@
+[
+  {
+    "name": "hero-real.jpg",
+    "type": "image",
+    "url": "../media/hero-real.jpg",
+    "path": "Katalog strony / media"
+  },
+  {
+    "name": "live-01.jpg",
+    "type": "image",
+    "url": "../media/live-01.jpg",
+    "path": "Katalog strony / media"
+  },
+  {
+    "name": "live-02.jpg",
+    "type": "image",
+    "url": "../media/live-02.jpg",
+    "path": "Katalog strony / media"
+  },
+  {
+    "name": "live-03.jpg",
+    "type": "image",
+    "url": "../media/live-03.jpg",
+    "path": "Katalog strony / media"
+  },
+  {
+    "name": "og-real.jpg",
+    "type": "image",
+    "url": "../media/og-real.jpg",
+    "path": "Katalog strony / media"
+  },
+  {
+    "name": "live-crowd.jpg",
+    "type": "image",
+    "url": "../media/real/live-crowd.jpg",
+    "path": "Katalog strony / media / real"
+  },
+  {
+    "name": "live-green-room.jpg",
+    "type": "image",
+    "url": "../media/real/live-green-room.jpg",
+    "path": "Katalog strony / media / real"
+  },
+  {
+    "name": "live-lineup.jpg",
+    "type": "image",
+    "url": "../media/real/live-lineup.jpg",
+    "path": "Katalog strony / media / real"
+  },
+  {
+    "name": "live-spotlight.jpg",
+    "type": "image",
+    "url": "../media/real/live-spotlight.jpg",
+    "path": "Katalog strony / media / real"
+  },
+  {
+    "name": "texture-vinyl.jpg",
+    "type": "image",
+    "url": "../media/texture-vinyl.jpg",
+    "path": "Katalog strony / media"
+  }
+]
