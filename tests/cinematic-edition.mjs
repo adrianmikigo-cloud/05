@@ -14,6 +14,7 @@ import {
   setSceneDialogue, clearSceneOverride, clearAllOverrides, mergeEditions, countOverrides,
   applyEdition, originalOf, loadEdition, saveEdition, editionSnippet, buildDataJs,
   setSceneHeader, setChoiceLabel, setDialogueVariant, setSceneInspect,
+  setMissionHeader, originalMission, parseEdition,
 } from '../cinematic/js/engines/edition-engine.js';
 
 // Node nie ma localStorage — podmieniamy je tak jak w latach testów zapisu.
@@ -430,5 +431,98 @@ test('an edition carrying only variants or only inspect survives normalisation',
   // Bzdurne kształty odrzucone.
   assert.equal(normalizeEdition({ scenes: { 'intro-1': { dialogueVariants: 'x' } } }).scenes['intro-1'], undefined);
   assert.equal(normalizeEdition({ scenes: { 'intro-1': { inspect: [] } } }).scenes['intro-1'], undefined);
+  assert.deepEqual(validateWorld(), []);
+});
+
+// --- import edycji i edycja kart misji (rozwój edytora) ---
+
+test('parseEdition reads the editor snippet, JSON and the raw scene map', () => {
+  const edition = normalizeEdition({
+    scenes: { 'intro-1': { text: 'Hej' } },
+    missions: { prologue: { title: 'Nowy tytuł' } },
+  });
+  // Fragment z editionSnippet (scena + misja).
+  const snippet = editionSnippet(edition);
+  assert.ok(snippet.includes('sceneEditions:'), 'fragment ma sceneEditions');
+  assert.ok(snippet.includes('missionEditions:'), 'fragment ma missionEditions przy misjach');
+  const fromSnippet = parseEdition(snippet);
+  assert.equal(fromSnippet.scenes['intro-1'].text, 'Hej');
+  assert.deepEqual(fromSnippet.missions.prologue, { title: 'Nowy tytuł' });
+  // Pełny JSON.
+  const fromJson = parseEdition(JSON.stringify(edition));
+  assert.equal(fromJson.scenes['intro-1'].text, 'Hej');
+  // Sama mapa scen (bez obudowy).
+  const raw = parseEdition('{"archive-1":{"text":"raw"}}');
+  assert.equal(raw.scenes['archive-1'].text, 'raw');
+  // Śmieci i puste — null, nie crash.
+  assert.equal(parseEdition('to nie jest plik'), null);
+  assert.equal(parseEdition('{}'), null);
+  assert.equal(parseEdition('{"foo":1}'), null);
+  assert.equal(parseEdition(''), null);
+  assert.equal(parseEdition(null), null);
+  assert.deepEqual(validateWorld(), []);
+});
+
+test('mission header edits apply to the chapter card and restore', () => {
+  const mission = world.missions.prologue;
+  const before = { title: mission.title, chapter: mission.chapter, location: mission.location, description: mission.description };
+  try {
+    let next = setMissionHeader({}, 'prologue', { title: '  Ulica bez nazwy  ', chapter: ' DRUGI AKT ' });
+    assert.equal(countOverrides(next), 1, 'misja liczy się do edycji');
+    assert.deepEqual(next.missions.prologue, { title: 'Ulica bez nazwy', chapter: 'DRUGI AKT' });
+    applyEdition(world, next);
+    assert.equal(mission.title, 'Ulica bez nazwy');
+    assert.equal(mission.chapter, 'DRUGI AKT');
+    assert.equal(mission.location, before.location, 'pozostałe pola nietknięte');
+    assert.equal(mission.description, before.description);
+
+    // Oryginał do porównania w UI.
+    assert.deepEqual(originalMission('prologue'), before);
+
+    // Puste pola = powrót do data.js.
+    next = setMissionHeader(next, 'prologue', { title: '', chapter: '' });
+    assert.equal(countOverrides(next), 0);
+    applyEdition(world, next);
+    assert.deepEqual({ title: mission.title, chapter: mission.chapter, location: mission.location, description: mission.description }, before);
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.deepEqual({ title: mission.title, chapter: mission.chapter }, { title: before.title, chapter: before.chapter });
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('published missionEditions merge under local edits', () => {
+  const mission = world.missions.prologue;
+  const before = { title: mission.title, chapter: mission.chapter };
+  try {
+    world.missionEditions = { prologue: { chapter: 'PUBLIKOWANY' } };
+    const local = setMissionHeader({}, 'prologue', { title: 'Lokalny' });
+    applyEdition(world, local);
+    assert.equal(mission.chapter, 'PUBLIKOWANY', 'publikacja zostaje, gdy lokalnie nie zmienione');
+    assert.equal(mission.title, 'Lokalny', 'lokalna wygrywa');
+    // Wyłączenie publikacji wraca rozdział do oryginału.
+    delete world.missionEditions;
+    applyEdition(world, local);
+    assert.equal(mission.chapter, before.chapter);
+    assert.equal(mission.title, 'Lokalny');
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    delete world.missionEditions;
+    applyEdition(world, normalizeEdition(null));
+    assert.deepEqual({ title: mission.title, chapter: mission.chapter }, before);
+  }
+});
+
+test('mergeEditions combines mission maps with the later source winning', () => {
+  const merged = mergeEditions(
+    { scenes: {}, missions: { prologue: { title: 'Stary', chapter: 'A' } } },
+    { scenes: {}, missions: { prologue: { title: 'Nowy' }, dawn: { title: 'Finał' } } },
+  );
+  assert.deepEqual(merged.missions.prologue, { title: 'Nowy', chapter: 'A' }, 'pole z pierwszego źródła zostaje');
+  assert.deepEqual(merged.missions.dawn, { title: 'Finał' });
+  // Bzdurne kształty odrzucone przy normalizacji.
+  const clean = normalizeEdition({ missions: { prologue: 'x', 'BAD ID!': { title: 'nope' } } });
+  assert.equal(clean.missions, undefined);
   assert.deepEqual(validateWorld(), []);
 });

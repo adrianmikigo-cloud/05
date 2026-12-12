@@ -89,6 +89,14 @@
           <p class="setting-note" id="editionMeta"></p>
           <label class="setting-field">Szukaj sceny<input id="editionSceneSearch" type="search" maxlength="60" placeholder="Tytuł lub id, np. depot-2"></label>
           <div class="edition-scenes" id="editionScenes" hidden></div>
+          <div class="edition-mission" id="editionMission" hidden>
+            <h3>Karta misji</h3>
+            <label class="setting-field">Tytuł<input id="editionMissionTitle" type="text" maxlength="80" placeholder="np. Ulica, której nie ma"></label>
+            <label class="setting-field">Rozdział<input id="editionMissionChapter" type="text" maxlength="80" placeholder="np. NOCNA LINIA"></label>
+            <label class="setting-field">Lokacja<input id="editionMissionLocation" type="text" maxlength="80" placeholder="np. Śródmieście · 01:17"></label>
+            <label class="setting-field">Opis karty<textarea id="editionMissionDescription" rows="2" maxlength="400" placeholder="Tekst pod tytułem na karcie rozdziału…"></textarea></label>
+            <p class="setting-note">Puste pole = oryginał z data.js. Edycja dotyczy całej misji (wszystkie jej sceny).</p>
+          </div>
           <label class="setting-field">Tekst na ekranie<textarea id="editionText" rows="7" maxlength="800" placeholder="Napisz własny tekst tej sceny…"></textarea></label>
           <p class="setting-note">Edytujesz narrację i nagłówek tej sceny. Lektor czyta oryginalne nagranie.</p>
           <div class="edition-head">
@@ -135,6 +143,8 @@
             <button class="text-control" id="editionRedo" type="button" disabled title="Ponów zmianę">↪ Ponów</button>
             <button class="text-control" id="editionExportData" type="button">Cały data.js ↓</button>
             <button class="text-control" id="editionExport" type="button">Fragment sceneEditions ↓</button>
+            <button class="text-control" id="editionImport" type="button" title="Wczytaj scene-editions.js lub JSON z edycjami">Wczytaj edycje ↑</button>
+            <input type="file" id="editionImportFile" accept=".js,.json,.txt,application/json,text/plain" hidden>
             <button class="text-control" id="editionClearAll" type="button">Wyczyść wszystkie</button>
           </div>
           </div>
@@ -229,6 +239,6 @@
         <div class="drawer-foot"><span>Galeria liczona lokalnie</span><span id="endingsFoot"></span></div>
       </aside>
 
-  <script type="module" src="js/app.js?v=35"></script>
+  <script type="module" src="js/app.js?v=36"></script>
 </body>
 </html>
