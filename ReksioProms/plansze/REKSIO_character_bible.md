@@ -83,6 +83,15 @@ mimika i rekwizyt — nigdy proporcje ani zarost.
   zawsze na kremowej tabliczce 620 px w tym samym miejscu planszy
 - przegląd: `REKSIO_style_ads_board_4K.jpg`, galeria `ReksioProms/propozycje.html`
 
+**Kolekcja bluz 2026 — logo na odzieży** (`build_hoodie_boards.py`, źródła `_src_bluzy/`)
+- 10 bluz: hoodie classic, zip hoodie, crewneck, oversize, heavyweight, sleeveless, hood up,
+  two-tone, field/olive, acid wash — postać w CAŁEJ sylwetce, styl ręcznej animacji 2D (baza `s8_disney`)
+- nadruk: realne logo z `plansze/_src_logo/` wklejane na piersi po wyliczeniu pozycji (`chest_box`)
+  warianty: `logo_rgba.png` (czarna tarcza, jasna bluza) · `logo_light.png` (kremowa tarcza, ciemna bluza)
+  · `logo_cream_text.png` (czarna tarcza + kremowy napis, bluza czerwona)
+- blend nadruku: alpha 0.93 × (0.72 + 0.38 × luminancja tkaniny) — nadruk łapie cienie materiału
+- przegląd: `REKSIO_bluzy_board_4K.jpg`, galeria `ReksioProms/bluzy.html`
+
 Galeria online: `ReksioProms/plansze.html` → https://adrianmikigo-cloud.github.io/05/ReksioProms/plansze.html
 
 Kolejność pracy przy twarzy: najpierw generuj **jeden arkusz bazowy** (6 ujęć, 3 × 2), a potem
