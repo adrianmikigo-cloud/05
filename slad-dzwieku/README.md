@@ -1,8 +1,9 @@
 # Ślad dźwięku — generator muzyki i wizualizacji
 
 Niezależna, statyczna aplikacja **Web Audio + Canvas 2D**. Trzynaście gatunków
-syntezowanych na żywo w przeglądarce, dwadzieścia siedem wizualizacji, własne tło
-i eksport WAV, PNG oraz wideo — bez plików audio, bez serwera, bez zależności.
+syntezowanych na żywo w przeglądarce, melodie generowane z akordów, humanizowany
+groove, dwadzieścia siedem wizualizacji, własne tło i eksport WAV, PNG oraz wideo
+— bez plików audio, bez serwera, bez zależności.
 
 **Adres:** [`/05/slad-dzwieku/`](https://adrianmikigo-cloud.github.io/05/slad-dzwieku/)
 
@@ -18,6 +19,8 @@ i eksport WAV, PNG oraz wideo — bez plików audio, bez serwera, bez zależnoś
 | `js/visuals.js` | dwadzieścia siedem efektów rysowania |
 | `js/export-wav.js` | render offline do 16-bitowego WAV |
 | `js/export-video.js` | nagrywanie sceny + dźwięku do WebM/MP4 (MediaRecorder) |
+| `js/composer.js` | generowanie melodii z akordów, humanizacja, kontr-melodia |
+| `js/random.js` | losowość z ziarnem — ten sam seed daje tę samą wariację |
 | `js/app.js` | spinanie wszystkiego: stan, skróty, eksport, pełny ekran |
 
 ## Utwory
@@ -63,6 +66,27 @@ Dodanie efektu to jedna funkcja w `js/visuals.js`.
 - `←` `→` — poprzedni / następny efekt
 - `F` — pełny ekran
 - kliknięcie sceny — start / pauza
+
+## Generowanie
+
+Sekcja **Gra** daje trzy przełączniki i przycisk nowej wariacji:
+
+- **Melodia z akordów** — linia melodyczna powstaje z progresji: najpierw rytm
+  (z pauzami), potem wysokości. Na mocnych częściach taktu zawsze ląduje dźwięk
+  akordu, słabe dostają dźwięki przejściowe, a linia porusza się głównie krokami.
+  Do tego druga, rzadsza kontr-melodia w miejscach, gdzie główna milczy.
+- **Wariacje** — przy każdym powtórzeniu arpeggio traci część nut, więc pętla
+  nie jest identyczna od początku do końca.
+- **Ludzkie bicie** — mikroprzesunięcia czasu, drgania głośności i ghost notes
+  na pustych offbeatach. Lo-fi buja się bardziej, drum & bass trzyma się siatki.
+
+Przycisk ↻ losuje nową wariację: nowe ziarno, nowa melodia, nowe bicia.
+Etykieta pod spodem pokazuje numer wariacji.
+
+**Eksport brzmi jak odsłuch.** Ziarno trafia też do renderowania WAV, a eksport
+używa pogłosu z linii opóźnień zamiast `ConvolverNode` (ten losuje przesunięcie
+impulsu przy każdym renderze). Dwa eksporty tej samej wariacji różnią się
+maksymalnie o 1 jednostkę z 32 768 — czyli nic.
 
 ## Tło
 
