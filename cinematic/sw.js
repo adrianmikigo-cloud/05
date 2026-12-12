@@ -11,7 +11,7 @@
 // Scope is `/cinematic/`: the rest of the portfolio is untouched. Bump CACHE
 // when the shell changes; the old caches are deleted on activate.
 
-const CACHE = 'fv-v14';
+const CACHE = 'fv-v15';
 const SHELL = `${CACHE}-shell`;
 const DATA = `${CACHE}-data`;
 const MEDIA = `${CACHE}-media`;

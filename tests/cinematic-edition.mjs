@@ -13,7 +13,7 @@ import {
   EDITION_KEY, normalizeEdition, getOverride, setSceneText, setSceneImage,
   setSceneDialogue, clearSceneOverride, clearAllOverrides, mergeEditions, countOverrides,
   applyEdition, originalOf, loadEdition, saveEdition, editionSnippet, buildDataJs,
-  setSceneHeader, setChoiceLabel,
+  setSceneHeader, setChoiceLabel, setDialogueVariant, setSceneInspect,
 } from '../cinematic/js/engines/edition-engine.js';
 
 // Node nie ma localStorage — podmieniamy je tak jak w latach testów zapisu.
@@ -330,4 +330,105 @@ test('a custom frame URL passes through while hostile strings are rejected', () 
     applyEdition(world, normalizeEdition(null));
     assert.deepEqual(validateWorld(), []);
   }
+});
+
+// --- warianty warunkowe dialogu i ślad do zbadania (rozwój edytora) ---
+
+test('dialogue variant overrides patch one line and keep the conditions', () => {
+  const scene = findScene('archive-1');
+  assert.ok(scene.dialogue?.variants?.length >= 2, 'archive-1 ma warianty');
+  const before = JSON.parse(JSON.stringify(scene.dialogue.variants));
+  const baseBefore = { text: scene.dialogue.text, speaker: scene.dialogue.speaker };
+  try {
+    let next = setDialogueVariant({}, 'archive-1', 0, { text: '  Inaczej, niż brzmiało.  ' });
+    assert.equal(countOverrides(next), 1);
+    assert.deepEqual(next.scenes['archive-1'].dialogueVariants, [{ i: 0, text: 'Inaczej, niż brzmiało.' }]);
+
+    applyEdition(world, next);
+    assert.equal(scene.dialogue.variants[0].text, 'Inaczej, niż brzmiało.');
+    assert.deepEqual(scene.dialogue.variants[0].when, before[0].when, 'warunek wariantu nietknięty');
+    assert.equal(scene.dialogue.variants[1].text, before[1].text, 'drugi wariant nietknięty');
+    assert.deepEqual({ text: scene.dialogue.text, speaker: scene.dialogue.speaker }, baseBefore, 'linia bazowa nietknięta');
+    assert.equal(scene.dialogue.speaker, 'HALINA', 'mówca bazowy nietknięty');
+
+    // Sam mówca wariantu (tekst pusty = zostaje oryginał).
+    next = setDialogueVariant(next, 'archive-1', 1, { speaker: 'NINA' });
+    applyEdition(world, next);
+    assert.equal(scene.dialogue.variants[1].speaker, 'NINA');
+    assert.equal(scene.dialogue.variants[1].text, before[1].text, 'tekst drugiego wariantu zostaje');
+
+    // Pusty tekst i pusty mówca = nadpis znika, wraca oryginał.
+    next = setDialogueVariant(next, 'archive-1', 0, { text: '' });
+    next = setDialogueVariant(next, 'archive-1', 1, { speaker: '' });
+    assert.equal(countOverrides(next), 0, 'puste warianty nie zostawiają edycji');
+    applyEdition(world, next);
+    assert.deepEqual(scene.dialogue.variants, before);
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.deepEqual(scene.dialogue.variants, before);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('a base dialogue override still wins over variant patches', () => {
+  const scene = findScene('archive-1');
+  try {
+    let next = setDialogueVariant({}, 'archive-1', 0, { text: 'Wariant zostaje w tle' });
+    next = setSceneDialogue(next, 'archive-1', { speaker: 'ZOSIA', text: 'Zawsze ta linia.' });
+    applyEdition(world, next);
+    assert.equal(scene.dialogue.text, 'Zawsze ta linia.', 'baza zastępuje warianty');
+    assert.equal(scene.dialogue.variants, undefined, 'warianty znikają za bazą');
+    next = clearSceneOverride(next, 'archive-1');
+    applyEdition(world, next);
+    assert.equal(scene.dialogue.variants.length, 2, 'po skasowaniu warianty wracają');
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('inspect clue and item override while the flag stays', () => {
+  const scene = findScene('intro-1');
+  const before = { ...scene.inspect };
+  try {
+    let next = setSceneInspect({}, 'intro-1', { clue: '  Świeży ślad na słupku.  ', item: '  Nowy przedmiot  ' });
+    assert.equal(countOverrides(next), 1);
+    applyEdition(world, next);
+    assert.equal(scene.inspect.clue, 'Świeży ślad na słupku.');
+    assert.equal(scene.inspect.item, 'Nowy przedmiot');
+    assert.equal(scene.inspect.flag, before.flag, 'flaga inspekcji nietknięta');
+
+    // Tylko clue — przedmiot wraca do oryginału.
+    next = setSceneInspect({}, 'intro-1', { clue: 'Tylko clue' });
+    assert.equal(next.scenes['intro-1'].inspect.item, undefined);
+    applyEdition(world, next);
+    assert.equal(scene.inspect.clue, 'Tylko clue');
+    assert.equal(scene.inspect.item, before.item);
+
+    // Puste oba pola = brak edycji.
+    next = setSceneInspect(next, 'intro-1', { clue: '', item: '' });
+    assert.equal(countOverrides(next), 0);
+    applyEdition(world, next);
+    assert.deepEqual(scene.inspect, before);
+    assert.deepEqual(validateWorld(), []);
+  } finally {
+    applyEdition(world, normalizeEdition(null));
+    assert.deepEqual(scene.inspect, before);
+    assert.deepEqual(validateWorld(), []);
+  }
+});
+
+test('an edition carrying only variants or only inspect survives normalisation', () => {
+  const variants = normalizeEdition({ scenes: { 'archive-1': { dialogueVariants: [{ i: 1, text: 'Hej' }] } } });
+  assert.equal(countOverrides(variants), 1);
+  assert.equal(variants.scenes['archive-1'].dialogueVariants[0].i, 1);
+  const inspect = normalizeEdition({ scenes: { 'intro-1': { inspect: { clue: 'C' } } } });
+  assert.equal(countOverrides(inspect), 1);
+  assert.deepEqual(inspect.scenes['intro-1'].inspect, { clue: 'C' });
+  // Bzdurne kształty odrzucone.
+  assert.equal(normalizeEdition({ scenes: { 'intro-1': { dialogueVariants: 'x' } } }).scenes['intro-1'], undefined);
+  assert.equal(normalizeEdition({ scenes: { 'intro-1': { inspect: [] } } }).scenes['intro-1'], undefined);
+  assert.deepEqual(validateWorld(), []);
 });

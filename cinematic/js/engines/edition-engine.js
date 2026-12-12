@@ -23,6 +23,37 @@ function sanitizeImage(value){
   return path.includes('..')?'':path;
 }
 
+// Warianty warunkowe dialogu: numer wariantu + jego tekst/mówca.
+// Warunki (when) zostają nietknięte — edytujemy tylko brzmienie linii.
+function sanitizeDialogueVariants(raw){
+  if(!Array.isArray(raw)||!raw.length||raw.length>49)return null;
+  const out=[];
+  for(const item of raw){
+    if(!item||typeof item!=='object')continue;
+    const i=item.i;
+    if(typeof i!=='number'||!Number.isInteger(i)||i<0||i>49)continue;
+    const entry={i};
+    const text=sanitizeText(item.text);
+    if(text)entry.text=text;
+    const speaker=sanitizeSpeaker(item.speaker);
+    if(speaker)entry.speaker=speaker;
+    if(entry.text||entry.speaker)out.push(entry);
+  }
+  out.sort((a,b)=>a.i-b.i);
+  return out.length?out:null;
+}
+
+// Ślad do zbadania: nazwa przedmiotu i treść clue; flaga zostaje z data.js.
+function sanitizeInspect(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const out={};
+  const clue=sanitizeLine(raw.clue,300);
+  const item=sanitizeLine(raw.item,60);
+  if(clue)out.clue=clue;
+  if(item)out.item=item;
+  return Object.keys(out).length?out:null;
+}
+
 // Pola nagłówka sceny: jedna linia, krótkie, bez znaczników.
 function sanitizeLine(value,max){
   if(typeof value!=='string')return '';
@@ -76,6 +107,10 @@ function sceneEntry(raw){
   }
   const choiceLabels=sanitizeChoiceLabels(raw.choiceLabels);
   if(choiceLabels)entry.choiceLabels=choiceLabels;
+  const dialogueVariants=sanitizeDialogueVariants(raw.dialogueVariants);
+  if(dialogueVariants)entry.dialogueVariants=dialogueVariants;
+  const inspect=sanitizeInspect(raw.inspect);
+  if(inspect)entry.inspect=inspect;
   return entry;
 }
 
@@ -88,7 +123,7 @@ export function normalizeEdition(raw){
     // id musi wyglądać jak prawdziwy identyfikator sceny: litera + [a-z0-9._-].
     if(typeof sceneId!=='string'||sceneId.length>100||!/^[a-z0-9][a-z0-9._-]*$/i.test(sceneId)||!/[a-z]/i.test(sceneId))continue;
     const clean=sceneEntry(entry);
-    if(clean.text||clean.image||clean.dialogue||clean.title||clean.kicker||clean.location||clean.caption||clean.choiceLabels)out.scenes[sceneId]=clean;
+    if(clean.text||clean.image||clean.dialogue||clean.title||clean.kicker||clean.location||clean.caption||clean.choiceLabels||clean.dialogueVariants||clean.inspect)out.scenes[sceneId]=clean;
   }
   return out;
 }
@@ -101,7 +136,7 @@ function withScene(edition,sceneId,mutate){
   const scenes={...(edition&&edition.scenes)||{}};
   const entry={...(scenes[sceneId]||{})};
   mutate(entry);
-  if(entry.text||entry.image||entry.dialogue||entry.title||entry.kicker||entry.location||entry.caption||entry.choiceLabels)scenes[sceneId]=entry;
+  if(entry.text||entry.image||entry.dialogue||entry.title||entry.kicker||entry.location||entry.caption||entry.choiceLabels||entry.dialogueVariants||entry.inspect)scenes[sceneId]=entry;
   else delete scenes[sceneId];
   return {version:EDITION_VERSION,scenes};
 }
@@ -147,6 +182,37 @@ export function setChoiceLabel(edition,sceneId,choiceId,label){
   });
 }
 
+// Jeden wariant dialogu: puste pole kasuje tę część nadpisu; pusty wpis
+// w ogóle znika, a scena wraca do oryginalnych wariantów z data.js.
+export function setDialogueVariant(edition,sceneId,index,patch){
+  if(typeof index!=='number'||!Number.isInteger(index)||index<0||index>49)return edition;
+  return withScene(edition,sceneId,entry=>{
+    const list=(entry.dialogueVariants||[]).filter(item=>item.i!==index);
+    const next={i:index};
+    const text=sanitizeText(patch&&patch.text);
+    if(text)next.text=text;
+    const speaker=sanitizeSpeaker(patch&&patch.speaker);
+    if(speaker)next.speaker=speaker;
+    if(next.text||next.speaker)list.push(next);
+    list.sort((a,b)=>a.i-b.i);
+    if(list.length)entry.dialogueVariants=list;
+    else delete entry.dialogueVariants;
+  });
+}
+
+// Ślad do zbadania: nadpisuje clue/item, flaga i cała reszta zostają.
+export function setSceneInspect(edition,sceneId,values){
+  return withScene(edition,sceneId,entry=>{
+    const out={};
+    const clue=sanitizeLine(values&&values.clue,300);
+    const item=sanitizeLine(values&&values.item,60);
+    if(clue)out.clue=clue;
+    if(item)out.item=item;
+    if(Object.keys(out).length)entry.inspect=out;
+    else delete entry.inspect;
+  });
+}
+
 export function clearSceneOverride(edition,sceneId){
   const scenes={...(edition&&edition.scenes)||{}};
   delete scenes[sceneId];
@@ -169,7 +235,7 @@ export function mergeEditions(base,local){
     if(!scenes||typeof scenes!=='object')continue;
     for(const [sceneId,entry] of Object.entries(scenes)){
       const clean=sceneEntry(entry);
-      if(!clean.text&&!clean.image&&!clean.dialogue&&!clean.title&&!clean.kicker&&!clean.location&&!clean.caption&&!clean.choiceLabels)continue;
+      if(!clean.text&&!clean.image&&!clean.dialogue&&!clean.title&&!clean.kicker&&!clean.location&&!clean.caption&&!clean.choiceLabels&&!clean.dialogueVariants&&!clean.inspect)continue;
       out.scenes[sceneId]={...(out.scenes[sceneId]||{}),...clean};
     }
   }
@@ -195,7 +261,7 @@ export function applyEdition(world,edition){
   for(const [missionId,mission] of Object.entries(world&&world.missions?world.missions:{})){
     (mission.scenes||[]).forEach((scene,index)=>{
       const key=typeof scene.id==='string'&&scene.id?scene.id:`${missionId}:${index}`;
-      if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video,dialogue:scene.dialogue,title:scene.title,kicker:scene.kicker,location:scene.location,caption:scene.caption,choices:Array.isArray(scene.choices)?scene.choices.map(choice=>({...choice})):scene.choices});
+      if(!pristine.has(key))pristine.set(key,{text:scene.text,conditionText:scene.conditionText,image:scene.image,video:scene.video,dialogue:scene.dialogue,title:scene.title,kicker:scene.kicker,location:scene.location,caption:scene.caption,choices:Array.isArray(scene.choices)?scene.choices.map(choice=>({...choice})):scene.choices,inspect:scene.inspect&&{...scene.inspect}});
       const original=pristine.get(key);
       const override=overrides[scene.id];
       scene.text=override&&override.text?override.text:original.text;
@@ -203,11 +269,32 @@ export function applyEdition(world,edition){
       scene.image=override&&override.image?override.image:original.image;
       // Wybrany kadr zastępuje też klip: inaczej video zasłaniałoby tło.
       scene.video=override&&override.image?undefined:original.video;
-      // Dialog: linia bez wariantów — resolveDialogue nie ma już z czego wybierać,
-      // więc edycja pokaże się niezależnie od flag; bez edycji wraca oryginał.
-      scene.dialogue=override&&override.dialogue&&override.dialogue.text
-        ? {speaker:override.dialogue.speaker||(original.dialogue&&original.dialogue.speaker)||'',text:override.dialogue.text}
-        : original.dialogue;
+      // Dialog: linia bazowa bez wariantów — resolveDialogue nie ma już z czego
+      // wybierać, więc edycja pokaże się niezależnie od flag. Bez nadpisu bazy
+      // warianty zostają i tylko ich tekst/mówca są patchowane (dialogueVariants).
+      if(override&&override.dialogue&&override.dialogue.text){
+        scene.dialogue={speaker:override.dialogue.speaker||(original.dialogue&&original.dialogue.speaker)||'',text:override.dialogue.text};
+      }else{
+        scene.dialogue=original.dialogue;
+        const patches=override&&Array.isArray(override.dialogueVariants)?override.dialogueVariants:null;
+        if(patches&&original.dialogue&&Array.isArray(original.dialogue.variants)&&original.dialogue.variants.length){
+          const byIndex=new Map(patches.map(item=>[item.i,item]));
+          scene.dialogue={...original.dialogue,variants:original.dialogue.variants.map((variant,i)=>{
+            const patch=byIndex.get(i);
+            if(!patch)return variant;
+            const merged={...variant};
+            if(patch.text)merged.text=patch.text;
+            if(patch.speaker)merged.speaker=patch.speaker;
+            return merged;
+          })};
+        }
+      }
+      // Ślad: nadpis tylko gdy podany, flaga i klucz zawsze z oryginału.
+      scene.inspect=original.inspect
+        ? {...original.inspect,
+           ...(override&&override.inspect&&override.inspect.clue?{clue:override.inspect.clue}:{}),
+           ...(override&&override.inspect&&override.inspect.item?{item:override.inspect.item}:{})}
+        : original.inspect;
       // Nagłówek: nadpis tylko gdy podany, w przeciwnym razie oryginał.
       for(const [field] of HEADER_FIELDS){
         scene[field]=override&&override[field]?override[field]:original[field];
