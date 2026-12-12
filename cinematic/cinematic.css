@@ -513,3 +513,18 @@ body.is-projecting .top-hud,body.is-projecting .side-rail,body.is-projecting .sc
   .mission-chip{order:3}
   .hud-micro{order:4}
 }
+
+/* --- poprawki wg feedbacku: napisy u dołu, szyna i kontrolki u góry, bez linii --- */
+/* Czerwone: narracja (left/dossier) na dół, jak filmowe napisy — wyrównane z
+   mobilnym media-query, które już tak ustawia te presety. Żółte: border:none
+   zabiera pionową linię po lewej (dossier: accent 2px, left: ramka1px). */
+[data-layout="left"] .narrative,[data-layout="dossier"] .narrative{left:50%;transform:translateX(-50%);width:min(720px,88vw);border:none}
+/* Zielone: side-rail (numer i nazwa rozdziału) w top-hud zamiast pionowej
+   szyny przy lewej krawędzi — pozycja dziedziczona z paddingu nagłówka. */
+.top-hud .side-rail{position:static;writing-mode:horizontal-tb;transform:none;flex-direction:row;align-items:center;gap:10px;font-size:9px;letter-spacing:.14em;white-space:nowrap}
+.top-hud .side-rail i{width:26px;height:1px;background:linear-gradient(90deg,var(--accent),transparent)}
+/* Żółte: pasek postępu rozdziału znika — „02 — 02" zostaje w meta narracji. */
+.progress-track{display:none}
+@media(max-width:760px){
+  .top-hud .side-rail{order:5}
+}
