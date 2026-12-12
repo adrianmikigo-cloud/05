@@ -5,7 +5,7 @@
 
 import { createRig, Player } from './sequencer.js';
 import { TRACKS, TRACK_BY_ID } from './tracks.js';
-import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js?v=4';
+import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js?v=5';
 import { renderTrack, download } from './export-wav.js';
 import { recordCanvas, downloadBlob } from './export-video.js';
 import { newSeed } from './random.js';
@@ -82,7 +82,7 @@ function buildTrackList() {
 
 function buildEffectList() {
   const list = $('[data-effects]');
-  const packs = ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły', 'Wymiar 3D', 'Żywe struktury', 'Kosmiczne podróże'];
+  const packs = ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły', 'Wymiar 3D', 'Żywe struktury', 'Kosmiczne podróże', 'Głębokie 3D'];
   list.innerHTML = packs.map((pack) => `
     <div class="effect-pack">
       <h3>${pack}</h3>

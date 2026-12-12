@@ -13,14 +13,15 @@ try {
   page.on('requestfailed', req => errors.push(`${req.url()}: ${req.failure()?.errorText}`));
   await page.setViewport({ width: 1280, height: 900 });
   await page.goto(process.env.SLAD_URL || 'http://127.0.0.1:4190/', { waitUntil: 'networkidle0' });
-  assert.equal(await page.$$eval('[data-effect]', els => els.length), 51);
-  assert.deepEqual(await page.$$eval('[data-count-effects]', els => els.map(e => e.textContent)), ['51', '51']);
-  assert.deepEqual(await page.$$eval('.effect-pack h3', els => els.map(e => e.textContent)), ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły', 'Wymiar 3D', 'Żywe struktury', 'Kosmiczne podróże']);
+  assert.equal(await page.$$eval('[data-effect]', els => els.length), 59);
+  assert.deepEqual(await page.$$eval('[data-count-effects]', els => els.map(e => e.textContent)), ['59', '59']);
+  assert.deepEqual(await page.$$eval('.effect-pack h3', els => els.map(e => e.textContent)), ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły', 'Wymiar 3D', 'Żywe struktury', 'Kosmiczne podróże', 'Głębokie 3D']);
   const results = await page.evaluate(async () => {
     const { EXTRA_EFFECTS } = await import('./js/visuals-extra.js?v=1');
     const { ADVANCED_EFFECTS } = await import('./js/visuals-advanced.js?v=1');
+    const { SPATIAL_EFFECTS } = await import('./js/visuals-spatial.js?v=1');
     const output = [];
-    for (const [key, effect] of Object.entries({ ...EXTRA_EFFECTS, ...ADVANCED_EFFECTS })) {
+    for (const [key, effect] of Object.entries({ ...EXTRA_EFFECTS, ...ADVANCED_EFFECTS, ...SPATIAL_EFFECTS })) {
       const checks = [];
       for (const [w, h] of [[640, 360], [150, 100]]) {
         const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
@@ -36,7 +37,7 @@ try {
     }
     return output;
   });
-  assert.equal(results.length, 24);
+  assert.equal(results.length, 32);
   for (const { key, checks } of results) for (const check of checks) {
     assert.ok(check.visible > 20, `${key} draws visible shapes`);
     assert.ok(check.transparent > 20, `${key} keeps some transparent pixels`);
@@ -68,7 +69,7 @@ try {
   await page.reload({ waitUntil: 'networkidle0' });
   assert.equal(await page.evaluate(() => window.slad.state.effect), 'galaxy');
   await page.setViewport({ width: 375, height: 812 });
-  assert.ok(await page.$eval('[data-effect="flames"]', e => e.getBoundingClientRect().width > 0));
+  assert.ok(await page.$eval('[data-effect="knot3d"]', e => e.getBoundingClientRect().width > 0));
   assert.deepEqual(errors, []);
-  console.log('51 effects in seven packs; 24 additional effects render, react, preserve transparency and support selection/navigation.');
+  console.log('59 effects in eight packs; 32 additional effects render, react, preserve transparency and support selection/navigation.');
 } finally { await browser.close(); }

@@ -2,7 +2,7 @@
 
 Niezależna, statyczna aplikacja **Web Audio + Canvas 2D**. Trzynaście gatunków
 syntezowanych na żywo w przeglądarce, melodie generowane z akordów, humanizowany
-groove, pięćdziesiąt jeden wizualizacji, własne tło i eksport WAV, PNG oraz wideo
+groove, pięćdziesiąt dziewięć wizualizacji, własne tło i eksport WAV, PNG oraz wideo
 — bez plików audio, bez serwera, bez zależności.
 
 **Adres:** [`/05/slad-dzwieku/`](https://adrianmikigo-cloud.github.io/05/slad-dzwieku/)
@@ -19,6 +19,7 @@ groove, pięćdziesiąt jeden wizualizacji, własne tło i eksport WAV, PNG oraz
 | `js/visuals.js` | bazowe efekty rysowania i rejestr wszystkich efektów |
 | `js/visuals-extra.js` | 12 dodatkowych efektów w pakietach Kosmos, Neon i rytm oraz Żywioły |
 | `js/visuals-advanced.js` | 12 wielowarstwowych efektów: projekcje 3D/4D, organiczne struktury i podróże kosmiczne |
+| `js/visuals-spatial.js` | 8 efektów z trójwymiarową geometrią, perspektywą i półprzezroczystymi ścianami |
 | `js/export-wav.js` | render offline do 16-bitowego WAV |
 | `js/export-video.js` | nagrywanie sceny + dźwięku do WebM/MP4 (MediaRecorder) |
 | `js/composer.js` | generowanie melodii z akordów, humanizacja, kontr-melodia |
@@ -66,6 +67,7 @@ Dodatkowe pakiety:
 - **Wymiar 3D:** Hiperkostka 4D · Kryształ 3D · Sfera harmoniczna · Torus spektralny
 - **Żywe struktury:** Drzewo życia · Pole przepływu · Meduza · Płynny marmur
 - **Kosmiczne podróże:** Przelot przez kosmos · Portal przestrzenny · Sieć neuronowa · Mandala widma
+- **Głębokie 3D:** Węzeł toroidalny · Wstęga Möbiusa · Planeta rezonansu · Ocean widma 3D · Miasto przyszłości 3D · Fraktal sześcianów · Stacja orbitalna · Podróż przez tunel 3D
 
 Efekty przestrzenne to projekcje rysowane na Canvas 2D, bez WebGL. Wszystkie
 pozostawiają widoczne tło obrazu lub wideo i reagują na muzykę.
