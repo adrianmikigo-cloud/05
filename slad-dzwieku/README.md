@@ -90,14 +90,19 @@ maksymalnie o 1 jednostkę z 32 768 — czyli nic.
 
 ## Tło
 
-Dwie opcje w sekcji **Tło**:
+W sekcji **Tło** dostępne są:
 
-- **Ciemne** — czysta, ciemna płyta sceny.
-- **Wczytaj obraz** — dowolne zdjęcie z dysku leży pod wizualizacją, dopasowane
-  do kadru i przygaszone, żeby linie były czytelne.
+- **Ciemne** — scena jest ciemna, a canvas zachowuje przezroczystość.
+- **Wczytaj obraz** — zdjęcie z dysku pod wizualizacją.
+- **Wczytaj wideo** — wyciszony film z dysku, odtwarzany pod wizualizacją.
+  Przełącznik **Zapętl wideo w tle** pozwala włączyć lub wyłączyć powtarzanie;
+  po wyłączeniu ostatnia klatka pozostaje na ekranie.
 
-Canvas cały czas ma kanał alfa, więc **Zapisz PNG (alpha)** daje klatkę z
-prawdziwą przezroczystością — do montażu na własnym tle.
+Obraz i wideo są dopasowane do kadru i przygaszone. Pliki pozostają w
+przeglądarce, nie są wysyłane na serwer. Obsługa formatów zależy od przeglądarki.
+PNG zapisuje bieżącą klatkę wraz z wybranym tłem, a w trybie ciemnym zachowuje
+alfę. Wideo z tła pojawia się również w nagraniu, ale jego własny dźwięk jest
+wyciszony — nagranie zawiera generowaną muzykę.
 
 ## Eksport
 
@@ -118,6 +123,12 @@ python3 -m http.server 4190
 ```
 
 Moduły ES wymagają serwera HTTP — otwarcie `index.html` z dysku nie zadziała.
+
+## Test przeglądarkowy
+
+Po `npm ci --prefix onelove-orchestra` uruchom serwer jak powyżej, a następnie
+`SLAD_VIDEO=/ścieżka/do/pliku.mp4 node tests/slad-background.mjs` z katalogu
+repozytorium. Test sprawdza prawdziwe wideo, pętlę, zmianę tła i obsługę błędu.
 
 ## Uwaga
 
