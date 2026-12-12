@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05]
   workflow_dispatch:
 
 permissions:
@@ -64,7 +64,9 @@ jobs:
           cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
-          cp -R ReksioProms/. "$PAGES_ARTIFACT/ReksioProms/"
+          # character / face reference sheets live in ReksioProms/plansze — publish them,
+          # but skip the AI source sheets (_src*) and working notes to keep the artifact small.
+          rsync -a --exclude '_src*' --exclude '_approved' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
           # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
           # Everything is plain ES modules, so the app ships as-is; the test
           # harness (puppeteer) is deliberately not published.
