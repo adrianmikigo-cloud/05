@@ -5,8 +5,16 @@
 // Timing therefore survives tab throttling, and the exact same code renders
 // offline for the WAV export.
 
-import { VOICES, DRUMS, vinylBed } from './instruments.js';
+import { VOICES, DRUMS, vinylBed, deterministicReverb as deterministicReverbNode } from './instruments.js';
 import { TRACK_BY_ID } from './tracks.js';
+import {
+  humaniseTime,
+  humaniseLevel,
+  ghostNote,
+  generateMelody,
+  generateCounter,
+} from './composer.js';
+import { newSeed, rng, noise } from './random.js';
 
 const STEPS_PER_BEAT = 4;
 
@@ -14,9 +22,14 @@ const STEPS_PER_BEAT = 4;
  * Master chain: track bus → compressor → limiter → destination, with a shared
  * reverb and a tempo-synced delay. The delay time is set per track.
  */
-export async function createRig(ctx) {
+/**
+ * @param {BaseAudioContext} ctx
+ * @param {{deterministicReverb?: boolean}} [options] offline renders pass true so
+ *   two exports of the same seed are byte-identical
+ */
+export async function createRig(ctx, { deterministicReverb = false } = {}) {
   const master = ctx.createGain();
-  master.gain.value = 0.9;
+  master.gain.value = 0.78;
 
   const compressor = ctx.createDynamicsCompressor();
   compressor.threshold.value = -16;
@@ -33,11 +46,20 @@ export async function createRig(ctx) {
 
   const { impulse } = await import('./instruments.js');
 
-  const reverb = ctx.createConvolver();
-  reverb.buffer = impulse(ctx, 2.6);
+  // A convolver sounds better live but is randomised per render, so exports use
+  // a delay-line reverb instead and stay reproducible.
+  let reverb;
   const reverbGain = ctx.createGain();
   reverbGain.gain.value = 0.55;
-  reverb.connect(reverbGain).connect(compressor);
+  if (deterministicReverb) {
+    const plate = deterministicReverbNode(ctx);
+    reverb = plate.input;
+    plate.output.connect(reverbGain).connect(compressor);
+  } else {
+    reverb = ctx.createConvolver();
+    reverb.buffer = impulse(ctx, 2.6);
+    reverb.connect(reverbGain).connect(compressor);
+  }
 
   const delay = ctx.createDelay(2);
   const feedback = ctx.createGain();
@@ -50,11 +72,27 @@ export async function createRig(ctx) {
   feedback.connect(delay);
   tone.connect(compressor);
 
-  master.connect(compressor).connect(limiter).connect(ctx.destination);
+  // The limiter is a compressor, not a brickwall: a 2 ms attack lets kick
+  // transients through, so a handful of samples per export used to hit full
+  // scale and hard-clip. A soft-clip curve right after it rounds those peaks
+  // off instead of shaving them into digital fizz.
+  const safety = ctx.createWaveShaper();
+  const curve = new Float32Array(2048);
+  for (let i = 0; i < curve.length; i++) {
+    const x = (i / (curve.length - 1)) * 2 - 1;
+    curve[i] = (Math.tanh(x * 1.35) / Math.tanh(1.35)) * 0.985;
+  }
+  safety.curve = curve;
+  safety.oversample = '2x';
+
+  master.connect(compressor).connect(limiter).connect(safety).connect(ctx.destination);
 
   // Parallel tap used by the video recorder; silent until something listens.
-  const recordDest = ctx.createMediaStreamDestination();
-  limiter.connect(recordDest);
+  // OfflineAudioContext has no media streams, so the WAV export skips it.
+  const recordDest = typeof ctx.createMediaStreamDestination === 'function'
+    ? ctx.createMediaStreamDestination()
+    : null;
+  if (recordDest) safety.connect(recordDest);
 
   return { master, reverb, delay, compressor, limiter, recordDest,
     // Chain the master through a node that already ends at the destination,
@@ -94,7 +132,13 @@ export function chordNotes(track, degree) {
  * visualiser can flash in time with the actual groove.
  */
 export class Player {
-  constructor(ctx, rig, trackId, { onStep } = {}) {
+  /**
+   * @param {object} options
+   * @param {number} [options.seed]  groove seed; pass one to reproduce a take exactly
+   * @param {boolean} [options.improvise=true] generate the melody instead of replaying it
+   * @param {boolean} [options.vary=true] swap the quieter parts with a varied version
+   */
+  constructor(ctx, rig, trackId, { onStep, seed, improvise = true, vary = true } = {}) {
     this.ctx = ctx;
     this.rig = rig;
     this.track = TRACK_BY_ID[trackId] ?? TRACK_BY_ID.roots;
@@ -104,7 +148,32 @@ export class Player {
     this.playing = false;
     this.stopBed = null;
     this.stepTime = 60 / this.track.bpm / STEPS_PER_BEAT;
+    this.seed = seed ?? newSeed();
+    this.improvise = improvise;
+    this.vary = vary;
     alignDelay(rig, this.track.bpm);
+    this.setSeed(this.seed);
+  }
+
+  /** Rebuilds the generated lines for a seed. Same seed → identical bars. */
+  setSeed(seed) {
+    this.seed = seed >>> 0;
+    const track = this.track;
+    if (this.improvise && track.lead) {
+      // two bars so the phrase has an answer, then the second bar is the variation
+      this.lead = generateMelody(track, this.seed, { octave: 1, bars: 2 });
+      this.counter = generateCounter(track, this.lead, this.seed, { octave: 0 });
+    } else {
+      this.lead = track.lead ?? [];
+      this.counter = [];
+    }
+    if (this.vary && track.arp) {
+      // keep the shape, drop a few notes so repeats are not identical
+      const random = rng(this.seed ^ 0x9d2c5680);
+      this.arp = (track.arp ?? []).filter(() => random() > 0.18);
+    } else {
+      this.arp = track.arp ?? [];
+    }
   }
 
   start(at = this.ctx.currentTime + 0.1) {
@@ -133,14 +202,26 @@ export class Player {
     const swing = local % 2 ? this.stepTime * (track.swing ?? 0) : 0;
     const at = time + swing;
 
-    // drums
+    // drums — timing and velocity drift so the groove is not a grid
+    let firstLane = true;
     for (const [name, hits] of Object.entries(track.drums ?? {})) {
       const drum = DRUMS[name];
       if (!drum) continue;
       for (const [hitStep, level] of hits) {
         if (hitStep % 16 !== local) continue;
         const accent = bar % 4 === 3 && local === 14 ? 1.15 : 1;
-        drum(this.ctx, this.rig, at, Math.min(1.3, level * accent));
+        const when = at + humaniseTime(track, this.seed, step, 'drums');
+        const how = humaniseLevel(track, this.seed, step, Math.min(1.3, level * accent), 'drums');
+        drum(this.ctx, this.rig, Math.max(0, when), how);
+      }
+      // Ghost note on an empty offbeat — once per step, never per instrument.
+      // It sits inside the loop on purpose so `name` is not the deciding factor:
+      // a seed must always produce the same ghost, on the same drum.
+      if (firstLane && (name === 'snare' || name === 'clap' || name === 'hat') && ghostNote(track, this.seed, step)) {
+        const ghost = DRUMS[noise(this.seed, step, 13) < 0.5 ? 'hat' : 'rim'];
+        const level = 0.14 + noise(this.seed, step, 29) * 0.1;
+        if (ghost) ghost(this.ctx, this.rig, at, level);
+        firstLane = false;
       }
     }
 
@@ -154,18 +235,26 @@ export class Player {
     // bass
     for (const note of track.bass ?? []) {
       if (note.start !== local || note.midi === null) continue;
-      VOICES[track.bassVoice](this.ctx, this.rig, at, note.midi, note.length * this.stepTime * 0.92);
+      const when = at + humaniseTime(track, this.seed, step, 'bass');
+      VOICES[track.bassVoice](this.ctx, this.rig, Math.max(0, when), note.midi, note.length * this.stepTime * 0.92);
     }
 
-    // lead melody — the last bar drops the melody an octave for a fuller loop
-    for (const note of track.lead ?? []) {
-      if (note.start !== local || note.midi === null) continue;
-      const lift = bar >= 2 && bar % 4 === 3 ? 12 : 0;
-      VOICES[track.leadVoice](this.ctx, this.rig, at, note.midi + lift, note.length * this.stepTime);
+    // the generated melody: two bars, played twice, with the second pass softer
+    for (const note of this.lead ?? []) {
+      if ((note.start % track.steps) !== (step % track.steps)) continue;
+      const when = at + humaniseTime(track, this.seed, step, 'melody');
+      const soft = note.start >= track.steps ? 0.78 : 1;
+      VOICES[track.leadVoice](this.ctx, this.rig, Math.max(0, when), note.midi, note.length * this.stepTime, (note.velocity ?? 1) * soft);
+    }
+
+    // counter-melody only where the lead rests
+    for (const note of this.counter ?? []) {
+      if (note.start !== local) continue;
+      VOICES.bell(this.ctx, this.rig, at, note.midi, note.length * this.stepTime * 1.4);
     }
 
     // arpeggio
-    for (const note of track.arp ?? []) {
+    for (const note of this.arp ?? []) {
       if (note.start !== local || note.midi === null) continue;
       VOICES.pluck(this.ctx, this.rig, at, note.midi, note.length * this.stepTime);
     }

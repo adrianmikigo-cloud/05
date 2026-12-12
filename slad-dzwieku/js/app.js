@@ -8,6 +8,7 @@ import { TRACKS, TRACK_BY_ID } from './tracks.js';
 import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js';
 import { renderTrack, download } from './export-wav.js';
 import { recordCanvas, downloadBlob } from './export-video.js';
+import { newSeed } from './random.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const setStatus = (text) => {
@@ -24,7 +25,14 @@ const state = {
   sensitivity: 1,
   glow: 0.55,
   paused: false,
+  // the generative side: same seed = same take, so the WAV matches the listen
+  seed: newSeed(),
+  improvise: true,
+  vary: true,
+  humanise: true,
 };
+
+const takeLabel = () => `Wariacja ${String((state.seed % 997) + 1)}`;
 
 let ctx = null;
 let rig = null;
@@ -99,6 +107,11 @@ function describeTrack() {
   else document.body.style.removeProperty('--accent-3');
 }
 
+function describeTake() {
+  const take = $('[data-take]');
+  if (take) take.textContent = takeLabel();
+}
+
 function selectTrack(id) {
   if (id === state.trackId) return;
   const wasPlaying = state.playing;
@@ -154,6 +167,9 @@ async function play() {
   stop();
   $('[data-status]').textContent = 'Odtwarzanie…';
   player = new Player(ctx, rig, state.trackId, {
+    seed: state.seed,
+    improvise: state.improvise,
+    vary: state.vary,
     onStep({ local, time }) {
       if (local === 0 || local === 4 || local === 8 || local === 12) {
         beat += 1;
@@ -162,6 +178,8 @@ async function play() {
       phase = local / 16;
     },
   });
+  // the humanise switch scales the drift written into the composer
+  player.track = { ...player.track, humanise: state.humanise ? 1 : 0 };
   player.start();
   state.playing = true;
   $('[data-play]').classList.add('is-playing', 'is-hidden');
@@ -397,6 +415,39 @@ function bindControls() {
     if (!state.playing) $('[data-play]').click();
   });
 
+  // --- the generative switches -------------------------------------------------
+  const applySeed = (restart) => {
+    const take = $('[data-take]');
+    if (take) take.textContent = takeLabel();
+    if (restart && state.playing) {
+      play();
+    }
+  };
+
+  $$('[data-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const key = button.dataset.toggle;
+      state[key] = !state[key];
+      const on = state[key];
+      button.classList.toggle('is-on', on);
+      button.setAttribute('aria-pressed', String(on));
+      // toggling changes the arrangement, so restart the take from the top
+      if (state.playing) {
+        play();
+      } else {
+        $('[data-status]').textContent = on
+          ? `${button.textContent.trim()} — włączone.`
+          : `${button.textContent.trim()} — wyłączone.`;
+      }
+    });
+  });
+
+  $('[data-reroll]')?.addEventListener('click', () => {
+    state.seed = newSeed();
+    applySeed(true);
+    if (!state.playing) $('[data-status]').textContent = `${takeLabel()} — nowa melodia i nowe bicia.`;
+  });
+
   $('[data-export]').addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const bars = Number($('[data-bars]').value);
@@ -405,7 +456,13 @@ function bindControls() {
     button.textContent = 'Renderuję WAV…';
     $('[data-status]').textContent = 'Renderuję plik WAV w przeglądarce…';
     try {
-      const blob = await renderTrack(state.trackId, { bars });
+      const blob = await renderTrack(state.trackId, {
+        bars,
+        seed: state.seed,
+        improvise: state.improvise,
+        vary: state.vary,
+        humanise: state.humanise,
+      });
       download(blob, `slad-dzwieku-${state.trackId}-${bars}takty.wav`);
       $('[data-status]').textContent = `Gotowe — ${(blob.size / 1048576).toFixed(1)} MB WAV.`;
     } catch (error) {
@@ -526,6 +583,7 @@ if (navEffects) navEffects.textContent = String(EFFECT_ORDER.length);
 buildPaletteList();
 bindControls();
 describeTrack();
+describeTake();
 document.body.dataset.background = 'transparent';
 const hashEffect = location.hash.replace(/^#/, '');
 selectEffect(EFFECTS[hashEffect] ? hashEffect : DEFAULT_EFFECT);
@@ -543,4 +601,11 @@ window.slad = {
   renderTrack,
   effects: EFFECT_ORDER,
   tracks: TRACKS.map((track) => track.id),
+  reroll: () => $('[data-reroll]').click(),
+  setSeed: (value) => {
+    state.seed = value >>> 0;
+    describeTake();
+    if (state.playing) play();
+  },
+  take: () => ({ seed: state.seed, improvise: state.improvise, vary: state.vary, humanise: state.humanise }),
 };

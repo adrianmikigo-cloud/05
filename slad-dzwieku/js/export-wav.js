@@ -51,9 +51,13 @@ function encodeWav(buffer) {
 
 /**
  * Renders `bars` bars of `trackId` offline.
+ *
+ * Pass the seed (and switches) you were listening to and the file contains
+ * exactly that take — generated melody, humanised groove and all.
+ *
  * @returns {Promise<Blob>} a WAV file
  */
-export async function renderTrack(trackId, { bars = 4, sampleRate = 44100 } = {}) {
+export async function renderTrack(trackId, { bars = 4, sampleRate = 44100, seed, improvise = true, vary = true, humanise = true } = {}) {
   const track = TRACK_BY_ID[trackId] ?? TRACK_BY_ID.roots;
   const beats = (track.steps / 16) * bars;
   const seconds = (beats * 60) / track.bpm + 1.6; // room for the reverb tail
@@ -61,8 +65,9 @@ export async function renderTrack(trackId, { bars = 4, sampleRate = 44100 } = {}
   if (!Offline) throw new Error('OfflineAudioContext is not available');
 
   const ctx = new Offline(2, Math.ceil(sampleRate * seconds), sampleRate);
-  const rig = await createRig(ctx);
-  const player = new Player(ctx, rig, trackId);
+  const rig = await createRig(ctx, { deterministicReverb: true });
+  const player = new Player(ctx, rig, trackId, { seed, improvise, vary });
+  player.track = { ...player.track, humanise: humanise ? 1 : 0 };
   player.nextTime = 0.05;
   const totalSteps = track.steps * bars;
   for (let step = 0; step < totalSteps; step++) {

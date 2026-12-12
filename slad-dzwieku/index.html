@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Ślad dźwięku — generator śladu dźwięku: dwanaście gatunków granych na żywo w przeglądarce, szesnaście wizualizacji i eksport WAV.">
+  <meta name="description" content="Ślad dźwięku — generator śladu dźwięku: trzynaście gatunków granych na żywo w przeglądarce, dwadzieścia siedem wizualizacji, eksport WAV i wideo.">
   <meta name="theme-color" content="#080a12">
   <title>Ślad dźwięku — generator muzyki i wizualizacji</title>
   <link rel="stylesheet" href="style.css">
@@ -81,6 +81,33 @@
           </div>
           <div class="effects" data-effects></div>
           <p class="blurb" data-effect-hint></p>
+        </section>
+
+        <section class="group">
+          <div class="group__head">
+            <h2>Gra</h2>
+            <button class="dice" type="button" data-reroll title="Nowa wariacja" aria-label="Nowa wariacja">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M4 8a8 8 0 0 1 14-2.5M20 16A8 8 0 0 1 6 18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M18 2.5V6h-3.5M6 21.5V18h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="switches">
+            <button class="switch is-on" type="button" data-toggle="improvise" aria-pressed="true">
+              <span class="switch__dot" aria-hidden="true"></span>
+              Melodia z akordów
+            </button>
+            <button class="switch is-on" type="button" data-toggle="vary" aria-pressed="true">
+              <span class="switch__dot" aria-hidden="true"></span>
+              Wariacje
+            </button>
+            <button class="switch is-on" type="button" data-toggle="humanise" aria-pressed="true">
+              <span class="switch__dot" aria-hidden="true"></span>
+              Ludzkie bicie
+            </button>
+          </div>
+          <p class="blurb" data-take>Wariacja 1</p>
         </section>
 
         <section class="group">
@@ -165,7 +192,7 @@
     </main>
 
     <footer class="footnote">
-      <p>Każdy dźwięk powstaje w przeglądarce — bez plików audio i bez serwera. Trzynaście gatunków, dwadzieścia siedem wizualizacji, eksport WAV i wideo.</p>
+      <p>Każdy dźwięk powstaje w przeglądarce — bez plików audio i bez serwera. Trzynaście gatunków, melodie generowane z akordów, dwadzieścia siedem wizualizacji, eksport WAV i wideo.</p>
       <p>Audio: Web Audio API · Obraz: Canvas 2D</p>
     </footer>
   </div>

@@ -60,8 +60,60 @@ function gateEnv(ctx, t, peak, attack, duration, release) {
 }
 
 /** Sends a finished voice to the master bus plus the reverb / delay sends. */
+/**
+ * Reverb made of delay lines instead of a ConvolverNode.
+ *
+ * ConvolverNode picks a random offset inside the impulse response on every
+ * render, so two offline renders of the same bars differ by a few LSB in a
+ * couple of hundred samples. That is inaudible but it made the WAV export
+ * impossible to reproduce. Four combs plus two allpasses are fully
+ * deterministic and sound close enough for a bed of reverb.
+ */
+export function deterministicReverb(ctx) {
+  const input = ctx.createGain();
+  const output = ctx.createGain();
+
+  // Four parallel comb filters. Each one is a clean delay loop: delay → damp →
+  // feedback → delay. Allpass loops with unity-ish gain are easy to get wrong
+  // and can ring up to NaN, so they are left out on purpose.
+  const combs = [0.0297, 0.0371, 0.0411, 0.0437].map((seconds) => {
+    const delay = ctx.createDelay(0.2);
+    delay.delayTime.value = seconds;
+    const damp = ctx.createBiquadFilter();
+    damp.type = 'lowpass';
+    damp.frequency.value = 2400;
+    const feedback = ctx.createGain();
+    feedback.gain.value = 0.72;
+    const out = ctx.createGain();
+    out.gain.value = 0.25;
+    input.connect(delay);
+    delay.connect(damp);
+    damp.connect(feedback);
+    feedback.connect(delay);
+    damp.connect(out);
+    out.connect(output);
+    return delay;
+  });
+
+  input.connect(output);
+  return { input, output };
+}
+
+/**
+ * Velocity for the note currently being scheduled. The scheduler sets it right
+ * before calling a voice, and route() applies it once at the source instead of
+ * making all twelve voices take an extra gain parameter.
+ */
+let velocityScale = 1;
+
 export function route(ctx, rig, node, { reverb = 0, delay = 0, pan = 0 } = {}) {
   let last = node;
+  if (velocityScale < 0.995) {
+    const trim = ctx.createGain();
+    trim.gain.value = Math.max(0, velocityScale);
+    last.connect(trim);
+    last = trim;
+  }
   if (pan && typeof ctx.createStereoPanner === 'function') {
     const panner = ctx.createStereoPanner();
     panner.pan.value = pan;
@@ -87,7 +139,7 @@ export function route(ctx, rig, node, { reverb = 0, delay = 0, pan = 0 } = {}) {
 
 const asNotes = (midi) => (Array.isArray(midi) ? midi : [midi]);
 
-export const VOICES = {
+const VOICE_DEFS = {
   /** Reggae organ skank — two detuned squares, short gate. */
   organ(ctx, rig, t, midi, duration) {
     const notes = asNotes(midi);
@@ -394,7 +446,23 @@ export const VOICES = {
   },
 };
 
-/* ------------------------------------------------------------------ drums --- */
+/**
+ * Every voice, with an optional sixth argument: 0..1 velocity.
+ * Velocity is a 0..1 multiplier applied inside route(), so the timbre stays the
+ * same and only the level changes — that is what makes a generated melody breathe.
+ */
+export const VOICES = {};
+for (const [name, fn] of Object.entries(VOICE_DEFS)) {
+  VOICES[name] = (ctx, rig, t, midi, duration, velocity = 1) => {
+    const previous = velocityScale;
+    velocityScale = velocity;
+    try {
+      fn(ctx, rig, t, midi, duration);
+    } finally {
+      velocityScale = previous;
+    }
+  };
+}
 
 export const DRUMS = {
   kick(ctx, rig, t, level = 1) {
