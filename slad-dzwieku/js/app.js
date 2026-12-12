@@ -1,11 +1,11 @@
 // Ślad dźwięku — application shell.
 //
-// Wires the sequencer (js/sequencer.js), the instruments and the twenty-seven
+// Wires the sequencer (js/sequencer.js), the instruments and the
 // visualisers together: pick a track, pick a picture, play, tweak, export.
 
 import { createRig, Player } from './sequencer.js';
 import { TRACKS, TRACK_BY_ID } from './tracks.js';
-import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js';
+import { EFFECTS, EFFECT_ORDER, DEFAULT_EFFECT, readBands } from './visuals.js?v=3';
 import { renderTrack, download } from './export-wav.js';
 import { recordCanvas, downloadBlob } from './export-video.js';
 import { newSeed } from './random.js';
@@ -47,6 +47,7 @@ let beat = 0;
 let punch = 0;
 let phase = 0;
 let lastFrame = 0;
+let visualTime = 0;
 
 /* ------------------------------------------------------------------ setup --- */
 
@@ -81,13 +82,15 @@ function buildTrackList() {
 
 function buildEffectList() {
   const list = $('[data-effects]');
-  list.innerHTML = EFFECT_ORDER.map(
-    (key) => `
-      <button class="effect ${key === state.effect ? 'is-active' : ''}" data-effect="${key}"
-              aria-pressed="${key === state.effect}" title="${EFFECTS[key].hint}">
-        ${EFFECTS[key].name}
-      </button>`,
-  ).join('');
+  const packs = ['Klasyczne', 'Kosmos', 'Neon i rytm', 'Żywioły'];
+  list.innerHTML = packs.map((pack) => `
+    <div class="effect-pack">
+      <h3>${pack}</h3>
+      <div class="effect-pack__items">${EFFECT_ORDER.filter((key) => (EFFECTS[key].pack || 'Klasyczne') === pack).map((key) => `
+        <button class="effect ${key === state.effect ? 'is-active' : ''}" data-effect="${key}"
+                aria-pressed="${key === state.effect}" title="${EFFECTS[key].hint}">${EFFECTS[key].name}</button>`).join('')}
+      </div>
+    </div>`).join('');
   list.addEventListener('click', (event) => {
     const button = event.target.closest('[data-effect]');
     if (button) selectEffect(button.dataset.effect);
@@ -293,6 +296,7 @@ function loadBackdrop(file, type) {
 function draw(now) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000 || 0.016);
   lastFrame = now;
+  visualTime += dt;
   punch *= Math.pow(0.0025, dt); // fast decay, feels like a kick envelope
   if (!state.playing) phase = (phase + dt * 0.08) % 1;
 
@@ -331,7 +335,7 @@ function draw(now) {
   pen.save();
   pen.globalCompositeOperation = state.glow > 0.2 ? 'screen' : 'source-over';
   effect.draw({
-    pen, w, h, dt,
+    pen, w, h, dt, time: visualTime,
     accent: palette.accent,
     secondary: palette.secondary,
     third: palette.third ?? palette.secondary,
@@ -652,9 +656,9 @@ buildTrackList();
 buildEffectList();
 // counters come from the data, so they can never drift again
 const navTracks = $('[data-count-tracks]');
-const navEffects = $('[data-count-effects]');
+const navEffects = $$('[data-count-effects]');
 if (navTracks) navTracks.textContent = String(TRACKS.length);
-if (navEffects) navEffects.textContent = String(EFFECT_ORDER.length);
+navEffects.forEach((counter) => { counter.textContent = String(EFFECT_ORDER.length); });
 buildPaletteList();
 bindControls();
 describeTrack();

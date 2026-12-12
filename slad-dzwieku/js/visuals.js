@@ -1,6 +1,6 @@
 // Visualisers.
 //
-// Twenty-seven effects, all drawn on Canvas 2D from the analyser plus the sequencer's
+// Effects drawn on Canvas 2D from the analyser plus the sequencer's
 // beat clock. Each one receives the same `frame` object, so adding an effect is
 // a single function in this file.
 //
@@ -11,11 +11,14 @@
 //     bass, mid, high,      smoothed 0..1 band energy
 //     wave,                 Uint8Array time-domain data (128 = silence)
 //     spectrum,             Uint8Array frequency data
+//     time,                 accumulated visual animation time in seconds
 //     beat,                 kicks since the track started
 //     phase,                0..1 position inside the current bar
 //     punch,                0..1 envelope that decays after every kick
 //     playing,              whether audio is running
 //   }
+
+import { EXTRA_EFFECTS } from './visuals-extra.js?v=1';
 
 const TAU = Math.PI * 2;
 
@@ -904,6 +907,7 @@ export const EFFECTS = {
 
 };
 
+Object.assign(EFFECTS, EXTRA_EFFECTS);
 export const EFFECT_ORDER = Object.keys(EFFECTS);
 
 export const DEFAULT_EFFECT = 'trail';
