@@ -769,7 +769,7 @@ const mediaURL = image => media.image(image);
 // Presety 09–13: wszystkie menu na górze — przyciski Narracja/CC/Auto wędrują
 // z paska narracji do górnego HUD-u, a zestaw przełączników presetu jest stosowany
 // raz, przy wyborze układu (potem użytkownik może je zmieniać swobodnie).
-const TOP_MENU_LAYOUTS = new Set(['topMenu', 'topLektor', 'topCC', 'topAuto', 'topAll']);
+const TOP_MENU_LAYOUTS = new Set(['topMenu', 'topLektor', 'topCC', 'topAuto', 'topAll', 'left', 'dossier']);
 const TOGGLE_LABELS = {
   captions: value => `napisy ${value ? 'włączone' : 'wyłączone'}`,
   autoPlay: value => `auto przewijanie ${value ? 'włączone' : 'wyłączone'}`,
