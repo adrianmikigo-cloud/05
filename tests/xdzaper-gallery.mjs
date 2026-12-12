@@ -11,6 +11,8 @@ try {
   const errors=[];
   page.on('pageerror', e=>errors.push(e.message));
   page.on('response', response=>{ if (response.status()>=400) errors.push(`${response.status()} ${response.url()}`); });
+  await page.setRequestInterception(true);
+  page.on('request', r => new URL(r.url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
   await page.setViewport({width:1440,height:900});
   await page.goto(process.env.XDZAPER_URL || 'http://127.0.0.1:4192/',{waitUntil:'networkidle0'});
   assert.equal(await page.$$eval('.card', el=>el.length),10);
