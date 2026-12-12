@@ -26,8 +26,8 @@ try {
   assert.equal(youtube.pathname,'/embed/qNr_QFSV6SY');
   assert.equal(youtube.searchParams.get('autoplay'),'1');
   assert.equal(youtube.searchParams.get('mute'),'1');
-  assert.equal(await page.$eval('.public-chat__frame iframe', f=>f.src), 'https://embed.tlk.io/xdzaper-gaming-community?theme=theme--night');
-  assert.equal(await page.$eval('.public-chat__top a', a=>a.href), 'https://tlk.io/xdzaper-gaming-community');
+  assert.equal(await page.$('#live-chat') !== null, true);
+  assert.equal(await page.$('iframe[src*=\"tlk.io\"]'), null);
   assert.match(await page.$eval('.public-chat__warning', e=>e.textContent),/publiczny/);
   await page.$eval('#kanaly',e=>e.scrollIntoView());
   await page.screenshot({path:'/tmp/xdzaper-channels-desktop.png'});
