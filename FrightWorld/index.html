@@ -142,7 +142,8 @@
       Plansze propozycji <b>logo</b> · headery · napisy<br>
       34 plansze · <b>3840 × 2160</b> · 4K JPG + SVG<br>
       Brand sheet <b>2026</b> · v1.0<br>
-      <a id="zipLink" href="FRIGHT-WORLD-plansze-4K.zip" download style="color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,90,31,.4)">↓ Pobierz cały pakiet (ZIP)</a>
+      <a id="zipLink" href="FRIGHT-WORLD-plansze-4K.zip" download style="display:none;color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,90,31,.4)">↓ Pobierz cały pakiet (ZIP)</a>
+      <span id="zipNote" style="color:var(--dim,#6b5c50);font-size:12px">pakiet ZIP buduje się lokalnie: <code>./make-zip.sh</code></span>
     </div>
   </div>
 </header>
@@ -295,10 +296,16 @@ ASSETS.forEach(([name, label, cls]) => {
   ag.appendChild(a);
 });
 
-// hide the ZIP link when the package hasn't been built (local preview / before deploy)
+// ZIP nie jest już publikowany (102 MB w limicie Pages). Link pokazujemy tylko
+// wtedy, gdy pakiet faktycznie leży obok — lokalnie po ./make-zip.sh.
 fetch('FRIGHT-WORLD-plansze-4K.zip', { method: 'HEAD' })
-  .then(r => { if (!r.ok) { const a = document.getElementById('zipLink'); if (a) a.remove(); } })
-  .catch(() => { const a = document.getElementById('zipLink'); if (a) a.remove(); });
+  .then(r => {
+    if (r.ok) {
+      document.getElementById('zipLink').style.display = '';
+      const n = document.getElementById('zipNote'); if (n) n.remove();
+    }
+  })
+  .catch(() => {});
 
 // lightbox
 const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'),

@@ -64,9 +64,10 @@ jobs:
           cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
-          # character / face reference sheets live in ReksioProms/plansze — publish them,
-          # but skip the AI source sheets (_src*) and working notes to keep the artifact small.
-          rsync -a --exclude '_src*' --exclude '_approved' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
+          # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,
+          # including the _src working sources and _approved picks, so every graphic in the
+          # repository is reachable from Pages. Only Python caches are dropped.
+          rsync -a --exclude '__pycache__' --exclude '*.pyc' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
           # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
           # Everything is plain ES modules, so the app ships as-is; the test
           # harness (puppeteer) is deliberately not published.
@@ -82,11 +83,16 @@ jobs:
           cp -R FrightWorld/. "$PAGES_ARTIFACT/FrightWorld/"
           rm -rf "$PAGES_ARTIFACT/FrightWorld/source/node_modules" \
                  "$PAGES_ARTIFACT/FrightWorld/source/out" \
+                 "$PAGES_ARTIFACT/FrightWorld/source/fonts" \
                  "$PAGES_ARTIFACT/FrightWorld/FRIGHT-WORLD-plansze-4K.zip"
-          ( cd "$PAGES_ARTIFACT/FrightWorld" && \
-            zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
-              favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
-              plansze assets media )
+          # 4K + SVG są publikowane pojedynczo. Wersje 2560 px nie są nigdzie
+          # linkowane (galeria używa media/web), a ZIP to ~100 MB duplikatów —
+          # oba zabierają budżet limitu Pages (~1 GB). Pakiet robi make-zip.sh.
+          rm -f "$PAGES_ARTIFACT"/FrightWorld/plansze/*_2560.jpg
+          # GALERIA WSZYSTKICH GRAFIK — indeks 500+ plików z całego repozytorium.
+          # Miniatury i podglądy są w repo, więc publikacja to zwykłe kopiowanie.
+          mkdir -p "$PAGES_ARTIFACT/galeria-grafik"
+          cp -R galeria-grafik/. "$PAGES_ARTIFACT/galeria-grafik/"
           # XDZAPER — original gaming artwork gallery, separate from other sites.
           mkdir -p "$PAGES_ARTIFACT/XDZAPER"
           cp -R XDZAPER-galeria/. "$PAGES_ARTIFACT/XDZAPER/"
@@ -95,7 +101,10 @@ jobs:
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
           cp warsaw-source/catalog.html warsaw-source/glos.html warsaw-source/plansze.html warsaw-source/podglad-galezi.html warsaw-source/video.html warsaw-source/wallpaper.html "$PAGES_ARTIFACT/"
           cp warsaw-source/.nojekyll "$PAGES_ARTIFACT/.nojekyll"
+          # Strona główna: dorzucamy kafelki nowych galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
+          # Patch robimy na artefakcie, więc read-only checkout pozostaje nietknięty.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
+          python3 scripts/patch-root-index.py "$PAGES_ARTIFACT/index.html"
           mkdir -p "$PAGES_ARTIFACT/my-ai-universe"
           cp -R dist/. "$PAGES_ARTIFACT/my-ai-universe/"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
@@ -110,6 +119,29 @@ jobs:
           cd ..
           mkdir -p "$PAGES_ARTIFACT/onelove-orchestra"
           cp -R onelove-orchestra/dist/. "$PAGES_ARTIFACT/onelove-orchestra/"
+      - name: Guard Pages size budget
+        # Limit artefaktu GitHub Pages to ok. 1 GB. Raportujemy rozmiar i — jeśli
+        # przekraczamy bezpieczny próg — usuwamy ~90 MB wygenerowanych duplikatów
+        # miniatur FRIGHT WORLD (te same plansze są w plansze/4k i w galerii).
+        run: |
+          set -euo pipefail
+          size() { du -sm "$PAGES_ARTIFACT" | cut -f1; }
+          echo "Rozmiar artefaktu: $(size) MB"
+          if [ "$(size)" -gt 880 ]; then
+            echo "Powyżej progu 880 MB — usuwam duplikaty miniatur FRIGHT WORLD."
+            rm -rf "$PAGES_ARTIFACT/FrightWorld/media/thumbs" \
+                   "$PAGES_ARTIFACT/FrightWorld/media/web"
+            echo "Po odchudzeniu: $(size) MB"
+          fi
+          if [ "$(size)" -gt 920 ]; then
+            echo "Powyżej progu 920 MB — usuwam robocze źródła ReksioProms _src*."
+            rm -rf "$PAGES_ARTIFACT"/ReksioProms/plansze/_src*
+            echo "Po odchudzeniu: $(size) MB"
+          fi
+          if [ "$(size)" -gt 1000 ]; then
+            echo "::error::Artefakt przekracza 1000 MB — GitHub Pages odrzuci publikację."
+            exit 1
+          fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
