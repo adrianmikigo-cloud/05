@@ -73,6 +73,18 @@ jobs:
           mkdir -p "$PAGES_ARTIFACT/animation-studio"
           cp -R animation-studio/. "$PAGES_ARTIFACT/animation-studio/"
           rm -rf "$PAGES_ARTIFACT/animation-studio/tests"
+          # FRIGHT WORLD — brand identity sheets (static gallery, no build step).
+          # Source generator and 4K masters: FrightWorld/. Published as a static
+          # gallery with 4K JPGs, web copies, SVG sources and standalone assets.
+          mkdir -p "$PAGES_ARTIFACT/FrightWorld"
+          # The download ZIP is built here instead of being committed (≈38 MB of JPGs
+          # already exist in the repo).  -X keeps it free of extra metadata.
+          rsync -a --exclude 'source/node_modules/' --exclude 'source/out/' \
+            --exclude 'FRIGHT-WORLD-plansze-4K.zip' FrightWorld/ "$PAGES_ARTIFACT/FrightWorld/"
+          ( cd "$PAGES_ARTIFACT/FrightWorld" && \
+            zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
+              favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
+              plansze assets media )
           # XDZAPER — original gaming artwork gallery, separate from other sites.
           mkdir -p "$PAGES_ARTIFACT/XDZAPER"
           cp -R XDZAPER-galeria/. "$PAGES_ARTIFACT/XDZAPER/"

@@ -1,0 +1,116 @@
+[
+  {
+    "name": "fright-world-lockup-color",
+    "w": 2400,
+    "h": 900,
+    "png": 2400
+  },
+  {
+    "name": "fright-world-lockup-cream",
+    "w": 2400,
+    "h": 900,
+    "png": 2400
+  },
+  {
+    "name": "fright-world-lockup-dark",
+    "w": 2400,
+    "h": 900,
+    "png": 2400
+  },
+  {
+    "name": "fright-world-inline",
+    "w": 2400,
+    "h": 480,
+    "png": 2400
+  },
+  {
+    "name": "fright-world-inline-dark",
+    "w": 2400,
+    "h": 480,
+    "png": 2400
+  },
+  {
+    "name": "fright-world-stack-square",
+    "w": 1600,
+    "h": 1600,
+    "png": 1600
+  },
+  {
+    "name": "fright-world-sigil-w",
+    "w": 1600,
+    "h": 1600,
+    "png": 1600
+  },
+  {
+    "name": "fright-world-sigil-w-cream",
+    "w": 1600,
+    "h": 1600,
+    "png": 1600
+  },
+  {
+    "name": "fright-world-mascot-color",
+    "w": 1200,
+    "h": 1800,
+    "png": 1200
+  },
+  {
+    "name": "fright-world-mascot-cream",
+    "w": 1200,
+    "h": 1800,
+    "png": 1200
+  },
+  {
+    "name": "fright-world-mascot-dark",
+    "w": 1200,
+    "h": 1800,
+    "png": 1200
+  },
+  {
+    "name": "header-16x9-title",
+    "w": 1920,
+    "h": 1080,
+    "png": 1920
+  },
+  {
+    "name": "header-9x16-title",
+    "w": 1080,
+    "h": 1920,
+    "png": 1080
+  },
+  {
+    "name": "header-1x1-title",
+    "w": 1080,
+    "h": 1080,
+    "png": 1080
+  },
+  {
+    "name": "header-16x9-intro-night",
+    "w": 1920,
+    "h": 1080,
+    "png": 1920
+  },
+  {
+    "name": "header-16x9-episode",
+    "w": 1920,
+    "h": 1080,
+    "png": 1920
+  },
+  {
+    "name": "header-16x9-endcard",
+    "w": 1920,
+    "h": 1080,
+    "png": 1920
+  },
+  {
+    "name": "header-9x16-intro-night",
+    "w": 1080,
+    "h": 1920,
+    "png": 1080
+  },
+  {
+    "name": "header-9x16-episode",
+    "w": 1080,
+    "h": 1920,
+    "png": 1080
+  }
+]

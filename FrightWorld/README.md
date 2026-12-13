@@ -1,0 +1,132 @@
+# FRIGHT WORLD — plansze z propozycjami logo (4K)
+
+**One world. Infinite stories.**
+
+Kompletny brand sheet marki **FRIGHT WORLD STUDIO**: logo, warianty, maskotka, typografia,
+paleta, system odznak serii, headery do rolek, formaty social, napisy i zastosowanie w UI.
+
+- **12 plansz w 4K** — 3840 × 2160, JPG (gotowy do Q93) + wektorowe **SVG**
+- **19 pojedynczych plików** do wdrożenia — SVG + przezroczyste PNG
+- Galeria: otwórz **`index.html`** (działa też z GitHub Pages)
+
+---
+
+## Struktura
+
+```
+FrightWorld/
+├── index.html                  galeria plansz + plików do pobrania
+├── plansze/
+│   ├── 4k/                    P01…P12 — plansze 4K (JPG)
+│   └── P01…P12_2560.jpg        wersje web 2560 px (pobranie)
+│   └── svg/                   P01…P12 — wektory źródłowe plansz
+├── media/
+│   ├── thumbs/                miniatury 1280 × 720
+│   ├── web/                   podgląd 1800 px (lightbox)
+│   ├── og-image.jpg           obraz Open Graph
+│   └── contact-sheet.jpg      przegląd wszystkich plansz
+├── assets/
+│   ├── svg/                   19 plików: logo, sygnet, maskotka, headery
+│   └── png/                   19 plików PNG (przezroczyste tło)
+├── source/                    generator plansz (Node 20+, wektor → JPG)
+├── favicon-*.png
+└── FRIGHT-WORLD-plansze-4K.zip  pakiet do pobrania (budowany przy deployu)
+```
+
+## Plansze
+
+| # | Plik | Zawartość |
+|---|------|-----------|
+| 01 | `P01_okladka_4K.jpg` | Okładka pakietu — logo, tagline, spis treści |
+| 02 | `P02_glowny-logotyp_4K.jpg` | Znak podstawowy, siatka, wersje kolorystyczne |
+| 03 | `P03_warianty-logotypu_4K.jpg` | Stacked, inline, pionowy, sygnet W, lockup z maskotką, negatyw |
+| 04 | `P04_typografia_4K.jpg` | Anton / Barlow Condensed / JetBrains Mono, skala, polskie znaki |
+| 05 | `P05_kolorystyka_4K.jpg` | 8 kolorów z HEX/RGB/CMYK, gradient, proporcje 60/30/10, dostępność |
+| 06 | `P06_maskotka_4K.jpg` | Rex „Fright” — anatomia, 4 wersje, 8 zastosowań |
+| 07 | `P07_system-serii_4K.jpg` | 8 odznak: FIGHT, NIGHT, CRAZY, MYSTERY, ACTION, LEGENDS, SPEED, SPACE |
+| 08 | `P08_headery_4K.jpg` | Karta tytułowa, intro serii, karta odcinka, endcard |
+| 09 | `P09_social-media_4K.jpg` | 9:16 rolka, 1:1 post, 16:9 miniatura, awatar, banner |
+| 10 | `P10_napisy_4K.jpg` | Niższe trzecie, tytuł kinowy, 3 style napisów, credity |
+| 11 | `P11_aplikacja-ui_4K.jpg` | Dashboard, storyboard, edytor rolek, mobile |
+| 12 | `P12_wdrozenie_4K.jpg` | Checklista, pliki źródłowe, kolejne kroki |
+
+## Pliki do wdrożenia (`assets/`)
+
+- `fright-world-lockup-color` / `-cream` / `-dark` — lockup FRIGHT WORLD (2400 × 900)
+- `fright-world-inline` / `-inline-dark` — wersja pozioma do nagłówków
+- `fright-world-stack-square` — wersja pionowa / kwadrat
+- `fright-world-sigil-w` / `-w-cream` — sygnet „W” 1600 × 1600
+- `fright-world-mascot-color` / `-cream` / `-dark` — maskotka 1200 × 1800
+- `header-16x9-title`, `header-9x16-title`, `header-1x1-title`
+- `header-16x9-intro-night`, `header-9x16-intro-night`
+- `header-16x9-episode`, `header-9x16-episode`
+- `header-16x9-endcard`
+
+Wszystkie w **SVG** (skalowalne) i **PNG z przezroczystym tłem** (poza headerami — pełny kadr).
+
+## Kolory marki
+
+| Nazwa | HEX | Rola |
+|-------|-----|------|
+| EMBER | `#FF5A1F` | akcja / CTA / energia |
+| BLOOD | `#7A0F2B` | mrok / tła sekcji |
+| BONE | `#C9974F` | metal / prestiż / linie |
+| CREAM | `#F5E7C8` | tekst główny |
+| ABYSS | `#0A0707` | tło bazowe |
+| NEON CYAN | `#2FD4E8` | akcent techniczny / dane |
+| VIOLET | `#7B4BFF` | FRIGHT NIGHT |
+| TOXIC | `#8DFF5A` | status / sukces |
+
+## Typografia
+
+- **Anton** — logo, nagłówki, plakaty (OFL)
+- **Barlow Condensed** 400/500/600/700 — UI, opisy, napisy (OFL)
+- **JetBrains Mono** 400/500/800 — timecode, kody, parametry (OFL)
+
+## System serii (rozbudowa bez końca)
+
+```
+FRIGHT + [TEMAT] = nowa seria
+```
+Każda seria = **kolor + litera + ikona + odznaka**. Nowa seria nie wymaga zmian w kodzie —
+wystarczy dodać wpis do listy serii (patrz `source/pages/p07-system-serii.mjs`).
+
+## Pakiet ZIP
+
+`FRIGHT-WORLD-plansze-4K.zip` nie jest trzymany w repozytorium (38 MB duplikatów JPG).
+Buduje go krok GitHub Pages (`zip -r` w workflow) razem z resztą artefaktu; lokalnie można go
+odtworzyć z katalogu `FrightWorld/`:
+
+```bash
+zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
+  favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
+  plansze assets media
+```
+
+## Regeneracja plansz
+
+Wymagania: **Node 20+**, `python3` z `Pillow` i `numpy` (post-processing ziarna/bloomu).
+
+```bash
+cd source
+npm ci
+node build.mjs           # wszystkie 12 plansz 4K
+node build.mjs p02 p08   # wybrane plansze
+node assets_page.mjs     # 19 plików logo / headerów (SVG + PNG)
+```
+
+Wyniki: `plansze/4k/`, `media/thumbs/`, `plansze/svg/`, `assets/`.
+
+Fonty OFL leżą w `source/fonts/` (Anton, Barlow Condensed, JetBrains Mono i in.) —
+używane zarówno przez generator (fontkit/opentype → ścieżki wektorowe), jak i przy podglądzie.
+
+## Licencje
+
+- Projekt i grafiki: © 2026 FRIGHT WORLD STUDIO — propozycja identyfikacji.
+- Fonty: SIL Open Font License 1.1 (plik OFL w katalogu każdej rodziny na Google Fonts).
+- Plansze generowane w całości wektorowo (SVG → raster), bez elementów stockowych.
+
+## Podgląd
+
+Otwórz `index.html` w przeglądarce albo wrzuć katalog na GitHub Pages / dowolny hosting statyczny.
+Strona nie wymaga backendu — galeria, podgląd (lightbox) i pobieranie działają lokalnie.
