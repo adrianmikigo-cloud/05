@@ -64,9 +64,10 @@ jobs:
           cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
-          # character / face reference sheets live in ReksioProms/plansze — publish them,
-          # but skip the AI source sheets (_src*) and working notes to keep the artifact small.
-          rsync -a --exclude '_src*' --exclude '_approved' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
+          # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,
+          # including the _src working sources and _approved picks, so every graphic in the
+          # repository is reachable from Pages. Only Python caches are dropped.
+          rsync -a --exclude '__pycache__' --exclude '*.pyc' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
           # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
           # Everything is plain ES modules, so the app ships as-is; the test
           # harness (puppeteer) is deliberately not published.
@@ -82,11 +83,16 @@ jobs:
           cp -R FrightWorld/. "$PAGES_ARTIFACT/FrightWorld/"
           rm -rf "$PAGES_ARTIFACT/FrightWorld/source/node_modules" \
                  "$PAGES_ARTIFACT/FrightWorld/source/out" \
+                 "$PAGES_ARTIFACT/FrightWorld/source/fonts" \
                  "$PAGES_ARTIFACT/FrightWorld/FRIGHT-WORLD-plansze-4K.zip"
           ( cd "$PAGES_ARTIFACT/FrightWorld" && \
             zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
               favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
               plansze assets media )
+          # GALERIA WSZYSTKICH GRAFIK — indeks 500+ plików z całego repozytorium.
+          # Miniatury i podglądy są w repo, więc publikacja to zwykłe kopiowanie.
+          mkdir -p "$PAGES_ARTIFACT/galeria-grafik"
+          cp -R galeria-grafik/. "$PAGES_ARTIFACT/galeria-grafik/"
           # XDZAPER — original gaming artwork gallery, separate from other sites.
           mkdir -p "$PAGES_ARTIFACT/XDZAPER"
           cp -R XDZAPER-galeria/. "$PAGES_ARTIFACT/XDZAPER/"
@@ -95,7 +101,28 @@ jobs:
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
           cp warsaw-source/catalog.html warsaw-source/glos.html warsaw-source/plansze.html warsaw-source/podglad-galezi.html warsaw-source/video.html warsaw-source/wallpaper.html "$PAGES_ARTIFACT/"
           cp warsaw-source/.nojekyll "$PAGES_ARTIFACT/.nojekyll"
+          # Strona główna: dorzucamy kafelki nowych galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
+          # Patch robimy na artefakcie, więc read-only checkout pozostaje nietknięty.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
+          python3 - "$PAGES_ARTIFACT/index.html" <<'PY'
+import io, sys
+p = sys.argv[1]
+html = io.open(p, encoding='utf-8').read()
+cards = [
+    ('galeria-grafik', 'Grafiki', 'GALERIA GRAFIK', 'Wszystkie grafiki z repozytorium — miniatury, podglądy i oryginały.'),
+    ('ReksioProms', 'Grafiki', 'REKSIO PROMS', 'Plansze postaci, tapety, panoramy i kampanie 4K.'),
+    ('FrightWorld', 'Grafiki', 'FRIGHT WORLD', 'Brand sheet 4K: logo, 10 propozycji i 10 alternatyw.'),
+]
+add = ''
+for href, tag, name, desc in cards:
+    if 'href="%s/"' % href in html:
+        continue
+    add += '    <a class="card" href="%s/"><span class="tag">%s</span><b>%s</b><span>%s</span></a>\n' % (href, tag, name, desc)
+if add:
+    html = html.replace('    <a class="card" href="warsaw-map/">', add + '    <a class="card" href="warsaw-map/">', 1)
+io.open(p, 'w', encoding='utf-8').write(html)
+print('root index: dodano %d kafelków' % add.count('class="card"'))
+PY
           mkdir -p "$PAGES_ARTIFACT/my-ai-universe"
           cp -R dist/. "$PAGES_ARTIFACT/my-ai-universe/"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
