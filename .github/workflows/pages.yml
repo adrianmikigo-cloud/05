@@ -90,6 +90,13 @@ jobs:
           # XDZAPER — original gaming artwork gallery, separate from other sites.
           mkdir -p "$PAGES_ARTIFACT/XDZAPER"
           cp -R XDZAPER-galeria/. "$PAGES_ARTIFACT/XDZAPER/"
+          # LECHIA GDAŃSK – ULTRAS EDITION — galeria 10 tapet (FHD + 4K).
+          # Do artefaktu trafiają wyłącznie pliki serwowane; materiały źródłowe,
+          # tekstury i generator pozostają w repo poza publikacją.
+          mkdir -p "$PAGES_ARTIFACT/LECHIA_WALLPAPERS/4K"
+          cp LECHIA_WALLPAPERS/index.html "$PAGES_ARTIFACT/LECHIA_WALLPAPERS/"
+          cp LECHIA_WALLPAPERS/*.jpg "$PAGES_ARTIFACT/LECHIA_WALLPAPERS/"
+          cp LECHIA_WALLPAPERS/4K/*.jpg "$PAGES_ARTIFACT/LECHIA_WALLPAPERS/4K/"
           mkdir -p "$PAGES_ARTIFACT/assets/data" "$PAGES_ARTIFACT/assets/studio"
           cp warsaw-source/assets/data/heroes.json warsaw-source/assets/data/shots.json "$PAGES_ARTIFACT/assets/data/"
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
