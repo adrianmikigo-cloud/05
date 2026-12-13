@@ -15,7 +15,8 @@ export function build() {
   const top = 372;
   const gap = 32;
   const cw = (W - M * 2 - gap) / 2;
-  const ch = (H - top - 170 - gap) / 2;
+  // two rows + inter-row gap + caption band must end above the footer rule
+  const ch = Math.floor((H - 100 - 70 - top - gap - 84) / 2);
 
   // ---- A: main title card (big, cinematic)
   const A = { x: M, y: top, w: cw, h: ch };
@@ -77,7 +78,7 @@ export function build() {
   s += `<rect x="${Cx.x}" y="${Cx.y}" width="${Cx.w}" height="${Cx.h}" fill="#0a0706"/>`;
   s += `<rect x="${Cx.x}" y="${Cx.y}" width="${Cx.w * 0.46}" height="${Cx.h}" fill="#140d09"/>`;
   s += K.glow(`<ellipse cx="${Cx.x + Cx.w * 0.23}" cy="${Cx.y + Cx.h * 0.6}" rx="${Cx.w * 0.2}" ry="${Cx.h * 0.4}" fill="#ff5a1f"/>`, 'soft', 0.3);
-  const dg = SH.dino(Cx.x + Cx.w * 0.1, Cx.y + 60, Cx.w * 0.26, { fill: 'url(#gHot)', eyeBg: '#140d09' });
+  const dg = SH.dino(Cx.x + Cx.w * 0.075, Cx.y + 64, Cx.w * 0.22, { fill: 'url(#gHot)', eyeBg: '#140d09' });
   extra += dg.defs;
   s += dg.svg;
   // right column text
