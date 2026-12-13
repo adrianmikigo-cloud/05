@@ -201,7 +201,7 @@ const ITEMS = [
   { id:"P11", slug:"aplikacja-ui", title:"Aplikacja / UI", desc:"Marka w produkcie: dashboard, storyboard, edytor rolek, mobile." },
   { id:"P12", slug:"wdrozenie", title:"Wdrożenie marki", desc:"Checklista, pliki źródłowe i kolejne kroki wdrożenia." },
 ];
-const base4k = "plansze/4k/", web2k = "plansze/", thumb = "media/thumbs/";
+const base4k = "plansze/4k/", thumb = "media/thumbs/";
 const full = i => base4k + ITEMS[i].id + "_" + ITEMS[i].slug + "_4K.jpg";
 const preview = i => "media/web/" + ITEMS[i].id + "_" + ITEMS[i].slug + ".jpg";
 const thumbOf = i => thumb + ITEMS[i].id + "_" + ITEMS[i].slug + ".jpg";
@@ -287,6 +287,8 @@ grid.addEventListener('click', e => {
   const isPreviewBtn = t.tagName === 'BUTTON';
   if(isPreviewBtn || t.classList.contains('shot')){ e.preventDefault(); open(+t.dataset.i); }
 });
+lbi.style.cursor = 'zoom-out';
+lbi.onclick = () => { if (cur >= 0) window.open(full(cur), '_blank', 'noopener'); };
 document.getElementById('lbx').onclick = close;
 document.getElementById('lbp').onclick = () => step(-1);
 document.getElementById('lbn').onclick = () => step(1);
