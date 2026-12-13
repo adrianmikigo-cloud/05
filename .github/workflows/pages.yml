@@ -107,6 +107,10 @@ jobs:
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
           python3 scripts/patch-root-index.py "$PAGES_ARTIFACT/index.html"
+          # Kontrola: kafelki galerii MUSZĄ być w artefakcie, inaczej build pada.
+          grep -q 'href="galeria-grafik/"' "$PAGES_ARTIFACT/index.html" \
+            || { echo "::error::Brak kafelka GALERIA GRAFIK w index.html"; exit 1; }
+          echo "root index: kafelki obecne ($(grep -c 'class="card"' "$PAGES_ARTIFACT/index.html") kart)"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
           # No other site in the artifact references these files.
           cd onelove-orchestra
