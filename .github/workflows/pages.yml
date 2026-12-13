@@ -119,6 +119,24 @@ jobs:
           cd ..
           mkdir -p "$PAGES_ARTIFACT/onelove-orchestra"
           cp -R onelove-orchestra/dist/. "$PAGES_ARTIFACT/onelove-orchestra/"
+      - name: Guard Pages size budget
+        # Limit artefaktu GitHub Pages to ok. 1 GB. Raportujemy rozmiar i — jeśli
+        # przekraczamy bezpieczny próg — usuwamy ~90 MB wygenerowanych duplikatów
+        # miniatur FRIGHT WORLD (te same plansze są w plansze/4k i w galerii).
+        run: |
+          set -euo pipefail
+          size() { du -sm "$PAGES_ARTIFACT" | cut -f1; }
+          echo "Rozmiar artefaktu: $(size) MB"
+          if [ "$(size)" -gt 940 ]; then
+            echo "Powyżej progu 940 MB — usuwam duplikaty miniatur FRIGHT WORLD."
+            rm -rf "$PAGES_ARTIFACT/FrightWorld/media/thumbs" \
+                   "$PAGES_ARTIFACT/FrightWorld/media/web"
+            echo "Po odchudzeniu: $(size) MB"
+          fi
+          if [ "$(size)" -gt 1000 ]; then
+            echo "::error::Artefakt przekracza 1000 MB — GitHub Pages odrzuci publikację."
+            exit 1
+          fi
       - uses: actions/configure-pages@v5
         with:
           enablement: true
