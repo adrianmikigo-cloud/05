@@ -114,7 +114,7 @@ wystarczy dodać wpis do listy serii (patrz `source/pages/p07-system-serii.mjs`)
 
 ## Pakiet ZIP
 
-`FRIGHT-WORLD-plansze-4K.zip` nie jest trzymany w repozytorium (38 MB duplikatów JPG).
+`FRIGHT-WORLD-plansze-4K.zip` nie jest trzymany w repozytorium (ok. 70 MB duplikatów JPG).
 Buduje go krok GitHub Pages (`zip -r` w workflow) razem z resztą artefaktu; lokalnie można go
 odtworzyć z katalogu `FrightWorld/`:
 
