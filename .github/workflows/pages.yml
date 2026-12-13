@@ -101,12 +101,12 @@ jobs:
           cp warsaw-source/assets/studio/studio-index.json "$PAGES_ARTIFACT/assets/studio/"
           cp warsaw-source/catalog.html warsaw-source/glos.html warsaw-source/plansze.html warsaw-source/podglad-galezi.html warsaw-source/video.html warsaw-source/wallpaper.html "$PAGES_ARTIFACT/"
           cp warsaw-source/.nojekyll "$PAGES_ARTIFACT/.nojekyll"
-          # Strona główna: dorzucamy kafelki nowych galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
-          # Patch robimy na artefakcie, więc read-only checkout pozostaje nietknięty.
-          cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
-          python3 scripts/patch-root-index.py "$PAGES_ARTIFACT/index.html"
           mkdir -p "$PAGES_ARTIFACT/my-ai-universe"
           cp -R dist/. "$PAGES_ARTIFACT/my-ai-universe/"
+          # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
+          # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
+          cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
+          python3 scripts/patch-root-index.py "$PAGES_ARTIFACT/index.html"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
           # No other site in the artifact references these files.
           cd onelove-orchestra
