@@ -88,7 +88,11 @@ export function missionOrderUpTo(world, missionId) {
 export const ENDING_SEEDS = {
   shared: { flags: {}, relationships: {} },
   hidden: { flags: {}, relationships: {} },
-  'archive-record': { flags: { route: 'archive', archive_evidence: 'map', future_date: true }, relationships: { halina: 2 } },
+  // `trusted_halina` is not in the finale's `requires`, but every real run that
+  // reaches Halina's ending carries it (the only way into the archive sets it),
+  // and the finale's conditional text reads it — without the seed the borrowed
+  // run would show Kuba's line next to Halina's voice.
+  'archive-record': { flags: { route: 'archive', archive_evidence: 'map', future_date: true, trusted_halina: true }, relationships: { halina: 2 } },
   'workshop-ledger': { flags: { route: 'depot', token_on_tracks: true }, relationships: { kuba: 2 } },
 };
 

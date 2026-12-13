@@ -359,7 +359,7 @@ export const world = {
           "kicker": "SZKICOWNIK ZOSI",
           "image": "keyframes/keyframe-01-the-depot-at-dawn.webp",
           "location": "ŚRÓDMIEŚCIE · 01:17",
-          "text": "W starym szkicowniku Zosi pojawia się nowa linia, choć nikt nie dotykał",
+          "text": "W starym szkicowniku Zosi pojawia się nowa linia, choć nikt nie dotykał ołówka. Prowadzi od przystanku wprost pod zamkniętą bramę dawnej zajezdni.",
           "dialogue": {
             "speaker": "ZOSIA",
             "text": "Nie rysowałam tego. Ale linia prowadzi dokładnie tam, gdzie wskazuje żeton."
@@ -378,7 +378,7 @@ export const world = {
           "kicker": "DECYZJA · PIERWSZY TROP",
           "image": "keyframes/keyframe-112-the-terrace-map.webp",
           "location": "MOST NAD WISŁĄ · 01:17",
-          "text": "Z kieszeni wypada mosiężny żeton. Na odwrocie ktoś wyrył: „Nie szukaj ulicy. Zapytaj tych, którzy ją pamiętają”",
+          "text": "Z kieszeni wypada mosiężny żeton. Na odwrocie ktoś wyrył: „Nie szukaj ulicy. Zapytaj tych, którzy ją pamiętają”. Mgła rozdziela się na dwie strony miasta.",
           "dialogue": {
             "speaker": "ANTEK",
             "text": "Mamy kilka minut, zanim ślad zniknie. Gdzie idziemy?"
@@ -900,10 +900,72 @@ export const world = {
           "kicker": "FINAŁ · PRZED ŚWITEM",
           "image": "keyframes/keyframe-110-the-track-at-six.webp",
           "location": "POWIŚLE · 04:51",
-          "text": "Zły rytm nie otwiera drzwi — lecz znalezione wskazówki prowadzą do bocznego wyjścia.",
+          "text": "Żeton dotyka mapy. Tusz rozlewa się światłem, a dwie drogi łączą w Ulicę Pięciu Głosów.",
+          "conditionText": {
+            "flag": "cipher_solved",
+            "true": "Żeton dotyka mapy. Tusz rozlewa się światłem, a dwie drogi łączą w Ulicę Pięciu Głosów.",
+            "false": "Zły rytm nie otwiera drzwi — lecz znalezione wskazówki prowadzą do bocznego wyjścia."
+          },
           "dialogue": {
             "speaker": "ZOSIA",
-            "text": "Tym razem linia nie zniknie. Zostawimy ją na mapie wszystkich."
+            "text": "Tym razem linia nie zniknie. Zostawimy ją na mapie wszystkich.",
+            "variants": [
+              {
+                "when": {
+                  "flags": {
+                    "deduction_future": true
+                  }
+                },
+                "text": "„Nie tylko znaleźliśmy ulicę. Wiemy, dlaczego ktoś próbował ocalić ją przed jutrem.”"
+              },
+              {
+                "when": {
+                  "flags": {
+                    "deduction_timing": true
+                  }
+                },
+                "text": "„Wszyscy usłyszeliśmy ten sam rytm. Tym razem żadne z nas nie musi wierzyć na słowo.”"
+              },
+              {
+                "speaker": "HALINA",
+                "when": {
+                  "flags": {
+                    "route": "archive",
+                    "archive_evidence": "map",
+                    "future_date": true
+                  },
+                  "relationships": {
+                    "halina": {
+                      "min": 2
+                    }
+                  }
+                },
+                "text": "Halina staje obok Zosi. „Ta kopia jest już nasza wspólna. Żaden rejestr nie wymaże waszej wersji.”"
+              },
+              {
+                "speaker": "KUBA",
+                "when": {
+                  "flags": {
+                    "route": "depot",
+                    "token_on_tracks": true
+                  },
+                  "relationships": {
+                    "kuba": {
+                      "min": 2
+                    }
+                  }
+                },
+                "text": "Kuba rozkłada księgę dziadka na moście. „Zostawił ją nam, żebyśmy dokończyli mapę razem.”"
+              },
+              {
+                "when": {
+                  "flags": {
+                    "route": "depot"
+                  }
+                },
+                "text": "„To dzwonek zajezdni doprowadził nas tutaj. Kuba, zachowaj jego zapis.”"
+              }
+            ]
           },
           "next": "dawn-choice"
         },

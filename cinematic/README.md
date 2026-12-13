@@ -419,9 +419,9 @@ Finał nie kończy się na napisach: gracz może zabrać swoją wersję miasta n
 10. **Offline / instalacja (PWA)** — ✅ gotowe: manifest, ikony 192/512/maskable + 180 dla iOS,
    service worker z trzema cache i uczciwym komunikatem w Ustawieniach.
 11. **Foley interfejsu** — ✅ gotowy: cztery cue'y, tłumienie per dźwięk, wspólny przełącznik.
-12. **Lektor AI per scena** — ✅ gotowy dla 10 z 12 scen; brakuje `dawn-1` i `dawn-choice`.
-13. **Następne w kolejce** (jeszcze nie zaimplementowane): opcjonalny lektor AI per scena
-   zamiast nagrań per misja, wersja EN interfejsu, sezon 02.
+12. **Lektor AI per scena** — ✅ gotowy dla wszystkich 12 scen (mapa `SCENE_NARRATION`);
+   nagrania leżą w `assets/audio/narration/`, a ich stan pokazuje `voice-cast status`.
+13. **Następne w kolejce** (jeszcze nie zaimplementowane): wersja EN interfejsu, sezon 02.
 
 ## Stan
 

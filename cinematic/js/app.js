@@ -18,7 +18,7 @@ import { UiSoundEngine } from './engines/ui-sound-engine.js?v=1';
 import { resolveNarration, resolveDialogueAudio, narrationCoverage, NARRATION_LABEL, NARRATION_HINT, NARRATION_PREFERENCES, normalisePreference } from './engines/narration-engine.js?v=2';
 import { ScoreEngine, resolveScore } from './engines/score-engine.js?v=1';
 import { normalizeCity, photoFor, photoCaption, coordinates, cityHref, galleryHref, CITY_SOURCE } from './engines/city-engine.js?v=2';
-import { buildCredits, endingLine, finalChoiceLabel } from './engines/credits-engine.js?v=1';
+import { buildCredits, endingLine, finalChoiceLabel, routeLine } from './engines/credits-engine.js?v=1';
 import { buildEndingCatalog, buildRunGraph, collectionSummary, recordEnding, readCollection, serializeSave, parseSave } from './engines/endings-engine.js?v=1';
 import { buildTrailer, TRAILER_BEAT_MS } from './engines/trailer-engine.js?v=1';
 import { buildCodex, codexTabs, searchCodex, PRECISION_LABEL } from './engines/codex-engine.js?v=2';
@@ -1028,11 +1028,13 @@ function render() {
     el.endingActions.hidden=!finished;
     if(finished) {recordFinishedRun(); if(!engine.state.flags.run_preview) globalThis.history?.replaceState(null,'',runLink());}
     if(finished){
-      const finalChoice=engine.state.flags.final_choice,route=engine.state.flags.route==='archive'?'archiwum':'zajezdnię';
+      const finalChoice=engine.state.flags.final_choice;
+      const route=routeLine(engine.state.flags);
+      const routePhrase=engine.state.flags.route==='archive'?'drogę przez archiwum':engine.state.flags.route==='depot'?'drogę przez zajezdnię':'drogę wspólną';
       const ending=endingLine(finalChoice);
       const bonds=Object.entries(engine.state.relationships).filter(([,value])=>value>=2).map(([id])=>world.characters[id]?.name).filter(Boolean);
       const bondNote=bonds.length?` Silne zaufanie: ${bonds.join(' i ')}.`:'';
-      el.endingSummary.textContent=`Wybraliście drogę przez ${route}, a szyfr rozwiązaliście ${engine.state.flags.cipher_solved?'rytmem 3–2–4':'własną drogą'}. ${ending}${bondNote} Zapis historii jest gotowy do ponownego rozegrania.`;
+      el.endingSummary.textContent=`Wybraliście ${routePhrase}, a szyfr rozwiązaliście ${engine.state.flags.cipher_solved?'rytmem 3–2–4':'własną drogą'}. ${ending}${bondNote} Zapis historii jest gotowy do ponownego rozegrania.`;
       const completed=world.missionOrder.filter(id=>engine.state.completedMissions.includes(id)).length;
       const optionalDone=world.missionOrder.flatMap(id=>objectiveProgress(world.missions[id],engine.state)).filter(objective=>objective.optional&&objective.done).length;
       const details=[['TRASA',route],['MISJE',`${completed} / ${world.missionOrder.length}`],['CELE POB.,',String(optionalDone)],['ZAUFANIE',bonds.join(' · ')||'Każda relacja ma swoją historię']];
@@ -1120,7 +1122,17 @@ function advance() {
 function selectChoice(choice) {
   if(director.active||isPreviewing(engine.state)){announce('W podglądzie wybory są nieaktywne. Wyjdź z trybu reżysera, aby zagrać tę scenę.');return;}
   slider.stopAuto(); engine.choose(choice); render();
-  if(engine.state.flags.story_complete) announce(engine.state.flags.ending==='shared'?'Mapa trafiła do mieszkańców. Twoja historia jest zapisana.':'Mapa pozostaje tajemnicą. Twoja historia jest zapisana.');
+  // The finale speaks by `final_choice` — `flags.ending` is the cipher flag
+  // (`open`/`detour`) and can never name the ending the player just picked.
+  if(engine.state.flags.story_complete){
+    const finalChoice=engine.state.flags.final_choice;
+    const finalWord=finalChoice==='shared'?'Mapa trafiła do mieszkańców.'
+      :finalChoice==='hidden'?'Mapa pozostaje tajemnicą.'
+      :finalChoice==='archive-record'?'Rejestr Haliny został ujawniony.'
+      :finalChoice==='workshop-ledger'?'Księga dziadka trafiła do mieszkańców.'
+      :'Finał opowieści został wybrany.';
+    announce(`${finalWord} Twoja historia jest zapisana.`);
+  }
   else announce(`Decyzja zapisana: ${choice.label}`);
 }
 function inspect() {
@@ -2062,7 +2074,7 @@ function bind() {
     if(el.musicToggle.checked){const mission=getMission(world,engine.state),scene=getScene(world,engine.state),situation=getSituation(world,engine.state,mission,scene);score.play(resolveScore(world,engine.state,situation));score.duck(Boolean(audioEngine.enabled));}
     announce(el.musicToggle.checked?'Muzyka włączona.':'Muzyka wyciszona.');
   };
-  el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){if(director.active)exitPreview(true);clearSave();audioEngine.stop();closeDrawer();engine.restart();render();announce('Nowa opowieść gotowa.');}};
+  el.restartButton.onclick=()=>{if(confirm('Usunąć zapis i rozpocząć opowieść od początku?')){if(director.active)exitPreview(true);clearSave();audioEngine.stop();closeDrawer();engine.restart();endingRecorded=false;shownChapters.clear();render();announce('Nowa opowieść gotowa.');}};
   el.replayButton.onclick=()=>{audioEngine.stop();el.dialogueAudio.pause();pendingDialogue='';narrationAuto=false;engine.restart();el.storyScreen.hidden=true;el.introScreen.hidden=false;el.continueButton.hidden=true;};
   document.addEventListener('keydown',event=>{
     const modal = activeModal();

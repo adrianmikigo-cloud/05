@@ -20,10 +20,15 @@ export function normalizeCity(payload) {
     address: place.address_pl || '',
     lat: Number(place.lat),
     lng: Number(place.lng),
-    // The city database stores paths relative to warsaw-map/ ("https://adrianmikigo-cloud.github.io/04/assets/...").
-    // The game lives one level deeper, so keep only the repo-relative part and
-    // let the caller resolve it against the site root.
-    image: (place.image || '').replace(/^\.\.\//, ''),
+    // The city database stores paths relative to warsaw-map/ ("../assets/…"), and
+    // older drops stored the published absolute URL instead. Both describe the
+    // same file: keep only the repo-relative part and let the caller resolve it
+    // against the site root (`media.asset`), so the codex and the atlas agree on
+    // one shape no matter which shape the database was saved in. Any other
+    // absolute URL is left alone and passes through `media.asset` untouched.
+    image: (place.image || '')
+      .replace(/^\.\.\//, '')
+      .replace(/^https?:\/\/adrianmikigo-cloud\.github\.io\/04\//, ''),
     summary: place.summary_pl || '',
   })).filter(place => place.id);
 }
