@@ -113,14 +113,14 @@ for (const abs of files) {
       const pngTmp = path.join(outDir, `.tmp-${id}.png`);
       renderSvg(abs, pngTmp, 1400);
       execFileSync('convert', ['-background', '#0a0707', pngTmp, '-resize', '480x480>', '-quality', '78', thumbAbs], { stdio: 'pipe' });
-      execFileSync('convert', ['-background', '#0a0707', pngTmp, '-resize', '1400x1400>', '-quality', '72', prevAbs], { stdio: 'pipe' });
+      execFileSync('convert', ['-background', '#0a0707', pngTmp, '-resize', '1280x1280>', '-quality', '68', prevAbs], { stdio: 'pipe' });
       fs.rmSync(pngTmp, { force: true });
     } else {
       const size = execFileSync('identify', ['-format', '%w %h', abs], { encoding: 'utf8' }).trim().split(' ');
       w = +size[0]; h = +size[1];
       if (!isGif) {
         if (!fs.existsSync(thumbAbs)) execFileSync('convert', [abs, '-resize', '480x480>', '-quality', '76', '-strip', thumbAbs], { stdio: 'pipe' });
-        if (!fs.existsSync(prevAbs)) execFileSync('convert', [abs, '-resize', '1600x1600>', '-quality', '70', '-strip', prevAbs], { stdio: 'pipe' });
+        if (!fs.existsSync(prevAbs)) execFileSync('convert', [abs, '-resize', '1280x1280>', '-quality', '66', '-strip', prevAbs], { stdio: 'pipe' });
       }
     }
   } catch (e) {
