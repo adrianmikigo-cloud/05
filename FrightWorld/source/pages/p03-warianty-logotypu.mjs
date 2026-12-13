@@ -14,7 +14,7 @@ export function build() {
 
   const top = 352, gap = 40;
   const cw = (W - M * 2 - gap * 2) / 3;
-  const ch = 560;
+  const ch = 596;
 
   const cards = [
     {
@@ -110,8 +110,9 @@ export function build() {
 
   // bottom strip: rule of clear space
   const by = top + 2 * (ch + 44) + 6;
-  if (by + 250 < H - 160) {
-    s += L.panel(M, by, W - M * 2, 240, { label: 'STREFA OCHRONNA — CLEAR SPACE', accent: '#9c8f83' });
+  const bh3 = H - 100 - 44 - by;
+  if (bh3 > 200) {
+    s += L.panel(M, by, W - M * 2, bh3, { label: 'STREFA OCHRONNA — CLEAR SPACE', accent: '#9c8f83' });
     const bx2 = M + 70;
     const lk = B.lockup({ cx: bx2 + 300, y: by + 122, bigCap: 84, smallCap: 24, gap: 8, id: 'cs', ruleGold: 22 });
     extra += lk.defs;
@@ -123,6 +124,23 @@ export function build() {
     s += `<rect x="${M + 780}" y="${by + 56}" width="2" height="130" fill="#ffffff" opacity="0.1"/>`;
     s += K.text('barlow', { text: 'Minimalny odstęp od krawędzi i innych elementów (X). Logo nie mniejsze niż 120 px szerokości w wersji cyfrowej.', size: 27, x: M + 830, y: by + 116, fill: '#9c8f83' }).svg;
     s += K.text('barlow', { text: 'Zakazane: rozciąganie, obracanie, zmiana kolorów poza paletą, dodawanie cieni, kadrowanie litery „F”.', size: 27, x: M + 830, y: by + 166, fill: '#6b5c50' }).svg;
+    // usage matrix — which variant for which context
+    const uy = by + 226;
+    s += `<line x1="${M + 1}" y1="${uy}" x2="${W - M - 1}" y2="${uy}" stroke="#ffffff" stroke-opacity="0.07"/>`;
+    const cols3 = [
+      ['A / STACKED', 'główna komunikacja, okładki, endcard'],
+      ['B / INLINE', 'nagłówki www, stopki, paski social'],
+      ['C / PIONOWY', 'awatar, format 1:1, aplikacja'],
+      ['D / SYGNET W', 'favicon, watermark, ikona'],
+      ['E / Z MASKOTKĄ', 'merch, intro, plakaty dla dzieci'],
+      ['F / NEGATYW', 'druk, jasne tła, faktury, presentacje'],
+    ];
+    const cw3 = (W - M * 2 - 140) / 6;
+    cols3.forEach(([k, v], i) => {
+      const cx3 = M + 70 + i * cw3;
+      s += K.text('monoB', { text: k, size: 14, tracking: 0.14, x: cx3, y: uy + 46, fill: '#c9974f' }).svg;
+      s += K.text('barlow', { text: v, size: 18, x: cx3, y: uy + 80, fill: '#8a7a6a' }).svg;
+    });
   }
 
   s += L.sheetFooter({ page: '03 / 12', note: 'Sześć wariantów — jeden system' });

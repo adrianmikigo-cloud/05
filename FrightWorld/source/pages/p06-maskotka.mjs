@@ -55,8 +55,9 @@ export function build() {
       extra += d.defs;
       return d.svg;
     }],
-    ['C / SZABLON / OUTLINE', '#c9974f', (x, y, w, h) => {
-      const d = SH.dino(x + w / 2 - 150, y + 60, 300, { fill: '#0c0908', outlineSoft: '#0c0908', stroke: '#c9974f', sw: 3.2 });
+    ['C / NAKLEJKA / OUTLINE', '#c9974f', (x, y, w, h) => {
+      // sticker look: solid silhouette expanded behind = clean outer contour, no inner lines
+      const d = SH.dino(x + w / 2 - 150, y + 60, 300, { fill: '#0c0908', outlineSoft: '#c9974f' });
       extra += d.defs;
       return d.svg;
     }],
