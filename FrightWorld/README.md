@@ -30,7 +30,8 @@ FrightWorld/
 │   └── png/                   19 plików PNG (przezroczyste tło)
 ├── source/                    generator plansz (Node 20+, wektor → JPG)
 ├── favicon-*.png
-└── FRIGHT-WORLD-plansze-4K.zip  pakiet do pobrania (budowany przy deployu)
+├── make-zip.sh                buduje pakiet ZIP (to samo robi CI)
+└── FRIGHT-WORLD-plansze-4K.zip  pakiet do pobrania (nie w repo / build lokalnie)
 ```
 
 ## Plansze
@@ -98,9 +99,7 @@ Buduje go krok GitHub Pages (`zip -r` w workflow) razem z resztą artefaktu; lok
 odtworzyć z katalogu `FrightWorld/`:
 
 ```bash
-zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
-  favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
-  plansze assets media
+./make-zip.sh          # skrót — to samo, co w CI
 ```
 
 ## Regeneracja plansz
