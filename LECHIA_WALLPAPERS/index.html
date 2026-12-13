@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LECHIA GDAŃSK – ULTRAS EDITION · 10 tapet</title>
+<meta name="description" content="10 profesjonalnych tapet Full HD i 4K LECHIA GDAŃSK – ULTRAS EDITION. Montaże z oryginalnych fotografii kibicowskich.">
+<style>
+  :root {
+    --green: #0e7a45;
+    --green-dark: #073b22;
+    --green-deep: #04220f;
+    --mint: #9fe8c4;
+    --white: #f4fbf7;
+    --red: #c8372d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, var(--green-deep) 0%, #062b16 40%, var(--green-deep) 100%);
+    color: var(--white);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 72px 24px 40px;
+    background:
+      radial-gradient(1200px 420px at 50% -80px, rgba(31, 180, 99, .35), transparent 70%),
+      linear-gradient(180deg, rgba(2, 18, 8, .9), transparent);
+  }
+  .badge {
+    display: inline-block;
+    letter-spacing: .45em;
+    font-size: 12px;
+    color: var(--mint);
+    border: 1px solid rgba(159, 232, 196, .4);
+    padding: 8px 18px 8px 24px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(34px, 6vw, 72px);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  h1 .thin { display: block; font-weight: 200; letter-spacing: .32em; font-size: .38em; color: var(--mint); margin-top: 14px; }
+  .sub {
+    max-width: 720px;
+    margin: 26px auto 0;
+    color: #cfe9db;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(159, 232, 196, .22);
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .grid {
+    max-width: 1380px;
+    margin: 26px auto 90px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 34px;
+  }
+  .card {
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(159, 232, 196, .16);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(159, 232, 196, .45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  }
+  .thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #07240f;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+  }
+  .card:hover .thumb img { transform: scale(1.045); }
+  .num {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba(4, 34, 15, .82);
+    border: 1px solid rgba(159, 232, 196, .5);
+    color: var(--mint);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .18em;
+    padding: 7px 13px;
+    border-radius: 9px;
+    backdrop-filter: blur(4px);
+  }
+  .body { padding: 22px 24px 26px; }
+  h2 {
+    font-size: 21px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  p.desc { color: #bcd9c9; font-size: 14px; line-height: 1.65; margin: 10px 0 18px; min-height: 46px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  a.btn {
+    flex: 1 1 46%;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: filter .2s ease, transform .15s ease;
+  }
+  a.btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
+  a.btn.fhd { background: var(--green); color: white; }
+  a.btn.uhd { background: transparent; color: var(--mint); border: 1px solid rgba(159, 232, 196, .5); }
+  footer {
+    text-align: center;
+    padding: 34px 20px 56px;
+    color: #8fb7a1;
+    font-size: 13px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(159, 232, 196, .14);
+    background: rgba(2, 16, 7, .55);
+  }
+  footer .big { color: var(--white); font-size: 17px; letter-spacing: .34em; margin-bottom: 10px; }
+  /* lightbox */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 10, 4, .93);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    cursor: zoom-out;
+    padding: 28px;
+  }
+  #lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .7);
+  }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    a.btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Ultras Edition</div>
+  <h1>Lechia Gdańsk<span class="thin">10 tapet · Full HD &amp; 4K</span></h1>
+  <p class="sub">
+    Profesjonalne montaże kibicowskie zbudowane na oryginalnych fotografiach trybun, tifo i opraw —
+    z efektami przejść, dymem, światłem rac i typografią ULTRAS.
+    Kliknij podgląd, aby powiększyć. Pobieraj w 1920×1080 lub 3840×2160.
+  </p>
+  <div class="stats">
+    <div class="stat">10 projektów</div>
+    <div class="stat">1920 × 1080 px</div>
+    <div class="stat">3840 × 2160 px</div>
+    <div class="stat">Oryginalne zdjęcia</div>
+    <div class="stat">BKS 1945</div>
+  </div>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer>
+  <div class="big">Ultras Lechia Gdańsk</div>
+  Trybuna Zielona · Tradycja i duma · 1945–2025
+</footer>
+
+<div id="lightbox"><img id="lightbox-img" alt="Podgląd tapety"></div>
+
+<script>
+  const WALLS = [
+    { id: '01-ultras-lechia',          t: 'Ultras Lechia',          d: 'Monumentalne tifo 80 lat pod niebem Polsat Plus Areny — lew, flaga BKS LECHIA i mozaika trybun.' },
+    { id: '02-green-smoke',            t: 'Green Smoke',            d: 'Zielona raca w gęstym dymie i przenikanie kadrów kibiców „green animals”.' },
+    { id: '03-flares',                 t: 'Flares',                 d: 'Czerwone race przy ogrodzeniu, szalik Trybuna Zielona, ukośny split i smuga światła.' },
+    { id: '04-gdansk-forever',         t: 'Gdańsk Forever',         d: 'Mural „Lechia znaczy Polska” przenikający się z nocną oprawą zielonych rac.' },
+    { id: '05-white-green',            t: 'White & Green',          d: 'Minimalistyczny duotone lwa 80 lat w eleganckiej, biało-zielonej ramie.' },
+    { id: '06-the-wall',               t: 'The Wall',               d: 'Panoramiczna ściana mozaiki i transparentów — dwa dni tego samego tifo w jednym kadrze.' },
+    { id: '07-dark-ultras',            t: 'Dark Ultras',            d: 'Mroczna czaszka w kapturze, ziarno filmowe, dym i poświata niczym z plakatu grozy.' },
+    { id: '08-matchday',               t: 'Matchday',               d: 'Dynamiczny kolaż czterech momentów meczu na teksturze grunge — race, oklaski, tablica 1:0.' },
+    { id: '09-pride-of-gdansk',        t: 'Pride of Gdańsk',        d: 'Orzeł w koronie z muralu, nocne race i złota typografia 1945–2025 · 80 lat.' },
+    { id: '10-legendary-supporters',   t: 'Legendary Supporters',   d: 'Kinowy kadr zamaskowanych kibiców z listwami filmowymi i złotą typografią.' },
+  ];
+
+  const grid = document.getElementById('grid');
+  WALLS.forEach((w, i) => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="thumb" data-src="${w.id}.jpg">
+        <span class="num">${String(i + 1).padStart(2, '0')}</span>
+        <img src="${w.id}.jpg" alt="Tapeta ${w.t}" loading="lazy">
+      </div>
+      <div class="body">
+        <h2>${w.t}</h2>
+        <p class="desc">${w.d}</p>
+        <div class="btns">
+          <a class="btn fhd" href="${w.id}.jpg" download>Pobierz 1080p</a>
+          <a class="btn uhd" href="4K/${w.id}.jpg" download>Pobierz 4K</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.thumb').forEach(t => {
+    t.addEventListener('click', () => {
+      lbImg.src = t.dataset.src;
+      lb.style.display = 'flex';
+    });
+  });
+  lb.addEventListener('click', () => { lb.style.display = 'none'; });
+</script>
+</body>
+</html>
