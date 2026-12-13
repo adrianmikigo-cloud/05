@@ -104,25 +104,7 @@ jobs:
           # Strona główna: dorzucamy kafelki nowych galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Patch robimy na artefakcie, więc read-only checkout pozostaje nietknięty.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
-          python3 - "$PAGES_ARTIFACT/index.html" <<'PY'
-import io, sys
-p = sys.argv[1]
-html = io.open(p, encoding='utf-8').read()
-cards = [
-    ('galeria-grafik', 'Grafiki', 'GALERIA GRAFIK', 'Wszystkie grafiki z repozytorium — miniatury, podglądy i oryginały.'),
-    ('ReksioProms', 'Grafiki', 'REKSIO PROMS', 'Plansze postaci, tapety, panoramy i kampanie 4K.'),
-    ('FrightWorld', 'Grafiki', 'FRIGHT WORLD', 'Brand sheet 4K: logo, 10 propozycji i 10 alternatyw.'),
-]
-add = ''
-for href, tag, name, desc in cards:
-    if 'href="%s/"' % href in html:
-        continue
-    add += '    <a class="card" href="%s/"><span class="tag">%s</span><b>%s</b><span>%s</span></a>\n' % (href, tag, name, desc)
-if add:
-    html = html.replace('    <a class="card" href="warsaw-map/">', add + '    <a class="card" href="warsaw-map/">', 1)
-io.open(p, 'w', encoding='utf-8').write(html)
-print('root index: dodano %d kafelków' % add.count('class="card"'))
-PY
+          python3 scripts/patch-root-index.py "$PAGES_ARTIFACT/index.html"
           mkdir -p "$PAGES_ARTIFACT/my-ai-universe"
           cp -R dist/. "$PAGES_ARTIFACT/my-ai-universe/"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
