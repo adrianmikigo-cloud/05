@@ -1,92 +1,11 @@
 [
   {
-    "id": "p14",
-    "num": 14,
-    "slug": "propozycja-drip",
-    "name": "P14_propozycja-drip",
-    "kb": 2081,
-    "ms": 3540,
-    "note": "Propozycja A — DRIP"
-  },
-  {
-    "id": "p15",
-    "num": 15,
-    "slug": "propozycja-gothic",
-    "name": "P15_propozycja-gothic",
-    "kb": 2090,
-    "ms": 3291,
-    "note": "Propozycja B — GOTHIC"
-  },
-  {
-    "id": "p16",
-    "num": 16,
-    "slug": "propozycja-retro",
-    "name": "P16_propozycja-retro",
-    "kb": 2099,
-    "ms": 3339,
-    "note": "Propozycja C — RETRO 80"
-  },
-  {
-    "id": "p17",
-    "num": 17,
-    "slug": "propozycja-spray",
-    "name": "P17_propozycja-spray",
-    "kb": 2144,
-    "ms": 3422,
-    "note": "Propozycja D — SPRAY"
-  },
-  {
-    "id": "p18",
-    "num": 18,
-    "slug": "propozycja-block",
-    "name": "P18_propozycja-block",
-    "kb": 2055,
-    "ms": 3342,
-    "note": "Propozycja E — BLOCK"
-  },
-  {
-    "id": "p19",
-    "num": 19,
-    "slug": "propozycja-tech",
-    "name": "P19_propozycja-tech",
-    "kb": 2081,
-    "ms": 3311,
-    "note": "Propozycja F — TECH"
-  },
-  {
-    "id": "p20",
-    "num": 20,
-    "slug": "propozycja-editorial",
-    "name": "P20_propozycja-editorial",
-    "kb": 2085,
-    "ms": 3332,
-    "note": "Propozycja G — EDITORIAL"
-  },
-  {
-    "id": "p21",
-    "num": 21,
-    "slug": "propozycja-arcade",
-    "name": "P21_propozycja-arcade",
-    "kb": 2049,
-    "ms": 3396,
-    "note": "Propozycja H — ARCADE"
-  },
-  {
-    "id": "p22",
-    "num": 22,
-    "slug": "propozycja-monolith",
-    "name": "P22_propozycja-monolith",
-    "kb": 2058,
-    "ms": 3291,
-    "note": "Propozycja I — MONOLITH"
-  },
-  {
-    "id": "p23",
-    "num": 23,
-    "slug": "propozycja-badge",
-    "name": "P23_propozycja-badge",
-    "kb": 2086,
-    "ms": 3270,
-    "note": "Propozycja J — BADGE"
+    "id": "p12",
+    "num": 12,
+    "slug": "wdrozenie",
+    "name": "P12_wdrozenie",
+    "kb": 2154,
+    "ms": 3541,
+    "note": "Wdrożenie marki"
   }
 ]
