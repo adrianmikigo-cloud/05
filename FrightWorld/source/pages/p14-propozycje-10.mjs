@@ -273,7 +273,7 @@ export const DIRECTIONS = [
 
 /* ---------- board ---------- */
 
-function board(d) {
+export function board(d, total = 34) {
   const { W, H, M } = L.SHEET;
   const { defs } = K.baseDefs();
   let extra = '';
@@ -397,7 +397,7 @@ function board(d) {
   s += K.text('barlow', { text: 'Anna Kowalska', size: 15, x: kx + 16, y: ay + ph2 - 42, fill: '#141010' }).svg;
   s += K.text('mono', { text: 'REDAKTOR NACZELNA', size: 8.5, tracking: 0.14, x: kx + 16, y: ay + ph2 - 22, fill: '#7a6a54' }).svg;
 
-  s += L.sheetFooter({ page: `${d.num} / 23`, note: `Propozycja ${d.id} — ${d.name}` });
+  s += L.sheetFooter({ page: `${d.num} / ${total}`, note: `Propozycja ${d.id} — ${d.name}` });
   return K.S(W, H, L.sheetDefs(defs + extra), s);
 }
 

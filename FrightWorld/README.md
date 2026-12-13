@@ -5,8 +5,9 @@
 Kompletny brand sheet marki **FRIGHT WORLD STUDIO**: logo, warianty, maskotka, typografia,
 paleta, system odznak serii, headery do rolek, formaty social, napisy i zastosowanie w UI.
 
-- **23 plansze w 4K** — 3840 × 2160, JPG (gotowy do Q93) + wektorowe **SVG**
+- **34 plansze w 4K** — 3840 × 2160, JPG (gotowy do Q93) + wektorowe **SVG**
 - **10 nowych propozycji logo** (P14–P23) + plansza przeglądowa P13 — każda propozycja to własny krój **i** własny zabieg graficzny
+- **10 alternatyw A′–J′** (P25–P34) + przegląd P24 — druga, ostrzejsza interpretacja każdego kierunku
 - **19 pojedynczych plików** do wdrożenia — SVG + przezroczyste PNG
 - Galeria: otwórz **`index.html`** (działa też z GitHub Pages)
 
@@ -18,9 +19,9 @@ paleta, system odznak serii, headery do rolek, formaty social, napisy i zastosow
 FrightWorld/
 ├── index.html                  galeria plansz + plików do pobrania
 ├── plansze/
-│   ├── 4k/                    P01…P23 — plansze 4K (JPG)
-│   └── P01…P23_2560.jpg        wersje web 2560 px (pobranie)
-│   └── svg/                   P01…P23 — wektory źródłowe plansz
+│   ├── 4k/                    P01…P34 — plansze 4K (JPG)
+│   └── P01…P34_2560.jpg        wersje web 2560 px (pobranie)
+│   └── svg/                   P01…P34 — wektory źródłowe plansz
 ├── media/
 │   ├── thumbs/                miniatury 1280 × 720
 │   ├── web/                   podgląd 1800 px (lightbox)
@@ -71,6 +72,24 @@ FrightWorld/
 Każda plansza P14–P23 ma ten sam układ, żeby porównywać propozycje 1:1:
 **A** znak główny · **B** trzy warianty (jeden wiersz / stos / sygnet) · **C** jasne tło + mono · **D** specyfikacja, paleta, plakat i karta wizytowa.
 
+### Alternatywy A′–J′ (P24–P34)
+
+Do każdego kierunku druga, ostrzejsza interpretacja znaku — ten sam układ planszy, więc porównanie jest 1:1.
+
+| # | Plik | Alternatywa | Zabieg graficzny |
+|---|------|-------------|------------------|
+| 24 | `P24_przeglad-alternatyw_4K.jpg` | Przegląd alternatyw | plansza porównawcza 5 × 2 |
+| 25 | `P25_propozycja-drip-alt_4K.jpg` | **A′ · DRIP — RANA** | gradient, mokry połysk, długie krople |
+| 26 | `P26_propozycja-gothic-alt_4K.jpg` | **B′ · GOTHIC — RYCINA** | kontur liter, bordiura, krzyż |
+| 27 | `P27_propozycja-retro-alt_4K.jpg` | **C′ · RETRO — CHROM** | chrom, słońce, siatka perspektywiczna |
+| 28 | `P28_propozycja-spray-alt_4K.jpg` | **D′ · SPRAY — NAKLEJKA** | zdzierana naklejka, tusz, rozdarcia |
+| 29 | `P29_propozycja-block-alt_4K.jpg` | **E′ · BLOCK — CIĘCIA** | podwójne cięcie + offset |
+| 30 | `P30_propozycja-tech-alt_4K.jpg` | **F′ · TECH — CELOWNIK** | celownik, klamry, współrzędne |
+| 31 | `P31_propozycja-editorial-alt_4K.jpg` | **G′ · EDITORIAL — INICJAŁ** | inicjał w ramce, kolumna tekstu |
+| 32 | `P32_propozycja-arcade-alt_4K.jpg` | **H′ · ARCADE — 1UP** | pikselowe serce, HUD, cień |
+| 33 | `P33_propozycja-monolith-alt_4K.jpg` | **I′ · MONOLITH — SŁUP** | pion, długi cień, szyna akcentu |
+| 34 | `P34_propozycja-badge-alt_4K.jpg` | **J′ · BADGE — LAKA** | lakowa pieczęć, ząbki, napis po łuku |
+
 ## Pliki do wdrożenia (`assets/`)
 
 - `fright-world-lockup-color` / `-cream` / `-dark` — lockup FRIGHT WORLD (2400 × 900)
@@ -114,7 +133,7 @@ wystarczy dodać wpis do listy serii (patrz `source/pages/p07-system-serii.mjs`)
 
 ## Pakiet ZIP
 
-`FRIGHT-WORLD-plansze-4K.zip` nie jest trzymany w repozytorium (ok. 70 MB duplikatów JPG).
+`FRIGHT-WORLD-plansze-4K.zip` nie jest trzymany w repozytorium (ok. 100 MB duplikatów JPG).
 Buduje go krok GitHub Pages (`zip -r` w workflow) razem z resztą artefaktu; lokalnie można go
 odtworzyć z katalogu `FrightWorld/`:
 
@@ -129,7 +148,7 @@ Wymagania: **Node 20+**, `python3` z `Pillow` i `numpy` (post-processing ziarna/
 ```bash
 cd source
 npm ci
-node build.mjs           # wszystkie 23 plansze 4K
+node build.mjs           # wszystkie 34 plansze 4K
 node build.mjs p02 p08   # wybrane plansze
 node assets_page.mjs     # 19 plików logo / headerów (SVG + PNG)
 ```
