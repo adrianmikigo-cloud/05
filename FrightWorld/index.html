@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0707">
+<title>FRIGHT WORLD — plansze z propozycjami logo (4K)</title>
+<meta name="description" content="FRIGHT WORLD — 23 plansze brand booka 4K: logo i 10 nowych propozycji, warianty, typografia, kolorystyka, maskotka, system serii, headery, formaty social, napisy i UI.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FRIGHT WORLD — plansze z propozycjami logo (4K)">
+<meta property="og:description" content="23 plansze brand booka 4K: logo, 10 nowych kierunków, warianty, typografia, kolorystyka, maskotka, system serii, headery, social, napisy, UI.">
+<meta property="og:image" content="media/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0707; --bg0:#120d0b; --panel:#100b0a; --line:#241a17;
+    --ink:#f5e7c8; --mut:#9c8f83; --dim:#6b5c50;
+    --ember:#ff5a1f; --blood:#7a0f2b; --bone:#c9974f; --cyan:#2fd4e8;
+    --sans:"Barlow Condensed",system-ui,sans-serif;
+    --display:"Anton",Impact,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1200px 640px at 8% -6%, rgba(255,90,31,.13), transparent 60%),
+      radial-gradient(900px 700px at 100% 106%, rgba(122,15,43,.22), transparent 62%);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  .wrap{max-width:1680px;margin:0 auto;padding:0 clamp(16px,3vw,44px) 90px}
+
+  header.top{border-bottom:1px solid var(--line)}
+  .top-inner{max-width:1680px;margin:0 auto;padding:clamp(22px,3.4vw,44px) clamp(16px,3vw,44px);
+    display:flex;gap:26px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:22px}
+  .brand .bar{width:10px;height:82px;background:var(--ember)}
+  .brand h1{margin:0;font-family:var(--display);font-weight:400;line-height:.86;
+    font-size:clamp(40px,7vw,86px);letter-spacing:.005em;color:var(--ink)}
+  .brand h1 b{color:var(--ember);font-weight:400}
+  .brand .tag{margin:12px 0 0;letter-spacing:.4em;font-size:clamp(10px,1.15vw,13px);
+    text-transform:uppercase;color:var(--mut);font-weight:600}
+  .top .meta{text-align:right;color:var(--dim);font-size:13px;letter-spacing:.16em;line-height:2;text-transform:uppercase}
+  .top .meta b{color:var(--ink);font-weight:600;letter-spacing:.1em}
+
+  .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);
+    margin:clamp(28px,4vw,58px) 0 clamp(22px,3vw,40px);align-items:end}
+  .intro p{margin:0;color:var(--mut);font-size:clamp(15px,1.35vw,19px);line-height:1.65;max-width:66ch}
+  .intro p b{color:var(--ink);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:12px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+  .chip.hot{border-color:rgba(255,90,31,.45);color:var(--ember)}
+
+  .grid{display:grid;gap:clamp(18px,2.2vw,32px);grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+  article.card{background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  article.card:hover{transform:translateY(-3px);border-color:#4a3a33;box-shadow:0 20px 50px -30px #000}
+  .shot{display:block;position:relative;background:#000;line-height:0;overflow:hidden}
+  .shot img{width:100%;height:auto;display:block;transition:transform .5s ease,filter .5s ease}
+  article.card:hover .shot img{transform:scale(1.018);filter:saturate(1.05)}
+  .shot .num{position:absolute;left:14px;top:14px;background:rgba(10,7,7,.82);border:1px solid rgba(245,231,200,.14);
+    color:var(--ember);font-family:var(--mono);font-weight:800;font-size:12px;letter-spacing:.12em;padding:6px 10px}
+  .shot .res{position:absolute;right:14px;top:14px;background:rgba(10,7,7,.7);color:var(--mut);
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;padding:6px 9px}
+  .body{padding:clamp(16px,1.6vw,24px) clamp(16px,1.7vw,26px) clamp(18px,1.8vw,26px);display:flex;flex-direction:column;gap:9px;flex:1}
+  .body h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,2vw,27px);letter-spacing:.02em}
+  .body p{margin:0;color:var(--mut);font-size:14.5px;line-height:1.6;flex:1}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:9px 14px;
+    font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);
+    font-weight:600;transition:background .18s,border-color .18s,color .18s}
+  .btn:hover{background:#1a1211;border-color:#4a3a33}
+  .btn.primary{background:var(--ember);border-color:var(--ember);color:#12100d}
+  .btn.primary:hover{background:#ff7439;border-color:#ff7439}
+  .btn svg{width:13px;height:13px;fill:currentColor}
+
+  .assets{margin-top:clamp(46px,6vw,88px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+  .assets h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,38px);margin:0 0 8px;letter-spacing:.02em}
+  .assets .lead{margin:0 0 26px;color:var(--mut);font-size:15px;max-width:80ch;line-height:1.6}
+  .assets-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .asset{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);padding:14px;transition:border-color .2s,transform .2s}
+  .asset:hover{border-color:#4a3a33;transform:translateY(-2px)}
+  .asset .pv{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #1b1411;
+    background:repeating-conic-gradient(#100c0b 0% 25%, #151010 0% 50%) 50%/18px 18px;padding:6px}
+  .asset .pv.wide img,.asset .pv.tall img{width:100%;height:100%;object-fit:contain}
+  .asset img{max-width:100%;max-height:100%;display:block}
+  .asset .nm{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--dim);word-break:break-all}
+  .asset .rr{display:flex;gap:7px}
+  .asset .rr a{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mut);
+    border:1px solid var(--line);padding:5px 9px;font-weight:600}
+  .asset .rr a:hover{color:var(--ink);border-color:#4a3a33}
+
+  .foot{margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line);padding-top:26px;
+    display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;color:var(--dim);
+    font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
+  .foot b{color:var(--mut);font-weight:600}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(5,4,4,.94);backdrop-filter:blur(6px);display:none;
+    align-items:center;justify-content:center;z-index:50;padding:2vmin}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:88vh;box-shadow:0 40px 120px -40px #000;border:1px solid #2a1f1c}
+  .lb .x{position:absolute;top:20px;right:24px;background:none;border:1px solid #3a2f2a;color:var(--ink);
+    width:44px;height:44px;font-size:20px;cursor:pointer;font-family:var(--sans)}
+  .lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(18,13,12,.8);border:1px solid #3a2f2a;
+    color:var(--ink);width:52px;height:64px;font-size:22px;cursor:pointer}
+  .lb .prev{left:16px}.lb .next{right:16px}
+  .lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--mut);
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+
+  @media (max-width:820px){
+    .intro{grid-template-columns:1fr}
+    .chips{justify-content:flex-start}
+    .top .meta{text-align:left}
+    .brand .bar{height:60px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="bar"></span>
+      <div>
+        <h1>FRIGHT <b>WORLD</b></h1>
+        <p class="tag">One world. Infinite stories.</p>
+      </div>
+    </div>
+    <div class="meta">
+      Plansze propozycji <b>logo</b> · headery · napisy<br>
+      23 plansze · <b>3840 × 2160</b> · 4K JPG + SVG<br>
+      Brand sheet <b>2026</b> · v1.0<br>
+      <a id="zipLink" href="FRIGHT-WORLD-plansze-4K.zip" download style="color:var(--ember);text-decoration:none;border-bottom:1px solid rgba(255,90,31,.4)">↓ Pobierz cały pakiet (ZIP)</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p><b>FRIGHT WORLD STUDIO</b> — kompletna propozycja identyfikacji wizualnej marki i jej uniwersum serii.
+      W pakiecie znajduje się <b>23 plansze w 4K</b>: logotyp podstawowy i warianty, typografia, kolorystyka,
+      maskotka Rex „Fright”, system odznak dla serii (FIGHT, NIGHT, CRAZY, MYSTERY, ACTION, LEGENDS, SPEED, SPACE),
+      headery do rolek, formaty social, napisy i zastosowanie w interfejsie aplikacji.
+      <b>Nowość:</b> dziesięć świeżych kierunków logo (P14–P23) — każdy z własnym krojem i własnym zabiegiem graficznym,
+      od DRIP i GOTHIC po ARCADE i MONOLITH — plus plansza przeglądowa P13.</p>
+    <div class="chips">
+      <span class="chip hot">10 nowych propozycji</span>
+      <span class="chip">Logo &amp; warianty</span>
+      <span class="chip">Headery</span>
+      <span class="chip">Napisy</span>
+      <span class="chip">Maskotka</span>
+      <span class="chip">System serii</span>
+      <span class="chip">Social 9:16 / 1:1 / 16:9</span>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+
+  <section class="assets" aria-labelledby="assets-h">
+    <h2 id="assets-h">Pojedyncze pliki do wdrożenia</h2>
+    <p class="lead">Gotowe SVG i PNG (przezroczyste tło lub pełny kadr) — logotypy, sygnet, maskotka oraz headery 16:9 / 9:16 / 1:1.</p>
+    <div class="assets-grid" id="assets"></div>
+  </section>
+
+  <div class="foot">
+    <span>© 2026 <b>FRIGHT WORLD STUDIO</b> — brand identity proposal</span>
+    <span>Fonty: Anton · Barlow Condensed · JetBrains Mono · Cinzel · Bebas · Bangers · Archivo · Rajdhani · Garamond · Black Ops · Teko · Uncial <b>(OFL)</b></span>
+    <span><b>23 / 23</b> plansze</span>
+  </div>
+</main>
+
+<div class="lb" id="lb" aria-modal="true" role="dialog">
+  <button class="x" id="lbx" aria-label="Zamknij">✕</button>
+  <button class="nav prev" id="lbp" aria-label="Poprzednia">‹</button>
+  <img id="lbi" alt="">
+  <button class="nav next" id="lbn" aria-label="Następna">›</button>
+  <div class="cap" id="lbc"></div>
+</div>
+
+<script>
+const ITEMS = [
+  { id:"P01", slug:"okladka", title:"Okładka pakietu", desc:"Plansza tytułowa — logo, tagline i spis treści pakietu." },
+  { id:"P02", slug:"glowny-logotyp", title:"Główny logotyp", desc:"Znak podstawowy, wersje kolorystyczne, siatka i proporcje 3:1." },
+  { id:"P03", slug:"warianty-logotypu", title:"Warianty logotypu", desc:"Stacked, inline, pionowy, sygnet W, lockup z maskotką i negatyw." },
+  { id:"P04", slug:"typografia", title:"Typografia", desc:"Anton + Barlow Condensed + JetBrains Mono, skala i polskie znaki." },
+  { id:"P05", slug:"kolorystyka", title:"Kolorystyka", desc:"8 kolorów bazowych z HEX/RGB/CMYK, gradient, proporcje 60/30/10." },
+  { id:"P06", slug:"maskotka", title:"Maskotka & sygnet", desc:"Rex „Fright” — pełna prezentacja, 4 wersje i 8 zastosowań." },
+  { id:"P07", slug:"system-serii", title:"System serii", desc:"8 odznak: FIGHT, NIGHT, CRAZY, MYSTERY, ACTION, LEGENDS, SPEED, SPACE." },
+  { id:"P08", slug:"headery", title:"Headery / title cards", desc:"Karta tytułowa, intro serii, karta odcinka i endcard." },
+  { id:"P09", slug:"social-media", title:"Formaty social", desc:"9:16 rolka, 1:1 post, 16:9 miniatura, awatar i banner kanału." },
+  { id:"P10", slug:"napisy", title:"Napisy / titles", desc:"Niższe trzecie, tytuł kinowy, 3 style napisów i napisy końcowe." },
+  { id:"P11", slug:"aplikacja-ui", title:"Aplikacja / UI", desc:"Marka w produkcie: dashboard, storyboard, edytor rolek, mobile." },
+  { id:"P12", slug:"wdrozenie", title:"Wdrożenie marki", desc:"Checklista, pliki źródłowe i kolejne kroki wdrożenia." },
+  { id:"P13", slug:"przeglad-propozycji", title:"Nowe propozycje — przegląd", desc:"10 nowych kierunków logo: DRIP, GOTHIC, RETRO 80, SPRAY, BLOCK, TECH, EDITORIAL, ARCADE, MONOLITH, BADGE." },
+  { id:"P14", slug:"propozycja-drip", title:"A · DRIP", desc:"Anton + kapiąca litera: krew jako element znaku, gradient ember→blood, neonowy rozbłysk." },
+  { id:"P15", slug:"propozycja-gothic", title:"B · GOTHIC", desc:"Cinzel Decorative + ornament: gotycka aura, złota linia, splot pod znakiem." },
+  { id:"P16", slug:"propozycja-retro", title:"C · RETRO 80", desc:"Bebas Neue + podwójna linia i poziom horyzontu: neonowa siatka, cyjan." },
+  { id:"P17", slug:"propozycja-spray", title:"D · SPRAY", desc:"Bangers + kroplowa mgła i gruby kontur: graffiti, farba w sprayu, toksyczna zieleń." },
+  { id:"P18", slug:"propozycja-block", title:"E · BLOCK", desc:"Archivo Black + cięcie w poprzek: monolityczny blok liter, seria FIGHT." },
+  { id:"P19", slug:"propozycja-tech", title:"F · TECH", desc:"Rajdhani + siatka techniczna i nawiasy: HUD, współrzędne, interfejs." },
+  { id:"P20", slug:"propozycja-editorial", title:"G · EDITORIAL", desc:"EB Garamond + linie bazowe i gigantyczne F w tle: magazynowa elegancja." },
+  { id:"P21", slug:"propozycja-arcade", title:"H · ARCADE", desc:"Black Ops One + pikselowy cień: automat do gier, Insert Coin, fiolet." },
+  { id:"P22", slug:"propozycja-monolith", title:"I · MONOLITH", desc:"Teko + obrót 90°: pionowy plakat 9:16, litery jak słup projekcji." },
+  { id:"P23", slug:"propozycja-badge", title:"J · BADGE", desc:"Uncial Antiqua + pieczęć: okrągła odznaka, obwódka z nazwą, F jako godło." },
+];
+const base4k = "plansze/4k/", thumb = "media/thumbs/";
+const full = i => base4k + ITEMS[i].id + "_" + ITEMS[i].slug + "_4K.jpg";
+const preview = i => "media/web/" + ITEMS[i].id + "_" + ITEMS[i].slug + ".jpg";
+const thumbOf = i => thumb + ITEMS[i].id + "_" + ITEMS[i].slug + ".jpg";
+const dlIcon = '<svg viewBox="0 0 24 24"><path d="M12 3v11l4-4 1.4 1.4L12 17.8 6.6 11.4 8 10l4 4V3h0zM5 19h14v2H5z"/></svg>';
+
+const grid = document.getElementById('grid');
+ITEMS.forEach((it, i) => {
+  const a = document.createElement('article');
+  a.className = 'card';
+  a.style.setProperty('--i', i);
+  a.innerHTML = `
+    <a class="shot" href="${preview(i)}" target="_blank" rel="noopener" data-i="${i}" title="Powiększ ${it.id}">
+      <img loading="${i < 3 ? 'eager' : 'lazy'}" src="${thumbOf(i)}" width="1280" height="720" alt="${it.id} — ${it.title}">
+      <span class="num">${it.id}</span><span class="res">4K</span>
+    </a>
+    <div class="body">
+      <h2>${it.title}</h2>
+      <p>${it.desc}</p>
+      <div class="actions">
+        <a class="btn primary" href="${full(i)}" download>${dlIcon} JPG 4K</a>
+        <a class="btn" href="plansze/svg/${it.id.toUpperCase()}_${it.slug}.svg" download>SVG</a>
+        <button class="btn" data-i="${i}">Podgląd</button>
+      </div>
+    </div>`;
+  grid.appendChild(a);
+});
+
+// standalone assets grid
+const ASSETS = [
+  ['fright-world-lockup-color','lockup podstawowy','wide'],
+  ['fright-world-lockup-cream','lockup — krem','wide'],
+  ['fright-world-lockup-dark','lockup — ciemny','wide'],
+  ['fright-world-inline','lockup poziomy','wide'],
+  ['fright-world-inline-dark','lockup poziomy — ciemny','wide'],
+  ['fright-world-stack-square','lockup pionowy',''],
+  ['fright-world-sigil-w','sygnet W',''],
+  ['fright-world-sigil-w-cream','sygnet W — krem',''],
+  ['fright-world-mascot-color','maskotka','tall'],
+  ['fright-world-mascot-cream','maskotka — krem','tall'],
+  ['fright-world-mascot-dark','maskotka — ciemna','tall'],
+  ['header-16x9-title','header 16:9 — karta tytułowa','wide'],
+  ['header-9x16-title','header 9:16 — rolka','tall'],
+  ['header-1x1-title','header 1:1 — post',''],
+  ['header-16x9-intro-night','header 16:9 — intro serii','wide'],
+  ['header-16x9-episode','header 16:9 — karta odcinka','wide'],
+  ['header-16x9-endcard','header 16:9 — endcard','wide'],
+  ['header-9x16-episode','header 9:16 — karta odcinka','tall'],
+  ['header-9x16-intro-night','header 9:16 — intro serii','tall'],
+];
+const ag = document.getElementById('assets');
+ASSETS.forEach(([name, label, cls]) => {
+  const a = document.createElement('div');
+  a.className = 'asset' + (cls ? ' ' + cls : '');
+  a.innerHTML = `
+    <div class="pv ${cls.includes('wide') ? 'wide' : cls.includes('tall') ? 'tall' : ''}">
+      <img loading="lazy" src="assets/png/${name}.png" alt="${label}">
+    </div>
+    <div class="nm">${label} <span style="color:#5c5047">/ ${name}</span></div>
+    <div class="rr">
+      <a href="assets/svg/${name}.svg" download>SVG</a>
+      <a href="assets/png/${name}.png" download>PNG</a>
+      <a href="assets/png/${name}.png" target="_blank" rel="noopener">Otwórz</a>
+    </div>`;
+  ag.appendChild(a);
+});
+
+// hide the ZIP link when the package hasn't been built (local preview / before deploy)
+fetch('FRIGHT-WORLD-plansze-4K.zip', { method: 'HEAD' })
+  .then(r => { if (!r.ok) { const a = document.getElementById('zipLink'); if (a) a.remove(); } })
+  .catch(() => { const a = document.getElementById('zipLink'); if (a) a.remove(); });
+
+// lightbox
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'),
+      lbc = document.getElementById('lbc');
+let cur = 0;
+function open(i){ cur=i; lbi.src = preview(i); lbi.alt = ITEMS[i].id+' '+ITEMS[i].title;
+  lbc.textContent = ITEMS[i].id + ' · ' + ITEMS[i].title + ' — ' + (i+1) + ' / ' + ITEMS.length;
+  lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+function step(d){ open((cur+d+ITEMS.length)%ITEMS.length); }
+grid.addEventListener('click', e => {
+  const t = e.target.closest('[data-i]'); if(!t) return;
+  const isPreviewBtn = t.tagName === 'BUTTON';
+  if(isPreviewBtn || t.classList.contains('shot')){ e.preventDefault(); open(+t.dataset.i); }
+});
+lbi.style.cursor = 'zoom-out';
+lbi.onclick = () => { if (cur >= 0) window.open(full(cur), '_blank', 'noopener'); };
+document.getElementById('lbx').onclick = close;
+document.getElementById('lbp').onclick = () => step(-1);
+document.getElementById('lbn').onclick = () => step(1);
+lb.addEventListener('click', e => { if(e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if(!lb.classList.contains('open')) return;
+  if(e.key === 'Escape') close();
+  if(e.key === 'ArrowLeft') step(-1);
+  if(e.key === 'ArrowRight') step(1);
+});
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05]
   workflow_dispatch:
 
 permissions:
@@ -73,6 +73,20 @@ jobs:
           mkdir -p "$PAGES_ARTIFACT/animation-studio"
           cp -R animation-studio/. "$PAGES_ARTIFACT/animation-studio/"
           rm -rf "$PAGES_ARTIFACT/animation-studio/tests"
+          # FRIGHT WORLD — brand identity sheets (static gallery, no build step).
+          # Source generator and 4K masters: FrightWorld/. Published as a static
+          # gallery with 4K JPGs, web copies, SVG sources and standalone assets.
+          mkdir -p "$PAGES_ARTIFACT/FrightWorld"
+          # The download ZIP is built here instead of being committed (≈38 MB of JPGs
+          # already exist in the repo).  -X keeps it free of extra metadata.
+          cp -R FrightWorld/. "$PAGES_ARTIFACT/FrightWorld/"
+          rm -rf "$PAGES_ARTIFACT/FrightWorld/source/node_modules" \
+                 "$PAGES_ARTIFACT/FrightWorld/source/out" \
+                 "$PAGES_ARTIFACT/FrightWorld/FRIGHT-WORLD-plansze-4K.zip"
+          ( cd "$PAGES_ARTIFACT/FrightWorld" && \
+            zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
+              favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
+              plansze assets media )
           # XDZAPER — original gaming artwork gallery, separate from other sites.
           mkdir -p "$PAGES_ARTIFACT/XDZAPER"
           cp -R XDZAPER-galeria/. "$PAGES_ARTIFACT/XDZAPER/"

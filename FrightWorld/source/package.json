@@ -1,0 +1,16 @@
+{
+  "name": "fright-world-plansze",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Generator plansz brand booka FRIGHT WORLD (4K) — wektorowe SVG → JPG z ziarnem i bloomem.",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:p01": "node build.mjs p01",
+    "fonts": "echo 'Fonty OFL w ./fonts (Anton, Barlow Condensed, JetBrains Mono, Cinzel, Bebas…)'"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fontkit": "^2.0.2"
+  }
+}
