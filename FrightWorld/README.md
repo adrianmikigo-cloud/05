@@ -5,7 +5,8 @@
 Kompletny brand sheet marki **FRIGHT WORLD STUDIO**: logo, warianty, maskotka, typografia,
 paleta, system odznak serii, headery do rolek, formaty social, napisy i zastosowanie w UI.
 
-- **12 plansz w 4K** — 3840 × 2160, JPG (gotowy do Q93) + wektorowe **SVG**
+- **23 plansze w 4K** — 3840 × 2160, JPG (gotowy do Q93) + wektorowe **SVG**
+- **10 nowych propozycji logo** (P14–P23) + plansza przeglądowa P13 — każda propozycja to własny krój **i** własny zabieg graficzny
 - **19 pojedynczych plików** do wdrożenia — SVG + przezroczyste PNG
 - Galeria: otwórz **`index.html`** (działa też z GitHub Pages)
 
@@ -17,9 +18,9 @@ paleta, system odznak serii, headery do rolek, formaty social, napisy i zastosow
 FrightWorld/
 ├── index.html                  galeria plansz + plików do pobrania
 ├── plansze/
-│   ├── 4k/                    P01…P12 — plansze 4K (JPG)
-│   └── P01…P12_2560.jpg        wersje web 2560 px (pobranie)
-│   └── svg/                   P01…P12 — wektory źródłowe plansz
+│   ├── 4k/                    P01…P23 — plansze 4K (JPG)
+│   └── P01…P23_2560.jpg        wersje web 2560 px (pobranie)
+│   └── svg/                   P01…P23 — wektory źródłowe plansz
 ├── media/
 │   ├── thumbs/                miniatury 1280 × 720
 │   ├── web/                   podgląd 1800 px (lightbox)
@@ -50,6 +51,25 @@ FrightWorld/
 | 10 | `P10_napisy_4K.jpg` | Niższe trzecie, tytuł kinowy, 3 style napisów, credity |
 | 11 | `P11_aplikacja-ui_4K.jpg` | Dashboard, storyboard, edytor rolek, mobile |
 | 12 | `P12_wdrozenie_4K.jpg` | Checklista, pliki źródłowe, kolejne kroki |
+
+### Nowe propozycje logo (P13–P23)
+
+| # | Plik | Kierunek | Krój | Zabieg graficzny |
+|---|------|----------|------|------------------|
+| 13 | `P13_przeglad-propozycji_4K.jpg` | Przegląd 10 kierunków | — | plansza porównawcza 5 × 2 |
+| 14 | `P14_propozycja-drip_4K.jpg` | **A · DRIP** | Anton | kapiąca litera, gradient ember → blood, rozbłysk |
+| 15 | `P15_propozycja-gothic_4K.jpg` | **B · GOTHIC** | Cinzel Decorative | gotycki ornament i złota linia |
+| 16 | `P16_propozycja-retro_4K.jpg` | **C · RETRO 80** | Bebas Neue | neonowa podwójna linia i horyzont |
+| 17 | `P17_propozycja-spray_4K.jpg` | **D · SPRAY** | Bangers | kroplowa mgła i gruby kontur |
+| 18 | `P18_propozycja-block_4K.jpg` | **E · BLOCK** | Archivo Black | cięcie w poprzek liter |
+| 19 | `P19_propozycja-tech_4K.jpg` | **F · TECH** | Rajdhani | siatka techniczna i nawiasy HUD |
+| 20 | `P20_propozycja-editorial_4K.jpg` | **G · EDITORIAL** | EB Garamond | linie bazowe i gigantyczne F w tle |
+| 21 | `P21_propozycja-arcade_4K.jpg` | **H · ARCADE** | Black Ops One | pikselowy cień, Insert Coin |
+| 22 | `P22_propozycja-monolith_4K.jpg` | **I · MONOLITH** | Teko | wordmark obrócony 90°, plakat 9:16 |
+| 23 | `P23_propozycja-badge_4K.jpg` | **J · BADGE** | Uncial Antiqua | okrągła pieczęć z nazwą na obwodzie |
+
+Każda plansza P14–P23 ma ten sam układ, żeby porównywać propozycje 1:1:
+**A** znak główny · **B** trzy warianty (jeden wiersz / stos / sygnet) · **C** jasne tło + mono · **D** specyfikacja, paleta, plakat i karta wizytowa.
 
 ## Pliki do wdrożenia (`assets/`)
 
@@ -109,7 +129,7 @@ Wymagania: **Node 20+**, `python3` z `Pillow` i `numpy` (post-processing ziarna/
 ```bash
 cd source
 npm ci
-node build.mjs           # wszystkie 12 plansz 4K
+node build.mjs           # wszystkie 23 plansze 4K
 node build.mjs p02 p08   # wybrane plansze
 node assets_page.mjs     # 19 plików logo / headerów (SVG + PNG)
 ```
