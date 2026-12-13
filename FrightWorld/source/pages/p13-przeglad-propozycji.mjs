@@ -14,7 +14,7 @@ export function build() {
   const { defs } = K.baseDefs();
   let extra = '';
   let s = L.sheetBody();
-  s += L.sheetHeader(13, 'PRZEGLĄD PROPOZYCJI', '10 nowych kierunków • każdy z własnym zabiegiem • jeden system marki');
+  s += L.sheetHeader(13, 'PRZEGLĄD PROPOZYCJI', '10 nowych kierunków • każdy z własnym zabiegiem • alternatywy na P24–P34');
 
   const top = 392;
   const cols = 5, rows = 2, gap = 26;
@@ -53,7 +53,7 @@ export function build() {
     s += K.text('barlow', { text: d.fontName.split('·')[0].trim(), size: 15, x: x + pad + 48, y: stY + stH + 86, fill: '#9c8f83' }).svg;
   });
 
-  s += L.sheetFooter({ page: '13 / 23', note: 'Dziesięć nowych kierunków — szczegóły na planszach P14–P23' });
+  s += L.sheetFooter({ page: '13 / 34', note: 'Dziesięć nowych kierunków — szczegóły na planszach P14–P23 · alternatywy na P24–P34' });
   return K.S(W, H, L.sheetDefs(defs + extra), s);
 }
 export const grade = { bloom: 0.26, grain: 4, vignette: 0.28, q: 93 };
