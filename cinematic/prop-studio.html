@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDIO SCEN — ruchomy przedmiot | FIVE VOICES</title>
+<meta name="description" content="Generator scenariusza scen z jednym ruchomym przedmiotem: zapadnia, zegar, suwnica, zawór, winda, taśma, dźwig, wentyl, kurtyna, reflektor, pompa, obrotnica.">
+<link rel="stylesheet" href="fonts.css?v=3">
+<link rel="stylesheet" href="prop-studio.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#stage">Przejdź do podglądu</a>
+
+<header class="bar">
+  <div class="brand">
+    <span class="mark">◈</span>
+    <div>
+      <b>STUDIO SCEN</b>
+      <small>ruchomy przedmiot · scenariusz + dane sceny</small>
+    </div>
+  </div>
+  <nav class="bar-nav">
+    <a href="index.html">← gra</a>
+    <a href="README.md">dokumentacja</a>
+    <span class="pill" id="fpsPill">24 FPS</span>
+  </nav>
+</header>
+
+<main class="shell">
+
+  <!-- ───────────── lewa kolumna: parametry ───────────── -->
+  <section class="panel" aria-label="Parametry sceny">
+    <div class="panel-head">
+      <h1>Przedmiot i ruch</h1>
+      <button class="mini" id="randomize" type="button" title="Wylosuj całą scenę (R)">Losuj scenę</button>
+    </div>
+
+    <div class="props" id="propList" role="listbox" aria-label="Biblioteka przedmiotów"></div>
+
+    <div class="grid2">
+      <label class="field">
+        <span>Przedmiot</span>
+        <select id="propSelect"></select>
+      </label>
+      <label class="field">
+        <span>Trigger</span>
+        <select id="trigger">
+          <option value="auto">automatycznie (po wejściu)</option>
+          <option value="click">klik gracza / „Zbadaj”</option>
+          <option value="dialogue">po linii dialogu</option>
+          <option value="choice">po wyborze gracza</option>
+          <option value="tension">gdy napięcie ≥ 3</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid3">
+      <label class="field"><span>Start</span><input id="from" type="number" value="0" step="1"></label>
+      <label class="field"><span>Koniec</span><input id="to" type="number" value="-75" step="1"></label>
+      <label class="field"><span>Jednostka</span><input id="unit" type="text" value="°" readonly></label>
+    </div>
+
+    <div class="grid3">
+      <label class="field"><span>Czas (s)</span><input id="dur" type="number" value="1.2" step="0.1" min="0.2" max="12"></label>
+      <label class="field"><span>Opóźnienie</span><input id="delay" type="number" value="0.3" step="0.1" min="0" max="8"></label>
+      <label class="field"><span>Easing</span>
+        <select id="ease">
+          <option value="ease-in-out">ease-in-out</option>
+          <option value="ease-out">ease-out (szybki start)</option>
+          <option value="ease-in">ease-in (ciężki start)</option>
+          <option value="linear">linear (mechanika)</option>
+          <option value="step">skokowo (klik-zapad)</option>
+          <option value="spring">sprężynowo (drgnięcie)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid2">
+      <label class="field"><span>Kamera</span>
+        <select id="camera">
+          <option value="static">statyczna</option>
+          <option value="pan">pan w bok</option>
+          <option value="push">push-in (najazd)</option>
+          <option value="tilt">tilt w dół</option>
+          <option value="follow">follow za przedmiotem</option>
+        </select>
+      </label>
+      <label class="field"><span>Dźwięk</span>
+        <select id="sound">
+          <option value="metal">metal / zawias</option>
+          <option value="hydraulic">hydraulika</option>
+          <option value="tick">tykanie</option>
+          <option value="motor">silnik / suwnica</option>
+          <option value="air">powietrze / para</option>
+          <option value="cloth">tkanina / kurtyna</option>
+          <option value="silence">cisza</option>
+        </select>
+      </label>
+    </div>
+
+    <label class="field"><span>Tekst sceny (narracja)</span>
+      <textarea id="text" rows="3">W hali pod sufitem wisi jeszcze kurz. Zapadnia w podłodze jest zamknięta — do pierwszej próby.</textarea>
+    </label>
+
+    <div class="grid2">
+      <label class="field"><span>Kto mówi</span><input id="speaker" type="text" value="MAJOR"></label>
+      <label class="field"><span>Linia dialogu</span><input id="line" type="text" value="Otwórz to. Powoli."></label>
+    </div>
+
+    <label class="field"><span>Skutek w fabule</span>
+      <input id="effect" type="text" value="odkrywa zejście do tunelu, ustawia flagę trapdoor_open">
+    </label>
+
+    <div class="panel-foot">
+      <button class="btn primary" id="playBtn" type="button">▶ Odtwórz scenę</button>
+      <button class="btn" id="addScene" type="button" title="Dodaj bieżącą scenę do sekwencji">＋ Do sekwencji</button>
+      <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+      <button class="mini" id="clearQueue" type="button" hidden>Wyczyść sekwencję</button>
+      <span class="hint">spacja = play · R = losuj</span>
+    </div>
+    <p class="queue-info" id="queueInfo">jedna scena — dodaj kolejne, żeby zbudować sekwencję</p>
+  </section>
+
+  <!-- ───────────── środek: podgląd ───────────── -->
+  <section class="stage-wrap" aria-label="Podgląd sceny">
+    <div class="stage" id="stage">
+      <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="Podgląd sceny z ruchomym przedmiotem">
+        <defs>
+          <linearGradient id="ceilGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#05080c"/><stop offset="1" stop-color="#0e161f"/>
+          </linearGradient>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#12202b"/><stop offset=".5" stop-color="#0c141c"/><stop offset="1" stop-color="#070b10"/>
+          </linearGradient>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c2735"/><stop offset=".35" stop-color="#101821"/><stop offset="1" stop-color="#05080b"/>
+          </linearGradient>
+          <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3d5870"/><stop offset=".5" stop-color="#22364a"/><stop offset="1" stop-color="#152430"/>
+          </linearGradient>
+          <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a9cbeb" stop-opacity=".14"/><stop offset="1" stop-color="#a9cbeb" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7c17a" stop-opacity=".17"/><stop offset=".45" stop-color="#f0b35b" stop-opacity=".06"/><stop offset="1" stop-color="#f0b35b" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#ffd79a" stop-opacity=".95"/><stop offset=".3" stop-color="#f0b35b" stop-opacity=".4"/><stop offset="1" stop-color="#f0b35b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="pool" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#f0b35b" stop-opacity=".2"/><stop offset=".55" stop-color="#f0b35b" stop-opacity=".07"/><stop offset="1" stop-color="#f0b35b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="vig" cx=".5" cy=".46" r=".74">
+            <stop offset=".42" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity=".84"/>
+          </radialGradient>
+          <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/>
+          </linearGradient>
+          <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+          <filter id="soft2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="28"/></filter>
+          <filter id="bokeh" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.4"/></filter>
+          <filter id="grain" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <clipPath id="floorClip"><rect x="0" y="560" width="1600" height="340"/></clipPath>
+        </defs>
+
+        <g id="world">
+          <g id="bg" filter="url(#bokeh)">
+          <!-- sufit: dźwigary + kratownica -->
+          <rect width="1600" height="152" fill="url(#ceilGrad)"/>
+          <g stroke="#1b2632" stroke-width="4" opacity=".85"><path d="M0 58H1600M0 106H1600"/></g>
+          <g stroke="#141d26" stroke-width="2" opacity=".7" fill="none">
+            <path d="M0 58L90 106L180 58L270 106L360 58L450 106L540 58L630 106L720 58L810 106L900 58L990 106L1080 58L1170 106L1260 58L1350 106L1440 58L1530 106L1600 58"/>
+          </g>
+
+          <!-- ściana tylna -->
+          <rect x="0" y="152" width="1600" height="408" fill="url(#wallGrad)"/>
+          <g stroke="#131d27" stroke-width="2" opacity=".45">
+            <path d="M0 300H1600M0 436H1600"/>
+            <path d="M100 152V560M340 152V560M580 152V560M820 152V560M1060 152V560M1300 152V560M1540 152V560"/>
+          </g>
+          <g fill="#0a1118" opacity=".55">
+            <rect x="0" y="512" width="1600" height="48"/>
+          </g>
+          <path d="M0 512H1600" stroke="#1c2732" stroke-width="2" opacity=".8"/>
+
+          <!-- okna hali (łuk) -->
+          <g>
+            <path d="M150 512V256a70 70 0 0 1 140 0v256Z" fill="url(#winGrad)" stroke="#263748" stroke-width="3"/>
+            <g stroke="#182430" stroke-width="3" fill="none">
+              <path d="M220 188v324M150 300h140M150 400h140M150 490h140"/>
+              <path d="M150 256a70 70 0 0 1 140 0"/>
+            </g>
+            <path d="M150 512V256a70 70 0 0 1 140 0v256Z" fill="#8fb6d8" opacity=".05"/>
+          </g>
+          <g>
+            <path d="M1310 512V256a70 70 0 0 1 140 0v256Z" fill="url(#winGrad)" stroke="#263748" stroke-width="3"/>
+            <g stroke="#182430" stroke-width="3" fill="none">
+              <path d="M1380 188v324M1310 300h140M1310 400h140M1310 490h140"/>
+              <path d="M1310 256a70 70 0 0 1 140 0"/>
+            </g>
+            <path d="M1310 512V256a70 70 0 0 1 140 0v256Z" fill="#8fb6d8" opacity=".05"/>
+          </g>
+
+          <!-- nisza na zegar / drzwi -->
+          <g>
+            <rect x="1058" y="180" width="244" height="380" fill="#0b131a" stroke="#22303d" stroke-width="3"/>
+            <rect x="1076" y="198" width="208" height="344" fill="none" stroke="#192430" stroke-width="2"/>
+            <rect x="1076" y="202" width="208" height="5" fill="#f0b35b" opacity=".2"/>
+            <path d="M1058 470h244" stroke="#192430" stroke-width="2"/>
+          </g>
+
+          <!-- posadzka + perspektywa -->
+          <rect x="0" y="560" width="1600" height="340" fill="url(#floorGrad)"/>
+          <path d="M0 560H1600" stroke="#2c3846" stroke-width="3"/>
+          <g clip-path="url(#floorClip)">
+            <path d="M0 604H1600M0 668H1600M0 756H1600M0 872H1600" stroke="#151f28" stroke-width="2" opacity=".55"/>
+            <ellipse cx="800" cy="600" rx="820" ry="26" fill="#0c141c" opacity=".85"/>
+          </g>
+
+          <!-- odbicia lamp w posadzce -->
+          <g filter="url(#soft)" opacity=".55">
+            <rect x="272" y="570" width="58" height="220" fill="#f0b35b" opacity=".05"/>
+            <rect x="752" y="570" width="58" height="220" fill="#f0b35b" opacity=".05"/>
+            <rect x="1272" y="570" width="58" height="220" fill="#f0b35b" opacity=".05"/>
+          </g>
+
+          <!-- lampy: oprawy, poświata, stożki światła -->
+          <g stroke="#26313d" stroke-width="3"><path d="M300 106v38M780 106v38M1300 106v38"/></g>
+          <g fill="#1d2731" stroke="#33404f" stroke-width="3">
+            <path d="M266 144h68l18 30H248z"/><path d="M746 144h68l18 30H728z"/><path d="M1266 144h68l18 30H1248z"/>
+          </g>
+          <g fill="#ffd79a" opacity=".9">
+            <ellipse cx="300" cy="176" rx="30" ry="5"/><ellipse cx="780" cy="176" rx="30" ry="5"/><ellipse cx="1300" cy="176" rx="30" ry="5"/>
+          </g>
+          <g opacity=".85">
+            <circle cx="300" cy="182" r="104" fill="url(#lampGlow)"/>
+            <circle cx="780" cy="182" r="104" fill="url(#lampGlow)"/>
+            <circle cx="1300" cy="182" r="104" fill="url(#lampGlow)"/>
+          </g>
+          <g fill="url(#cone)" filter="url(#soft)">
+            <path d="M274 176L-40 560H660Z"/>
+            <path d="M754 176L600 560H980Z"/>
+            <path d="M1274 176L1180 560H1560Z"/>
+          </g>
+          <g opacity=".6">
+            <ellipse cx="300" cy="250" rx="150" ry="250" fill="url(#pool)"/>
+            <ellipse cx="780" cy="250" rx="150" ry="250" fill="url(#pool)"/>
+            <ellipse cx="1300" cy="250" rx="150" ry="250" fill="url(#pool)"/>
+          </g>
+          <g fill="url(#pool)">
+            <ellipse cx="300" cy="574" rx="250" ry="46"/>
+            <ellipse cx="780" cy="574" rx="250" ry="46"/>
+            <ellipse cx="1300" cy="574" rx="250" ry="46"/>
+          </g>
+
+          <!-- smugi z okien -->
+          <g opacity=".5">
+            <path d="M150 512L290 512L520 900L300 900Z" fill="url(#shaft)"/>
+            <path d="M1310 512L1450 512L1250 900L1030 900Z" fill="url(#shaft)"/>
+          </g>
+
+          <!-- mgła przy podłodze -->
+          <ellipse cx="800" cy="570" rx="920" ry="60" fill="#8fa8c4" opacity=".09" filter="url(#soft2)"/>
+
+          </g>
+
+          <!-- ruchomy przedmiot -->
+          <g id="prop"></g>
+
+          <!-- balustrada na pierwszym planie (głębia kadru) -->
+          <g>
+            <g fill="#04070a" stroke="#04070a">
+              <rect x="0" y="820" width="1600" height="80"/>
+              <rect x="40" y="770" width="9" height="60"/><rect x="400" y="770" width="9" height="60"/>
+              <rect x="760" y="770" width="9" height="60"/><rect x="1120" y="770" width="9" height="60"/>
+              <rect x="1480" y="770" width="9" height="60"/>
+              <rect x="0" y="766" width="1600" height="8"/>
+            </g>
+            <path d="M0 766H1600" stroke="#e8ad60" stroke-width="1.5" opacity=".16"/>
+            <path d="M0 820H1600" stroke="#e8ad60" stroke-width="1.5" opacity=".1"/>
+          </g>
+        </g>
+
+        <!-- warstwy filmowe: winieta, ziarno, kurz -->
+        <rect width="1600" height="900" fill="url(#vig)"/>
+        <rect x="0" y="700" width="1600" height="200" fill="url(#bottomFade)"/>
+        <rect width="1600" height="900" filter="url(#grain)" opacity=".05"/>
+        <g id="haze"></g>
+      </svg>
+      <div class="stage-hud">
+        <span id="stageLabel">zapadnia</span>
+        <span id="stageTime">0.00 s</span>
+      </div>
+    </div>
+
+    <div class="scrub">
+      <label class="sr-only" for="scrub">Przewijanie sceny</label>
+      <input id="scrub" type="range" min="0" max="1000" value="0" step="1">
+      <span class="scrub-read"><span id="scrubPct">0%</span> ruchu</span>
+    </div>
+
+    <div class="out">
+      <div class="out-head">
+        <h2>Scenariusz</h2>
+        <div class="out-actions">
+          <button class="mini" data-copy="scenario" type="button">Kopiuj</button>
+          <button class="mini" data-dl="md" type="button">.md</button>
+          <button class="mini" data-copy="json" type="button">JSON</button>
+          <button class="mini" data-dl="json" type="button">.json</button>
+        </div>
+      </div>
+      <pre class="scenario" id="scenario" aria-live="polite"></pre>
+      <details class="json-wrap">
+        <summary>Dane sceny dla silnika (data.js)</summary>
+        <pre id="json" aria-live="polite"></pre>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/prop-studio.js?v=1"></script>
+</body>
+</html>

@@ -305,6 +305,21 @@ ekranie (wtedy podgląd otwiera się nad prologiem i nie tworzy zapisu).
   oglądany na świeżym zapisie pokazuje uczciwy wariant („kolejność pozostaje niepewna”), a nie
   wyobrażoną wersję.
 
+## Studio scen — scenariusz pod ruchomy przedmiot (bez zapisu)
+
+`prop-studio.html` to osobne narzędzie reżyserskie: wybierasz **jeden przedmiot w kadrze**, ustawiasz jego ruch (start → koniec, jednostka, czas, opóźnienie, easing) i dostajesz gotowy **scenariusz sceny** plus **dane sceny** do wklejenia w silnik.
+
+- **12 przedmiotów:** zapadnia, zegar, suwnica, zawór, winda, taśma, dźwignik, wentyl, kurtyna, reflektor, pompa, obrotnica. Ruch: przesuw (px), obrót (°), rozsunięcie (kurtyna).
+- **Podgląd 1:1 z silnikiem:** `progress 0–1` + easing (`linear`, `ease-in-out`, `ease-out`, `ease-in`, `step`, `spring`) — dokładnie ten sam model, który stosuje `propEngine`.
+- **Trigger:** auto po wejściu, klik „Zbadaj”, koniec linii dialogu, wybór gracza, napięcie ≥ 3.
+- **Kamera:** statyczna, pan, push-in, tilt, follow za przedmiotem.
+- **Wyjście:** `SCENA` + `BEATY` (mm:ss.s) + `TEKST` + `DIALOG` + `JAK ZBUDOWAĆ W SILNIKU` (warstwa `div.prop[data-prop]`, `transform`/`transition`, flaga + save-engine, `prefers-reduced-motion`).
+- **Sekwencja:** przycisk „＋ Do sekwencji” dokłada scenę do kolejki; wyjście zmienia się w `SEKWENCJA — n SCEN` z czasem całkowitym, kolejnością, offsetami `+mm:ss` i zasadą łańcucha (flaga z jednej sceny = warunek wejścia następnej).
+- **Eksport:** `.md` i `.json` (JSON pojedynczej sceny ma kształt wpisu `scenes[]` z `js/data.js`; sekwencja to `{ sequence, scenes: [...] }`).
+- **Skróty:** `spacja` = odtwórz, `R` = losuj scenę.
+
+Plik nie dotyka zapisu gry ani `scene-engine` — to czysta kartka reżysera. Wejście: przycisk **Studio scen** na ekranie startowym gry.
+
 ## Edytor scen (tekst, dialog, key frame)
 
 Szuflada, w której zmieniasz to, co widać na ekranie wybranej sceny: **tekst narracji**,
