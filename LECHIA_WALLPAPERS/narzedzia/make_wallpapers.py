@@ -297,7 +297,7 @@ def save(canvas, slug, idx):
 #  10 KONCEPCJI
 # ============================================================
 def wp01():
-    """ULTRAS LECHIA — monumentalne tifo pod niebem, tytuł w przestrzeni nieba."""
+    """ULTRAS LECHIA GDAŃSK — monumentalne tifo pod niebem, tytuł w przestrzeni nieba."""
     base = cover_np('lion80_wide', W, H, 0.5, 0.12, 1.0)     # niebo u góry, lew 80 LAT
     day = cover_np('tifo_day', W, H, 0.5, 0.62, 1.0)
     a = comp(base, day, ramp_y(0.72, 1.0) * 0.35)            # delikatne przenikanie dołu
@@ -309,8 +309,8 @@ def wp01():
     a = add_flare(a, 0.88, 0.14, 1500, 0.26, (1.0, 0.92, 0.7))
     a = vignette(a, 0.5)
     a = glow(a, 60, 0.2, (1.0, 0.95, 0.8))
-    t1 = text_layer('ULTRAS LECHIA', ANTON, 340, W // 2, 320, (1, 1, 1), (0.82, 1.0, 0.86),
-                    tracking=16, stroke=14, stroke_col=(0.02, 0.14, 0.06), shadow=36, glow_px=12)
+    t1 = text_layer('ULTRAS LECHIA GDAŃSK', ANTON, 300, W // 2, 315, (1, 1, 1), (0.58, 0.90, 0.70),
+                    tracking=16, stroke=14, stroke_col=(0.01, 0.10, 0.04), shadow=40, glow_px=10)
     a = paste_rgba(a, t1)
     t2 = text_layer('BKS · GDAŃSK · 1945–2025 · TRADYCJA I DUMA', BEBAS, 108, W // 2, 2010,
                     (0.85, 1, 0.9), (1, 1, 1), tracking=30, shadow=16)
@@ -358,8 +358,8 @@ def wp03():
     t1 = text_layer('FLARES', ANTON, 480, 1150, 1720, (1, 1, 1), (1.0, 0.42, 0.25),
                     tracking=14, stroke=10, stroke_col=(0.18, 0.02, 0.0), shadow=30, glow_px=24)
     a = paste_rgba(a, t1)
-    t2 = text_layer('TRYBUNA ZIELONA · ULTRAS LECHIA', BEBAS, 112, 1150, 1965, (1, 0.9, 0.8), (1, 1, 1),
-                    tracking=26, shadow=14)
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK · TRYBUNA ZIELONA', BEBAS, 92, 1220, 1965, (1, 0.9, 0.8), (1, 1, 1),
+                    tracking=18, shadow=14)
     a = paste_rgba(a, t2)
     a = grain(a, 0.026)
     return a
@@ -382,7 +382,7 @@ def wp04():
     t1 = text_layer('GDAŃSK FOREVER', ANTON, 360, W // 2, 1770, (1, 1, 1), (0.75, 0.95, 0.85),
                     tracking=16, stroke=9, stroke_col=(0.03, 0.1, 0.06), shadow=26, glow_px=18)
     a = paste_rgba(a, t1)
-    t2 = text_layer('LECHIA ZNACZY POLSKA', BEBAS, 128, W // 2, 1985, (0.6, 1, 0.75), (1, 1, 1),
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK · LECHIA ZNACZY POLSKA', BEBAS, 128, W // 2, 1985, (0.6, 1, 0.75), (1, 1, 1),
                     tracking=36, shadow=12)
     a = paste_rgba(a, t2)
     a = grain(a, 0.018)
@@ -413,8 +413,8 @@ def wp05():
     t1 = text_layer('WHITE & GREEN', OSWALD_R, 150, int(280 + w1 / 2), 1720, (1, 1, 1), (0.82, 0.97, 0.88),
                     tracking=46, shadow=16, alpha=0.97)
     a2 = paste_rgba(canvas, t1)
-    w2 = text_w('BKS LECHIA · GDAŃSK', OSWALD_R, 74, 30)
-    t2 = text_layer('BKS LECHIA · GDAŃSK', OSWALD_R, 74, int(280 + w2 / 2), 1880, (0.62, 0.9, 0.74), (0.8, 0.95, 0.85),
+    w2 = text_w('ULTRAS LECHIA GDAŃSK', OSWALD_R, 74, 30)
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK', OSWALD_R, 74, int(280 + w2 / 2), 1880, (0.62, 0.9, 0.74), (0.8, 0.95, 0.85),
                     tracking=30, shadow=10)
     a2 = paste_rgba(a2, t2)
     a2 = grain(a2, 0.008)
@@ -438,7 +438,7 @@ def wp06():
     t1 = text_layer('THE WALL', BEBAS, 520, W // 2, 380, (1, 1, 1), (0.6, 0.95, 0.72),
                     tracking=90, stroke=10, stroke_col=(0.02, 0.12, 0.06), shadow=32, glow_px=22)
     a = paste_rgba(a, t1)
-    t2 = text_layer('BKS LECHIA · GDAŃSK · ULTRAS', OSWALD_B, 100, W // 2, 700, (0.85, 1, 0.9), (1, 1, 1),
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK · BKS 1945', OSWALD_B, 100, W // 2, 700, (0.85, 1, 0.9), (1, 1, 1),
                     tracking=40, shadow=14)
     a = paste_rgba(a, t2)
     a = grain(a, 0.02)
@@ -465,7 +465,7 @@ def wp07():
                     tracking=52, stroke=7, stroke_col=(1, 1, 1), outline_only=True, glow_px=12,
                     glow_col=(0.3, 1.0, 0.5))
     a = paste_rgba(a, t1)
-    t2 = text_layer('ULG · GDAŃSK · ULTRAS LECHIA', OSWALD_R, 74, W // 2, 2030, (0.6, 0.65, 0.6), (0.8, 0.85, 0.8),
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK', OSWALD_R, 74, W // 2, 2030, (0.6, 0.65, 0.6), (0.8, 0.85, 0.8),
                     tracking=30, alpha=0.85)
     a = paste_rgba(a, t2)
     return a
@@ -500,8 +500,8 @@ def wp08():
                     tracking=12, stroke=10, stroke_col=(0.05, 0.05, 0.02), shadow=34, glow_px=16,
                     glow_col=(1.0, 0.85, 0.4))
     a = paste_rgba(a, t1)
-    t2 = text_layer('90 MINUT ŚPIEWU · GDAŃSK', BEBAS, 104, 1180, 580, (1, 0.95, 0.8), (1, 1, 1),
-                    tracking=26, shadow=18)
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK · 90 MINUT ŚPIEWU', BEBAS, 84, 1300, 580, (1, 0.95, 0.8), (1, 1, 1),
+                    tracking=16, shadow=18)
     a = paste_rgba(a, t2)
     a = grain(a, 0.024)
     return a
@@ -524,7 +524,7 @@ def wp09():
                     tracking=24, stroke=9, stroke_col=(0.12, 0.08, 0.01), shadow=30, glow_px=22,
                     glow_col=(1.0, 0.85, 0.45))
     a = paste_rgba(a, t1)
-    t2 = text_layer('1945–2025 · 80 LAT · LECHIA ZNACZY POLSKA', BEBAS, 110, W // 2, 555, (1, 1, 1), (1, 0.92, 0.7),
+    t2 = text_layer('ULTRAS LECHIA GDAŃSK · 80 LAT · 1945–2025', BEBAS, 110, W // 2, 555, (1, 1, 1), (1, 0.92, 0.7),
                     tracking=28, shadow=14)
     a = paste_rgba(a, t2)
     a = grain(a, 0.02)
@@ -550,7 +550,7 @@ def wp10():
     layer = np.zeros((H, W, 3), np.float32)
     layer[30:270, W - 380:W - 60] = lg
     a = screen(a, layer * 0.85)
-    t3 = text_layer('ULTRAS LECHIA', BEBAS, 130, W // 2, 175, (0.85, 1, 0.9), (1, 1, 1),
+    t3 = text_layer('ULTRAS LECHIA GDAŃSK', BEBAS, 130, W // 2, 175, (0.85, 1, 0.9), (1, 1, 1),
                     tracking=40, alpha=0.95)
     a = paste_rgba(a, t3)
     t1 = text_layer('LEGENDARY SUPPORTERS', OSWALD_B, 185, W // 2, 1925, (1, 1, 1), (1, 0.9, 0.65),
