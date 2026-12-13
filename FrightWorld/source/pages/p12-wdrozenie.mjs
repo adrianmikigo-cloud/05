@@ -38,7 +38,7 @@ export function build() {
     'maskotka w 4 wersjach',
     'paleta, typografia, siatka',
     'headery, napisy, social',
-  ], { accent: '#8DFF5A', titleSize: 46, bodySize: 26, label2: '12 / 12 PLANISZ  ·  SVG + PNG + JPG' });
+  ], { accent: '#8DFF5A', titleSize: 46, bodySize: 26, label2: '23 / 23 PLANSZE  ·  SVG + PNG + JPG' });
   s += L.card(rx, top + ch + 25, rw, ch, 'ZASADY MARKI', '5 REGUŁ', [
     '1 · logo zawsze na ciemnym tle',
     '2 · min. pole ochronne = wysokość W',
@@ -47,7 +47,7 @@ export function build() {
     '5 · maskotka nigdy nie zasłania logo',
   ], { accent: '#c9974f', titleSize: 40, bodySize: 22, label2: 'STOSUJ ZAWSZE — BEZ WYJĄTKÓW' });
   s += L.card(rx, top + 2 * (ch + 25), rw, ch, 'PLIKI ŹRÓDŁOWE', 'PAKIET / 4K', [
-    'plansze 4K (JPG) + SVG',
+    '23 plansze 4K (JPG) + SVG',
     'fonty OFL w katalogu /fonts',
     'generator: /source (Node)',
     'eksport PNG 1×, 2×, 4×',
@@ -74,7 +74,7 @@ export function build() {
     });
   }
 
-  s += L.sheetFooter({ page: '12 / 12', note: 'Dziękuję — FRIGHT WORLD' });
+  s += L.sheetFooter({ page: '12 / 23', note: 'Dziękuję — FRIGHT WORLD' });
   return K.S(W, H, L.sheetDefs(defs + extra), s);
 }
 export const grade = { bloom: 0.3, grain: 4, vignette: 0.3, q: 93 };
