@@ -85,10 +85,10 @@ jobs:
                  "$PAGES_ARTIFACT/FrightWorld/source/out" \
                  "$PAGES_ARTIFACT/FrightWorld/source/fonts" \
                  "$PAGES_ARTIFACT/FrightWorld/FRIGHT-WORLD-plansze-4K.zip"
-          ( cd "$PAGES_ARTIFACT/FrightWorld" && \
-            zip -q -r -X FRIGHT-WORLD-plansze-4K.zip index.html README.md \
-              favicon-32.png favicon-64.png favicon-192.png favicon-512.png \
-              plansze assets media )
+          # 4K + SVG są publikowane pojedynczo. Wersje 2560 px nie są nigdzie
+          # linkowane (galeria używa media/web), a ZIP to ~100 MB duplikatów —
+          # oba zabierają budżet limitu Pages (~1 GB). Pakiet robi make-zip.sh.
+          rm -f "$PAGES_ARTIFACT"/FrightWorld/plansze/*_2560.jpg
           # GALERIA WSZYSTKICH GRAFIK — indeks 500+ plików z całego repozytorium.
           # Miniatury i podglądy są w repo, więc publikacja to zwykłe kopiowanie.
           mkdir -p "$PAGES_ARTIFACT/galeria-grafik"
@@ -127,10 +127,15 @@ jobs:
           set -euo pipefail
           size() { du -sm "$PAGES_ARTIFACT" | cut -f1; }
           echo "Rozmiar artefaktu: $(size) MB"
-          if [ "$(size)" -gt 940 ]; then
-            echo "Powyżej progu 940 MB — usuwam duplikaty miniatur FRIGHT WORLD."
+          if [ "$(size)" -gt 880 ]; then
+            echo "Powyżej progu 880 MB — usuwam duplikaty miniatur FRIGHT WORLD."
             rm -rf "$PAGES_ARTIFACT/FrightWorld/media/thumbs" \
                    "$PAGES_ARTIFACT/FrightWorld/media/web"
+            echo "Po odchudzeniu: $(size) MB"
+          fi
+          if [ "$(size)" -gt 920 ]; then
+            echo "Powyżej progu 920 MB — usuwam robocze źródła ReksioProms _src*."
+            rm -rf "$PAGES_ARTIFACT"/ReksioProms/plansze/_src*
             echo "Po odchudzeniu: $(size) MB"
           fi
           if [ "$(size)" -gt 1000 ]; then
