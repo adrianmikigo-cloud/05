@@ -154,6 +154,8 @@ for (const it of items) groupCounts[it.group] = (groupCounts[it.group] || 0) + 1
 const groupKeys = Object.keys(GROUPS).filter((g) => groupCounts[g]);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Strona galerii leży w /galeria-grafik/, a pliki w katalogach projektów — stąd "../".
+const up = (rel) => '../' + rel.split('/').map(encodeURIComponent).join('/');
 
 const chips = [
   `<button class="chip on" data-g="all">Wszystko <b>${items.length}</b></button>`,
@@ -173,8 +175,8 @@ const cards = items
           <b title="${esc(it.name)}">${esc(it.name)}</b>
           <span class="meta">${esc(it.dir)}${r ? ' · ' + r : ''} · ${it.kb} KB</span>
           <span class="acts">
-            <a href="${esc(it.path)}" target="_blank" rel="noopener">oryginał</a>
-            <a href="${esc(it.path)}" download>pobierz</a>
+            <a href="${esc(up(it.path))}" data-full="${esc(up(it.path))}" target="_blank" rel="noopener">oryginał</a>
+            <a href="${esc(up(it.path))}" download>pobierz</a>
           </span>
         </figcaption>
       </figure>`;
