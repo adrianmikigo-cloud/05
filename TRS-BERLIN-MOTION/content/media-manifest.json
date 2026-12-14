@@ -1,0 +1,29 @@
+{
+  "notice": "Multimedia pobrane z oficjalnej witryny TRS Berlin. Zachowano oryginalne pliki i ich kolory; prawa do materiałów pozostają przy ich właścicielach.",
+  "assets": [
+    {
+      "file": "public/images/hero-truck.jpg",
+      "role": "główne zdjęcie zestawu ciężarowego",
+      "source_page": "https://trs-berlin.pl/transport-logistyka/",
+      "source_url": "https://trs-berlin.pl/wp-content/uploads/2023/02/truck-vehicle-with-trailers-background1.jpg",
+      "format": "JPEG",
+      "dimensions": "1840x1228"
+    },
+    {
+      "file": "public/images/trs-fleet-blue.png",
+      "role": "oryginalna grafika ciężarówki TRS Logistik z przezroczystym tłem",
+      "source_page": "https://trs-berlin.pl/",
+      "source_url": "https://trs-berlin.pl/wp-content/uploads/2023/04/1111111.png",
+      "format": "PNG",
+      "dimensions": "2000x965"
+    },
+    {
+      "file": "public/images/trs-fleet-white.png",
+      "role": "oryginalna grafika zestawu TRS Logistik z przezroczystym tłem",
+      "source_page": "https://trs-berlin.pl/",
+      "source_url": "https://trs-berlin.pl/wp-content/uploads/2023/04/22222211.png",
+      "format": "PNG",
+      "dimensions": "2000x1221"
+    }
+  ]
+}

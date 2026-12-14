@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  benefits,
+  fleet,
+  industries,
+  languages,
+  operatingChecks,
+  sourceContact,
+  stats,
+} from '../data/content';
+
+const base = import.meta.env.BASE_URL;
+const image = (filename: string) => `${base}images/${filename}`;
+
+const operations = [
+  {
+    id: 'road',
+    code: 'ROAD / EU',
+    title: 'Transport drogowy',
+    headline: 'Trasa. Tempo. Termin.',
+    text: 'Krajowe i międzynarodowe przewozy planowane w rytmie Twojego biznesu — od pierwszego kilometra do rozliczenia dokumentów.',
+    metric: '20+',
+    metricLabel: 'krajów UE',
+  },
+  {
+    id: 'adr',
+    code: 'ADR / 1—9',
+    title: 'Ładunki ADR',
+    headline: 'Pełna kontrola ładunku.',
+    text: 'Przewóz towarów niebezpiecznych klas 1–9 pod nadzorem wykwalifikowanego specjalisty i zgodnie z europejskimi regulacjami.',
+    metric: '1—9',
+    metricLabel: 'klas ADR',
+  },
+  {
+    id: 'temp',
+    code: 'TEMP / CONTROL',
+    title: 'Transport w temperaturze',
+    headline: 'Chłodny łańcuch dostaw.',
+    text: 'Pojazdy chłodnicze i izotermy dla ładunków wymagających kontrolowanego zakresu temperatur.',
+    metric: '+12° / −20°',
+    metricLabel: 'zakres temperatury',
+  },
+  {
+    id: 'container',
+    code: 'BOX / 20′—40′',
+    title: 'Kontenery i intermodal',
+    headline: 'Więcej dróg. Jeden plan.',
+    text: 'Transport kontenerów 20′ i 40′ oraz rozwiązania intermodalne dopasowane do specyfiki trasy.',
+    metric: '20′ / 40′',
+    metricLabel: 'format kontenera',
+  },
+] as const;
+
+const processSteps = [
+  { id: '01', title: 'Poznajemy ładunek', text: 'Wymiary, termin, temperatura i warunki przewozu.' },
+  { id: '02', title: 'Układamy trasę', text: 'Planowanie operacji w sieci ponad 20 krajów UE.' },
+  { id: '03', title: 'Prowadzimy transport', text: 'Nadzór, dokumenty i aktualizacje statusu przesyłki.' },
+  { id: '04', title: 'Domykamy dostawę', text: 'Terminowe doręczenie i przejrzyste rozliczenie.' },
+] as const;
+---
+
+<BaseLayout
+  title="TRS Berlin Motion — logistyka w pełnym ruchu"
+  description="Motion Edition TRS Berlin: animowana, interaktywna prezentacja transportu drogowego, spedycji, ADR, kontenerów i floty w Europie."
+>
+  <div class="motion-site">
+    <header class="motion-header" id="site-header">
+      <a class="motion-brand" href={base} aria-label="TRS Berlin Motion — początek strony">
+        <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>TRS<span>/</span>BERLIN</strong><small>LOGISTIK IN MOTION</small></span>
+      </a>
+      <div class="header-status"><span class="status-pulse"></span><span>OPERATIONS DESK</span><b>TRS / BERLIN</b></div>
+      <button class="motion-menu-toggle" type="button" aria-label="Otwórz menu" aria-expanded="false" aria-controls="motion-nav">
+        <span></span><span></span>
+      </button>
+      <nav class="motion-nav" id="motion-nav" data-open="false" aria-label="Menu główne">
+        <a href="#control">Usługi</a>
+        <a href="#fleet">Flota</a>
+        <a href="#process">Proces</a>
+        <a class="motion-nav-cta" href={sourceContact} target="_blank" rel="noopener noreferrer">Kontakt <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="motion-hero" id="top" aria-labelledby="hero-title" data-hero>
+        <img class="motion-hero-photo" src={image('hero-truck.jpg')} width="1840" height="1228" alt="" aria-hidden="true" fetchpriority="high" />
+        <div class="motion-hero-shade" aria-hidden="true"></div>
+        <canvas class="signal-canvas" id="signal-canvas" aria-hidden="true"></canvas>
+        <div class="hero-scan" aria-hidden="true"></div>
+
+        <div class="hero-topline">
+          <span><i></i> TRS LOGISTIK GMBH · BERLIN</span>
+          <span>OPERATIONS / 52°31′N 13°24′E</span>
+        </div>
+
+        <div class="motion-hero-copy" data-reveal>
+          <p class="motion-eyebrow"><span class="eyebrow-dash"></span> PEWNY RYTM DLA TWOJEGO ŁADUNKU</p>
+          <h1 id="hero-title"><span class="title-row">LOGISTYKA</span><span class="title-row title-outline">W PEŁNYM</span><span class="title-row title-accent">RUCHU<span class="title-dot">.</span></span></h1>
+          <p class="motion-hero-lede">Transport drogowy, spedycja i logistyka w Europie. Plan trasy, bezpieczny ładunek, jasna informacja — od startu do dostawy.</p>
+          <div class="motion-hero-actions">
+            <a class="motion-button motion-button--signal" href="#control">Zobacz możliwości <span aria-hidden="true">↘</span></a>
+            <a class="motion-button motion-button--line" href={sourceContact} target="_blank" rel="noopener noreferrer">Rozpocznij rozmowę <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-proof"><span>SPEDYCJA OD 2010</span><span class="proof-line"></span><span>EUROPA · 20+ KRAJÓW</span></div>
+        </div>
+
+        <div class="route-hud" aria-hidden="true">
+          <div class="route-hud-label route-hud-label--start"><i></i><span>BERLIN / START</span></div>
+          <div class="route-hud-label route-hud-label--end"><i></i><span>EUROPA / DESTINATION</span></div>
+          <svg class="hero-route-map" viewBox="0 0 960 480" role="presentation">
+            <path class="route-base" d="M92 386 C180 289 257 431 341 348 S493 258 565 308 S691 415 786 302 S886 196 938 132" />
+            <path class="route-light" d="M92 386 C180 289 257 431 341 348 S493 258 565 308 S691 415 786 302 S886 196 938 132" />
+            <path id="route-track" class="route-track" d="M92 386 C180 289 257 431 341 348 S493 258 565 308 S691 415 786 302 S886 196 938 132" />
+            <circle class="route-node route-node--a" cx="92" cy="386" r="6" />
+            <circle class="route-node" cx="341" cy="348" r="5" />
+            <circle class="route-node" cx="565" cy="308" r="5" />
+            <circle class="route-node" cx="786" cy="302" r="5" />
+            <circle class="route-node route-node--b" cx="938" cy="132" r="6" />
+            <g class="route-mover" id="route-mover" transform="translate(92 386)">
+              <circle class="route-mover-halo" r="19" />
+              <circle class="route-mover-core" r="7" />
+              <path class="route-mover-arrow" d="M-3 -2L8 0L-3 2Z" />
+            </g>
+          </svg>
+          <div class="route-coordinates">SCHEMAT TRASY <span>EUROPA</span></div>
+        </div>
+
+        <div class="hero-bottomline">
+          <a href="#control" class="scroll-cue"><span class="scroll-cue-wheel"></span> SCROLL TO EXPLORE</a>
+          <span class="hero-edition">MOTION EDITION <b>02 / 02</b></span>
+        </div>
+      </section>
+
+      <section class="motion-stats" aria-label="Dane operacyjne">
+        <div class="motion-stat" data-reveal>
+          <span class="stat-index">01 / NETWORK</span>
+          <strong class="stat-value" data-counter data-count="20" data-suffix="+" aria-label="Ponad 20 krajów">20+</strong>
+          <span class="stat-label">krajów Unii Europejskiej</span>
+        </div>
+        <div class="motion-stat" data-reveal data-reveal-delay="1">
+          <span class="stat-index">02 / COMPLIANCE</span>
+          <strong class="stat-value">1—9</strong>
+          <span class="stat-label">klas przewozów ADR</span>
+        </div>
+        <div class="motion-stat" data-reveal data-reveal-delay="2">
+          <span class="stat-index">03 / CARGO CARE</span>
+          <strong class="stat-value stat-value--small">24<span>/</span>7</strong>
+          <span class="stat-label">kontakt z opiekunem ładunku</span>
+        </div>
+        <div class="motion-stat motion-stat--year" data-reveal data-reveal-delay="3">
+          <span class="stat-index">04 / EXPERIENCE</span>
+          <strong class="stat-value">2010</strong>
+          <span class="stat-label">początek działalności spedycyjnej</span>
+        </div>
+      </section>
+
+      <div class="motion-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          {Array.from({ length: 2 }).map(() => (
+            <span class="ticker-item"><i>✳</i> PLANUJ</span>
+            <span class="ticker-item">ZABEZPIECZAJ</span>
+            <span class="ticker-item"><i>✳</i> PRZEMIESZCZAJ</span>
+            <span class="ticker-item">DOWOŹ</span>
+            <span class="ticker-item"><i>✳</i> TRS / BERLIN</span>
+          ))}
+        </div>
+      </div>
+
+      <section class="motion-section control-section" id="control" aria-labelledby="control-title">
+        <div class="motion-container">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="motion-kicker"><span>01</span> / DISPATCH CONTROL</p>
+              <h2 id="control-title">Jeden cel.<br /><em>Wiele dróg.</em></h2>
+            </div>
+            <p class="section-deck">Wybierz typ operacji i zobacz, jak TRS dopasowuje transport do charakteru ładunku — bez zwalniania tempa.</p>
+          </div>
+
+          <div class="control-layout">
+            <div class="operation-selector" data-reveal>
+              <div class="selector-label"><span>OPERATIONS MENU</span><span>SELECT / 04</span></div>
+              <div class="operation-tabs" role="tablist" aria-label="Rodzaje transportu">
+                {operations.map((operation, index) => (
+                  <button
+                    class:list={['operation-tab', index === 0 && 'is-active']}
+                    type="button"
+                    role="tab"
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    aria-controls={`operation-panel-${operation.id}`}
+                    id={`operation-tab-${operation.id}`}
+                    tabindex={index === 0 ? '0' : '-1'}
+                    data-operation-tab={operation.id}
+                  >
+                    <span class="operation-tab-index">0{index + 1}</span>
+                    <span>{operation.title}</span>
+                    <span class="operation-tab-code">{operation.code}</span>
+                    <span class="operation-tab-arrow" aria-hidden="true">↗</span>
+                  </button>
+                ))}
+              </div>
+              <p class="selector-foot"><span class="status-pulse"></span> PLANOWANIE TRASY / 24H SUPPORT</p>
+            </div>
+
+            <div class="operation-display" data-reveal data-reveal-delay="1">
+              <div class="display-topline"><span><i></i> SERVICE PROFILE</span><span>TRS / 2010—NOW</span></div>
+              {operations.map((operation, index) => (
+                <article
+                  class="operation-panel"
+                  id={`operation-panel-${operation.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`operation-tab-${operation.id}`}
+                  data-operation-panel={operation.id}
+                  hidden={index !== 0}
+                  tabindex="0"
+                >
+                  <p class="panel-overline">{operation.code} <span>·</span> BERLIN / EU</p>
+                  <h3>{operation.headline}</h3>
+                  <p class="panel-copy">{operation.text}</p>
+                  <div class="panel-metric"><strong>{operation.metric}</strong><span>{operation.metricLabel}</span></div>
+                  <div class="panel-route-line" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+                </article>
+              ))}
+              <div class="display-image">
+                <img src={image('trs-fleet-blue.png')} width="2000" height="965" loading="lazy" alt="Ciężarówka TRS Logistik z oryginalnym oznakowaniem" />
+                <span class="display-image-label">TRS FLEET / ROAD UNIT</span>
+                <span class="display-image-code">TRS 01—EU</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="motion-section fleet-section" id="fleet" aria-labelledby="fleet-title">
+        <div class="motion-container">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="motion-kicker"><span>02</span> / VEHICLE MATRIX</p>
+              <h2 id="fleet-title">Zestaw dobrany<br /><em>do zadania.</em></h2>
+            </div>
+            <p class="section-deck">Pojazdy i wyposażenie do różnych wymiarów, temperatur oraz terminów dostaw. Zobacz przekrój zasobów opisywanych przez TRS Berlin.</p>
+          </div>
+
+          <div class="fleet-layout">
+            <div class="fleet-specs" data-reveal>
+              {fleet.map((item, index) => (
+                <article class="fleet-spec" data-tilt>
+                  <span class="fleet-spec-number">0{index + 1}</span>
+                  <div><span class="fleet-spec-type">{item.label}</span><h3>{item.title}</h3><p>{item.detail}</p></div>
+                  <span class="fleet-spec-mark" aria-hidden="true">↗</span>
+                </article>
+              ))}
+              <div class="fleet-temp"><span class="temp-orbit" aria-hidden="true"></span><strong>+12° <i>—</i> −20°</strong><small>CHŁODNIE / IZOTERMY</small></div>
+            </div>
+
+            <div class="fleet-visual-stack">
+              <figure class="fleet-visual fleet-visual--blue" data-tilt data-reveal data-reveal-delay="1">
+                <span class="fleet-visual-top">TRS / ROAD UNIT 01</span>
+                <img src={image('trs-fleet-white.png')} width="2000" height="1221" loading="lazy" alt="Zestaw ciężarowy TRS Logistik z oznakowaną naczepą" />
+                <figcaption><span>FREIGHT / BERLIN</span><b>01</b></figcaption>
+              </figure>
+              <div class="fleet-visual-caption" data-reveal data-reveal-delay="2"><span>FLEET DATA / 02</span><span>ORIGINAL TRS VISUALS · 20′ / 40′ / 13.6 LDM</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="motion-section process-section" id="process" aria-labelledby="process-title">
+        <div class="motion-container">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="motion-kicker"><span>03</span> / FROM PLAN TO DELIVERY</p>
+              <h2 id="process-title">Ruch, który<br /><em>ma plan.</em></h2>
+            </div>
+            <p class="section-deck">Od organizacji przewozu po końcowe dokumenty. Każdy etap ma swoje miejsce w łańcuchu dostaw.</p>
+          </div>
+
+          <div class="process-track" data-process-track>
+            <div class="process-line" aria-hidden="true"><span id="process-fill"></span></div>
+            <div class="process-steps">
+              {processSteps.map((step) => (
+                <article class="process-step" data-process-step>
+                  <span class="process-step-id">{step.id}</span>
+                  <span class="process-step-dot" aria-hidden="true"></span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div class="compliance-strip" data-reveal>
+            <span class="compliance-symbol" aria-hidden="true">!</span>
+            <p><strong>ADR / 1—9</strong><span>Specjalistyczny nadzór i zgodność z europejskimi regulacjami.</span></p>
+            <span class="compliance-status"><i></i> CONTROLLED OPERATIONS</span>
+          </div>
+          <div class="operations-checks" data-reveal aria-label="Elementy nadzoru operacyjnego">
+            {operatingChecks.map((check, index) => <div><b>0{index + 1}</b><span>{check}</span></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="sector-section" aria-labelledby="sectors-title">
+        <div class="motion-container sector-layout">
+          <div data-reveal><p class="motion-kicker"><span>04</span> / INDUSTRY ROUTES</p><h2 id="sectors-title">Napędzamy<br /><em>różne branże.</em></h2></div>
+          <div class="sector-grid" data-reveal data-reveal-delay="1">
+            {industries.map((industry, index) => <span class="sector-pill"><b>0{index + 1}</b>{industry}<i aria-hidden="true">↗</i></span>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="motion-section support-section" aria-labelledby="support-title">
+        <div class="motion-container support-layout">
+          <div class="support-copy" data-reveal>
+            <p class="motion-kicker"><span>05</span> / HUMAN SUPPORT</p>
+            <h2 id="support-title">Nie tylko<br />ładunek.<br /><em>Pełna opieka.</em></h2>
+            <p class="section-deck">Bieżący status, doradztwo i kontakt z opiekunem — wsparcie zespołu w językach używanych przez klientów TRS.</p>
+            <div class="language-tags" aria-label="Języki obsługi">{languages.map((language) => <span>{language}</span>)}</div>
+          </div>
+          <div class="support-board" data-reveal data-reveal-delay="1">
+            <div class="board-heading"><span>CLIENT CARE / 24—7</span><span class="board-live"><i></i> SUPPORT</span></div>
+            <ul class="support-list">
+              {benefits.map((benefit, index) => <li><span>0{index + 1}</span>{benefit}<i aria-hidden="true">↗</i></li>)}
+            </ul>
+            <div class="support-board-bottom"><span>TRS / BERLIN</span><span>STATUS · DOCUMENTS · DELIVERY</span></div>
+            <div class="board-radar" aria-hidden="true"><span></span><i></i><b></b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="motion-contact" id="contact" aria-labelledby="contact-title">
+        <div class="contact-orbit contact-orbit--one" aria-hidden="true"></div>
+        <div class="contact-orbit contact-orbit--two" aria-hidden="true"></div>
+        <div class="motion-container motion-contact-inner" data-reveal>
+          <p class="motion-kicker"><span>06</span> / NEXT MOVE</p>
+          <h2 id="contact-title">Ładunek gotowy?<br /><em>Uruchom trasę.</em></h2>
+          <p>Podaj trasę, termin i wymagania przewozu. Zespół TRS pomoże dobrać rozwiązanie.</p>
+          <a class="motion-button motion-button--signal" href={sourceContact} target="_blank" rel="noopener noreferrer">Przejdź do formularza <span aria-hidden="true">↗</span></a>
+          <small>Otworzy się oficjalny formularz kontaktowy TRS Berlin.</small>
+        </div>
+      </section>
+    </main>
+
+    <footer class="motion-footer">
+      <div class="motion-container footer-top">
+        <a class="motion-brand" href={base} aria-label="TRS Berlin Motion — powrót na początek">
+          <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-copy"><strong>TRS<span>/</span>BERLIN</strong><small>LOGISTIK IN MOTION</small></span>
+        </a>
+        <p>Treść i materiały wizualne opracowane na podstawie <a href="https://trs-berlin.pl/transport-logistyka/" target="_blank" rel="noopener noreferrer">oficjalnej strony usługowej TRS Berlin</a>. Prawa do oryginalnych mediów pozostają przy ich właścicielach.</p>
+      </div>
+      <div class="motion-container footer-bottom"><span>TRS LOGISTIK GMBH · BERLIN</span><span>MOTION EDITION · 02 / 02</span><a href="#top">TOP ↑</a></div>
+    </footer>
+  </div>
+</BaseLayout>
