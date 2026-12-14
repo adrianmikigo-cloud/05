@@ -1,0 +1,211 @@
+/* ============================================================
+   QUBA — 8 Layouts
+   Applied via [data-layout="..."] on <html>. Each layout changes
+   the real composition (hero, grids, nav, rhythm) — not just order.
+   ============================================================ */
+
+/* ---------- 1. EDITORIAL GRID ---------- */
+[data-layout="editorial"] {
+  --container: 1180px;
+  --section-pad: clamp(70px, 9vw, 150px);
+  --gap: 24px;
+  --hero-align: flex-start;
+}
+[data-layout="editorial"] .hero-inner {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gap);
+  align-items: end;
+}
+[data-layout="editorial"] .hero-head { grid-column: 1 / 9; }
+[data-layout="editorial"] .hero-meta { grid-column: 10 / 13; align-self: end; }
+[data-layout="editorial"] .hero-visual { grid-column: 1 / 13; margin-top: clamp(30px, 5vw, 70px); }
+[data-layout="editorial"] .portfolio-grid {
+  grid-template-columns: repeat(12, 1fr);
+}
+[data-layout="editorial"] .portfolio-grid > *:nth-child(4n + 1) { grid-column: span 7; }
+[data-layout="editorial"] .portfolio-grid > *:nth-child(4n + 2) { grid-column: span 5; }
+[data-layout="editorial"] .portfolio-grid > *:nth-child(4n + 3) { grid-column: span 5; }
+[data-layout="editorial"] .portfolio-grid > *:nth-child(4n + 4) { grid-column: span 7; }
+
+/* ---------- 2. CINEMATIC FULLSCREEN ---------- */
+[data-layout="cinematic"] {
+  --container: 1280px;
+  --section-pad: clamp(90px, 12vw, 200px);
+  --gap: 30px;
+  --hero-align: center;
+}
+[data-layout="cinematic"] .hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  justify-items: center;
+}
+[data-layout="cinematic"] .hero-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.1) contrast(1.05);
+}
+[data-layout="cinematic"] .hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.7)),
+    var(--grad-soft);
+}
+[data-layout="cinematic"] .hero-inner { text-align: center; max-width: 1000px; }
+[data-layout="cinematic"] .hero-cta { justify-content: center; }
+[data-layout="cinematic"] .hero-meta { display: none; }
+[data-layout="cinematic"] .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+[data-layout="cinematic"] .portfolio-grid > * { aspect-ratio: 4 / 3; }
+
+/* ---------- 3. MINIMAL LUXURY ---------- */
+[data-layout="minimal"] {
+  --container: 980px;
+  --section-pad: clamp(90px, 13vw, 220px);
+  --gap: 20px;
+  --hero-align: center;
+}
+[data-layout="minimal"] .hero { min-height: 92svh; display: grid; place-items: center; text-align: center; }
+[data-layout="minimal"] .hero-inner { max-width: 820px; }
+[data-layout="minimal"] .display-title { font-weight: 300; letter-spacing: -0.01em; }
+[data-layout="minimal"] .hero-cta { justify-content: center; }
+[data-layout="minimal"] .hero-visual { display: none; }
+[data-layout="minimal"] .section-title { font-weight: 300; }
+[data-layout="minimal"] .portfolio-grid { grid-template-columns: 1fr; gap: 60px; }
+[data-layout="minimal"] .portfolio-grid > * { aspect-ratio: 16 / 10; }
+
+/* ---------- 4. BRUTALIST CREATIVE ---------- */
+[data-layout="brutalist"] {
+  --container: 1320px;
+  --section-pad: clamp(60px, 8vw, 130px);
+  --gap: 0px;
+  --hero-align: stretch;
+}
+[data-layout="brutalist"] .hero {
+  border: var(--border-w) var(--border-style) var(--fg);
+}
+[data-layout="brutalist"] .hero-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  border: var(--border-w) var(--border-style) var(--fg);
+}
+[data-layout="brutalist"] .hero-head { padding: clamp(24px, 4vw, 60px); border-right: var(--border-w) var(--border-style) var(--fg); }
+[data-layout="brutalist"] .hero-meta { padding: clamp(24px, 4vw, 60px); display: grid; align-content: space-between; gap: 30px; }
+[data-layout="brutalist"] .hero-visual { display: none; }
+[data-layout="brutalist"] .portfolio-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: var(--border-w) var(--border-style) var(--fg);
+  border-right: 0;
+}
+[data-layout="brutalist"] .portfolio-grid > * { border-right: var(--border-w) var(--border-style) var(--fg); border-bottom: var(--border-w) var(--border-style) var(--fg); }
+[data-layout="brutalist"] .section { border-top: var(--border-w) var(--border-style) var(--fg); }
+
+/* ---------- 5. 3D IMMERSIVE ---------- */
+[data-layout="immersive"] {
+  --container: 1240px;
+  --section-pad: clamp(80px, 10vw, 170px);
+  --gap: 30px;
+  --hero-align: flex-start;
+}
+[data-layout="immersive"] .hero-visual-wrap { perspective: 1200px; }
+[data-layout="immersive"] .hero-visual {
+  transform: rotateY(-14deg) rotateX(8deg);
+  transform-style: preserve-3d;
+  box-shadow: 0 60px 120px -30px var(--glow), var(--shadow-lg);
+  transition: transform var(--dur) var(--ease);
+}
+[data-layout="immersive"] .card,
+[data-layout="immersive"] .project-card {
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  transform-style: preserve-3d;
+}
+[data-layout="immersive"] .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* ---------- 6. MASONRY PORTFOLIO ---------- */
+[data-layout="masonry"] {
+  --container: 1300px;
+  --section-pad: clamp(70px, 9vw, 150px);
+  --gap: 22px;
+  --hero-align: flex-start;
+}
+[data-layout="masonry"] .hero-inner { display: grid; gap: 30px; }
+[data-layout="masonry"] .portfolio-grid {
+  columns: 3;
+  column-gap: var(--gap);
+}
+[data-layout="masonry"] .portfolio-grid > * {
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+  display: block;
+}
+[data-layout="masonry"] .project-card img { height: auto; }
+
+/* ---------- 7. DARK EXPERIMENTAL ---------- */
+[data-layout="dark-exp"] {
+  --container: 1240px;
+  --section-pad: clamp(80px, 10vw, 170px);
+  --gap: 28px;
+  --hero-align: center;
+}
+[data-layout="dark-exp"] body::before {
+  background:
+    radial-gradient(40vw 40vw at 20% 10%, var(--glow), transparent 60%),
+    radial-gradient(45vw 45vw at 90% 80%, var(--glow), transparent 60%),
+    radial-gradient(30vw 30vw at 60% 50%, var(--grad-soft), transparent 70%);
+  animation: blobfloat 18s var(--ease) infinite alternate;
+}
+[data-layout="dark-exp"] .hero { min-height: 96svh; display: grid; place-items: center; text-align: center; }
+[data-layout="dark-exp"] .hero-cta { justify-content: center; }
+[data-layout="dark-exp"] .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+[data-layout="dark-exp"] .project-card { overflow: hidden; }
+
+/* ---------- 8. MODERN AGENCY ---------- */
+[data-layout="agency"] {
+  --container: 1200px;
+  --section-pad: clamp(70px, 8vw, 140px);
+  --gap: 26px;
+  --hero-align: flex-start;
+}
+[data-layout="agency"] .hero-inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+}
+[data-layout="agency"] .hero-visual { display: block; }
+[data-layout="agency"] .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+[data-layout="agency"] .services-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* Responsive: collapse multi-column layouts on small screens */
+@media (max-width: 860px) {
+  [data-layout] .hero-inner,
+  [data-layout="agency"] .hero-inner,
+  [data-layout="editorial"] .hero-inner,
+  [data-layout="brutalist"] .hero-inner {
+    grid-template-columns: 1fr !important;
+  }
+  [data-layout="editorial"] .hero-head,
+  [data-layout="editorial"] .hero-meta,
+  [data-layout="editorial"] .hero-visual,
+  [data-layout="brutalist"] .hero-head,
+  [data-layout="brutalist"] .hero-meta {
+    grid-column: 1 / -1 !important;
+    border-right: 0 !important;
+  }
+  [data-layout] .portfolio-grid,
+  [data-layout="cinematic"] .portfolio-grid,
+  [data-layout="immersive"] .portfolio-grid,
+  [data-layout="dark-exp"] .portfolio-grid,
+  [data-layout="agency"] .portfolio-grid,
+  [data-layout="brutalist"] .portfolio-grid {
+    grid-template-columns: 1fr !important;
+    columns: 1 !important;
+  }
+  [data-layout="masonry"] .portfolio-grid { columns: 1 !important; }
+}

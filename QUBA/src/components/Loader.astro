@@ -1,0 +1,10 @@
+---
+import { getUI } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const t = getUI(lang);
+---
+<div class="loader" data-loader aria-hidden="true">
+  <div class="ring"></div>
+  <div class="ltext">{t.common.loading}…</div>
+</div>

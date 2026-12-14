@@ -1,0 +1,73 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { projects as allProjects, categoryLabels } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  lang: Lang;
+  items?: any[];
+  filterable?: boolean;
+  title?: string;
+  sub?: string;
+}
+const { lang, items, filterable = false, title, sub } = Astro.props;
+const t = getUI(lang);
+const list = items ?? allProjects;
+const cats = ['all', ...Object.keys(categoryLabels)] as const;
+---
+<section class="section portfolio" id="portfolio">
+  <div class="container-wide">
+    {(title || filterable) && (
+      <div class="section-head reveal">
+        <span class="section-index">03 — {t.sec.portfolio}</span>
+        {title && <h2 class="section-title">{title}</h2>}
+        {sub && <p class="lead">{sub}</p>}
+      </div>
+    )}
+
+    {filterable && (
+      <div class="portfolio-filter" data-filter role="tablist" aria-label={t.portfolio.filter}>
+        {cats.map((c, i) => (
+          <button class="filter-btn" data-filter-btn={c} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {c === 'all' ? t.common.all : categoryLabels[c as keyof typeof categoryLabels][lang]}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="portfolio-grid" data-grid>
+      {list.map((p, i) => (
+        <ProjectCard project={p} lang={lang} eager={i < 3} />
+      ))}
+      <p class="no-results" data-no-results hidden>{t.portfolio.noResults}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Portfolio category filtering (no layout reload).
+  function initFilter() {
+    const wrap = document.querySelector<HTMLElement>('[data-filter]');
+    if (!wrap) return;
+    const btns = wrap.querySelectorAll<HTMLButtonElement>('[data-filter-btn]');
+    const grid = document.querySelector<HTMLElement>('[data-grid]');
+    const cards = grid ? Array.from(grid.querySelectorAll<HTMLElement>('[data-category]')) : [];
+    const none = grid?.querySelector<HTMLElement>('[data-no-results]');
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        const cat = b.getAttribute('data-filter-btn');
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        let shown = 0;
+        cards.forEach((c) => {
+          const ok = cat === 'all' || c.getAttribute('data-category') === cat;
+          c.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        if (none) none.hidden = shown !== 0;
+      });
+    });
+  }
+  initFilter();
+  document.addEventListener('astro:page-load', initFilter);
+</script>

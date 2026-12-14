@@ -1,0 +1,157 @@
+/* ============================================================
+   QUBA — 8 Color Themes
+   Applied via [data-theme="..."] on <html>. Each is a complete,
+   coherent palette — not just a background swap.
+   ============================================================ */
+
+/* 1. OBSIDIAN — black / graphite / white */
+[data-theme="obsidian"] {
+  --bg: #0b0b0d;
+  --bg-2: #131316;
+  --surface: #15151a;
+  --surface-2: #1e1e24;
+  --fg: #f5f5f7;
+  --fg-dim: #b6b6c0;
+  --muted: #76767f;
+  --line: #2b2b33;
+  --accent: #ededf2;
+  --accent-2: #9a9aa6;
+  --accent-3: #54545e;
+  --on-accent: #0b0b0d;
+  --glow: rgba(255, 255, 255, 0.07);
+  --grad: linear-gradient(135deg, #ffffff 0%, #9a9aa6 100%);
+  --grad-soft: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+}
+
+/* 2. ELECTRIC BLUE — navy / blue / electric accents */
+[data-theme="electric-blue"] {
+  --bg: #060b18;
+  --bg-2: #0a1226;
+  --surface: #0e1830;
+  --surface-2: #13203f;
+  --fg: #eaf1ff;
+  --fg-dim: #9fb4dd;
+  --muted: #5e729b;
+  --line: #1d2c4d;
+  --accent: #3d7bff;
+  --accent-2: #64a0ff;
+  --accent-3: #1b3a78;
+  --on-accent: #06101f;
+  --glow: rgba(61, 123, 255, 0.22);
+  --grad: linear-gradient(135deg, #5b8cff 0%, #36e6ff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(61, 123, 255, 0.25), rgba(54, 230, 255, 0));
+}
+
+/* 3. ACID LIME — black / lime / high contrast */
+[data-theme="acid-lime"] {
+  --bg: #0a0c07;
+  --bg-2: #11140c;
+  --surface: #14180e;
+  --surface-2: #1c220f;
+  --fg: #f3f7e7;
+  --fg-dim: #c2cf9c;
+  --muted: #7d8a55;
+  --line: #2a3318;
+  --accent: #c6ff2e;
+  --accent-2: #a6e000;
+  --accent-3: #5a6b14;
+  --on-accent: #0a0c07;
+  --glow: rgba(198, 255, 46, 0.18);
+  --grad: linear-gradient(135deg, #d4ff3a 0%, #7aff00 100%);
+  --grad-soft: linear-gradient(135deg, rgba(198, 255, 46, 0.2), rgba(122, 255, 0, 0));
+}
+
+/* 4. PURPLE HAZE — purple / lavender / dark */
+[data-theme="purple-haze"] {
+  --bg: #0d0913;
+  --bg-2: #150f1f;
+  --surface: #181023;
+  --surface-2: #221631;
+  --fg: #f3ecff;
+  --fg-dim: #c3b3e0;
+  --muted: #8474a3;
+  --line: #2d2140;
+  --accent: #b388ff;
+  --accent-2: #8a5cff;
+  --accent-3: #5a3d8f;
+  --on-accent: #11091c;
+  --glow: rgba(179, 136, 255, 0.22);
+  --grad: linear-gradient(135deg, #c9a3ff 0%, #7b5cff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(179, 136, 255, 0.22), rgba(123, 92, 255, 0));
+}
+
+/* 5. WARM EDITORIAL — cream / beige / brown / black */
+[data-theme="warm-editorial"] {
+  --bg: #f3ece1;
+  --bg-2: #e9dfd0;
+  --surface: #fbf6ee;
+  --surface-2: #efe6d8;
+  --fg: #1d1813;
+  --fg-dim: #5b4f43;
+  --muted: #8d7f6e;
+  --line: #d8cbb8;
+  --accent: #b3421f;
+  --accent-2: #d97a3a;
+  --accent-3: #8a6a44;
+  --on-accent: #fbf6ee;
+  --glow: rgba(179, 66, 31, 0.1);
+  --grad: linear-gradient(135deg, #c4562a 0%, #8a5a2b 100%);
+  --grad-soft: linear-gradient(135deg, rgba(179, 66, 31, 0.1), rgba(138, 90, 43, 0));
+}
+
+/* 6. CYBER NEON — black / neon pink / cyan */
+[data-theme="cyber-neon"] {
+  --bg: #07050a;
+  --bg-2: #0e0813;
+  --surface: #110b18;
+  --surface-2: #1a0f24;
+  --fg: #fdf0fb;
+  --fg-dim: #d59bd0;
+  --muted: #8a5a86;
+  --line: #311a33;
+  --accent: #ff2bd6;
+  --accent-2: #18e0ff;
+  --accent-3: #7a1f7a;
+  --on-accent: #0a0510;
+  --glow: rgba(255, 43, 214, 0.25);
+  --grad: linear-gradient(135deg, #ff2bd6 0%, #18e0ff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(255, 43, 214, 0.22), rgba(24, 224, 255, 0));
+}
+
+/* 7. PURE MINIMAL — white / gray / subtle contrast */
+[data-theme="pure-minimal"] {
+  --bg: #fbfbfc;
+  --bg-2: #f0f0f3;
+  --surface: #ffffff;
+  --surface-2: #f4f4f7;
+  --fg: #14151a;
+  --fg-dim: #55585f;
+  --muted: #8c8f96;
+  --line: #e2e2e7;
+  --accent: #14151a;
+  --accent-2: #4b4e56;
+  --accent-3: #b9bcc4;
+  --on-accent: #ffffff;
+  --glow: rgba(20, 21, 26, 0.05);
+  --grad: linear-gradient(135deg, #2a2c33 0%, #7c7f88 100%);
+  --grad-soft: linear-gradient(135deg, rgba(20, 21, 26, 0.05), rgba(124, 127, 136, 0));
+}
+
+/* 8. SUNSET GRADIENT — orange / red / pink / purple */
+[data-theme="sunset"] {
+  --bg: #160a14;
+  --bg-2: #200e1d;
+  --surface: #26122a;
+  --surface-2: #321733;
+  --fg: #fff1ee;
+  --fg-dim: #f0b9b0;
+  --muted: #b1768f;
+  --line: #42203f;
+  --accent: #ff7a3d;
+  --accent-2: #ff3d77;
+  --accent-3: #b13d9b;
+  --on-accent: #1c0a16;
+  --glow: rgba(255, 122, 61, 0.25);
+  --grad: linear-gradient(135deg, #ffb13d 0%, #ff3d77 50%, #b13dff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(255, 122, 61, 0.25), rgba(177, 61, 255, 0));
+}

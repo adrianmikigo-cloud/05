@@ -1,0 +1,184 @@
+/* ============================================================
+   QUBA — 8 Visual Styles
+   Applied via [data-style="..."] on <html>. Changes true visual
+   character: type, decoration, shape, borders, shadows, motion.
+   ============================================================ */
+
+/* 1. SWISS MODERNISM — clean, gridded, precise */
+[data-style="swiss"] {
+  --font-display: "Helvetica Neue", "Inter", Arial, sans-serif;
+  --font-body: "Helvetica Neue", "Inter", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, monospace;
+  --radius: 2px;
+  --radius-lg: 4px;
+  --border-w: 1px;
+  --border-style: solid;
+  --card-bg: var(--surface);
+  --card-border: var(--line);
+  --card-shadow: 0 1px 0 var(--line);
+  --ls-display: -0.03em;
+  --ls-wide: 0.18em;
+  --ornament: 1px solid var(--line);
+}
+
+/* 2. NEO-BRUTALISM — heavy borders, hard shadows, raw */
+[data-style="neo-brutalism"] {
+  --font-display: "Helvetica Neue", "Arial Black", Arial, sans-serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier New", ui-monospace, monospace;
+  --radius: 0px;
+  --radius-lg: 0px;
+  --border-w: 3px;
+  --border-style: solid;
+  --card-bg: var(--surface);
+  --card-border: var(--fg);
+  --card-shadow: 8px 8px 0 var(--accent);
+  --ls-display: -0.01em;
+  --ls-wide: 0.12em;
+  --ornament: 3px solid var(--fg);
+  --shadow-sm: 4px 4px 0 var(--accent);
+}
+[data-style="neo-brutalism"] .btn-primary {
+  box-shadow: 6px 6px 0 var(--fg);
+}
+[data-style="neo-brutalism"] .btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 9px 9px 0 var(--fg);
+}
+[data-style="neo-brutalism"] .btn-ghost {
+  box-shadow: 4px 4px 0 var(--accent-3);
+}
+
+/* 3. EDITORIAL LUXURY — serif, refined, elegant */
+[data-style="editorial-luxury"] {
+  --font-display: "Georgia", "Times New Roman", "Playfair Display", serif;
+  --font-body: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: "Courier New", ui-monospace, monospace;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --border-w: 1px;
+  --border-style: solid;
+  --card-bg: var(--surface);
+  --card-border: var(--accent-3);
+  --card-shadow: var(--shadow-sm);
+  --ls-display: 0.005em;
+  --ls-wide: 0.32em;
+  --ornament: 1px solid var(--accent-3);
+}
+[data-style="editorial-luxury"] .display-title { font-style: normal; }
+
+/* 4. CYBER DIGITAL — mono, neon lines, glow */
+[data-style="cyber"] {
+  --font-display: "Space Mono", "Courier New", ui-monospace, monospace;
+  --font-body: "Space Mono", "Courier New", ui-monospace, monospace;
+  --font-mono: "Space Mono", "Courier New", ui-monospace, monospace;
+  --radius: 2px;
+  --radius-lg: 6px;
+  --border-w: 1px;
+  --border-style: solid;
+  --card-bg: color-mix(in srgb, var(--surface) 80%, transparent);
+  --card-border: var(--accent);
+  --card-shadow: 0 0 0 1px var(--accent), 0 0 30px var(--glow);
+  --ls-display: 0.02em;
+  --ls-wide: 0.3em;
+  --ornament: 1px solid var(--accent);
+}
+[data-style="cyber"] .chip,
+[data-style="cyber"] .btn-ghost {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* 5. FUTURISTIC GLASS — glassmorphism, blur, translucency */
+[data-style="glass"] {
+  --font-display: "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, monospace;
+  --radius: 22px;
+  --radius-lg: 30px;
+  --border-w: 1px;
+  --border-style: solid;
+  --glass: blur(18px) saturate(150%);
+  --card-bg: color-mix(in srgb, var(--surface) 46%, transparent);
+  --card-border: color-mix(in srgb, var(--fg) 18%, transparent);
+  --card-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.4);
+  --ls-display: -0.01em;
+  --ls-wide: 0.2em;
+  --ornament: 1px solid var(--card-border);
+}
+[data-style="glass"] .card,
+[data-style="glass"] .panel,
+[data-style="glass"] .btn,
+[data-style="glass"] .nav-inner {
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+}
+
+/* 6. ORGANIC CREATIVE — soft, round, humanist */
+[data-style="organic"] {
+  --font-display: "Avenir Next", "Segoe UI", "Quicksand", system-ui, sans-serif;
+  --font-body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, monospace;
+  --radius: 28px;
+  --radius-lg: 40px;
+  --border-w: 1px;
+  --border-style: solid;
+  --card-bg: var(--surface);
+  --card-border: var(--line);
+  --card-shadow: 0 30px 60px -24px var(--glow);
+  --ls-display: -0.01em;
+  --ls-wide: 0.16em;
+  --ornament: 1px solid var(--line);
+}
+
+/* 7. EXPERIMENTAL TYPOGRAPHY — condensed, outline, loud */
+[data-style="experimental-type"] {
+  --font-display: "Arial Narrow", "Oswald", "Helvetica Neue", sans-serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Courier New", ui-monospace, monospace;
+  --fs-mega: clamp(3.2rem, 13vw, 13rem);
+  --radius: 0px;
+  --radius-lg: 0px;
+  --border-w: 2px;
+  --border-style: solid;
+  --card-bg: var(--surface);
+  --card-border: var(--accent);
+  --card-shadow: var(--shadow-md);
+  --ls-display: -0.045em;
+  --ls-wide: 0.1em;
+  --ornament: 2px solid var(--accent);
+}
+[data-style="experimental-type"] .display-title {
+  -webkit-text-stroke: 1.5px var(--fg);
+  color: transparent;
+}
+[data-style="experimental-type"] .display-title .gradient-text {
+  -webkit-text-stroke: 0;
+}
+
+/* 8. CINEMATIC ART DIRECTION — wide, vignette, letterbox */
+[data-style="cinematic-ad"] {
+  --font-display: "Helvetica Neue", "Inter", Arial, sans-serif;
+  --font-body: "Helvetica Neue", "Inter", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, monospace;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --border-w: 1px;
+  --border-style: solid;
+  --card-bg: var(--surface);
+  --card-border: var(--line);
+  --card-shadow: var(--shadow-md);
+  --ls-display: 0.03em;
+  --ls-wide: 0.36em;
+  --ornament: 1px solid var(--line);
+}
+[data-style="cinematic-ad"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+  mix-blend-mode: multiply;
+}
+[data-style="cinematic-ad"] .display-title { font-weight: 800; }

@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getUI } from '../i18n/ui';
+import { route } from '../utils';
+
+const lang = 'pl';
+const t = getUI(lang);
+---
+<BaseLayout lang={lang} title="404 — QUBA">
+  <div class="subpage">
+    <section class="section container-wide" style="text-align:center;min-height:60vh;display:grid;place-content:center;gap:20px">
+      <div class="display-title gradient-text" style="font-size:clamp(4rem,16vw,12rem)">404</div>
+      <p class="lead" style="margin-inline:auto">Strony nie znaleziono / Page not found.</p>
+      <a class="btn btn-primary" href={route('pl')}>QUBA — PL</a>
+      <a class="btn btn-ghost" href={route('en')}>QUBA — EN</a>
+    </section>
+  </div>
+</BaseLayout>

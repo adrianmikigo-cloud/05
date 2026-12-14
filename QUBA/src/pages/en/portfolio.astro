@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PortfolioGrid from '../../components/PortfolioGrid.astro';
+import { getUI } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+
+const t = getUI('en');
+---
+<BaseLayout
+  lang="en"
+  title="Portfolio — QUBA | Graphic & Web Designer"
+  description="Selected works by QUBA: branding, web design, motion, posters and digital art."
+  current="portfolio"
+>
+  <div class="subpage">
+    <PortfolioGrid lang="en" items={projects} filterable title={t.sec.portfolio} sub={t.portfolio.sub} />
+  </div>
+</BaseLayout>
