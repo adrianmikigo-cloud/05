@@ -93,6 +93,15 @@ jobs:
         env:
           BASE: /05/QUBA-5/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Install QUBA design lab dependencies
+        working-directory: QUBA-6
+        run: npm ci
+      - name: Build QUBA design lab
+        working-directory: QUBA-6
+        run: npm run build
+        env:
+          BASE: /05/QUBA-6/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -178,6 +187,9 @@ jobs:
           # QUBA contrast gallery — horizontal rail + slider test at /05/QUBA-5/.
           mkdir -p "$PAGES_ARTIFACT/QUBA-5"
           cp -R QUBA-5/dist/. "$PAGES_ARTIFACT/QUBA-5/"
+          # QUBA Design Lab — 8 layouts, visual styles and colour palettes at /05/QUBA-6/.
+          mkdir -p "$PAGES_ARTIFACT/QUBA-6"
+          cp -R QUBA-6/dist/. "$PAGES_ARTIFACT/QUBA-6/"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
