@@ -1,0 +1,61 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { asset } from '../utils';
+import { PROJECT_IMAGES } from '../data/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+const a = t.about;
+const portrait = asset(PROJECT_IMAGES[5]);
+---
+<section class="section about" id="about">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-index">01 — {t.sec.about}</span>
+      <h2 class="section-title">{a.title}</h2>
+      <p class="lead">{a.lead}</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-portrait reveal-scale">
+        <img src={portrait} alt={t.brand + ' portrait'} loading="lazy" width="800" height="1000" />
+      </div>
+
+      <div class="about-blocks">
+        <div class="about-block reveal">
+          <h3>{a.approachTitle}</h3>
+          <p>{a.approach}</p>
+        </div>
+        <div class="about-block reveal">
+          <h3>{a.philosophyTitle}</h3>
+          <p>{a.philosophy}</p>
+        </div>
+        <div class="about-block reveal">
+          <h3>{a.specsTitle}</h3>
+          <div class="specs">
+            {a.specs.map((s) => <span class="chip">{s}</span>)}
+          </div>
+        </div>
+        <div class="about-block reveal">
+          <h3>{a.valuesTitle}</h3>
+          <ul class="values">
+            {a.values.map((v) => <li>{v}</li>)}
+          </ul>
+        </div>
+        <div class="about-block reveal">
+          <h3>{a.timelineTitle}</h3>
+          <div class="timeline">
+            {a.timeline.map((it) => (
+              <div class="timeline-item">
+                <div class="timeline-year">{it.year}</div>
+                <div class="timeline-text">{it.text}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

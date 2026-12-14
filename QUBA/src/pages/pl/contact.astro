@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+import { getUI } from '../../i18n/ui';
+
+const t = getUI('pl');
+---
+<BaseLayout
+  lang="pl"
+  title="Kontakt — QUBA | Grafik & Web Designer"
+  description="Porozmawiajmy o Twoim projekcie. QUBA — niezależne studio kreatywne."
+  current="contact"
+>
+  <div class="subpage">
+    <Contact lang="pl" />
+  </div>
+</BaseLayout>

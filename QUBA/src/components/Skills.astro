@@ -1,0 +1,42 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { tools, craft } from '../data/skills';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+const all = [...tools, ...craft];
+---
+<section class="section skills" id="skills">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-index">05 — {t.sec.skills}</span>
+      <h2 class="section-title">{t.skills.title}</h2>
+      <p class="lead">{t.skills.sub}</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-list reveal">
+        <h3 style="margin-bottom:8px;color:var(--fg-dim);font-size:var(--fs-h3)">{t.skills.toolsTitle}</h3>
+        {tools.map((s) => (
+          <div class="skill" data-skill={s.level}>
+            <div class="skill-top"><span>{s.name}</span><span class="val">{s.level}</span></div>
+            <div class="skill-bar"><span data-fill style={`width:0%`}></span></div>
+          </div>
+        ))}
+      </div>
+      <div class="skill-list reveal">
+        <h3 style="margin-bottom:8px;color:var(--fg-dim);font-size:var(--fs-h3)">{t.skills.craftTitle}</h3>
+        {craft.map((s) => (
+          <div class="skill" data-skill={s.level}>
+            <div class="skill-top"><span>{s.name}</span><span class="val">{s.level}</span></div>
+            <div class="skill-bar"><span data-fill style="width:0%"></span></div>
+          </div>
+        ))}
+        <div class="skills-tags">
+          {all.map((s) => <span class="chip">{s.name}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

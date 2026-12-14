@@ -1,0 +1,5 @@
+---
+// Redirect root to the default language home page (respects configured base).
+const base = import.meta.env.BASE_URL;
+return Astro.redirect(base + 'pl/');
+---

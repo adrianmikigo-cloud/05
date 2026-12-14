@@ -1,0 +1,21 @@
+{
+  "name": "quba-graphic-portfolio",
+  "type": "module",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Animated bilingual Astro portfolio for a computer graphic designer.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

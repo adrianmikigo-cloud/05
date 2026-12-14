@@ -1,0 +1,111 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { site } from '../data/site';
+import { route } from '../utils';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+const c = t.contact;
+---
+<section class="section contact" id="contact">
+  <div class="container-wide">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="eyebrow">08 — {t.sec.contact}</span>
+        <h2>{c.title}</h2>
+        <p class="lead" style="margin-top:14px">{c.sub}</p>
+
+        {site.email && <div class="email" style="margin-top:28px">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </div>}
+
+        {(site.email || site.phone || site.location) && <div class="contact-meta">
+          {site.email && <div class="row"><span>{c.emailLabel}</span><span>{site.email}</span></div>}
+          {site.phone && <div class="row"><span>{c.phoneLabel}</span><span>{site.phone}</span></div>}
+          {site.location && <div class="row"><span>{c.locationLabel}</span><span>{site.location}</span></div>}
+        </div>}
+
+        {site.socials.length > 0 && <div class="social-row">
+          {site.socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+          ))}
+        </div>}
+        <p class="form-note" style="margin-top:18px">{c.note}</p>
+      </div>
+
+      <form class="form reveal" data-contact-form data-demo-message={c.success} novalidate>
+        <div class="field">
+          <label for="cf-name">{c.name}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required />
+          <span class="err" data-err="name"></span>
+        </div>
+        <div class="field">
+          <label for="cf-email">{c.email}</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required />
+          <span class="err" data-err="email"></span>
+        </div>
+        <div class="field">
+          <label for="cf-subject">{c.subject}</label>
+          <input id="cf-subject" name="subject" type="text" />
+        </div>
+        <div class="field">
+          <label for="cf-message">{c.message}</label>
+          <textarea id="cf-message" name="message" required></textarea>
+          <span class="err" data-err="message"></span>
+        </div>
+        <button class="btn btn-primary" type="submit" data-send>
+          {c.send} <span class="arrow">→</span>
+        </button>
+        <p class="success" data-success hidden>{c.success}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initForm() {
+    const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+    if (!form) return;
+    const send = form.querySelector<HTMLButtonElement>('[data-send]');
+    const success = form.querySelector<HTMLElement>('[data-success]');
+    const lang = document.documentElement.lang === 'pl' ? 'pl' : 'en';
+    const msg = {
+      required: lang === 'pl' ? 'To pole jest wymagane.' : 'This field is required.',
+      invalidEmail: lang === 'pl' ? 'Podaj poprawny adres e-mail.' : 'Please enter a valid email.',
+      sending: lang === 'pl' ? 'Wysyłanie…' : 'Sending…',
+      success: form.dataset.demoMessage || (lang === 'pl' ? 'To formularz demonstracyjny — wiadomość nie została wysłana ani zapisana.' : 'Demo form only — no message was sent or saved.'),
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll<HTMLElement>('.field').forEach((f) => f.classList.remove('error'));
+      const name = form.elements.namedItem('name') as HTMLInputElement;
+      const email = form.elements.namedItem('email') as HTMLInputElement;
+      const message = form.elements.namedItem('message') as HTMLTextAreaElement;
+      const setErr = (el: HTMLElement, key: 'name' | 'email' | 'message', text: string) => {
+        const field = el.closest('.field') as HTMLElement;
+        field?.classList.add('error');
+        const err = field?.querySelector<HTMLElement>('[data-err="' + key + '"]');
+        if (err) err.textContent = text;
+        ok = false;
+      };
+      if (!name.value.trim()) setErr(name, 'name', msg.required);
+      if (!email.value.trim()) setErr(email, 'email', msg.required);
+      else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) setErr(email, 'email', msg.invalidEmail);
+      if (!message.value.trim()) setErr(message, 'message', msg.required);
+
+      if (!ok) return;
+      if (send) { send.disabled = true; send.textContent = msg.sending; }
+      setTimeout(() => {
+        if (success) success.textContent = msg.success, (success.hidden = false);
+        form.reset();
+        if (send) { send.disabled = false; send.innerHTML = (lang === 'pl' ? 'Wyślij wiadomość' : 'Send message') + ' <span class="arrow">→</span>'; }
+      }, 700);
+    });
+  }
+  initForm();
+  document.addEventListener('astro:page-load', initForm);
+</script>

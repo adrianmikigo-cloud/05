@@ -1,0 +1,38 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { services } from '../data/services';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+---
+<section class="section services" id="services">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-index">02 — {t.sec.services}</span>
+      <h2 class="section-title">{t.services.title}</h2>
+      <p class="lead">{t.services.sub}</p>
+    </div>
+
+    <div class="services-grid">
+      {services.map((s, i) => (
+        <article class="service-card reveal" style={`transition-delay:${(i % 4) * 60}ms`}>
+          <div>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <svg class="svgic" aria-hidden="true"><use href={'#' + s.icon}></use></svg>
+            <h3>{s.title[lang]}</h3>
+            <p>{s.desc[lang]}</p>
+          </div>
+          <div class="tags">
+            {s.tags.map((tg) => <span>{tg}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .svgic { width: 40px; height: 40px; color: var(--accent); margin: 6px 0 14px; display: block; }
+</style>

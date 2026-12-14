@@ -1,0 +1,74 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { route } from '../utils';
+import { site } from '../data/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+const r = route(lang);
+
+const navLinks = [
+  { href: r + '#about', label: t.nav.about },
+  { href: r + '#services', label: t.nav.services },
+  { href: route(`${lang}/portfolio`), label: t.nav.portfolio },
+  { href: r + '#process', label: t.nav.process },
+  { href: r + '#skills', label: t.nav.skills },
+  { href: r + '#lab', label: t.nav.lab },
+  { href: route(`${lang}/contact`), label: t.nav.contact },
+];
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div>
+        <div class="big gradient-text">{t.brand}</div>
+        <p style="color:var(--fg-dim); max-width:34ch; margin-top:14px;">{t.footer.about}</p>
+        {site.socials.length > 0 && <div class="social-row">
+          {site.socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+          ))}
+        </div>}
+      </div>
+      <div>
+        <h4>{t.footer.navTitle}</h4>
+        <div class="flinks">
+          {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+        </div>
+      </div>
+      {site.socials.length > 0 && <div>
+        <h4>{t.footer.socialTitle}</h4>
+        <div class="flinks">
+          {site.socials.map((s) => (
+            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+          ))}
+        </div>
+      </div>}
+      {(site.email || site.phone || site.location) && <div>
+        <h4>{t.footer.contactTitle}</h4>
+        <div class="flinks">
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          {site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+          {site.location && <span style="color:var(--muted)">{site.location}</span>}
+        </div>
+      </div>}
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Graphic Design</span><span>Web Design</span><span>Branding</span>
+        <span>Motion</span><span>Art Direction</span><span>Creative Dev</span>
+        <span>Graphic Design</span><span>Web Design</span><span>Branding</span>
+        <span>Motion</span><span>Art Direction</span><span>Creative Dev</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {t.brand}. {t.footer.rights}</span>
+      <span>{t.footer.demoNote}</span>
+      <span>{t.footer.madeWith}</span>
+    </div>
+  </div>
+</footer>

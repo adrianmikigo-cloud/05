@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectDetail from '../../../components/ProjectDetail.astro';
+import { projects } from '../../../data/projects';
+import { getUI } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => {
+    const next = projects[(i + 1) % projects.length];
+    return { params: { slug: p.slug }, props: { lang: 'pl' as const, project: p, next } };
+  });
+}
+
+const { lang, project, next } = Astro.props;
+const t = getUI(lang);
+---
+<BaseLayout
+  lang={lang}
+  title={`${project.title[lang]} — QUBA`}
+  description={project.tagline[lang]}
+  image={project.cover}
+  type="article"
+>
+  <div class="subpage">
+    <ProjectDetail lang={lang} project={project} next={next} />
+  </div>
+</BaseLayout>

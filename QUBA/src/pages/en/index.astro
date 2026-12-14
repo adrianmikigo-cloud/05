@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Home from '../../components/Home.astro';
+import { getUI } from '../../i18n/ui';
+
+const t = getUI('en');
+---
+<BaseLayout
+  lang="en"
+  title="QUBA — Graphic & Web Designer | Premium Creative Portfolio"
+  description="An independent creative studio: branding, web design, art direction and motion. Portfolio of a graphic & web designer."
+  current="home"
+>
+  <Home lang="en" />
+</BaseLayout>
