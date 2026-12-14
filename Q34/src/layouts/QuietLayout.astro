@@ -1,0 +1,27 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/quiet.css';
+import type {Locale} from '../data/gallery';
+import {getGallery} from '../data/gallery';
+const {locale}=Astro.props as {locale:Locale};
+const c=getGallery(locale);const base=import.meta.env.BASE_URL;
+const canonical=new URL(`${base}${locale}/`,Astro.site??'https://example.com').toString();
+---
+<!doctype html>
+<html lang={locale} data-layout="01" data-style="02" data-palette="01">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#f2eee5"/>
+  <meta name="description" content={c.description}/><meta property="og:title" content={c.title}/><meta property="og:description" content={c.description}/><meta property="og:type" content="website"/>
+  <link rel="canonical" href={canonical}/><link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"/>
+  <title>{c.title}</title><script is:inline>document.documentElement.classList.add('js');</script><ClientRouter/>
+</head>
+<body>
+  <div class="page-grain" aria-hidden="true"></div><div class="reading-line"><span></span></div>
+  <div class="soft-loader" aria-hidden="true"><span>Q34</span><i></i><small>{locale==='en'?'TAKE YOUR TIME':'ZWOLNIJ NA CHWILĘ'}</small></div>
+  <div class="soft-cursor" aria-hidden="true"><span>↗</span></div>
+  <slot/>
+  <script src="../scripts/quiet-motion.ts"></script>
+</body>
+</html>

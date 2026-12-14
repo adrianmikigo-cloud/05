@@ -129,6 +129,15 @@ jobs:
         env:
           BASE: /05/QUBA-9/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Install Q34 studio dependencies
+        working-directory: Q34
+        run: npm ci
+      - name: Build Q34 studio
+        working-directory: Q34
+        run: npm run build
+        env:
+          BASE: /05/Q34/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Install TRS Berlin dependencies
         working-directory: TRS-BERLIN
         run: npm ci
@@ -235,6 +244,9 @@ jobs:
           # QUBA-9 — high-contrast edition with alternating dark chapters.
           mkdir -p "$PAGES_ARTIFACT/QUBA-9"
           cp -R QUBA-9/dist/. "$PAGES_ARTIFACT/QUBA-9/"
+          # Q34 — standalone graphic-design studio edition with its own brand and routes.
+          mkdir -p "$PAGES_ARTIFACT/Q34"
+          cp -R Q34/dist/. "$PAGES_ARTIFACT/Q34/"
           # TRS BERLIN — independent Astro transport and logistics site.
           mkdir -p "$PAGES_ARTIFACT/TRS-BERLIN"
           cp -R TRS-BERLIN/dist/. "$PAGES_ARTIFACT/TRS-BERLIN/"
