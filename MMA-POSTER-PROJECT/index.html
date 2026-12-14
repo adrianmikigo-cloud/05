@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="Testowy plakat promocyjny MMA — Fight Night, warstwy i logotypy partnerów.">
+  <title>MMA Poster Project · Test 01</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08090d;--panel:#11141a;--red:#e32c27;--cream:#f4f1ea;--muted:#9ba0a8;--line:#262a32}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -12%,#301116 0,transparent 38%),var(--bg);color:var(--cream);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{padding:36px 0 24px;border-bottom:1px solid var(--line)}
+    .eyebrow{font-size:.72rem;letter-spacing:.2em;color:#ff6b5b;font-weight:800;text-transform:uppercase}
+    h1{font-size:clamp(2rem,6vw,4.6rem);line-height:.96;letter-spacing:-.055em;margin:12px 0 14px;text-transform:uppercase}
+    .intro{max-width:700px;color:#c4c5c8;margin:0}
+    .status{display:inline-flex;align-items:center;gap:8px;border:1px solid #503033;background:#210f13;border-radius:999px;padding:6px 12px;font-size:.78rem;color:#ffd6cd;margin-top:18px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#ff4a3c;box-shadow:0 0 12px #ff4a3c}
+    main{padding:28px 0 60px}
+    .poster-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.8fr);gap:28px;align-items:center;background:linear-gradient(140deg,#15171d,#0d0f14);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 26px 80px #0008}
+    .poster-frame{background:#050609;border:1px solid #32343b;border-radius:12px;overflow:hidden;line-height:0;text-align:center}
+    .poster-frame img{display:block;width:min(100%,540px);height:auto;margin:auto}
+    .details{padding:10px 12px 10px 2px}
+    .details h2{font-size:1.7rem;line-height:1.1;margin:0 0 12px}
+    .details p{color:#b8bbc1;margin:0 0 16px}
+    .specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 24px}
+    .spec{border:1px solid var(--line);background:#0a0c10;border-radius:10px;padding:12px}
+    .spec b{display:block;font-size:1.1rem;color:var(--cream)}
+    .spec span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:9px;text-decoration:none;font-weight:800;font-size:.88rem;transition:transform .15s,background .15s}
+    .button:hover{transform:translateY(-1px)}
+    .primary{background:var(--red);color:white}.primary:hover{background:#ff3d35}
+    .secondary{border:1px solid #434751;color:var(--cream);background:#151820}.secondary:hover{background:#20242c}
+    .assets{margin-top:34px}
+    .assets h2{font-size:1.2rem;margin:0 0 14px}
+    .asset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .asset{display:block;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px;text-decoration:none;color:var(--cream)}
+    .asset:hover{border-color:#76403f;background:#17191f}
+    .asset strong{display:block;margin-bottom:4px}.asset small{color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.84rem}
+    footer a{color:#ffc2b7}
+    @media(max-width:760px){.poster-card{grid-template-columns:1fr;padding:12px;gap:18px}.details{padding:4px}.asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:420px){.wrap{width:min(100% - 24px,1120px)}.asset-grid{grid-template-columns:1fr}.poster-card{border-radius:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">MMA Poster Project · etap testowy</div>
+      <h1>Fight Night<br>Test 01</h1>
+      <p class="intro">Pierwszy pionowy plakat promocyjny z prawdziwym zawodnikiem i trzema oryginalnymi logotypami partnerów. Zobacz projekt w pełnej rozdzielczości albo pobierz warstwy do dalszego montażu.</p>
+      <div class="status"><span class="dot"></span> 1 plakat · 1080 × 1920 px · gotowy do oceny</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="poster-card" aria-labelledby="poster-title">
+      <a class="poster-frame" href="01-FINAL-POSTERS/MMA-POSTER-01.png" aria-label="Otwórz plakat w pełnej rozdzielczości">
+        <img src="06-PREVIEWS/PREVIEW-TEST-01.png" width="405" height="720" alt="Pionowy plakat Fight Night z zawodnikiem i logotypami SAR-POL, IQ Recycling oraz BACA">
+      </a>
+      <div class="details">
+        <div class="eyebrow">01 / Fight Night</div>
+        <h2 id="poster-title">Kampania partnerska</h2>
+        <p>Testowy kierunek łączy czerwone światło areny, metaliczną typografię, subtelny dym i iskry. Twarz oraz sylwetka pochodzą z oryginalnego zdjęcia — bez generowania nowej postaci.</p>
+        <div class="specs">
+          <div class="spec"><b>1080 × 1920</b><span>format telefonu</span></div>
+          <div class="spec"><b>3 oryginalne</b><span>logotypy partnerów</span></div>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="01-FINAL-POSTERS/MMA-POSTER-01.png" download>Pobierz plakat PNG</a>
+          <a class="button secondary" href="README.md">Opis projektu</a>
+        </div>
+      </div>
+    </section>
+    <section class="assets" aria-label="Pliki projektu">
+      <h2>Warstwy projektu</h2>
+      <div class="asset-grid">
+        <a class="asset" href="02-ATHLETE-CUTOUTS/ATHLETE-01-CUTOUT.png"><strong>Wycięty zawodnik</strong><small>PNG z przezroczystością</small></a>
+        <a class="asset" href="03-SPONSOR-LOGOS/SAR-POL.png"><strong>SAR-POL</strong><small>oryginalny znak · PNG alpha</small></a>
+        <a class="asset" href="03-SPONSOR-LOGOS/IQ-RECYCLING.png"><strong>IQ Recycling</strong><small>oryginalny znak · PNG alpha</small></a>
+        <a class="asset" href="03-SPONSOR-LOGOS/BACA.png"><strong>BACA</strong><small>oryginalny znak · PNG alpha</small></a>
+        <a class="asset" href="04-TRANSPARENT-EFFECTS/FX-RED-SMOKE.png"><strong>Dym</strong><small>osobna warstwa RGBA</small></a>
+        <a class="asset" href="04-TRANSPARENT-EFFECTS/FX-ARENA-RAYS.png"><strong>Światła areny</strong><small>osobna warstwa RGBA</small></a>
+        <a class="asset" href="04-TRANSPARENT-EFFECTS/FX-EMBER-SPARKS.png"><strong>Iskry</strong><small>osobna warstwa RGBA</small></a>
+        <a class="asset" href="04-TRANSPARENT-EFFECTS/PROMO-OVERLAY-TEST-01.png"><strong>Przezroczysta nakładka</strong><small>postać + efekty + typografia</small></a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">Źródła pozostają w `ReksioProms/PODZIEKOWANIA001/`. <a href="05-WORKFLOWS/COMFYUI-LAYER-GUIDE.md">Instrukcja warstw ComfyUI</a> · <a href="05-WORKFLOWS/build_test_poster.py">Skrypt budujący</a></div></footer>
+</body>
+</html>

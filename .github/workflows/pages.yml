@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/a087f16b-05]
   workflow_dispatch:
 
 permissions:
@@ -68,6 +68,10 @@ jobs:
           # including the _src working sources and _approved picks, so every graphic in the
           # repository is reachable from Pages. Only Python caches are dropped.
           rsync -a --exclude '__pycache__' --exclude '*.pyc' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
+          # MMA POSTER PROJECT — publish the single approval-test poster plus
+          # its transparent athlete/logo/effect layers and project notes.
+          mkdir -p "$PAGES_ARTIFACT/MMA-POSTER-PROJECT"
+          rsync -a --exclude '__pycache__' --exclude '*.pyc' MMA-POSTER-PROJECT/ "$PAGES_ARTIFACT/MMA-POSTER-PROJECT/"
           # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
           # Everything is plain ES modules, so the app ships as-is; the test
           # harness (puppeteer) is deliberately not published.
