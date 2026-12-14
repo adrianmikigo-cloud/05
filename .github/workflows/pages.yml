@@ -120,6 +120,15 @@ jobs:
         env:
           BASE: /05/QUBA-8/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Install QUBA contrast atlas dependencies
+        working-directory: QUBA-9
+        run: npm ci
+      - name: Build QUBA contrast atlas
+        working-directory: QUBA-9
+        run: npm run build
+        env:
+          BASE: /05/QUBA-9/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -214,6 +223,9 @@ jobs:
           # QUBA-8 — eight visibly distinct layout presets and live miniature preview.
           mkdir -p "$PAGES_ARTIFACT/QUBA-8"
           cp -R QUBA-8/dist/. "$PAGES_ARTIFACT/QUBA-8/"
+          # QUBA-9 — high-contrast edition with alternating dark chapters.
+          mkdir -p "$PAGES_ARTIFACT/QUBA-9"
+          cp -R QUBA-9/dist/. "$PAGES_ARTIFACT/QUBA-9/"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
