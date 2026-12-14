@@ -299,12 +299,12 @@ def place_athlete(layer: Image.Image, cutout: Image.Image) -> None:
     person = ImageEnhance.Contrast(cutout).enhance(1.07)
     person = ImageEnhance.Color(person).enhance(1.04)
     person = person.filter(ImageFilter.UnsharpMask(radius=1.2, percent=105, threshold=4))
-    target_h = 1300
+    target_h = 1180
     scale = target_h / person.height
     target_w = int(round(person.width * scale))
     person = person.resize((target_w, target_h), Image.Resampling.LANCZOS)
     x = (W - target_w) // 2
-    y = 335
+    y = 350
     alpha = np.asarray(person.getchannel("A"), dtype=np.uint8)
     # Subtle warm rim and shadow are derived from the real cutout alpha.
     dilated = cv2.dilate(alpha, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)))
@@ -325,52 +325,95 @@ def place_athlete(layer: Image.Image, cutout: Image.Image) -> None:
     layer.alpha_composite(person, (x, y))
 
 
+def bezier_curve(p0, p1, p2, p3, samples: int = 160) -> list[tuple[int, int]]:
+    points = []
+    for t in np.linspace(0.0, 1.0, samples):
+        u = 1.0 - t
+        x = u**3 * p0[0] + 3 * u**2 * t * p1[0] + 3 * u * t**2 * p2[0] + t**3 * p3[0]
+        y = u**3 * p0[1] + 3 * u**2 * t * p1[1] + 3 * u * t**2 * p2[1] + t**3 * p3[1]
+        points.append((int(round(x)), int(round(y))))
+    return points
+
+
+def make_logo_links() -> Image.Image:
+    """Three luminous paths tie the background sponsor marks into one unit."""
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    core = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd, cd = ImageDraw.Draw(glow, "RGBA"), ImageDraw.Draw(core, "RGBA")
+    paths = [
+        bezier_curve((172, 494), (280, 314), (800, 314), (908, 494)),
+        bezier_curve((172, 520), (28, 755), (170, 1290), (540, 1615)),
+        bezier_curve((908, 520), (1052, 755), (910, 1290), (540, 1615)),
+    ]
+    for pts in paths:
+        gd.line(pts, fill=(230, 37, 33, 104), width=30, joint="curve")
+        gd.line(pts, fill=(246, 69, 49, 115), width=14, joint="curve")
+        cd.line(pts, fill=(255, 178, 113, 188), width=5, joint="curve")
+        cd.line(pts, fill=(255, 239, 217, 195), width=2, joint="curve")
+    glow = glow.filter(ImageFilter.GaussianBlur(15))
+    result = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    result.alpha_composite(glow)
+    result.alpha_composite(core)
+    # Small hot nodes hint at one connected partnership circuit, not extra logos.
+    for x, y, color in [(172, 494, (255, 75, 47, 190)), (908, 494, (173, 225, 194, 185)), (540, 1615, (255, 76, 51, 195))]:
+        halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(halo, "RGBA").ellipse((x-28, y-28, x+28, y+28), fill=(*color[:3], 75))
+        result.alpha_composite(halo.filter(ImageFilter.GaussianBlur(16)))
+        ImageDraw.Draw(result, "RGBA").ellipse((x-5, y-5, x+5, y+5), fill=(255, 235, 210, 230))
+    result.save(EFFECTS / "FX-LOGO-LINKS.png", optimize=True)
+    return result
+
+
+def make_logo_triad(logos: dict[str, Image.Image]) -> Image.Image:
+    """Place the three original transparent marks as illuminated background nodes."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    specs = [
+        ("SAR-POL", 30, 402, 284, 190, (222, 52, 43)),
+        ("IQ RECYCLING", 766, 402, 284, 190, (41, 134, 97)),
+        ("BACA", 365, 1548, 350, 142, (222, 52, 43)),
+    ]
+    for name, x, y, card_w, card_h, accent in specs:
+        # Soft colored halo and drop shadow keep each mark legible in the scene.
+        halo = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        hd = ImageDraw.Draw(halo, "RGBA")
+        hd.rounded_rectangle((x-12, y-12, x+card_w+12, y+card_h+12), radius=25,
+                             fill=(*accent, 54))
+        layer.alpha_composite(halo.filter(ImageFilter.GaussianBlur(18)))
+        d = ImageDraw.Draw(layer, "RGBA")
+        d.rounded_rectangle((x+3, y+7, x+card_w+3, y+card_h+7), radius=16, fill=(0, 0, 0, 125))
+        d.rounded_rectangle((x, y, x+card_w, y+card_h), radius=16,
+                             fill=(247, 246, 240, 247), outline=(255, 213, 158, 225), width=2)
+        d.rounded_rectangle((x+8, y+8, x+card_w-8, y+card_h-8), radius=11,
+                             outline=(34, 37, 42, 38), width=1)
+        logo = fit_inside(logos[name], card_w - 28, card_h - 22)
+        px = x + (card_w - logo.width) // 2
+        py = y + (card_h - logo.height) // 2
+        layer.alpha_composite(logo, (px, py))
+    layer.save(EFFECTS / "LOGO-TRIAD-TEST-01.png", optimize=True)
+    return layer
+
+
 def add_header(overlay: Image.Image) -> None:
     d = ImageDraw.Draw(overlay, "RGBA")
-    # Header rules and campaign identifier.
     d.line((48, 42, 1032, 42), fill=(235, 45, 38, 220), width=3)
     text_spaced(d, (60, 62), "REKSIO FIGHT TEAM", font(23), PAPER, 2)
     d.text((1020, 65), "PROMO / 01", font=font(20), fill=(252, 103, 78), anchor="ra")
-    # Main lockup with a slight offset shadow; all copy remains fully editable.
-    title = "FIGHT NIGHT"
+    # The requested partnership headline is the main, high-contrast lockup.
+    title = "PARTNERZY"
     title_font = font(111)
     bbox = d.textbbox((0, 0), title, font=title_font, stroke_width=0)
     tw = bbox[2] - bbox[0]
     tx = (W - tw) // 2
-    d.text((tx + 4, 119 + 6), title, font=title_font, fill=(0, 0, 0, 155), stroke_width=1, stroke_fill=(0, 0, 0, 160))
-    d.text((tx, 119), title, font=title_font, fill=PAPER, stroke_width=1, stroke_fill=(255, 255, 255, 50))
-    # Compact accent bar and collaboration message.
-    d.rounded_rectangle((365, 260, 715, 267), radius=3, fill=(232, 45, 38, 235))
-    small = "KAMPANIA PARTNERSKA  •  WSPÓŁPRACA"
-    d.text((W // 2, 282), small, font=font(21, False), fill=(225, 219, 211), anchor="ma")
-    # Side labels / graphic markers.
-    d.rounded_rectangle((47, 330, 74, 478), radius=8, fill=(218, 38, 34, 225))
-    d.text((60, 345), "01", font=font(16), fill=PAPER, anchor="ma")
-    d.line((60, 379, 60, 459), fill=(255, 215, 192, 175), width=1)
-    text_spaced(d, (87, 328), "CHARAKTER  /  SIŁA  /  PASJA", font(15), (241, 226, 210, 215), 2)
-
-
-def add_sponsors(overlay: Image.Image, logos: dict[str, Image.Image]) -> None:
-    d = ImageDraw.Draw(overlay, "RGBA")
-    # Opaque footer panel is a deliberate graphic element on the transparent overlay.
-    d.rectangle((0, 1625, W, H), fill=(5, 7, 10, 242))
-    d.line((0, 1625, W, 1625), fill=(230, 45, 37, 235), width=3)
-    d.text((W // 2, 1645), "PARTNERZY WSPÓŁPRACY", font=font(23), fill=PAPER, anchor="ma")
-    d.line((351, 1681, 729, 1681), fill=(255, 255, 255, 45), width=1)
-    names = ["SAR-POL", "IQ RECYCLING", "BACA"]
-    x_positions = [34, 382, 730]
-    card_w, card_h, card_y = 316, 185, 1695
-    for name, x in zip(names, x_positions):
-        # Sponsor marks sit on clean white cards to retain original logo colours
-        # and the fine details of the supplied JPG artwork.
-        d.rounded_rectangle((x + 3, card_y + 5, x + card_w + 3, card_y + card_h + 5), radius=12, fill=(0, 0, 0, 125))
-        d.rounded_rectangle((x, card_y, x + card_w, card_y + card_h), radius=12,
-                            fill=(250, 250, 248, 255), outline=(205, 204, 202, 255), width=1)
-        logo = fit_inside(logos[name], card_w - 24, card_h - 20)
-        px = x + (card_w - logo.width) // 2
-        py = card_y + (card_h - logo.height) // 2
-        overlay.alpha_composite(logo, (px, py))
-    d.text((W // 2, 1892), "PARTNERZY  •  SPORT  •  SPOŁECZNOŚĆ", font=font(13, False), fill=(163, 161, 160), anchor="ma")
+    d.text((tx + 4, 117 + 6), title, font=title_font, fill=(0, 0, 0, 165), stroke_width=1, stroke_fill=(0, 0, 0, 180))
+    d.text((tx, 117), title, font=title_font, fill=PAPER, stroke_width=1, stroke_fill=(255, 255, 255, 60))
+    d.rounded_rectangle((412, 258, 668, 265), radius=3, fill=(232, 45, 38, 235))
+    d.text((W // 2, 281), "RAZEM DLA SPORTU", font=font(20, False), fill=(225, 219, 211), anchor="ma")
+    d.rounded_rectangle((47, 342, 74, 484), radius=8, fill=(218, 38, 34, 225))
+    d.text((60, 356), "01", font=font(16), fill=PAPER, anchor="ma")
+    d.line((60, 390, 60, 466), fill=(255, 215, 192, 175), width=1)
+    text_spaced(d, (87, 342), "WSPÓLNA SIŁA  /  WSPARCIE", font(15), (241, 226, 210, 215), 2)
+    d.line((48, 1864, 1032, 1864), fill=(225, 52, 44, 122), width=1)
+    d.text((W // 2, 1880), "REKSIO FIGHT TEAM  •  PARTNERZY", font=font(13, False), fill=(172, 168, 164), anchor="ma")
 
 
 def build() -> None:
@@ -388,21 +431,25 @@ def build() -> None:
     smoke = make_smoke()
     rays = make_rays()
     embers = make_embers()
+    logo_links = make_logo_links()
+    logo_triad = make_logo_triad(logos)
 
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    # Smoke and arena rays behind the authentic athlete photograph.
+    # Background atmosphere and the connected sponsor nodes are behind Reksio.
     overlay.alpha_composite(smoke)
     overlay.alpha_composite(rays)
-    # Ember layer is kept mostly at the outside edges; not drawn across the face.
+    overlay.alpha_composite(logo_links)
     overlay.alpha_composite(embers)
+    overlay.alpha_composite(logo_triad)
     place_athlete(overlay, cutout)
 
-    # Typography and the three sponsor cards are another independent layer.
-    # This keeps the athlete and effects re-composable in a layer-based editor.
+    # The title stays on its own layer in front of the composition.
     design = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     add_header(design)
-    add_sponsors(design, logos)
-    design.save(EFFECTS / "TYPE-AND-SPONSORS-TEST-01.png", optimize=True)
+    design.save(EFFECTS / "TYPE-PARTNERZY-TEST-01.png", optimize=True)
+    legacy_type = EFFECTS / "TYPE-AND-SPONSORS-TEST-01.png"
+    if legacy_type.exists():
+        legacy_type.unlink()
     overlay.alpha_composite(design)
 
     # Transparent combined artwork is supplied for use as a layer over other
@@ -418,13 +465,14 @@ def build() -> None:
     preview = final.resize((405, 720), Image.Resampling.LANCZOS)
     preview.save(PREVIEWS / "PREVIEW-TEST-01.png", optimize=True)
 
-    # Automated export checks: exact canvas, alpha-bearing assets, and exactly
-    # the three supplied sponsor companies on the footer.
+    # Automated export checks: exact canvas, transparent foreground layers, and
+    # the three supplied sponsor companies represented once in the backdrop.
     assert final.size == (W, H)
     assert len(list(POSTERS.glob("MMA-POSTER-*.png"))) == 1
     for p in [CUTOUTS / "ATHLETE-01-CUTOUT.png", *LOGOS.glob("*.png"),
               EFFECTS / "FX-RED-SMOKE.png", EFFECTS / "FX-ARENA-RAYS.png",
-              EFFECTS / "FX-EMBER-SPARKS.png", EFFECTS / "TYPE-AND-SPONSORS-TEST-01.png", overlay_path]:
+              EFFECTS / "FX-EMBER-SPARKS.png", EFFECTS / "FX-LOGO-LINKS.png",
+              EFFECTS / "LOGO-TRIAD-TEST-01.png", EFFECTS / "TYPE-PARTNERZY-TEST-01.png", overlay_path]:
         with Image.open(p) as im:
             assert im.mode == "RGBA", f"Expected transparent PNG: {p}"
     with Image.open(out) as check:

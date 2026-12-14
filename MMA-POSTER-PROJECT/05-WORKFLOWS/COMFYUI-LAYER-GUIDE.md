@@ -17,10 +17,12 @@ Od tła do przodu:
 1. `BASE-CANVAS-TEST-01.png` (nieprzezroczyste tło)
 2. `FX-RED-SMOKE.png`
 3. `FX-ARENA-RAYS.png`
-4. `FX-EMBER-SPARKS.png`
-5. `ATHLETE-01-CUTOUT.png`
-6. `TYPE-AND-SPONSORS-TEST-01.png`
+4. `FX-LOGO-LINKS.png` (smugi łączące trzy znaki)
+5. `FX-EMBER-SPARKS.png`
+6. `LOGO-TRIAD-TEST-01.png` (trzy oryginalne logotypy w tle)
+7. `ATHLETE-01-CUTOUT.png` (postać Reksio)
+8. `TYPE-PARTNERZY-TEST-01.png` (nagłówek „PARTNERZY”)
 
-`PROMO-OVERLAY-TEST-01.png` to gotowa, przezroczysta nakładka zawierająca warstwy 2–6; użyj jej zamiast dodawania ich osobno. `MMA-POSTER-01.png` jest spłaszczonym eksportem kontrolnym.
+`PROMO-OVERLAY-TEST-01.png` to gotowa, przezroczysta nakładka zawierająca warstwy 2–8; użyj jej zamiast dodawania ich osobno. `MMA-POSTER-01.png` jest spłaszczonym eksportem kontrolnym.
 
 Efekty atmosferyczne i świetlne są osobnymi bitmapami RGBA, a nie promptem/modelowym przetworzeniem twarzy. Dalsze node'y ComfyUI można dołożyć w osobnym wariancie po zatwierdzeniu tego testu.
