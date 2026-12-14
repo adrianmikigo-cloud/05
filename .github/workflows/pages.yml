@@ -244,15 +244,12 @@ jobs:
           # QUBA-9 — high-contrast edition with alternating dark chapters.
           mkdir -p "$PAGES_ARTIFACT/QUBA-9"
           cp -R QUBA-9/dist/. "$PAGES_ARTIFACT/QUBA-9/"
-<<<<<<< HEAD
           # Q34 — standalone graphic-design studio edition with its own brand and routes.
           mkdir -p "$PAGES_ARTIFACT/Q34"
           cp -R Q34/dist/. "$PAGES_ARTIFACT/Q34/"
-=======
           # TRS BERLIN — independent Astro transport and logistics site.
           mkdir -p "$PAGES_ARTIFACT/TRS-BERLIN"
           cp -R TRS-BERLIN/dist/. "$PAGES_ARTIFACT/TRS-BERLIN/"
->>>>>>> origin/main
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
