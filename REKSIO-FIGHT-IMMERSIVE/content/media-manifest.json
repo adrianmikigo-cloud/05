@@ -1,0 +1,22 @@
+{
+  "source_page": "https://adrianmikigo-cloud.github.io/01/www03/",
+  "source_repository": "https://github.com/adrianmikigo-cloud/01/tree/main/www03/assets/",
+  "notice": "Zdjęcia i logo skopiowano z publicznego katalogu www03 repozytorium 01. Treść nowej strony używa lokalnych kopii. Prawa do materiałów pozostają przy ich właścicielach.",
+  "assets": [
+    { "file": "public/images/druzyna-worki.jpg", "role": "trening drużynowy w sali", "source": "www03/assets/druzyna-worki.jpg" },
+    { "file": "public/images/galeria-druzyna.jpg", "role": "drużyna po treningu", "source": "www03/assets/galeria-druzyna.jpg" },
+    { "file": "public/images/galeria-dzieci.jpg", "role": "sekcja dzieci i młodzieży", "source": "www03/assets/galeria-dzieci.jpg" },
+    { "file": "public/images/galeria-gromda-win.jpg", "role": "zwycięstwo Przemysława Rekowskiego", "source": "www03/assets/galeria-gromda-win.jpg" },
+    { "file": "public/images/galeria-mistrzostwa.jpg", "role": "Mistrzostwa Polski Low Kick", "source": "www03/assets/galeria-mistrzostwa.jpg" },
+    { "file": "public/images/galeria-puchary-dfn.jpg", "role": "puchary i medale DFN", "source": "www03/assets/galeria-puchary-dfn.jpg" },
+    { "file": "public/images/hero-gala.jpg", "role": "hala i ring podczas wydarzenia", "source": "www03/assets/hero-gala.jpg" },
+    { "file": "public/images/hero-ring.jpg", "role": "Przemysław Rekowski w ringu", "source": "www03/assets/hero-ring.jpg" },
+    { "file": "public/images/hero-team.jpg", "role": "drużyna REKSIO Fight Team", "source": "www03/assets/hero-team.jpg" },
+    { "file": "public/images/logo-pzkb.png", "role": "logo Polskiego Związku Kickboxingu", "source": "www03/assets/logo-pzkb.png" },
+    { "file": "public/images/reksio-akcja-ring.jpg", "role": "akcja w ringu", "source": "www03/assets/reksio-akcja-ring.jpg" },
+    { "file": "public/images/reksio-profil.png", "role": "portret Przemysława Rekowskiego", "source": "www03/assets/reksio-profil.png" },
+    { "file": "public/images/reksio-puchar-gromda.jpg", "role": "trofeum GROMDA", "source": "www03/assets/reksio-puchar-gromda.jpg" },
+    { "file": "public/images/ring-widok-gora.jpg", "role": "ring podczas treningu", "source": "www03/assets/ring-widok-gora.jpg" },
+    { "file": "public/images/trenerzy-reksio-marina.jpg", "role": "kadra trenerska", "source": "www03/assets/trenerzy-reksio-marina.jpg" }
+  ]
+}

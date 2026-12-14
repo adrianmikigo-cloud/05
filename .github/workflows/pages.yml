@@ -160,6 +160,19 @@ jobs:
         env:
           BASE: /05/TRS-BERLIN-MOTION/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Set up Node 24 for REKSIO Fight Team Immersive
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install REKSIO Fight Team Immersive dependencies
+        working-directory: REKSIO-FIGHT-IMMERSIVE
+        run: npm ci
+      - name: Build REKSIO Fight Team Immersive
+        working-directory: REKSIO-FIGHT-IMMERSIVE
+        run: npm run build
+        env:
+          BASE: /05/REKSIO-FIGHT-IMMERSIVE/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -266,6 +279,9 @@ jobs:
           # TRS BERLIN MOTION — motion-rich Astro edition at /05/TRS-BERLIN-MOTION/.
           mkdir -p "$PAGES_ARTIFACT/TRS-BERLIN-MOTION"
           cp -R TRS-BERLIN-MOTION/dist/. "$PAGES_ARTIFACT/TRS-BERLIN-MOTION/"
+          # REKSIO FIGHT TEAM — standalone Astro / immersive edition.
+          mkdir -p "$PAGES_ARTIFACT/REKSIO-FIGHT-IMMERSIVE"
+          cp -R REKSIO-FIGHT-IMMERSIVE/dist/. "$PAGES_ARTIFACT/REKSIO-FIGHT-IMMERSIVE/"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
