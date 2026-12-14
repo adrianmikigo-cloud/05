@@ -1,33 +1,33 @@
-# MMA Poster Project — test 01
+# MMA Poster Project — pięć nowych wariantów
 
-Pierwszy plakat próbny przygotowany z materiałów `ReksioProms/PODZIEKOWANIA001/`. Po uwadze użytkownika kompozycja została zmieniona: **postać Reksio jest w centrum, trzy oryginalne logotypy firm znajdują się w tle i łączy je świetlny efekt; główny napis to „PARTNERZY”**. To nadal etap testowy: 1 plakat, nie komplet 10.
+Przygotowałem **5 kolejnych, pionowych plakatów** z Reksiem i trzema oryginalnymi logotypami partnerów. Każdy ma inny efekt i format **1080 × 1920 px**. Na plakatach nie ma napisów „PROMO / 01” ani numeracji wersji. Wariant testowy pozostaje w pliku `MMA-POSTER-01.png`.
 
-## Podgląd i pliki
+## Pięć nowych efektów
 
-- **Plakat końcowy:** `01-FINAL-POSTERS/MMA-POSTER-01.png` — 1080 × 1920 px, pionowy format telefonu.
-- **Podgląd:** `06-PREVIEWS/PREVIEW-TEST-01.png` — 405 × 720 px.
+| Plik | Efekt | Opis |
+|---|---|---|
+| `MMA-POSTER-02.png` | Elektryczne łuki | Rozgałęzione czerwono-białe błyskawice łączą trzy znaki. |
+| `MMA-POSTER-03.png` | Wstęgi dymu | Miękkie, wirujące pasma mgły prowadzą wzrok między logotypami. |
+| `MMA-POSTER-04.png` | Żar i iskry | Gorące smugi płomieni oraz unoszący się żar. |
+| `MMA-POSTER-05.png` | Lodowy łuk | Chłodne, krystaliczne linie, szron i cyjanowy blask. |
+| `MMA-POSTER-06.png` | Złote reflektory | Kinowe snopy światła, pył i złote flary. |
+
+## Pliki projektu
+
+- **Plakaty końcowe:** `01-FINAL-POSTERS/MMA-POSTER-01.png` … `MMA-POSTER-06.png`.
+- **Podglądy:** `06-PREVIEWS/PREVIEW-TEST-01.png` oraz `PREVIEW-02.png` … `PREVIEW-06.png`.
 - **Przezroczyste wycięcie Reksia:** `02-ATHLETE-CUTOUTS/ATHLETE-01-CUTOUT.png`.
-- **Maska wycięcia:** `02-ATHLETE-CUTOUTS/ATHLETE-01-MASK.png`.
-- **Logotypy na przezroczystym tle:** `03-SPONSOR-LOGOS/` — SAR-POL, IQ RECYCLING i BACA.
-- **Oddzielne warstwy:** `04-TRANSPARENT-EFFECTS/` — dym, światła areny, iskry, połączenie logotypów, kompozycja trzech znaków, typografia „PARTNERZY”, kompletna przezroczysta nakładka oraz baza.
+- **Trzy przezroczyste logotypy:** `03-SPONSOR-LOGOS/` — SAR-POL, IQ RECYCLING i BACA.
+- **Warstwy wariantów:** `04-TRANSPARENT-EFFECTS/VARIANTS/` — osobne bazy, efekty, nakładki i manifest dla wersji 02–06.
+- **Skrypty i instrukcje:** `05-WORKFLOWS/`.
 
-## Użyte materiały i zasady
+## Materiały i zasady
 
-- Postać Reksio pochodzi z oryginalnego zdjęcia `YvAKrOFw.jpg` z dostarczonego folderu. Zachowano jego prawdziwą twarz, sylwetkę, strój i detale; wykonano wycięcie tła oraz delikatną globalną korektę kontrastu i ostrości. Nie generowano ani nie podmieniano twarzy.
-- W tle są wyłącznie trzy oryginalne logotypy z dostarczonych plików: `SBp_sDUx.jpg` (SAR-POL), `cTJrEglZ.jpg` (IQ RECYCLING), `s72QUmbS.jpg` (BACA). Każdy występuje raz. Zachowano ich kolory i proporcje; białe tło źródłowych JPG usunięto, a znaki umieszczono na jasnych tabliczkach dla czytelności.
-- Logotypy ułożono wokół postaci, a osobna warstwa świetlnych smug łączy je w jeden układ partnerski.
-- Nie dodano daty, miejsca wydarzenia ani innych niepotwierdzonych informacji.
-- Oryginały źródłowe w `ReksioProms/PODZIEKOWANIA001/` nie zostały zmienione.
+- Reksio pochodzi z oryginalnego zdjęcia `ReksioProms/PODZIEKOWANIA001/YvAKrOFw.jpg`. Zachowano jego prawdziwą twarz, sylwetkę, strój i detale; nie generowano ani nie podmieniano twarzy.
+- W każdym plakacie występują dokładnie trzy oryginalne logotypy: SAR-POL (`SBp_sDUx.jpg`), IQ RECYCLING (`cTJrEglZ.jpg`) oraz BACA (`s72QUmbS.jpg`). Zachowano ich kolory i proporcje.
+- Dym, błyskawice, ogień, lód i światła są osobnymi warstwami RGBA; efekty nie zmieniają twarzy ani anatomii Reksia.
+- Nie dodano daty ani miejsca wydarzenia. Oryginały źródłowe pozostały bez zmian.
 
-## ComfyUI i warstwy
+## ComfyUI
 
-Wskazane repozytorium ComfyUI: <https://github.com/comfy-org/ComfyUI>. Pliki w `04-TRANSPARENT-EFFECTS/` są przygotowane jako niezależne warstwy RGBA do dalszego montażu. W tym środowisku nie było skonfigurowanego checkpointu generatywnego ani runtime'u ComfyUI, dlatego test został złożony lokalnym skryptem z oryginalnego zdjęcia, zapisanej maski i proceduralnych warstw efektów — bez udawania, że działał tu model generatywny. To także chroni tożsamość Reksia.
-
-Szczegółowa kolejność warstw i wskazówki importu są w `05-WORKFLOWS/COMFYUI-LAYER-GUIDE.md`. Skrypt odtwarzający plakat: `05-WORKFLOWS/build_test_poster.py`.
-
-## Kontrola jakości
-
-- Plakat ma dokładnie 1080 × 1920 px.
-- Wycięcie, logotypy i warstwy efektów są zapisane jako RGBA PNG.
-- Plakat zawiera trzy wymagane oryginalne logotypy, każdy raz, w tle połączonym świetlnymi smugami.
-- Przed przygotowaniem kolejnych prac warto zatwierdzić układ i poziom efektów tego testu.
+Warstwy są przygotowane do importu do ComfyUI. W tym środowisku nie było skonfigurowanego runtime'u ComfyUI ani checkpointu generatywnego, dlatego plakaty złożono lokalnym skryptem z oryginalnego zdjęcia i przezroczystych warstw efektów — bez udawania, że uruchomiono model generatywny. Instrukcja i kolejność warstw: `05-WORKFLOWS/COMFYUI-LAYER-GUIDE.md`.

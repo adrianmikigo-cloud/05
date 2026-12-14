@@ -1,28 +1,23 @@
-# ComfyUI — warstwy plakatu testowego
+# ComfyUI — warstwy plakatów PARTNERZY
 
-Materiały są gotowe do importu jako pełnowymiarowe warstwy 1080 × 1920. Ten zestaw nie wymaga modelu generatywnego do ponownego złożenia plakatu.
+Wszystkie plakaty są w pionie 1080 × 1920. Każdy nowy wariant ma osobną bazę, transparentną warstwę efektu i gotową nakładkę. Warianty nie zawierają tekstu „PROMO / 01” ani numeru nadrukowanego w grafice.
 
-## Szybki montaż w ComfyUI
+## Szybkie złożenie jednego wariantu
 
-1. Skopiuj pliki PNG z folderów `02-ATHLETE-CUTOUTS/` i `04-TRANSPARENT-EFFECTS/` do `ComfyUI/input/`.
-2. Dodaj węzły `Load Image` dla `BASE-CANVAS-TEST-01.png` oraz `PROMO-OVERLAY-TEST-01.png`.
-3. Połącz bazę do `destination`, nakładkę do `source` w `Image Composite Masked`; ustaw `x=0`, `y=0`, `resize_source=false`.
-4. `Load Image` dla PNG RGBA udostępnia maskę odwrotną do kanału alfa. Jeśli komponujesz osobne przezroczyste pliki, przeprowadź wyjście `MASK` przez `Invert Mask` i podłącz do wejścia `mask` w `Image Composite Masked`.
-5. Zapisz wynik przez `Save Image`.
+1. Skopiuj PNG z folderów `02-ATHLETE-CUTOUTS/`, `03-SPONSOR-LOGOS/` oraz `04-TRANSPARENT-EFFECTS/` do `ComfyUI/input/`.
+2. Dla wersji 02–06 wczytaj odpowiadający plik `BASE-V..png` jako tło i `OVERLAY-V..png` jako źródło.
+3. Połącz je w `Image Composite Masked` przy `x=0`, `y=0`, `resize_source=false`, a następnie zapisz przez `Save Image`.
+4. Jeśli dodajesz warstwy oddzielnie, kolejność jest następująca: baza → FX danego wariantu → `LOGO-TRIAD-TEST-01.png` → `ATHLETE-01-CUTOUT.png` → `TYPE-PARTNERZY-TEST-01.png`.
+5. `Load Image` dla PNG RGBA udostępnia maskę odwrotną do kanału alfa; przepuść `MASK` przez `Invert Mask` przed wejściem `mask` w `Image Composite Masked`.
 
-## Kolejność osobnych warstw
+## Efekty wariantów
 
-Od tła do przodu:
+- `FX-V02-ELECTRIC-LIGHTNING.png` — błyskawice i rozgałęzienia.
+- `FX-V03-SMOKE-RIBBON.png` — miękkie pasma dymu.
+- `FX-V04-EMBER-FIRE.png` — ogniste smugi i iskry.
+- `FX-V05-ICE-ARC.png` — chłodne łuki i kryształki.
+- `FX-V06-GOLD-SPOTLIGHT.png` — złote snopy światła, pył i flary.
 
-1. `BASE-CANVAS-TEST-01.png` (nieprzezroczyste tło)
-2. `FX-RED-SMOKE.png`
-3. `FX-ARENA-RAYS.png`
-4. `FX-LOGO-LINKS.png` (smugi łączące trzy znaki)
-5. `FX-EMBER-SPARKS.png`
-6. `LOGO-TRIAD-TEST-01.png` (trzy oryginalne logotypy w tle)
-7. `ATHLETE-01-CUTOUT.png` (postać Reksio)
-8. `TYPE-PARTNERZY-TEST-01.png` (nagłówek „PARTNERZY”)
+Każda przezroczysta warstwa FX łączy układ trzech oryginalnych logotypów. Wspólny wycięty Reksio, zestaw logo i typografia są osobnymi PNG, a gotowe nakładki dla poszczególnych wersji znajdują się w `04-TRANSPARENT-EFFECTS/VARIANTS/`.
 
-`PROMO-OVERLAY-TEST-01.png` to gotowa, przezroczysta nakładka zawierająca warstwy 2–8; użyj jej zamiast dodawania ich osobno. `MMA-POSTER-01.png` jest spłaszczonym eksportem kontrolnym.
-
-Efekty atmosferyczne i świetlne są osobnymi bitmapami RGBA, a nie promptem/modelowym przetworzeniem twarzy. Dalsze node'y ComfyUI można dołożyć w osobnym wariancie po zatwierdzeniu tego testu.
+Skrypty odtwarzające: `build_test_poster.py` (bazowy plakat) oraz `build_partner_variations.py` (pięć nowych wersji).
