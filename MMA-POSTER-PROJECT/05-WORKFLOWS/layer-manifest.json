@@ -1,0 +1,27 @@
+{
+  "project": "MMA Poster Project — Test 01",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "format": "vertical phone poster"
+  },
+  "poster": "01-FINAL-POSTERS/MMA-POSTER-01.png",
+  "layers_back_to_front": [
+    "04-TRANSPARENT-EFFECTS/BASE-CANVAS-TEST-01.png",
+    "04-TRANSPARENT-EFFECTS/FX-RED-SMOKE.png",
+    "04-TRANSPARENT-EFFECTS/FX-ARENA-RAYS.png",
+    "04-TRANSPARENT-EFFECTS/FX-EMBER-SPARKS.png",
+    "02-ATHLETE-CUTOUTS/ATHLETE-01-CUTOUT.png",
+    "04-TRANSPARENT-EFFECTS/TYPE-AND-SPONSORS-TEST-01.png"
+  ],
+  "transparent_combined_overlay": "04-TRANSPARENT-EFFECTS/PROMO-OVERLAY-TEST-01.png",
+  "original_sponsor_sources": {
+    "SAR-POL": "ReksioProms/PODZIEKOWANIA001/SBp_sDUx.jpg",
+    "IQ RECYCLING": "ReksioProms/PODZIEKOWANIA001/cTJrEglZ.jpg",
+    "BACA": "ReksioProms/PODZIEKOWANIA001/s72QUmbS.jpg"
+  },
+  "athlete_source": "ReksioProms/PODZIEKOWANIA001/YvAKrOFw.jpg",
+  "comfyui_source_repository": "https://github.com/comfy-org/ComfyUI",
+  "comfyui_rendered": false,
+  "render_note": "Composited locally from the supplied photo, saved mask, and transparent effect layers; no generated face or substitute athlete."
+}

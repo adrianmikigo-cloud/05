@@ -108,6 +108,10 @@ jobs:
           # including the _src working sources and _approved picks, so every graphic in the
           # repository is reachable from Pages. Only Python caches are dropped.
           rsync -a --exclude '__pycache__' --exclude '*.pyc' ReksioProms/ "$PAGES_ARTIFACT/ReksioProms/"
+          # MMA POSTER PROJECT — publish the single approval-test poster plus
+          # its transparent athlete/logo/effect layers and project notes.
+          mkdir -p "$PAGES_ARTIFACT/MMA-POSTER-PROJECT"
+          rsync -a --exclude '__pycache__' --exclude '*.pyc' MMA-POSTER-PROJECT/ "$PAGES_ARTIFACT/MMA-POSTER-PROJECT/"
           # UNIVERSAL ANIMATION STUDIO — offline production studio, no build step.
           # Everything is plain ES modules, so the app ships as-is; the test
           # harness (puppeteer) is deliberately not published.
