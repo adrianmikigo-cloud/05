@@ -1,0 +1,92 @@
+---
+import type {Locale} from '../data/gallery';
+import {getGallery} from '../data/gallery';
+const {locale}=Astro.props as {locale:Locale};
+const c=getGallery(locale);const base=import.meta.env.BASE_URL;const en=locale==='en';
+const languageHref=`${base}${en?'pl':'en'}/`;
+const categories=['all','identity','editorial','digital','art'];
+const categoryLabels=c.filters;
+const layouts=[['01','Siatka','Grid'],['02','Masonry','Masonry'],['03','Poziomo','Horizontal'],['04','Asymetria','Asymmetric'],['05','Indeks','Index'],['06','Mozaika','Mosaic'],['07','Pełny kadr','Full frame'],['08','Kompakt','Compact']];
+const styles=[['01','Edytorial','Editorial'],['02','Swiss','Swiss'],['03','Miękki','Soft'],['04','Brutal','Brutalist'],['05','Klasyczny','Classic'],['06','Tech','Tech'],['07','Ekspresja','Expressive'],['08','Minimal','Minimal']];
+const palettes=[
+ ['01','Len / atrament','Linen / ink','#eee9df','#29363a'],['02','Noc / cytryna','Night / lemon','#131b2a','#e6d95a'],['03','Oliwka / kość','Olive / bone','#e9e7d8','#40513c'],['04','Róża / wino','Rose / wine','#f1e1df','#722f42'],
+ ['05','Błękit / kobalt','Sky / cobalt','#e5eff0','#1749ad'],['06','Czerń / limonka','Black / lime','#171817','#c7f05a'],['07','Glina / piasek','Clay / sand','#eee0cf','#a8492f'],['08','Lila / śliwka','Lilac / plum','#e9e3f0','#513c72']
+];
+---
+<a href="#main" class="skip-link">{en?'Skip to content':'Przejdź do treści'}</a>
+<header class="site-header">
+  <a class="signature" href="#top" aria-label="QUBA — home"><span class="sig-symbol">q</span><span class="sig-name">quba<span class="registered">®</span></span></a>
+  <nav aria-label={en?'Main navigation':'Nawigacja główna'}><a href="#gallery">{c.nav[0]}</a><a href="#approach">{c.nav[1]}</a><a href="#services">{c.nav[2]}</a><a href="#contact">{c.nav[3]}</a></nav>
+  <div class="header-meta"><span class="available"><i></i>{c.availability}</span><a class="lang-switch" href={languageHref}>{en?'PL':'EN'} <span>↗</span></a><button class="nav-toggle" type="button" aria-label={en?'Open menu':'Otwórz menu'} aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-orb orb-one" aria-hidden="true"></div><div class="hero-orb orb-two" aria-hidden="true"></div>
+  <div class="hero-top"><span class="eyebrow"><i></i>{c.heroKicker}</span><span class="hero-year">{en?'EST. IN CURIOSITY':'Z CIEKAWOŚCI OD'}<br/>2022 — 2026</span></div>
+  <div class="hero-copy"><p class="hero-overline">{en?'A QUIET PRACTICE IN VISUAL COMMUNICATION':'SPOKOJNA PRAKTYKA PROJEKTOWANIA WIZUALNEGO'}</p><h1><span class="heading-line"><span>{c.heroA}</span></span><span class="heading-line second-line"><span>{c.heroB}</span><b aria-hidden="true">.</b></span></h1><div class="hero-footer"><p>{c.heroText}</p><a class="quiet-link" href="#gallery">{c.heroAction}<span>↓</span></a></div></div>
+  <div class="hero-image-wrap reveal"><div class="hero-image"><img src={`${base}img/${c.projects[0].image}`} alt={c.projects[0].title} fetchpriority="high"/><span class="image-index">01 / 12</span><span class="image-caption">{c.heroCaption}</span><div class="image-mark" aria-hidden="true">q</div></div><div class="hero-image-note"><span>{en?'FIG. 01':'IL. 01'}</span><span>{en?'FORM / LIGHT / MATTER':'FORMA / ŚWIATŁO / MATERIA'}</span></div></div>
+  <a class="scroll-note" href="#approach"><span class="scroll-stem"></span>{en?'SCROLL A LITTLE':'PRZEWIŃ TROCHĘ'}</a>
+  <span class="hero-side-index">Q—07 / {en?'INDEPENDENT DESIGN':'NIEZALEŻNE PROJEKTOWANIE'}</span>
+</section>
+<div class="soft-marquee" aria-hidden="true"><div class="marquee-track">{[...c.ticker,...c.ticker].map((item)=><span>{item}<i>·</i></span>)}</div></div>
+<button class="designlab-tab" type="button" data-designlab-open aria-controls="design-lab" aria-haspopup="dialog" aria-expanded="false"><span>{en?'DESIGN LAB':'DESIGN LAB'}</span><b>↗</b></button>
+<dialog class="design-drawer" id="design-lab" aria-labelledby="customizer-title">
+<section class="customizer section" aria-labelledby="customizer-title">
+  <div class="customizer-top"><button class="drawer-close" type="button" data-designlab-close aria-label={en?'Close Design Lab':'Zamknij Design Lab'}>×</button><div class="customizer-heading"><div><span class="customizer-kicker">{en?'QUBA DESIGN LAB / 07':'QUBA DESIGN LAB / 07'}</span><h2 id="customizer-title">{en?'Build your own direction.':'Ustaw własny kierunek.'}</h2><p>{en?'Choose a layout, a visual style and a colour palette. Changes apply instantly and stay saved on this device.':'Wybierz układ, styl wizualny i paletę kolorów. Zmiany widać od razu i zapisują się na tym urządzeniu.'}</p></div></div><button class="customizer-reset" type="button" data-choice-reset>{en?'Reset choices':'Przywróć domyślne'}</button></div>
+  <fieldset class="choice-group" data-custom-group="layout"><legend><span>01</span>{en?'LAYOUT':'UKŁAD'} <small>{en?'8 options':'8 wariantów'}</small></legend><div class="choice-options">{layouts.map(([id,pl,enLabel])=><button type="button" data-choice={id} data-choice-label={en?enLabel:pl} aria-pressed={id==='06'?'true':'false'}><span>{id}</span><strong>{en?enLabel:pl}</strong></button>)}</div></fieldset>
+  <fieldset class="choice-group" data-custom-group="style"><legend><span>02</span>{en?'VISUAL STYLE':'STYL WIZUALNY'} <small>{en?'8 options':'8 wariantów'}</small></legend><div class="choice-options">{styles.map(([id,pl,enLabel])=><button type="button" data-choice={id} data-choice-label={en?enLabel:pl} aria-pressed={id==='01'?'true':'false'}><span>{id}</span><strong>{en?enLabel:pl}</strong></button>)}</div></fieldset>
+  <fieldset class="choice-group" data-custom-group="palette"><legend><span>03</span>{en?'COLOUR PALETTE':'PALETA KOLORÓW'} <small>{en?'8 options':'8 wariantów'}</small></legend><div class="choice-options palette-options">{palettes.map(([id,pl,enLabel,paper,accent])=><button type="button" data-choice={id} data-choice-label={en?enLabel:pl} aria-pressed={id==='01'?'true':'false'} style={`--swatch-paper:${paper};--swatch-accent:${accent}`}><span>{id}</span><i class="palette-swatch" aria-hidden="true"></i><strong>{en?enLabel:pl}</strong></button>)}</div></fieldset>
+  <p class="choice-status" data-choice-status aria-live="polite" data-prefix={en?'Selected':'Wybrano'}>{en?'Selected':'Wybrano'}: {en?'Mosaic / Editorial / Linen / ink':'Mozaika / Edytorial / Len / atrament'}</p>
+</section></dialog>
+
+
+<section class="intro section" id="approach">
+  <div class="section-label reveal"><span>{c.introLabel}</span><span>{en?'NOT MORE / JUST RIGHT':'NIE WIĘCEJ / W SAM RAZ'}</span></div>
+  <div class="intro-grid"><h2 class="serif-heading reveal" data-split>{c.introTitle}</h2><div class="intro-note reveal"><span class="note-number">04</span><p>{c.introText}</p><span class="note-phrase">{c.introMark}</span></div></div>
+  <div class="intro-foot"><span>{en?'IDENTITY · EDITORIAL · IMAGE · DIGITAL':'IDENTYFIKACJA · EDYTORIAL · OBRAZ · DIGITAL'}</span><span>01 / 05</span></div>
+  <div class="intro-flower" aria-hidden="true"><svg viewBox="0 0 130 130" fill="none"><circle cx="65" cy="65" r="47" stroke="currentColor"/><ellipse cx="65" cy="36" rx="10" ry="24" stroke="currentColor"/><ellipse cx="65" cy="94" rx="10" ry="24" stroke="currentColor"/><ellipse cx="36" cy="65" rx="24" ry="10" stroke="currentColor"/><ellipse cx="94" cy="65" rx="24" ry="10" stroke="currentColor"/><circle cx="65" cy="65" r="5" fill="currentColor"/></svg></div>
+</section>
+
+<section class="gallery-section section" id="gallery">
+  <div class="section-label reveal"><span>{c.galleryLabel}</span><span>{en?'SELECTED VISUAL NOTES / 2022—26':'WYBRANE NOTATKI WIZUALNE / 2022—26'}</span></div>
+  <div class="gallery-heading"><h2 class="serif-heading reveal" data-split>{c.galleryTitle}</h2><p class="reveal">{c.galleryNote}</p></div>
+  <div class="gallery-tools reveal"><div class="filters" role="group" aria-label={en?'Filter gallery':'Filtruj galerię'}>{categoryLabels.map((label,i)=><button type="button" class:list={['filter-chip',i===0&&'selected']} data-filter={categories[i]} aria-pressed={i===0?'true':'false'}>{label}<sup>{i===0?'12':`0${i}`}</sup></button>)}</div><span class="gallery-count"><b data-visible-count>12</b> / 12</span></div>
+  <div class="rail-controls reveal" aria-label={en?'Gallery scrolling controls':'Sterowanie przewijaną galerią'}><span>{en?'DRAG OR USE ARROWS':'PRZESUŃ LUB UŻYJ STRZAŁEK'}</span><div><button type="button" data-rail-prev aria-label={en?'Scroll gallery left':'Przewiń galerię w lewo'}>←</button><button type="button" data-rail-next aria-label={en?'Scroll gallery right':'Przewiń galerię w prawo'}>→</button></div></div>
+  <div class="gallery-grid" data-gallery-grid tabindex="0" aria-label={en?'Horizontally scrolling project gallery':'Przewijana poziomo galeria projektów'}>
+    {c.projects.map((project,i)=><article class:list={['gallery-card','reveal',`card-${i+1}`,`image-${project.tone}`,`ratio-${project.size}`]} data-gallery-card data-category={project.kind}>
+      <button class="gallery-open" type="button" data-gallery-open data-index={i} aria-label={`${c.open}: ${project.title}`}>
+        <span class="artwork"><img src={`${base}img/${project.image}`} alt={`${project.title} — ${project.discipline}`} loading="lazy" decoding="async"/><span class="artwork-tint"></span><span class="artwork-code">Q—0{i+1}</span><span class="artwork-open">↗</span><span class="demo-badge">{c.demo}</span><span class="card-ornament" aria-hidden="true">✳</span></span>
+        <span class="card-caption"><span><strong>{project.title}</strong><small>{project.discipline}</small></span><span class="caption-arrow">↗</span></span>
+      </button>
+    </article>)}
+  </div>
+  <section class="trial-slider reveal" aria-label={en?'Experimental project slider':'Testowy slider projektów'}>
+    <div class="slider-heading"><span>{en?'A SMALL EXPERIMENT / 01':'MAŁY EKSPERYMENT / 01'}</span><h3>{en?'One project, in focus.':'Jeden projekt. W centrum uwagi.'}</h3><p>{en?'A simple, hands-on slider study — move through a few selected frames.':'Prosty, ręcznie sterowany slider — przewiń kilka wybranych kadrów.'}</p></div>
+    <div class="trial-frame"><figure><img data-trial-image src={`${base}img/${c.projects[0].image}`} alt={c.projects[0].title} loading="lazy"/><figcaption><strong data-trial-title>{c.projects[0].title}</strong><small data-trial-caption>{c.projects[0].discipline}</small></figcaption></figure><div class="trial-controls"><div class="trial-buttons"><button type="button" data-trial-prev aria-label={en?'Previous slide':'Poprzedni slajd'}>←</button><span data-trial-count>01 / 04</span><button type="button" data-trial-next aria-label={en?'Next slide':'Następny slajd'}>→</button></div><div class="trial-dots" role="group" aria-label={en?'Choose a slide':'Wybierz slajd'}>{c.projects.slice(0,4).map((project,i)=><button type="button" data-trial-dot={i} aria-label={`${en?'Show slide':'Pokaż slajd'} ${i+1}: ${project.title}`} aria-pressed={i===0?'true':'false'} class:list={i===0&&'active'}></button>)}</div><span class="trial-note">{en?'MANUAL CONTROL · NO AUTO-PLAY':'STEROWANIE RĘCZNE · BEZ AUTOPLAY'}</span></div></div>
+  </section>
+  <div class="gallery-end reveal"><span>{en?'12 WORKS / ONE SLOW LOOK':'12 PRAC / JEDNO UWAŻNE SPOJRZENIE'}</span><span>{en?'TAKE A MOMENT WITH EACH IMAGE':'ZATRZYMAJ SIĘ PRZY KAŻDYM OBRAZIE'}</span></div>
+</section>
+
+<section class="studio-section section">
+  <div class="section-label reveal"><span>{c.aboutLabel}</span><span>{en?'GOOD WORK / GOOD QUESTIONS':'DOBRA PRACA / DOBRE PYTANIA'}</span></div>
+  <div class="studio-grid"><div class="studio-figure reveal"><img src={`${base}img/${c.projects[5].image}`} alt={c.projects[5].title} loading="lazy"/><span class="figure-label">{en?'STUDIO STUDY / 02':'NOTATKA STUDIOWA / 02'}</span><span class="figure-dot"></span></div><div class="studio-copy"><span class="small-index reveal">{en?'A NOTE ON WORKING':'KILKA SŁÓW O PRACY'}</span><h2 class="serif-heading reveal" data-split>{c.aboutTitle}</h2><p class="reveal">{c.aboutText}</p><span class="studio-sign reveal">{c.aboutSign}</span></div></div>
+</section>
+
+<section class="services-section section" id="services">
+  <div class="section-label reveal"><span>{c.servicesLabel}</span><span>{en?'THOUGHTFUL BY DESIGN':'ZAPROJEKTOWANE Z NAMYSŁEM'}</span></div><h2 class="serif-heading reveal" data-split>{c.servicesTitle}</h2>
+  <div class="services-list">{c.services.map(([no,title,desc],i)=><article class="service-item reveal"><span>{no}</span><div><h3>{title}</h3><p>{desc}</p></div><b aria-hidden="true">{['↗','✳','◌','⌁'][i]}</b></article>)}</div>
+</section>
+
+<section class="contact-section section" id="contact">
+  <div class="contact-arc" aria-hidden="true"><i></i></div><div class="section-label reveal"><span>{c.contactLabel}</span><span>{en?'ONE THING AT A TIME':'JEDNA RZECZ NA RAZ'}</span></div>
+  <h2 class="contact-title reveal" data-split>{c.contactTitle}</h2><div class="contact-bottom reveal"><p>{c.contactText}</p><a class="contact-link" href="#contact-note">{c.contactAction}<span>↗</span></a></div><p class="contact-note reveal" id="contact-note">{c.contactNote}</p>
+</section>
+</main>
+<footer class="site-footer"><a class="footer-logo" href="#top">quba<span>®</span></a><span>{c.footer}</span><span>{c.footerNote}</span><a href="#top">{c.top}</a></footer>
+<dialog class="lightbox" data-lightbox aria-label={en?'Project image viewer':'Podgląd projektu'}>
+  <div class="lightbox-bar"><span class="lightbox-brand">quba<span>®</span> / <b data-lightbox-counter>01 / 12</b></span><button type="button" data-lightbox-close aria-label={c.close}>×</button></div>
+  <button class="lightbox-nav lightbox-prev" type="button" data-lightbox-prev aria-label={c.previous}>←</button>
+  <figure><img data-lightbox-image src="" alt=""/><figcaption><span><strong data-lightbox-title></strong><small data-lightbox-caption></small></span><span class="lightbox-demo">{c.demo}</span></figcaption></figure>
+  <button class="lightbox-nav lightbox-next" type="button" data-lightbox-next aria-label={c.next}>→</button>
+  <form method="dialog" class="lightbox-dismiss"><button aria-label={c.close}>{c.close}</button></form>
+</dialog>
