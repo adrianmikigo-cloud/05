@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title,
+  description = 'Transport drogowy, spedycja i logistyka w Europie. TRS Berlin — pewny rytm dla Twojego ładunku.',
+  image = 'images/hero-truck.jpg',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const imagePath = image.startsWith('http') ? image : `${base}${image.replace(/^\/+/, '')}`;
+const imageUrl = Astro.site ? new URL(imagePath, Astro.site).toString() : imagePath;
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preload" as="image" href={`${base}images/hero-truck.jpg`} fetchpriority="high" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <slot />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

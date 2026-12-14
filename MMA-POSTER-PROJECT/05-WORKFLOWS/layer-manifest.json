@@ -1,0 +1,78 @@
+{
+  "project": "MMA Poster Project — Partnerzy",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "format": "vertical phone poster"
+  },
+  "poster": "01-FINAL-POSTERS/MMA-POSTER-01.png",
+  "requested_headline": "PARTNERZY",
+  "visible_promo_numbering": false,
+  "layers_back_to_front": [
+    "04-TRANSPARENT-EFFECTS/BASE-CANVAS-TEST-01.png",
+    "04-TRANSPARENT-EFFECTS/FX-RED-SMOKE.png",
+    "04-TRANSPARENT-EFFECTS/FX-ARENA-RAYS.png",
+    "04-TRANSPARENT-EFFECTS/FX-LOGO-LINKS.png",
+    "04-TRANSPARENT-EFFECTS/FX-EMBER-SPARKS.png",
+    "04-TRANSPARENT-EFFECTS/LOGO-TRIAD-TEST-01.png",
+    "02-ATHLETE-CUTOUTS/ATHLETE-01-CUTOUT.png",
+    "04-TRANSPARENT-EFFECTS/TYPE-PARTNERZY-TEST-01.png"
+  ],
+  "transparent_combined_overlay": "04-TRANSPARENT-EFFECTS/PROMO-OVERLAY-TEST-01.png",
+  "new_variants": [
+    {
+      "poster": "01-FINAL-POSTERS/MMA-POSTER-02.png",
+      "effect": "Elektryczne łuki",
+      "base": "04-TRANSPARENT-EFFECTS/VARIANTS/BASE-V02-ELECTRIC-LIGHTNING.png",
+      "fx": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V02-ELECTRIC-LIGHTNING.png",
+      "overlay": "04-TRANSPARENT-EFFECTS/VARIANTS/OVERLAY-V02-ELECTRIC-LIGHTNING.png",
+      "preview": "06-PREVIEWS/PREVIEW-02.png"
+    },
+    {
+      "poster": "01-FINAL-POSTERS/MMA-POSTER-03.png",
+      "effect": "Wstęgi dymu",
+      "base": "04-TRANSPARENT-EFFECTS/VARIANTS/BASE-V03-SMOKE-RIBBON.png",
+      "fx": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V03-SMOKE-RIBBON.png",
+      "overlay": "04-TRANSPARENT-EFFECTS/VARIANTS/OVERLAY-V03-SMOKE-RIBBON.png",
+      "preview": "06-PREVIEWS/PREVIEW-03.png"
+    },
+    {
+      "poster": "01-FINAL-POSTERS/MMA-POSTER-04.png",
+      "effect": "Żar i iskry",
+      "base": "04-TRANSPARENT-EFFECTS/VARIANTS/BASE-V04-EMBER-FIRE.png",
+      "fx": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V04-EMBER-FIRE.png",
+      "overlay": "04-TRANSPARENT-EFFECTS/VARIANTS/OVERLAY-V04-EMBER-FIRE.png",
+      "preview": "06-PREVIEWS/PREVIEW-04.png"
+    },
+    {
+      "poster": "01-FINAL-POSTERS/MMA-POSTER-05.png",
+      "effect": "Lodowy łuk",
+      "base": "04-TRANSPARENT-EFFECTS/VARIANTS/BASE-V05-ICE-ARC.png",
+      "fx": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V05-ICE-ARC.png",
+      "overlay": "04-TRANSPARENT-EFFECTS/VARIANTS/OVERLAY-V05-ICE-ARC.png",
+      "preview": "06-PREVIEWS/PREVIEW-05.png"
+    },
+    {
+      "poster": "01-FINAL-POSTERS/MMA-POSTER-06.png",
+      "effect": "Złote reflektory",
+      "base": "04-TRANSPARENT-EFFECTS/VARIANTS/BASE-V06-GOLD-SPOTLIGHT.png",
+      "fx": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V06-GOLD-SPOTLIGHT.png",
+      "overlay": "04-TRANSPARENT-EFFECTS/VARIANTS/OVERLAY-V06-GOLD-SPOTLIGHT.png",
+      "preview": "06-PREVIEWS/PREVIEW-06.png"
+    }
+  ],
+  "shared_layers": {
+    "athlete_cutout": "02-ATHLETE-CUTOUTS/ATHLETE-01-CUTOUT.png",
+    "logo_triad": "04-TRANSPARENT-EFFECTS/LOGO-TRIAD-TEST-01.png",
+    "typography": "04-TRANSPARENT-EFFECTS/TYPE-PARTNERZY-TEST-01.png"
+  },
+  "original_sponsor_sources": {
+    "SAR-POL": "ReksioProms/PODZIEKOWANIA001/SBp_sDUx.jpg",
+    "IQ RECYCLING": "ReksioProms/PODZIEKOWANIA001/cTJrEglZ.jpg",
+    "BACA": "ReksioProms/PODZIEKOWANIA001/s72QUmbS.jpg"
+  },
+  "athlete_source": "ReksioProms/PODZIEKOWANIA001/YvAKrOFw.jpg",
+  "comfyui_source_repository": "https://github.com/comfy-org/ComfyUI",
+  "comfyui_rendered": false,
+  "render_note": "Composited locally from the supplied Reksio photo, saved mask, original sponsor logos and transparent effect layers; no generated face or substitute character."
+}
