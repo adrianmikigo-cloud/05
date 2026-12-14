@@ -1,0 +1,93 @@
+---
+import type { Locale } from '../data/content';
+import { getContent } from '../data/content';
+const { locale } = Astro.props as { locale: Locale };
+const c = getContent(locale);
+const base = import.meta.env.BASE_URL;
+const languageHref = `${base}${locale === 'pl' ? 'en' : 'pl'}/`;
+const en = locale === 'en';
+---
+<a class="skip-link" href="#main">{en ? 'Skip to content' : 'Przejdź do treści'}</a>
+<header class="topbar">
+  <a class="wordmark magnetic" href={`#top`} aria-label="QUBA home">Q<span>U</span>BA<sup>®</sup></a>
+  <nav aria-label={en ? 'Main navigation' : 'Nawigacja główna'}>
+    <a href="#work">{c.nav[0]}</a><a href="#studio">{c.nav[1]}</a><a href="#services">{c.nav[2]}</a><a href="#lab">{c.nav[3]}</a>
+  </nav>
+  <div class="top-actions"><span class="availability"><i></i>{en ? 'AVAILABLE / 2026' : 'DOSTĘPNI / 2026'}</span><a class="lang" href={languageHref} aria-label={en ? 'Switch to Polish' : 'Switch to English'}>{en ? 'PL' : 'EN'} <span>↗</span></a><button class="menu-button" type="button" aria-label={en ? 'Open menu' : 'Otwórz menu'}><span></span><span></span></button></div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <canvas class="hero-canvas" data-particles aria-hidden="true"></canvas>
+    <div class="hero-glow glow-one" aria-hidden="true"></div><div class="hero-glow glow-two" aria-hidden="true"></div>
+    <div class="hero-meta"><span class="eyebrow"><i class="live-dot"></i>{c.eyebrow}</span><span class="hero-index">52°13' N — 21°00' E</span></div>
+    <div class="hero-title-wrap">
+      <h1><span class="hero-line"><span>{c.line1}</span></span><span class="hero-line hero-line-two"><span>{c.line2}</span><b class="asterisk" aria-hidden="true">✳</b></span></h1>
+      <div class="hero-bottom"><p>{c.heroText}</p><div class="hero-links"><a class="button button-lime magnetic" href="#work">{c.ctaWork}<span>↘</span></a><a class="text-link" href="#contact">{c.ctaContact}<span>↗</span></a></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+      <div class="art-sun"></div><div class="art-shard shard-one"></div><div class="art-shard shard-two"></div><div class="art-ring"></div>
+      <div class="art-label art-label-a">Q—01 / 26</div><div class="art-label art-label-b">IN MOTION, ALWAYS</div>
+    </div>
+    <a href="#manifesto" class="scroll-cue"><span class="scroll-cue-line"></span>{c.scroll}</a>
+    <div class="hero-side-note">CREATIVE PRACTICE / VISUAL SYSTEMS / MOVING IMAGE</div>
+  </section>
+  <div class="ticker" aria-label={c.ticker.join(', ')}><div class="ticker-track">{[...c.ticker,...c.ticker].map((word) => <span>{word}<i>✳</i></span>)}</div></div>
+
+  <section class="manifesto section-pad" id="manifesto">
+    <div class="section-kicker reveal"><span>{c.introLabel}</span><span>QUBA / STUDIO NOTE 001</span></div>
+    <div class="manifesto-grid"><h2 class="display reveal" data-split>{c.introTitle}</h2><div class="manifesto-copy reveal"><p>{c.intro}</p><div class="manifesto-stamp"><span>Q</span><small>{c.introNote}</small><i>✳</i></div></div></div>
+    <div class="manifesto-rule"><span>DESIGN / CULTURE / CODE</span><span>SCROLL TO EXPLORE ↓</span></div>
+  </section>
+
+  <section class="work-section section-pad" id="work">
+    <div class="section-kicker reveal"><span>{c.workLabel}</span><span>2023 — 2026</span></div>
+    <div class="work-heading"><h2 class="display reveal" data-split>{c.workTitle}</h2><p class="reveal">{c.workMore}</p></div>
+    <div class="filters reveal" role="group" aria-label={en ? 'Filter projects' : 'Filtruj projekty'}>{c.filters.map((filter, i) => <button type="button" class:list={['filter-chip', i === 0 && 'is-active']} data-filter={['all','branding','digital','campaigns','art-direction'][i]} aria-pressed={i === 0 ? 'true' : 'false'}>{filter}<sup>{i === 0 ? '06' : `0${i}`}</sup></button>)}</div>
+    <div class="project-grid">
+      {c.projects.map((project, i) => <article class:list={['project-card','reveal',`project-${i + 1}`, project.shape === 'tall' && 'project-tall']} data-category={['branding','digital','campaigns','art-direction','digital','branding'][i]} data-project data-tilt>
+        <a class="project-link" href="#contact" aria-label={`${project.name} — ${c.projectDemo}`}>
+          <div class="project-visual"><img src={`${base}img/${project.image}`} alt={`${project.name} — ${project.type}`} loading="lazy" decoding="async" />
+            <div class="image-wash"></div><span class="project-number">0{i + 1} / 06</span><span class="project-open">↗</span>
+            <div class="project-overlay"><span class="project-kind">{project.type}</span><span class="project-concept">{c.projectDemo}</span></div>
+            <div class="project-orbit" aria-hidden="true">✳</div>
+          </div><div class="project-caption"><h3>{project.name}</h3><span>{project.type}</span></div>
+        </a>
+      </article>)}
+    </div>
+    <div class="work-end reveal"><span>01 — 06 / {c.demo}</span><a href="#contact" class="round-link magnetic" aria-label={c.ctaContact}>↘</a></div>
+  </section>
+
+  <section class="services-section section-pad" id="services">
+    <div class="section-kicker reveal"><span>{c.servicesLabel}</span><span>ONE STUDIO / MANY FREQUENCIES</span></div>
+    <h2 class="display services-title reveal" data-split>{c.servicesTitle}</h2>
+    <div class="service-list">{c.services.map(([no,title,desc],i) => <article class="service-row reveal" data-service>
+      <span class="service-no">{no}</span><div class="service-name"><h3>{title}</h3><p>{desc}</p></div><div class="service-glyph" aria-hidden="true"><span>{['✳','◉','⌘','〰','✣','↗'][i]}</span></div><span class="service-arrow">↗</span>
+    </article>)}</div>
+    <div class="services-foot"><span>STRATEGY — DESIGN — EXPERIENCE</span><span>THINK / MAKE / REPEAT</span></div>
+  </section>
+
+  <section class="process-section section-pad" id="studio">
+    <div class="process-glow" aria-hidden="true"></div><div class="section-kicker reveal"><span>{c.processLabel}</span><span>NO SHORTCUTS / JUST GOOD QUESTIONS</span></div>
+    <div class="process-intro"><h2 class="display reveal" data-split>{c.processTitle}</h2><div class="process-orbit" aria-hidden="true"><div class="process-orbit-core">Q</div><i></i><b></b></div></div>
+    <div class="process-steps">{c.process.map((step,i) => <div class="process-step reveal" data-step><span class="step-no">0{i+1}</span><div class="step-dot"><i></i></div><h3>{step}</h3><span class="step-spark">✳</span></div>)}</div>
+    <div class="process-bottom"><span>THOUGHTFUL BY NATURE</span><span>UNEXPECTED BY DESIGN</span></div>
+  </section>
+
+  <section class="lab-section section-pad" id="lab">
+    <div class="section-kicker reveal"><span>{c.labLabel}</span><span>INTERACTIVE STUDY / 001</span></div>
+    <div class="lab-grid"><div class="lab-copy"><h2 class="display reveal" data-split>{c.labTitle}</h2><p class="reveal">{c.labText}</p><span class="lab-hint reveal"><i></i>{c.labHint}</span></div>
+      <div class="lab-canvas-wrap reveal"><canvas data-lab-canvas aria-label={en ? 'Interactive generative art canvas' : 'Interaktywne płótno sztuki generatywnej'}></canvas><div class="lab-crosshair">+</div><span class="lab-coord">X <b data-x>000</b> / Y <b data-y>000</b></span><span class="lab-caption">FIELD STUDY Nº 01</span><button class="lab-reset" type="button" data-reset aria-label={en ? 'Regenerate artwork' : 'Wygeneruj kompozycję ponownie'}>⟳</button></div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-backdrop" aria-hidden="true"><div class="contact-disc"></div><div class="contact-line"></div></div>
+    <div class="contact-content section-pad"><div class="section-kicker reveal"><span>{c.contactLabel}</span><span>YOUR IDEA / OUR NEXT OBSESSION</span></div>
+      <h2 class="contact-title reveal" data-split>{c.contactTitle}</h2><div class="contact-bottom reveal"><p>{c.contactText}</p><a class="contact-button magnetic" href="#contact-note" aria-label={c.contactCta}><span>{c.contactCta}</span><b>↗</b></a></div>
+      <p class="contact-note reveal" id="contact-note">{c.contactNote}</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><a class="footer-mark" href="#top">Q<span>U</span>BA<sup>®</sup></a><span>{c.footer}</span><span>{c.demo}</span><a href="#top" class="back-top">{c.back}</a></footer>
+<div class="cursor-label" aria-hidden="true">{c.cursor}</div>

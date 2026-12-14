@@ -1,0 +1,38 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/site.css';
+import type { Locale } from '../data/content';
+import { getContent } from '../data/content';
+const { locale } = Astro.props as { locale: Locale };
+const copy = getContent(locale);
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(`${base}${locale}/`, Astro.site ?? 'https://example.com').toString();
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="description" content={copy.description} />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>{copy.title}</title>
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="scroll-meter" aria-hidden="true"><span></span></div>
+    <div class="loader" aria-hidden="true"><div class="loader-mark">Q<span>U</span>BA</div><div class="loader-line"><i></i></div><small>FORM / MOTION / FEELING</small></div>
+    <div class="pointer-core" aria-hidden="true"></div><div class="pointer-orbit" aria-hidden="true"><span>Q</span></div>
+    <slot />
+    <script src="../scripts/motion.ts"></script>
+  </body>
+</html>
