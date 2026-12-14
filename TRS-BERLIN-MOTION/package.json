@@ -1,0 +1,23 @@
+{
+  "name": "trs-berlin-motion-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Motion-first, interaktywna strona transportowo-logistyczna TRS Berlin w Astro.",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "start": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8"
+  }
+}
