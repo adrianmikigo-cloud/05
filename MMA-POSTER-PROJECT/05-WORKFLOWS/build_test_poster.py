@@ -294,7 +294,7 @@ def make_background() -> Image.Image:
     return bg
 
 
-def place_athlete(layer: Image.Image, cutout: Image.Image) -> None:
+def place_athlete(layer: Image.Image, cutout: Image.Image, rim_color: tuple[int, int, int] = (255, 46, 27)) -> None:
     # Mild global contrast/saturation only. No local face/body retouching.
     person = ImageEnhance.Contrast(cutout).enhance(1.07)
     person = ImageEnhance.Color(person).enhance(1.04)
@@ -312,9 +312,9 @@ def place_athlete(layer: Image.Image, cutout: Image.Image) -> None:
     rim = cv2.GaussianBlur(rim, (0, 0), 5.5)
     rim = np.uint8(np.clip(rim.astype(np.float32) * 0.48, 0, 95))
     rim_rgba = np.zeros((target_h, target_w, 4), dtype=np.uint8)
-    rim_rgba[:, :, 0] = 255
-    rim_rgba[:, :, 1] = 46
-    rim_rgba[:, :, 2] = 27
+    rim_rgba[:, :, 0] = rim_color[0]
+    rim_rgba[:, :, 1] = rim_color[1]
+    rim_rgba[:, :, 2] = rim_color[2]
     rim_rgba[:, :, 3] = rim
     layer.alpha_composite(Image.fromarray(rim_rgba, "RGBA"), (x, y + 2))
     # Shifted soft shadow behind the athlete.
@@ -397,7 +397,6 @@ def add_header(overlay: Image.Image) -> None:
     d = ImageDraw.Draw(overlay, "RGBA")
     d.line((48, 42, 1032, 42), fill=(235, 45, 38, 220), width=3)
     text_spaced(d, (60, 62), "REKSIO FIGHT TEAM", font(23), PAPER, 2)
-    d.text((1020, 65), "PROMO / 01", font=font(20), fill=(252, 103, 78), anchor="ra")
     # The requested partnership headline is the main, high-contrast lockup.
     title = "PARTNERZY"
     title_font = font(111)
@@ -408,10 +407,8 @@ def add_header(overlay: Image.Image) -> None:
     d.text((tx, 117), title, font=title_font, fill=PAPER, stroke_width=1, stroke_fill=(255, 255, 255, 60))
     d.rounded_rectangle((412, 258, 668, 265), radius=3, fill=(232, 45, 38, 235))
     d.text((W // 2, 281), "RAZEM DLA SPORTU", font=font(20, False), fill=(225, 219, 211), anchor="ma")
-    d.rounded_rectangle((47, 342, 74, 484), radius=8, fill=(218, 38, 34, 225))
-    d.text((60, 356), "01", font=font(16), fill=PAPER, anchor="ma")
-    d.line((60, 390, 60, 466), fill=(255, 215, 192, 175), width=1)
-    text_spaced(d, (87, 342), "WSPÓLNA SIŁA  /  WSPARCIE", font(15), (241, 226, 210, 215), 2)
+    d.line((48, 342, 48, 478), fill=(218, 38, 34, 235), width=4)
+    text_spaced(d, (64, 342), "WSPÓLNA SIŁA  /  WSPARCIE", font(15), (241, 226, 210, 215), 2)
     d.line((48, 1864, 1032, 1864), fill=(225, 52, 44, 122), width=1)
     d.text((W // 2, 1880), "REKSIO FIGHT TEAM  •  PARTNERZY", font=font(13, False), fill=(172, 168, 164), anchor="ma")
 
@@ -468,7 +465,7 @@ def build() -> None:
     # Automated export checks: exact canvas, transparent foreground layers, and
     # the three supplied sponsor companies represented once in the backdrop.
     assert final.size == (W, H)
-    assert len(list(POSTERS.glob("MMA-POSTER-*.png"))) == 1
+    assert (POSTERS / "MMA-POSTER-01.png").exists()
     for p in [CUTOUTS / "ATHLETE-01-CUTOUT.png", *LOGOS.glob("*.png"),
               EFFECTS / "FX-RED-SMOKE.png", EFFECTS / "FX-ARENA-RAYS.png",
               EFFECTS / "FX-EMBER-SPARKS.png", EFFECTS / "FX-LOGO-LINKS.png",

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "02",
+    "poster": "01-FINAL-POSTERS/MMA-POSTER-02.png",
+    "preview": "06-PREVIEWS/PREVIEW-02.png",
+    "effect": "Elektryczne łuki",
+    "effect_file": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V02-ELECTRIC-LIGHTNING.png",
+    "effect_description": "Rozgałęzione czerwono-białe błyskawice spinające trzy znaki."
+  },
+  {
+    "id": "03",
+    "poster": "01-FINAL-POSTERS/MMA-POSTER-03.png",
+    "preview": "06-PREVIEWS/PREVIEW-03.png",
+    "effect": "Wstęgi dymu",
+    "effect_file": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V03-SMOKE-RIBBON.png",
+    "effect_description": "Miękkie, wirujące pasma mgły łączą logotypy bez ostrych błysków."
+  },
+  {
+    "id": "04",
+    "poster": "01-FINAL-POSTERS/MMA-POSTER-04.png",
+    "preview": "06-PREVIEWS/PREVIEW-04.png",
+    "effect": "Żar i iskry",
+    "effect_file": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V04-EMBER-FIRE.png",
+    "effect_description": "Gorące smugi płomieni i unoszący się żar prowadzą wzrok między znakami."
+  },
+  {
+    "id": "05",
+    "poster": "01-FINAL-POSTERS/MMA-POSTER-05.png",
+    "preview": "06-PREVIEWS/PREVIEW-05.png",
+    "effect": "Lodowy łuk",
+    "effect_file": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V05-ICE-ARC.png",
+    "effect_description": "Chłodne, krystaliczne linie i szronowy blask łączą trzy logotypy."
+  },
+  {
+    "id": "06",
+    "poster": "01-FINAL-POSTERS/MMA-POSTER-06.png",
+    "preview": "06-PREVIEWS/PREVIEW-06.png",
+    "effect": "Złote reflektory",
+    "effect_file": "04-TRANSPARENT-EFFECTS/VARIANTS/FX-V06-GOLD-SPOTLIGHT.png",
+    "effect_description": "Wolumetryczne snopy światła, pył i subtelne złote flary tworzą kinowy układ."
+  }
+]
