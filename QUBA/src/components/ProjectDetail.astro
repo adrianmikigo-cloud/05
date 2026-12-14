@@ -1,0 +1,89 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { asset, route } from '../utils';
+import { categoryLabels, type Project } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  next: Project;
+}
+const { lang, project, next } = Astro.props;
+const t = getUI(lang);
+const cover = asset(project.cover);
+const gallery = project.gallery.map(asset);
+const cat = categoryLabels[project.category][lang];
+const nextHref = route(`${lang}/project/${next.slug}`);
+---
+<article class="project-detail">
+  <section class="project-hero container-wide">
+    <span class="eyebrow reveal">{cat} · {project.year}</span>
+    <h1 class="display-title reveal">{project.title[lang]}</h1>
+    <p class="lead reveal">{project.tagline[lang]}</p>
+
+    <div class="meta reveal">
+      <div><span>{t.portfolio.client}</span><b>{project.client}</b></div>
+      <div><span>{t.portfolio.category}</span><b>{cat}</b></div>
+      <div><span>{t.portfolio.year}</span><b>{project.year}</b></div>
+    </div>
+
+    <div class="project-cover reveal-scale">
+      <img src={cover} alt={project.title[lang]} width="1200" height="675" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section container-wide">
+    <div class="project-body">
+      <div class="reveal">
+        <h3>{t.project.challenge}</h3>
+        <p>{project.challenge[lang]}</p>
+        <h3>{t.project.approach}</h3>
+        <p>{project.approach[lang]}</p>
+      </div>
+      <div class="reveal">
+        <h3>{t.project.outcome}</h3>
+        <p>{project.outcome[lang]}</p>
+        <h3>{t.project.tech}</h3>
+        <div class="tech-list">
+          {project.tech.map((tg) => <span class="chip">{tg}</span>)}
+        </div>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="margin-top:clamp(40px,6vw,80px);font-size:var(--fs-h3)">{t.project.gallery}</h3>
+    <div class="project-gallery reveal">
+      {gallery.map((g) => <img src={g} alt={project.title[lang] + ' gallery'} loading="lazy" width="800" height="600" />)}
+    </div>
+
+    <div class="next-project reveal">
+      <div>
+        <span class="eyebrow">{t.project.next}</span>
+        <div class="np-title gradient-text">{next.title[lang]}</div>
+      </div>
+      <a class="btn btn-primary magnetic" href={nextHref}>{t.common.viewProject} <span class="arrow">→</span></a>
+    </div>
+  </section>
+</article>
+
+<style>
+  .project-hero .meta {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 40px;
+  }
+  .project-hero .meta > div {
+    display: grid;
+    gap: 4px;
+  }
+  .project-hero .meta span {
+    font-family: var(--font-mono);
+    font-size: var(--fs-small);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    .project-hero .meta { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>

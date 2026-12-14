@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { projects } from '../data/projects';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Services from './Services.astro';
+import PortfolioGrid from './PortfolioGrid.astro';
+import Process from './Process.astro';
+import Skills from './Skills.astro';
+import Lab from './Lab.astro';
+import Testimonials from './Testimonials.astro';
+import Contact from './Contact.astro';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+---
+<Hero lang={lang} />
+<About lang={lang} />
+<Services lang={lang} />
+<PortfolioGrid lang={lang} items={projects} title={t.sec.portfolio} sub={t.portfolio.sub} />
+<Process lang={lang} />
+<Skills lang={lang} />
+<Lab lang={lang} />
+<Testimonials lang={lang} />
+<Contact lang={lang} />

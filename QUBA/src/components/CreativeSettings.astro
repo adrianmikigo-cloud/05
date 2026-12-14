@@ -1,0 +1,199 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { LAYOUTS, STYLES, THEMES, DEFAULTS, ANIM_MODES } from '../data/options';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+const lab = (o: { label: { pl: string; en: string } }) => o.label[lang];
+---
+
+<button class="settings-toggle" data-settings-open aria-label={t.settings.open}>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+  </svg>
+</button>
+
+<aside class="panel" data-panel aria-label={t.settings.title} aria-hidden="true">
+  <div class="panel-head">
+    <h3>{t.settings.title}</h3>
+    <button class="panel-close" data-settings-close aria-label={t.settings.close}>✕</button>
+  </div>
+  <div class="panel-body">
+    <p class="combo" data-combo></p>
+
+    <div class="panel-group">
+      <h4>{t.settings.layout}</h4>
+      <div class="opt-grid">
+        {LAYOUTS.map((o) => (
+          <button class="opt" data-group="layout" data-value={o.id}>
+            <span class="sw" style={`background:${o.sw}`}></span>{lab(o)}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="panel-group">
+      <h4>{t.settings.style}</h4>
+      <div class="opt-grid">
+        {STYLES.map((o) => (
+          <button class="opt" data-group="style" data-value={o.id}>
+            <span class="sw" style={`background:${o.sw}`}></span>{lab(o)}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="panel-group">
+      <h4>{t.settings.theme}</h4>
+      <div class="opt-grid">
+        {THEMES.map((o) => (
+          <button class="opt" data-group="theme" data-value={o.id}>
+            <span class="sw" style={`background:${o.sw}`}></span>{lab(o)}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="panel-group">
+      <h4>{t.settings.animation}</h4>
+      <div class="seg">
+        {ANIM_MODES.map((m) => (
+          <button class="opt" data-group="anim" data-value={m}>{t.settings['anim' + m[0].toUpperCase() + m.slice(1)]}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="panel-group">
+      <h4>{t.settings.cursor}</h4>
+      <div class="seg">
+        <button class="opt" data-cursor="on">{t.settings.cursorOn}</button>
+        <button class="opt" data-cursor="off">{t.settings.cursorOff}</button>
+      </div>
+    </div>
+
+    <div class="panel-group">
+      <h4>{t.settings.intensity}</h4>
+      <input class="range" type="range" min="0.3" max="1.5" step="0.1" value="1" data-intensity />
+    </div>
+
+    <p class="panel-hint">{t.settings.hint}</p>
+  </div>
+  <div class="panel-foot">
+    <button class="btn btn-ghost" data-settings-reset>{t.settings.reset}</button>
+  </div>
+</aside>
+
+<script>
+  // Creative Settings panel — independent selection of layout / style / theme
+  // plus animation mode, cursor and intensity. Persisted in localStorage.
+  import { LAYOUTS, STYLES, THEMES, DEFAULTS } from '../data/options';
+
+  const KEY = 'quba-settings';
+  const d = document.documentElement;
+  const panel = document.querySelector<HTMLElement>('[data-panel]');
+  const scrim = document.querySelector<HTMLElement>('[data-scrim]');
+  const openBtn = document.querySelector<HTMLElement>('[data-settings-open]');
+  const closeBtn = document.querySelector<HTMLElement>('[data-settings-close]');
+  const resetBtn = document.querySelector<HTMLElement>('[data-settings-reset]');
+  const combo = document.querySelector<HTMLElement>('[data-combo]');
+  const intensity = document.querySelector<HTMLInputElement>('[data-intensity]');
+
+  const groups = ['layout', 'style', 'theme', 'anim'] as const;
+  type Group = (typeof groups)[number];
+
+  const lang = () => (d.lang === 'pl' ? 'pl' : 'en');
+  const labelOf = (arr: any[], id: string) => arr.find((x: any) => x.id === id)?.label?.[lang()] || id;
+
+  function read(): Record<string, string | number | boolean> {
+    const o: Record<string, string | number | boolean> = {};
+    groups.forEach((g) => (o[g] = d.getAttribute('data-' + g) || ''));
+    o.cursor = !d.classList.contains('cursor-off');
+    o.intensity = parseFloat(getComputedStyle(d).getPropertyValue('--intensity')) || 1;
+    return o;
+  }
+
+  function save(s: Record<string, string | number | boolean>) {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  }
+
+  function refresh() {
+    const s = read();
+    document.querySelectorAll<HTMLButtonElement>('[data-group]').forEach((b) => {
+      const g = b.getAttribute('data-group') as Group;
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-value') === s[g]));
+    });
+    document.querySelectorAll<HTMLButtonElement>('[data-cursor]').forEach((b) => {
+      const on = b.getAttribute('data-cursor') === 'on';
+      b.setAttribute('aria-pressed', String(on === s.cursor));
+    });
+    if (intensity) intensity.value = String(s.intensity);
+    if (combo) {
+      combo.textContent = `${labelOf(LAYOUTS, s.layout as string)} · ${labelOf(STYLES, s.style as string)} · ${labelOf(THEMES, s.theme as string)}`;
+    }
+  }
+
+  function apply(group: Group, value: string) {
+    d.setAttribute('data-' + group, value);
+    const s = read();
+    s[group] = value;
+    save(s);
+    refresh();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-group]').forEach((b) => {
+    b.addEventListener('click', () => apply(b.getAttribute('data-group') as Group, b.getAttribute('data-value')!));
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cursor]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('data-cursor') === 'on';
+      d.classList.toggle('cursor-off', !on);
+      const s = read();
+      s.cursor = on;
+      save(s);
+      refresh();
+    });
+  });
+
+  if (intensity) {
+    intensity.addEventListener('input', () => {
+      d.style.setProperty('--intensity', intensity.value);
+      const s = read();
+      s.intensity = parseFloat(intensity.value);
+      save(s);
+    });
+  }
+
+  function openP() {
+    panel?.classList.add('open');
+    scrim?.classList.add('show');
+    panel?.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('no-scroll');
+  }
+  function closeP() {
+    panel?.classList.remove('open');
+    scrim?.classList.remove('show');
+    panel?.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('no-scroll');
+  }
+
+  openBtn?.addEventListener('click', openP);
+  closeBtn?.addEventListener('click', closeP);
+  scrim?.addEventListener('click', closeP);
+  resetBtn?.addEventListener('click', () => {
+    groups.forEach((g) => d.setAttribute('data-' + g, (DEFAULTS as any)[g] || ''));
+    d.classList.remove('cursor-off');
+    d.style.setProperty('--intensity', '1');
+    localStorage.removeItem(KEY);
+    refresh();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeP();
+  });
+
+  refresh();
+</script>

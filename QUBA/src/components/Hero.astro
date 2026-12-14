@@ -1,0 +1,56 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { asset, route } from '../utils';
+import { PROJECT_IMAGES } from '../data/site';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = getUI(lang);
+const heroImg = asset(PROJECT_IMAGES[1]);
+const heroBg = asset(PROJECT_IMAGES[3]);
+const words = t.hero.words;
+---
+<section class="hero" id="top" data-hero>
+  <div class="hero-bg" data-hero-bg style={`background-image:url('${heroBg}')`}></div>
+  <div class="hero-inner container-wide">
+    <div class="hero-head">
+      <p class="hero-kicker eyebrow" data-hero-line>{t.hero.kicker}</p>
+      <h1 class="display-title">
+        <span class="line" data-hero-line><span>{t.hero.titleA}</span></span>
+        <span class="line gradient-text" data-hero-line><span>{t.hero.titleB}</span></span>
+      </h1>
+      <p class="hero-sub lead" data-hero-line>{t.hero.sub}</p>
+      <div class="hero-cta" data-hero-line>
+        <a class="btn btn-primary magnetic" href={route(`${lang}/contact`)}>
+          {t.hero.ctaContact} <span class="arrow">→</span>
+        </a>
+        <a class="btn btn-ghost magnetic" href={route(`${lang}/portfolio`)}>
+          {t.hero.ctaProjects}
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-meta">
+      <p class="hero-available"><span class="pulse"></span>{t.hero.available}</p>
+      <div>
+        <p style="font-family:var(--font-mono);font-size:var(--fs-small);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;">
+          {t.hero.intro}
+        </p>
+        <div class="hero-words" data-words>
+          {words.map((w, i) => (
+            <span class="word" data-word style={i === 0 ? '' : 'display:none'}>{w}</span>
+          ))}
+        </div>
+      </div>
+      <div class="scroll-indicator"><span class="bar"></span>{t.hero.scroll}</div>
+    </aside>
+
+    <div class="hero-visual-wrap">
+      <div class="hero-visual parallax" data-speed="0.06">
+        <img src={heroImg} alt={t.brand + ' showcase'} loading="eager" width="1200" height="825" />
+        <span class="badge">{t.common.showcase}</span>
+      </div>
+    </div>
+  </div>
+</section>

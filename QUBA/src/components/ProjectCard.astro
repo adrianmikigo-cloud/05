@@ -1,0 +1,31 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getUI } from '../i18n/ui';
+import { asset, route } from '../utils';
+import { categoryLabels, type Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  eager?: boolean;
+}
+const { project, lang, eager } = Astro.props;
+const t = getUI(lang);
+const href = route(`${lang}/project/${project.slug}`);
+const cat = categoryLabels[project.category][lang];
+const cover = asset(project.cover);
+---
+<a class="project-card reveal" href={href} data-category={project.category} style={`--proj-accent:${project.accent}`}>
+  <div class="thumb">
+    <img src={cover} alt={project.title[lang]} loading={eager ? 'eager' : 'lazy'} width="800" height="600" />
+    <div class="overlay">
+      <span class="cat">{t.common.viewProject} →</span>
+      <h3>{project.title[lang]}</h3>
+    </div>
+  </div>
+  <div class="accent-bar"></div>
+  <div class="meta-row">
+    <span>{cat}</span>
+    <span>{project.year}</span>
+  </div>
+</a>

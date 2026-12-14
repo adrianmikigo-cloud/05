@@ -1,0 +1,105 @@
+---
+import { ViewTransitions } from 'astro:transitions';
+import '../styles/tokens.css';
+import '../styles/themes.css';
+import '../styles/visual-styles.css';
+import '../styles/layouts.css';
+import '../styles/components.css';
+import '../styles/animations.css';
+import type { Lang } from '../i18n/ui';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CreativeSettings from '../components/CreativeSettings.astro';
+import Loader from '../components/Loader.astro';
+import Icons from '../components/Icons.astro';
+import { site } from '../data/site';
+import { BASE } from '../utils';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description?: string;
+  image?: string;
+  current?: string;
+  type?: string;
+}
+
+const { lang, title, description, image, current, type = 'website' } = Astro.props;
+const ui = Astro.url;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://example.com').toString();
+const ogImage = new URL(image ?? site.ogImage, Astro.site ?? 'https://example.com').toString();
+---
+
+<!doctype html>
+<html lang={lang} data-theme="obsidian" data-style="swiss" data-layout="editorial" data-anim="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={BASE + 'favicon.svg'} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      // Apply saved Creative Settings before first paint (prevents FOUC).
+      (function () {
+        try {
+          var raw = localStorage.getItem('quba-settings');
+          var d = document.documentElement;
+          d.classList.add('js');
+          try {
+            if (sessionStorage.getItem('quba-visited')) d.classList.add('no-loader');
+            sessionStorage.setItem('quba-visited', '1');
+          } catch (e) {}
+          if (raw) {
+            var s = JSON.parse(raw);
+            if (s.layout) d.setAttribute('data-layout', s.layout);
+            if (s.style) d.setAttribute('data-style', s.style);
+            if (s.theme) d.setAttribute('data-theme', s.theme);
+            if (s.anim) d.setAttribute('data-anim', s.anim);
+            if (typeof s.intensity === 'number') {
+              d.style.setProperty('--intensity', String(s.intensity));
+            }
+            d.classList.toggle('cursor-off', s.cursor === false);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <ViewTransitions />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
+    <div class="scroll-progress" data-progress aria-hidden="true"></div>
+    <Icons />
+    <Loader lang={lang} />
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <Nav lang={lang} current={current} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <CreativeSettings lang={lang} />
+    <div class="scrim" data-scrim aria-hidden="true"></div>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>
