@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+}
+
+const { title, description, image = 'images/hero-ring.jpg' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const imageUrl = new URL(`${base}${image.replace(/^\/+/, '')}`, Astro.site || 'https://example.com').toString();
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0a0b" />
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="preload" as="image" href={`${base}images/hero-ring.jpg`} fetchpriority="high" />
+    <link rel="preconnect" href="https://www.openstreetmap.org" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/scroll.js';
+    </script>
+  </body>
+</html>
