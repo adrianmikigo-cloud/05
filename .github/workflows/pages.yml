@@ -66,6 +66,15 @@ jobs:
         env:
           BASE: /05/QUBA-2/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Install QUBA graphic portfolio dependencies
+        working-directory: QUBA-3
+        run: npm ci
+      - name: Build QUBA graphic portfolio
+        working-directory: QUBA-3
+        run: npm run build
+        env:
+          BASE: /05/QUBA-3/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -138,6 +147,9 @@ jobs:
           # QUBA motion edition — separate Astro build at /05/QUBA-2/.
           mkdir -p "$PAGES_ARTIFACT/QUBA-2"
           cp -R QUBA-2/dist/. "$PAGES_ARTIFACT/QUBA-2/"
+          # QUBA graphic portfolio — independent Astro edition at /05/QUBA-3/.
+          mkdir -p "$PAGES_ARTIFACT/QUBA-3"
+          cp -R QUBA-3/dist/. "$PAGES_ARTIFACT/QUBA-3/"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
