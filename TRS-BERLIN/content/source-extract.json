@@ -1,0 +1,52 @@
+{
+  "source": {
+    "title": "Transport i logistyka w Niemczech – firma transportowa, certyfikat kompetencji, obsługa firm transportowych w języku niemieckim - TRS BERLIN",
+    "url": "https://trs-berlin.pl/transport-logistyka/",
+    "contact_url": "https://trs-berlin.pl/kontakt/",
+    "captured_at": "2026-12-14"
+  },
+  "company": {
+    "legal_name": "TRS LOGISTIK GmbH",
+    "dispatch_activity_started": 2010,
+    "source_experience_claim": "ponad 12 lat doświadczenia",
+    "source_experience_claim_note": "To sformułowanie może być nieaktualne; nowa strona eksponuje datę rozpoczęcia działalności zamiast aktualizować liczbę lat bez potwierdzenia.",
+    "coverage": "ponad 20 krajów Unii Europejskiej",
+    "service_scope": "transport drogowy, spedycja i logistyka na terenie Europy"
+  },
+  "services": [
+    "transport drogowy krajowy i międzynarodowy",
+    "transport intermodalny",
+    "transport towarów niebezpiecznych ADR — klasy 1–9",
+    "transport kontenerów 20' i 40'",
+    "transport ekspresowy just in time"
+  ],
+  "vehicle_types": [
+    "samochody dostawcze do 3,5 t DMC — dostawy ekspresowe / just in time",
+    "ciągniki siodłowe z naczepami typu plandeka — 13,6 LDM",
+    "zestawy typu jumbo — do 120 cbm",
+    "pojazdy chłodnicze i izotermy — od +12°C do −20°C",
+    "naczepy podkontenerowe 20' i 40'"
+  ],
+  "industries": [
+    "automotive",
+    "budownictwo",
+    "spożywcza",
+    "chemiczna",
+    "energetyczna"
+  ],
+  "operations_and_safety": [
+    "specjalista nadzoruje przewóz ADR i zgodność z regulacjami europejskimi",
+    "zarządca ruchu organizuje przewozy i kontroluje zgodność z przepisami czasu pracy kierowców",
+    "kontrola dokumentacji transportowej i bezpieczeństwa zleceń",
+    "osoby zarządzające operacjami mają certyfikat kompetencji w zakresie transportu drogowego rzeczy"
+  ],
+  "customer_benefits": [
+    "doradztwo transportowe",
+    "całodobowy kontakt z opiekunem ładunku",
+    "bieżące alerty o statusie przesyłki",
+    "przejrzyste rozliczenie dokumentów",
+    "terminowe dostawy"
+  ],
+  "service_languages": ["niemiecki", "angielski", "francuski", "polski", "rosyjski"],
+  "contact_note": "Ekstrakcja strony kontaktowej zwróciła wyłącznie komunikat formularza; nie odczytano publicznego numeru telefonu ani adresu e-mail. Nowa strona linkuje do oficjalnego formularza zamiast wymyślać dane kontaktowe."
+}

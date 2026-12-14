@@ -129,6 +129,15 @@ jobs:
         env:
           BASE: /05/QUBA-9/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Install TRS Berlin dependencies
+        working-directory: TRS-BERLIN
+        run: npm ci
+      - name: Build TRS Berlin transport site
+        working-directory: TRS-BERLIN
+        run: npm run build
+        env:
+          BASE: /05/TRS-BERLIN/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -226,6 +235,9 @@ jobs:
           # QUBA-9 — high-contrast edition with alternating dark chapters.
           mkdir -p "$PAGES_ARTIFACT/QUBA-9"
           cp -R QUBA-9/dist/. "$PAGES_ARTIFACT/QUBA-9/"
+          # TRS BERLIN — independent Astro transport and logistics site.
+          mkdir -p "$PAGES_ARTIFACT/TRS-BERLIN"
+          cp -R TRS-BERLIN/dist/. "$PAGES_ARTIFACT/TRS-BERLIN/"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
