@@ -53,6 +53,19 @@ jobs:
         env:
           BASE: /05/QUBA/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Set up Node 24 for QUBA motion edition
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install QUBA motion edition dependencies
+        working-directory: QUBA-2
+        run: npm ci
+      - name: Build QUBA motion edition
+        working-directory: QUBA-2
+        run: npm run build
+        env:
+          BASE: /05/QUBA-2/
+          SITE_URL: https://adrianmikigo-cloud.github.io
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -122,6 +135,9 @@ jobs:
           # QUBA — bilingual Astro creative portfolio, published at /05/QUBA/.
           mkdir -p "$PAGES_ARTIFACT/QUBA"
           cp -R QUBA/dist/. "$PAGES_ARTIFACT/QUBA/"
+          # QUBA motion edition — separate Astro build at /05/QUBA-2/.
+          mkdir -p "$PAGES_ARTIFACT/QUBA-2"
+          cp -R QUBA-2/dist/. "$PAGES_ARTIFACT/QUBA-2/"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
