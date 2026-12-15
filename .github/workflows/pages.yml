@@ -288,6 +288,12 @@ jobs:
           cp SMAX/index.html "$PAGES_ARTIFACT/SMAX/index.html"
           cp -R SMAX/data "$PAGES_ARTIFACT/SMAX/data"
           cp "SMAX/PLPOL_CG3533_GLX_og_200908.pdf" "$PAGES_ARTIFACT/SMAX/"
+          # AUTO — awarie samochodowe: kody OBD-II (.json.gz), objaw → kroki, katalog projektów.
+          # Statyczna strona + dane; bez builda. Źródła kopii danych: AUTO/source/README.md.
+          mkdir -p "$PAGES_ARTIFACT/AUTO"
+          cp AUTO/index.html "$PAGES_ARTIFACT/AUTO/index.html"
+          cp -R AUTO/data "$PAGES_ARTIFACT/AUTO/data"
+          cp AUTO/PROJEKTY.md "$PAGES_ARTIFACT/AUTO/PROJEKTY.md"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
@@ -299,6 +305,8 @@ jobs:
             || { echo "::error::Brak kafelka LISTA STRON w index.html"; exit 1; }
           grep -q 'href="SMAX/"' "$PAGES_ARTIFACT/index.html" \
             || { echo "::error::Brak kafelka SMAX w index.html"; exit 1; }
+          grep -q 'href="AUTO/"' "$PAGES_ARTIFACT/index.html" \
+            || { echo "::error::Brak kafelka AUTO w index.html"; exit 1; }
           echo "root index: kafelki obecne ($(grep -c 'class="card"' "$PAGES_ARTIFACT/index.html") kart)"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
           # No other site in the artifact references these files.
@@ -319,7 +327,7 @@ jobs:
           # Kontrola: indeks stron MUSI istnieć i linkować do głównych projektów.
           test -f "$PAGES_ARTIFACT/lista-stron/index.html" \
             || { echo "::error::Brak artefaktu lista-stron/index.html"; exit 1; }
-          for target in 'QUBA/' 'QUBA-9/' 'Q34/' 'TRS-BERLIN/' 'REKSIO-FIGHT-IMMERSIVE/' 'my-ai-universe/' 'galeria-grafik/' 'ReksioProms/' 'SMAX/'; do
+          for target in 'QUBA/' 'QUBA-9/' 'Q34/' 'TRS-BERLIN/' 'REKSIO-FIGHT-IMMERSIVE/' 'my-ai-universe/' 'galeria-grafik/' 'ReksioProms/' 'SMAX/' 'AUTO/'; do
             grep -q "href=\"../$target\"" "$PAGES_ARTIFACT/lista-stron/index.html" \
               || { echo "::error::LISTA STRON nie zawiera projektu $target"; exit 1; }
           done
@@ -331,6 +339,16 @@ jobs:
           grep -q 'export const GUIDE' "$PAGES_ARTIFACT/SMAX/data/guide.js" \
             || { echo "::error::guide.js bez danych GUIDE"; exit 1; }
           echo "SMAX: strona + $(du -h "$PAGES_ARTIFACT/SMAX/data/guide.js" | cut -f1) danych + PDF w artefakcie"
+          # AUTO: strona, indeks kodów, 7 rodzin .json.gz, awarie i projekty muszą być w artefakcie.
+          for f in AUTO/index.html AUTO/data/index.json AUTO/data/faults.js AUTO/data/projects.js; do
+            test -s "$PAGES_ARTIFACT/$f" || { echo "::error::Brak pliku $f w artefakcie"; exit 1; }
+          done
+          for fam in B0 C0 P0 P2 P3 U0 U3; do
+            test -s "$PAGES_ARTIFACT/AUTO/data/codes-$fam.json.gz" || { echo "::error::Brak AUTO/data/codes-$fam.json.gz"; exit 1; }
+          done
+          grep -q 'export const FAULTS' "$PAGES_ARTIFACT/AUTO/data/faults.js" \
+            || { echo "::error::faults.js bez danych FAULTS"; exit 1; }
+          echo "AUTO: strona + $(du -sh "$PAGES_ARTIFACT/AUTO/data" | cut -f1) danych w artefakcie"
       - name: Guard Pages size budget
         # Limit artefaktu GitHub Pages to ok. 1 GB. Raportujemy rozmiar i — jeśli
         # przekraczamy bezpieczny próg — usuwamy ~90 MB wygenerowanych duplikatów

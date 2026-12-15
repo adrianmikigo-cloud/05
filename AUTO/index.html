@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUTO — awarie samochodowe i jak działa samochód</title>
+<meta name="description" content="Otwarta baza wiedzy o awariach samochodu: 9 533 kody OBD-II (P/B/C/U), 99 przypadków objaw → kroki diagnozy, opis jak działają układy auta i katalog projektów.">
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#fff; --ink:#14181f; --mut:#5b6676; --line:#dfe3ea;
+  --acc:#1d4e89; --acc-soft:#e7f0fb; --red:#b3261e; --red-soft:#fdecea;
+  --amber:#8a5a00; --amber-soft:#fff4d1; --ok:#146c43; --ok-soft:#e6f4ec;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1218; --panel:#161c25; --ink:#e8ecf2; --mut:#96a2b4; --line:#283242;
+    --acc:#7db4ff; --acc-soft:#16263c; --red:#ff8a80; --red-soft:#3a1715;
+    --amber:#ffd166; --amber-soft:#3a2e0d; --ok:#5cd69a; --ok-soft:#12301f; --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc)}
+button,input,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em}
+.brand .badge{background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;font-size:13px}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px;letter-spacing:0}
+nav.tabs{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{background:none;border:1px solid transparent;border-radius:8px;padding:7px 12px;color:var(--mut);cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc-soft);color:var(--acc);border-color:var(--line);font-weight:600}
+nav.tabs button:hover{color:var(--ink)}
+main{padding:22px 0 60px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 4px;font-size:24px;line-height:1.25}
+.hero p.sub{margin:0 0 12px;color:var(--mut);max-width:80ch}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut);background:var(--bg)}
+.pill b{color:var(--ink);font-weight:600}
+section.view{display:none;margin-top:22px}
+section.view.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:18px}
+.card h3{margin:0 0 6px;font-size:15px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.hint{color:var(--mut);font-size:13px;margin-top:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar input{flex:1 1 300px;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--bg);color:var(--ink);outline:none}
+.searchbar input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip small{opacity:.75;margin-left:3px}
+.results-meta{color:var(--mut);font-size:13.5px;margin:6px 0 10px}
+ol.rows{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+ol.rows li{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+ol.rows li button.row{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:9px 12px;cursor:pointer;color:var(--ink);border-radius:10px}
+ol.rows li button.row:hover,ol.rows li button.row:focus-visible{background:var(--acc-soft)}
+.code-id{font-family:var(--mono);font-weight:700;color:var(--acc);min-width:58px;display:inline-block}
+.famtag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--mut);margin-left:auto;white-space:nowrap}
+.detail{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.detail h2{margin:0 0 2px;font-size:19px;line-height:1.3}
+.detail h2 .code-id{font-size:19px}
+.detail h3{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.detail p{margin:6px 0}
+.detail ul{margin:4px 0;padding-left:20px}
+.detail li{margin:3px 0}
+.kv{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin:6px 0}
+.kv span b{color:var(--mut);font-weight:600}
+.lik{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;margin-right:6px;font-weight:600}
+.lik.high{background:var(--red-soft);color:var(--red)}
+.lik.medium{background:var(--amber-soft);color:var(--amber)}
+.lik.low{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.flag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0 4px 4px 0;color:var(--mut);background:var(--bg)}
+.flag.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.rel{display:inline-block;font-family:var(--mono);font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:3px 9px;margin:3px 5px 0 0;background:var(--bg);text-decoration:none;color:var(--acc);cursor:pointer}
+.rel:hover{border-color:var(--acc)}
+.orig{font-size:12.5px;color:var(--mut);margin-top:2px}
+.steps{margin:6px 0 0;padding-left:22px}
+.steps li{margin:6px 0}
+.steps .out{font-size:13px;color:var(--mut)}
+.steps .out b{color:var(--ink);font-weight:600}
+.sys{border-left:4px solid var(--acc);padding:2px 0 2px 14px;margin:16px 0 18px}
+.sys h3{margin:0 0 4px;font-size:17px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.sys p{margin:4px 0}
+.sys ul{margin:4px 0 6px}
+.sys .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);margin-bottom:10px}
+.proj h3{margin:0 0 4px;font-size:16px}
+.proj h3 a{text-decoration:none}
+.proj h3 a:hover{text-decoration:underline}
+.proj .meta{font-size:12.5px;color:var(--mut);display:flex;gap:6px 12px;flex-wrap:wrap;margin-bottom:6px}
+.proj p{margin:4px 0}
+.proj .in{font-size:12.5px;color:var(--ok);background:var(--ok-soft);border-radius:8px;padding:4px 8px;display:inline-block;margin-top:4px}
+.proj .warn{font-size:12.5px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:4px 8px;display:inline-block;margin-top:4px}
+.empty{padding:18px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+footer.foot{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:13px}
+footer.foot p{margin:4px 0}
+@media print{header.top,nav.tabs,.searchbar,.chips{display:none}section.view{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="badge">AUTO</span>
+      <span>Awaria i budowa auta<small>Kody OBD-II · objaw → kroki · jak działa samochód</small></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Widoki">
+      <button role="tab" id="tab-codes" aria-controls="view-codes" aria-selected="true">Kody OBD-II</button>
+      <button role="tab" id="tab-faults" aria-controls="view-faults" aria-selected="false">Awarie: objaw → kroki</button>
+      <button role="tab" id="tab-how" aria-controls="view-how" aria-selected="false">Jak działa</button>
+      <button role="tab" id="tab-projects" aria-controls="view-projects" aria-selected="false">Projekty i bazy</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>AUTO — awarie samochodowe i jak działa samochód</h1>
+    <p class="sub">Otwarte dane o diagnozie samochodu: <b>9 533 kody błędów OBD-II</b> z przyczynami, objawami i orientacyjnym kosztem naprawy, <b>99 przypadków „objaw → kroki diagnozy → możliwe wyniki”</b> oraz polski opis, jak działają układy auta i co się w nich zwykle psuje. Wszystko działa w przeglądarce — kody ładują się z plików <code>.json.gz</code> leżących obok strony.</p>
+    <div class="meta-row" id="metaRow"></div>
+  </div>
+
+  <section class="view active" id="view-codes" role="tabpanel" aria-labelledby="tab-codes">
+    <div class="card">
+      <h2>Kody błędów OBD-II</h2>
+      <p class="muted small" style="margin-top:-2px">Wpisz kod (np. <code>P0420</code>, <code>P0128</code>, <code>U0001</code>) albo słowo — po polsku lub angielsku (np. „termostat”, „sonda lambda”, „wypadanie zapłonów”, „coolant”). Opisy kodu są w oryginale angielskim (źródło OBDex); interfejs i podpowiedzi po polsku.</p>
+      <form class="searchbar" id="codeForm" role="search">
+        <label class="sr-only" for="codeQ">Szukaj kodu lub słowa</label>
+        <input type="search" id="codeQ" placeholder="np. P0420, termostat, sonda lambda, misfire…" autocomplete="off">
+        <button class="btn" type="submit">Szukaj</button>
+        <button class="btn ghost" type="button" id="codeClear">Wyczyść</button>
+      </form>
+      <div class="chips" id="famChips" aria-label="Filtruj po rodzinie kodów"></div>
+      <p class="results-meta" id="codeMeta" aria-live="polite"></p>
+    </div>
+    <div id="codeDetail" aria-live="polite"></div>
+    <ol class="rows" id="codeRows"></ol>
+    <div class="empty" id="codeEmpty" hidden>Brak kodów dla tego zapytania. Spróbuj samego kodu (np. P0300) albo innego słowa.</div>
+  </section>
+
+  <section class="view" id="view-faults" role="tabpanel" aria-labelledby="tab-faults">
+    <div class="card">
+      <h2>Awarie: objaw → kroki diagnozy</h2>
+      <p class="muted small" style="margin-top:-2px">99 przypadków z 13 układów auta. Każdy rekord: objawy (co obserwujesz), kroki sprawdzenia i możliwe wyniki. Źródło: <a href="https://zenodo.org/records/15626055" target="_blank" rel="noopener">Automotive Faults Dataset</a> (CC BY 4.0), tłumaczenie polskie z oryginałem angielskim w szczegółach.</p>
+      <form class="searchbar" id="faultForm" role="search">
+        <label class="sr-only" for="faultQ">Szukaj w awariach</label>
+        <input type="search" id="faultQ" placeholder="np. przegrzewanie, wyciek, hamulec, klimatyzacja…" autocomplete="off">
+        <button class="btn" type="submit">Szukaj</button>
+        <button class="btn ghost" type="button" id="faultClear">Wyczyść</button>
+      </form>
+      <div class="chips" id="faultChips" aria-label="Filtruj po układzie"></div>
+      <p class="results-meta" id="faultMeta" aria-live="polite"></p>
+    </div>
+    <ol class="rows" id="faultRows"></ol>
+    <div class="empty" id="faultEmpty" hidden>Brak przypadków dla tego zapytania.</div>
+  </section>
+
+  <section class="view" id="view-how" role="tabpanel" aria-labelledby="tab-how">
+    <div class="card">
+      <h2>Jak działa samochód — i co się w nim psuje</h2>
+      <p class="muted small" style="margin-top:-2px">Krótki przegląd układów: do czego służą, z czego się składają i co najczęściej zawodzi. Przy każdym układzie są przyciski prowadzące do przypadków awarii i kodów błędów w tej bazie.</p>
+    </div>
+    <div id="howList"></div>
+  </section>
+
+  <section class="view" id="view-projects" role="tabpanel" aria-labelledby="tab-projects">
+    <div class="card">
+      <h2>Projekty i bazy wiedzy o awariach</h2>
+      <p class="muted small" style="margin-top:-2px">Co istnieje w otwartym internecie: bazy kodów, zbiory „objaw → przyczyna”, modele „jak działa auto” i serwisy naprawcze. Stan sprawdzony 2026-12-15 (gwiazdki GitHuba, licencja, ostatni push).</p>
+      <form class="searchbar" id="projForm" role="search">
+        <label class="sr-only" for="projQ">Szukaj w projektach</label>
+        <input type="search" id="projQ" placeholder="np. kody, ford, chłodzenie, licencja…" autocomplete="off">
+        <button class="btn" type="submit">Szukaj</button>
+        <button class="btn ghost" type="button" id="projClear">Wyczyść</button>
+      </form>
+      <div class="chips" id="projChips" aria-label="Filtruj po kategorii"></div>
+      <p class="results-meta" id="projMeta" aria-live="polite"></p>
+    </div>
+    <div id="projList"></div>
+    <div class="empty" id="projEmpty" hidden>Brak projektów dla tego filtra.</div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Źródła danych.</b> Kody OBD-II: <a href="https://github.com/foerbsnavi/OBDex" target="_blank" rel="noopener">OBDex</a> (dane CC0 1.0, kod MIT) — kopia 1:1 treści w <code>AUTO/data/codes-*.json.gz</code>. Przypadki awarii: <a href="https://zenodo.org/records/15626055" target="_blank" rel="noopener">Automotive Faults Dataset</a>, Peter Obike (2025), DOI 10.5281/zenodo.15626055, CC BY 4.0 — oryginał w <code>AUTO/source/</code>. Katalog projektów i pełne opisy: <a href="PROJEKTY.md">PROJEKTY.md</a> (<code>AUTO/projects.json</code>).</p>
+    <p><b>Uwaga.</b> Kod błędu opisuje objaw, nie diagnozę — to trop, nie wyrok. Opisy kodu pochodzą z otwartej bazy OBDex (po angielsku) i wymagają potwierdzenia w dokumentacji pojazdu. Instrukcja konkretnego auta: <a href="../SMAX/">SMAX — Ford Galaxy / S‑MAX</a>. Strona działa bez serwera i bez internetu (poza plikami, które leżą obok).</p>
+  </div>
+</footer>
+
+<script type="module">
+import { FAULTS } from './data/faults.js';
+import { PROJECTS } from './data/projects.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ------------------------------------------------------------------ */
+/* Stan                                                                */
+/* ------------------------------------------------------------------ */
+const state = {
+  view: 'codes',
+  fam: 'all',
+  codeQ: '',
+  codeShown: 60,
+  codeDetail: null,
+  faultCat: 'all',
+  faultQ: '',
+  faultDetail: null,
+  projCat: 'all',
+  projQ: '',
+  indexPath: null,
+  famCache: {},
+  famLoading: {},
+};
+const LIMIT = 60;
+const FAMS = {
+  P0: 'zespół napędowy (SAE)',
+  P2: 'zespół napędowy (SAE, rozszerzenie)',
+  P3: 'zespół napędowy / hybryda',
+  B0: 'nadwozie',
+  C0: 'podwozie',
+  U0: 'sieć CAN',
+  U3: 'sieć (HV / ogniwa paliwowe)',
+};
+const DIFF = ['łatwa', 'średnia', 'trudna', 'tylko warsztat'];
+const LIK = ['niska', 'średnia', 'wysoka'];
+const FLAGS = [
+  [1, 'kontrolka silnika (MIL)'],
+  [2, 'wpływ na emisje'],
+  [4, 'wymagany cykl jazdy'],
+  [8, 'możliwy tryb awaryjny (limp)'],
+];
+
+/* Słownik polsko → angielski do wyszukiwania kodów (kody i opisy są po angielsku). */
+const PL2EN = [
+  ['termostat', 'thermostat'], ['chlodnic', 'radiator cooling'], ['chłodnic', 'radiator cooling'],
+  ['chlodz', 'coolant cooling'], ['chłodz', 'coolant cooling'], ['plyn chlodzacy', 'coolant'], ['płyn chłodzący', 'coolant'],
+  ['wentylator', 'fan'], ['pompa wody', 'water pump'], ['pompa paliwa', 'fuel pump'], ['pompa oleju', 'oil pump'],
+  ['katalizator', 'catalyst'], ['sonda lambda', 'oxygen sensor'], ['lambda', 'oxygen sensor'], ['sond', 'oxygen sensor'],
+  ['wtryskiwacz', 'injector'], ['wtrysk', 'injection'], ['swiec', 'glow plug spark'], ['świec', 'glow plug spark'],
+  ['cewka', 'ignition coil'], ['zaplon', 'ignition'], ['zapłon', 'ignition'], ['rozrzad', 'timing'], ['rozrząd', 'timing'],
+  ['pasek', 'belt'], ['akumulator', 'battery'], ['alternator', 'alternator'], ['ladowanie', 'charging'], ['ładowanie', 'charging'],
+  ['rozrusznik', 'starter'], ['sprzegl', 'clutch'], ['sprzęgł', 'clutch'], ['hamulc', 'brake'], ['klock', 'pad'],
+  ['tarcza', 'rotor'], ['poduszka', 'airbag'], ['skrzynia', 'transmission'], ['bieg', 'transmission gear'], ['dyferencjal', 'differential'], ['dyferencjał', 'differential'],
+  ['turbo', 'turbo'], ['doladowanie', 'boost'], ['doładowanie', 'boost'], ['wydech', 'exhaust'], ['spalin', 'exhaust'],
+  ['przepustnica', 'throttle'], ['przeplywomierz', 'mass air flow'], ['przepływomierz', 'mass air flow'], ['zawor', 'valve'], ['zawór', 'valve'],
+  ['klimatyzacja', 'a/c'], ['nagrzewnica', 'heater'], ['ogrzewanie', 'heater'], ['szyba', 'window'], ['wycieraczk', 'wiper'],
+  ['swiatl', 'light headlight'], ['światł', 'light headlight'], ['zamek', 'lock'], ['opon', 'tire pressure'], ['cisnienie', 'pressure'], ['ciśnienie', 'pressure'],
+  ['olej', 'oil'], ['napiecie', 'voltage'], ['napięcie', 'voltage'], ['ubog', 'lean'], ['bogat', 'rich'],
+  ['wypadanie', 'misfire'], ['zaplonu', 'misfire'], ['zapłonu', 'misfire'], ['emulacja', 'evap leak'], ['nieszczeln', 'leak'], ['wyciek', 'leak'],
+  ['czujnik', 'sensor'], ['temperatur', 'temperature'], ['poziom', 'level'], ['EGR'.toLowerCase(), 'egr'], ['filtr', 'filter'], ['DPF'.toLowerCase(), 'particulate filter'], ['czast', 'particulate'], ['cząst', 'particulate'],
+  ['kierownic', 'steering'], ['zawieszeni', 'suspension'], ['abs', 'abs'], ['immobiliser', 'immobilizer'], ['immobilizer', 'immobilizer'],
+];
+
+/* ------------------------------------------------------------------ */
+/* Widoki i zakładki                                                   */
+/* ------------------------------------------------------------------ */
+const VIEWS = ['codes', 'faults', 'how', 'projects'];
+function showView(view, push = true) {
+  if (!VIEWS.includes(view)) view = 'codes';
+  state.view = view;
+  for (const v of VIEWS) {
+    const sec = $('#view-' + v);
+    const tab = $('#tab-' + v);
+    const on = v === view;
+    sec.classList.toggle('active', on);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  if (push) {
+    const hash = '#' + view;
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  }
+  if (view === 'codes') renderCodeList();
+  if (view === 'faults') renderFaultList();
+  if (view === 'projects') renderProjList();
+}
+for (const v of VIEWS) $('#tab-' + v).addEventListener('click', () => showView(v));
+
+/* ------------------------------------------------------------------ */
+/* Metryki w hero                                                      */
+/* ------------------------------------------------------------------ */
+function renderMeta() {
+  const m = state.indexPath.meta;
+  $('#metaRow').innerHTML = [
+    `<span class="pill"><b>${m.codes.toLocaleString('pl-PL')}</b> kodów OBD-II</span>`,
+    `<span class="pill"><b>${FAULTS.records.length}</b> przypadków awarii</span>`,
+    `<span class="pill"><b>${FAULTS.cats.length}</b> układów auta</span>`,
+    `<span class="pill"><b>${PROJECTS.items.length}</b> projektów w katalogu</span>`,
+    `<span class="pill">OBDex: dane <b>CC0</b> · Zenodo: <b>CC BY 4.0</b></span>`,
+  ].join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Kody OBD-II                                                         */
+/* ------------------------------------------------------------------ */
+async function loadIndex() {
+  if (state.indexPath) return state.indexPath;
+  const res = await fetch('./data/index.json');
+  if (!res.ok) throw new Error('Nie udało się wczytać danych kodów (HTTP ' + res.status + ').');
+  state.indexPath = await res.json();
+  return state.indexPath;
+}
+async function loadFamily(fam) {
+  if (state.famCache[fam]) return state.famCache[fam];
+  if (state.famLoading[fam]) return state.famLoading[fam];
+  state.famLoading[fam] = (async () => {
+    const res = await fetch('./data/codes-' + fam + '.json.gz');
+    if (!res.ok) throw new Error('Nie udało się wczytać rodziny ' + fam + ' (HTTP ' + res.status + ').');
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    let text;
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('Ta przeglądarka nie umie rozpakować .gz.');
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      text = await new Response(stream).text();
+    } else {
+      text = new TextDecoder().decode(bytes);
+    }
+    const doc = JSON.parse(text);
+    state.famCache[fam] = doc;
+    return doc;
+  })();
+  return state.famLoading[fam];
+}
+
+function expandQuery(q) {
+  // słowo po polsku → słowa angielskie z opisu OBDex; nieznane słowa zostają bez zmian
+  const words = q.toLowerCase().split(/[^a-z0-9ąćęłńóśźż]+/i).filter(Boolean);
+  const out = [];
+  for (const w of words) {
+    const hit = PL2EN.find(([pl]) => w === pl || (pl.includes(' ') && q.toLowerCase().includes(pl)));
+    if (hit) {
+      if (w === hit[0] || hit[0].includes(' ')) out.push(...hit[1].split(' '));
+      else out.push(w);
+    } else out.push(w);
+  }
+  return out;
+}
+function codeScore(item, q) {
+  // 0 = bez zapytania; -1 = brak trafienia; 100+ = wszystkie słowa; 1..n = część słów
+  if (!q) return 0;
+  const [code, title, , cat] = item;
+  const hay = (code + ' ' + title + ' ' + cat).toLowerCase();
+  if (/^[pbcu][0-9a-f]{2,4}$/i.test(q.trim())) return code.toUpperCase().startsWith(q.trim().toUpperCase()) ? 999 : -1;
+  const all = expandQuery(q);
+  if (!all.length) return -1;
+  let hit = 0;
+  for (const w of all) if (hay.includes(w)) hit++;
+  if (!hit) return -1;
+  return hit === all.length ? 100 + all.length : hit;
+}
+function codeMatches(item, q) { return codeScore(item, q) >= 0; }
+
+function renderFamChips() {
+  const idx = state.indexPath;
+  const total = idx.meta.codes;
+  const chips = [`<button class="chip" type="button" data-fam="all" aria-pressed="${state.fam === 'all'}">Wszystkie<small>${total}</small></button>`];
+  for (const fam of Object.keys(idx.families)) {
+    chips.push(`<button class="chip" type="button" data-fam="${fam}" aria-pressed="${state.fam === fam}" title="${esc(FAMS[fam] || fam)}">${fam}<small>${idx.families[fam].codes}</small></button>`);
+  }
+  const box = $('#famChips');
+  box.innerHTML = chips.join('');
+  for (const b of $$('button', box)) b.addEventListener('click', () => { state.fam = b.dataset.fam; state.codeShown = LIMIT; renderCodeList(); });
+}
+
+function codeDetailHtml(fam, code) {
+  const doc = state.famCache[fam];
+  const row = doc.rows[code];
+  if (!row) return `<div class="card"><p>Nie znaleziono danych kodu ${esc(code)}.</p></div>`;
+  const [title, desc, causes, syms, repair, flags, related, comps] = row;
+  const causesHtml = (causes || []).length
+    ? '<ul>' + causes.map(([lik, i]) => `<li><span class="lik ${lik === 2 ? 'high' : lik === 1 ? 'medium' : 'low'}">${LIK[lik]}</span>${esc(doc.causes[i])}</li>`).join('') + '</ul>'
+    : '<p class="muted">Brak danych o przyczynach.</p>';
+  const symsHtml = (syms || []).length
+    ? '<ul>' + syms.map((i) => `<li>${esc(doc.syms[i])}</li>`).join('') + '</ul>'
+    : '';
+  const compsHtml = (comps || []).length
+    ? '<p class="small">' + comps.map((i) => `<span class="flag">${esc(doc.comps[i].replace(/_/g, ' '))}</span>`).join('') + '</p>'
+    : '';
+  const fl = flags || 0;
+  const flagsHtml = FLAGS.map(([bit, label]) => `<span class="flag${fl & bit ? ' on' : ''}">${fl & bit ? '✓' : '—'} ${label}</span>`).join('');
+  const rep = repair
+    ? `<div class="kv"><span><b>Trudność:</b> ${DIFF[repair[0]] || '—'}</span><span><b>Samodzielnie (DIY):</b> ${repair[1] ? 'tak' : 'nie'}</span>` +
+      (repair[2] ? `<span><b>Koszt (orientacyjnie):</b> ${repair[2][0]}–${repair[2][1]} €</span>` : '') +
+      (repair[3] ? `<span><b>Czas:</b> ${repair[3][0]}–${repair[3][1]} h</span>` : '') + '</div>'
+    : '<p class="muted">Brak danych o naprawie.</p>';
+  const relHtml = (related || []).length
+    ? (related || []).map((c) => `<button class="rel" type="button" data-rel="${esc(c)}">${esc(c)}</button>`).join('')
+    : '<span class="muted small">brak</span>';
+  return `
+    <h2><span class="code-id">${esc(code)}</span> ${esc(title)}</h2>
+    <p class="small muted">Rodzina ${fam} — ${esc(FAMS[fam] || '')} · opis: OBDex (EN)</p>
+    <p>${esc(desc || '')}</p>
+    <h3>Najczęstsze przyczyny</h3>
+    ${causesHtml}
+    ${symsHtml ? '<h3>Objawy</h3>' + symsHtml : ''}
+    <h3>Naprawa</h3>
+    ${rep}
+    <h3>Flagi</h3>
+    <p>${flagsHtml}</p>
+    ${compsHtml ? '<h3>Dotyczy podzespołów</h3>' + compsHtml : ''}
+    <h3>Powiązane kody</h3>
+    <p>${relHtml}</p>
+    <p class="hint">Kod opisuje objaw, nie diagnozę — potwierdź go w dokumentacji pojazdu. Źródło: <a href="https://github.com/foerbsnavi/OBDex" target="_blank" rel="noopener">foerbsnavi/OBDex</a> (CC0 1.0).</p>`;
+}
+
+async function openCode(code) {
+  code = String(code).toUpperCase().trim();
+  const idx = state.indexPath;
+  const item = idx.index.find((x) => x[0] === code);
+  if (!item) {
+    state.codeDetail = null;
+    $('#codeDetail').innerHTML = `<div class="card"><p>Nie ma kodu <b>${esc(code)}</b> w bazie kodów generycznych (SAE J2012). Kody producentów (np. P1xxx) nie są w tej bazie.</p></div>`;
+    return;
+  }
+  const fam = item[2];
+  $('#codeDetail').innerHTML = `<div class="card"><p class="muted">Wczytuję ${esc(code)}…</p></div>`;
+  try {
+    await loadFamily(fam);
+    state.codeDetail = code;
+    const html = codeDetailHtml(fam, code);
+    const box = $('#codeDetail');
+    box.innerHTML = `<div class="detail">${html}</div>`;
+    box.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    for (const b of $$('button.rel', box)) b.addEventListener('click', () => openCode(b.dataset.rel));
+  } catch (err) {
+    $('#codeDetail').innerHTML = `<div class="card"><p>Błąd wczytywania: ${esc(err.message)}</p></div>`;
+  }
+}
+
+function filteredCodes() {
+  const idx = state.indexPath;
+  const q = state.codeQ.trim();
+  const scored = [];
+  for (const it of idx.index) {
+    if (state.fam !== 'all' && it[2] !== state.fam) continue;
+    const sc = codeScore(it, q);
+    if (sc >= 0) scored.push([sc, it]);
+  }
+  if (q) scored.sort((a, b) => b[0] - a[0]);
+  return scored.map((x) => x[1]);
+}
+function renderCodeList() {
+  if (!state.indexPath) return;
+  renderFamChips();
+  const list = filteredCodes();
+  const q = state.codeQ.trim();
+  $('#codeMeta').textContent = list.length
+    ? `${list.length.toLocaleString('pl-PL')} ${list.length === 1 ? 'kod' : 'kodów'}` + (q ? ` dla „${q}”` : '') + ` · pokazano ${Math.min(list.length, state.codeShown)}`
+      + (q && list.length && codeScore(list[0], q) < 100 ? ' · dopasowanie częściowe (któreś ze słów)' : '')
+    : `Brak kodów dla „${q}”.`;
+  const rows = list.slice(0, state.codeShown);
+  const ol = $('#codeRows');
+  ol.innerHTML = rows.map(([code, title, fam, cat]) =>
+    `<li><button class="row" type="button" data-code="${esc(code)}"><span class="code-id">${esc(code)}</span><span>${esc(title)}</span><span class="famtag">${esc(fam)}${cat && cat !== 'powertrain' ? ' · ' + esc(cat) : ''}</span></button></li>`
+  ).join('') + (list.length > state.codeShown
+    ? `<li><button class="row" type="button" id="codeMore"><span>Pokaż więcej (${Math.min(LIMIT, list.length - state.codeShown)} z ${list.length - state.codeShown} pozostałych)</span></button></li>` : '');
+  $('#codeEmpty').hidden = list.length > 0;
+  for (const b of $$('button.row[data-code]', ol)) b.addEventListener('click', () => openCode(b.dataset.code));
+  const more = $('#codeMore', ol);
+  if (more) more.addEventListener('click', () => { state.codeShown += LIMIT; renderCodeList(); });
+}
+
+/* ------------------------------------------------------------------ */
+/* Awarie: objaw → kroki                                              */
+/* ------------------------------------------------------------------ */
+function faultSearchText(r) {
+  return [r.subPl, r.sub, ...r.symPl, ...r.sym, ...r.steps.flatMap((s) => [s.sPl, s.s, ...s.rPl, ...s.r])].join(' ').toLowerCase();
+}
+function norm(s) { return String(s).toLowerCase().replace(/ł/g, 'l'); }
+function faultMatches(r, q) {
+  if (!q) return true;
+  const words = norm(q).split(/[^a-z0-9ąćęłńóśźż]+/i).filter(Boolean);
+  const hay = norm(faultSearchText(r));
+  return words.every((w) => hay.includes(w.replace(/ł/g, 'l')));
+}
+function renderFaultChips() {
+  const counts = new Map();
+  for (const r of FAULTS.records) counts.set(r.cat, (counts.get(r.cat) || 0) + 1);
+  const chips = [`<button class="chip" type="button" data-cat="all" aria-pressed="${state.faultCat === 'all'}">Wszystkie<small>${FAULTS.records.length}</small></button>`];
+  FAULTS.cats.forEach((c, i) => chips.push(`<button class="chip" type="button" data-cat="${i}" aria-pressed="${state.faultCat === String(i)}">${esc(c.pl)}<small>${counts.get(i) || 0}</small></button>`));
+  const box = $('#faultChips');
+  box.innerHTML = chips.join('');
+  for (const b of $$('button', box)) b.addEventListener('click', () => { state.faultCat = b.dataset.cat; state.faultDetail = null; renderFaultList(); });
+}
+function renderFaultDetail(r, idx) {
+  const box = $('#faultDetail');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="detail">
+      <h2>${esc(r.subPl)}</h2>
+      <p class="small muted">${esc(r.sub)} · ${esc(FAULTS.cats[r.cat].pl)}</p>
+      <h3>Objawy</h3>
+      <ul>${r.symPl.map((s, i) => `<li>${esc(s)}<div class="orig">${esc(r.sym[i])}</div></li>`).join('')}</ul>
+      <h3>Kroki diagnozy</h3>
+      <ol class="steps">${r.steps.map((st) => `<li>${esc(st.sPl)}<div class="out"><b>Możliwe wyniki:</b> ${st.rPl.map((x, i) => esc(x) + ' <span class="orig">(' + esc(st.r[i]) + ')</span>').join(' · ')}</div></li>`).join('')}</ol>
+      <p class="hint">Źródło: <a href="https://zenodo.org/records/15626055" target="_blank" rel="noopener">Automotive Faults Dataset</a>, Peter Obike (2025), CC BY 4.0. Kroki są ogólne (bez marek i modeli) — to punkt wyjścia, nie instrukcja serwisowa.</p>
+    </div>`;
+  box.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+}
+function renderFaultList() {
+  renderFaultChips();
+  const q = state.faultQ.trim();
+  const list = FAULTS.records
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => (state.faultCat === 'all' || String(r.cat) === state.faultCat) && faultMatches(r, q));
+  $('#faultMeta').textContent = list.length
+    ? `${list.length} ${list.length === 1 ? 'przypadek' : 'przypadków'}` + (q ? ` dla „${q}”` : '') + (state.faultCat === 'all' ? '' : ` · ${FAULTS.cats[Number(state.faultCat)].pl}`)
+    : 'Brak przypadków dla tego filtra.';
+  const ol = $('#faultRows');
+  ol.innerHTML = list.map(({ r, i }) => {
+    const firstSym = r.symPl.slice(0, 3).join(' · ');
+    return `<li><button class="row" type="button" data-fault="${i}"><span class="code-id">${esc(r.subPl.split(' ').slice(0, 2).join(' '))}</span><span><b>${esc(r.subPl)}</b><br><span class="small muted">${esc(firstSym)}</span></span><span class="famtag">${esc(FAULTS.cats[r.cat].pl)}</span></button></li>`;
+  }).join('');
+  $('#faultEmpty').hidden = list.length > 0;
+  // kontener szczegółów wstawiany raz, pod kartą filtrów
+  let box = $('#faultDetail');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'faultDetail';
+    box.setAttribute('aria-live', 'polite');
+    ol.parentNode.insertBefore(box, ol);
+  }
+  for (const b of $$('button.row[data-fault]', ol)) {
+    b.addEventListener('click', () => {
+      const r = FAULTS.records[Number(b.dataset.fault)];
+      state.faultDetail = b.dataset.fault;
+      renderFaultDetail(r);
+    });
+  }
+  if (state.faultDetail != null) {
+    const r = FAULTS.records[Number(state.faultDetail)];
+    if (r) renderFaultDetail(r);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Jak działa samochód (tekst własny)                                  */
+/* ------------------------------------------------------------------ */
+const SYSTEMS = [
+  {
+    id: 'silnik', title: 'Silnik benzynowy i zapłon',
+    how: 'Silnik czterosuwowy zamienia paliwo na ruch: ssanie miesza powietrze z paliwem, sprężanie podnosi ciśnienie i temperaturę, zapłon (świeca, cewka) zapala mieszankę, a rozprężające się gazy popychają tłok. Wał korbowy zbiera ruch tłoków, rozrząd (pasek lub łańcuch) otwiera zawory w rytmie obrotów, a komputer silnika dawkuje paliwo wtryskiwaczami i wyprzedza lub opóźnia zapłon na podstawie czujników.',
+    fails: ['wypadanie zapłonów — zużyte świece, cewka, nieszczelny przewód (kody P0300–P0308)', 'nierówna praca i gaśnięcie — zabrudzona przepustnica, nieszczelność dolotu, czujnik (P0171, P0505)', 'trudny rozruch — akumulator, rozrusznik, czujnik położenia wału (P0335)', 'stukanie — spalanie stukowe, zużyte panewki, luzy zaworowe (P0325)'],
+    cats: ['Engine Components', 'Engine Compartment'], q: 'misfire',
+  },
+  {
+    id: 'chlodzenie', title: 'Układ chłodzenia',
+    how: 'Płyn chłodzący krąży w zamkniętym obiegu: pompa wodna pcha go przez płaszcz wodny w bloku i głowicy, termostat trzyma go w silniku do osiągnięcia temperatury roboczej, a potem otwiera obieg przez chłodnicę, gdzie strumień powietrza (jazda lub wentylator) odbiera ciepło. Zbiornik wyrównawczy przyjmuje rozszerzający się płyn, a nagrzewnica w kabinie to drugi, mały „grzejnik”.',
+    fails: ['przegrzewanie — niski poziom płynu, zatkana chłodnica, niesprawny termostat, wentylator, pompa wodna (P0217, P00B7, P0128)', 'wyciek — węże, chłodnica, zbiornik, pompa wodna; w środku zapach „słodkiego” płynu to najczęściej nagrzewnica', 'silnik nie dogrzewa się / grzeje wolno — termostat zawieszony otwarty lub uszkodzony czujnik temperatury (P0128, P0116)', 'brak ogrzewania kabiny — zapowietrzony układ lub zatkana nagrzewnica'],
+    cats: ['Cooling System', 'Liquid Systems'], q: 'thermostat',
+  },
+  {
+    id: 'paliwo', title: 'Układ paliwowy i doładowanie',
+    how: 'Pompa paliwa tłoczy paliwo ze zbiornika do wtryskiwaczy, regulator ciśnienia utrzymuje je na stałym poziomie, a filtr zatrzymuje zanieczyszczenia. W silnikach z turbo (lub sprężarką) spaliny rozędzają powietrze przez intercooler do dolotu, żeby spalić więcej paliwa; zawór upustowy i czujnik ciśnienia pilnują, by doładowanie nie było za duże ani za małe.',
+    fails: ['uboga mieszanka i szarpanie — nieszczelny dolot, zabrudzony przepływomierz, słaba pompa (P0171, P0101)', 'brak mocy przy turbo — nieszczelność węża, uszkodzony zawór upustowy lub geometria (P0299, P0234)', 'trudny rozruch diesla — zapowietrzony układ, świece żarowe, pompa wysokiego ciśnienia (P0087, P0380)', 'wysokie zużycie paliwa — czujniki, wtryskiwacze, ciśnienie w oponach'],
+    cats: ['Fuel System', 'Engine Components'], q: 'injector',
+  },
+  {
+    id: 'wydech', title: 'Wydech, katalizator i emisja spalin',
+    how: 'Spaliny wychodzą kolektorem wydechowym przez sondę lambda (pierwszą) do katalizatora, który dopala resztki paliwa i tlenki azotu, potem przez drugą sondę i tłumiki. W dieslach droga wiedzie przez filtr cząstek stałych (DPF), który trzeba okresowo „wypalać”, oraz zawór EGR, który kieruje część spalin z powrotem do dolotu.',
+    fails: ['zapchany DPF — same krótkie trasy, przerwane wypalanie (P2002, P2463, P24A4)', 'katalizator poniżej sprawności — zużyty lub zatruty olejem (P0420, P0430)', 'EGR — nagar, zablokowany zawór, nieszczelny chłodniczy układ EGR (P0401, P0402)', 'nieszczelny wydech — głośny wydech, zapach spalin w kabinie'],
+    cats: ['Emissions System', 'Engine Components'], q: 'catalyst',
+  },
+  {
+    id: 'naped', title: 'Sprzęgło, skrzynia i napęd',
+    how: 'Sprzęgło (lub sprzęgło hydrokinetyczne w automacie) rozłącza silnik od skrzyni, żeby dało się ruszyć i zmienić bieg. Skrzynia przekazuje moment przez wały i przeguby do mechanizmu różnicowego, który rozdziela go na koła i pozwala im kręcić się z różną prędkością na zakrętach.',
+    fails: ['poślizg sprzęgła — zużyta tarcza, wyciek siłownika (u automatu: mało oleju ATF, P0715)', 'wycie z napędu — łożysko, dyferencjał, wspornik wału; wycie przy skręcie to częściej przegub', 'szarpanie przy zmianie biegów — zużyty olej, elektrozawory, czujnik (P0700, P0730)', 'drgania przy przyspieszaniu — przegub wewnętrzny, poduszka skrzyni'],
+    cats: ['Drivetrain', 'Transmission'], q: 'transmission',
+  },
+  {
+    id: 'hamulce', title: 'Hamulce, ABS i stabilizacja',
+    how: 'Naciśnięcie pedału pcha płyn przez pompę i przewody do zacisków, które dociskają klocki do tarcz (z tyłu czasem szczęki do bębnów). Serwo wzmacnia siłę nacisku podciśnieniem lub pompą. Czujniki prędkości kół informują ABS, który chwilowo zwalnia ciśnienie, żeby koło nie stanęło w poślizgu.',
+    fails: ['piszczenie / zgrzyt — zużyte klocki i tarcze', 'miękki, „gumowaty” pedał — zapowietrzony układ, wyciek płynu, uszkodzona pompa (C0040, P0571)', 'świeci ABS — czujnik prędkości koła, pierścień, wiązka (C0035, C0040)', 'auto ściąga przy hamowaniu — zapieczony zacisk, nierówne klocki'],
+    cats: ['ABS System', 'Liquid Systems'], q: 'brake',
+  },
+  {
+    id: 'kierownica', title: 'Kierownica i zawieszenie',
+    how: 'Kierownica przez kolumnę i przekładnię (zębatą lub śrubową) przesuwa drążki kierownicze, które skręcają koła. Zawieszenie — sprężyny, amortyzatory, wahacze, łożyska — utrzymuje koła na drodze i tłumi nierówności; geometria (zbieżność, kąt) decyduje, jak auto jedzie prosto i zużywa opony.',
+    fails: ['hałas przy skręcaniu — przegub półosi, łożysko McPhersona, pompa wspomagania', 'stukanie na nierównościach — łączniki stabilizatora, tuleje wahacza, amortyzator', 'nierówne zużycie opon — geometria, ciśnienie, zużyte amortyzatory', 'ciężka kierownica — niski poziom płynu wspomagania (C2000), zużyta pompa'],
+    cats: ['Steering', 'Drivetrain', 'Wheels & Tires'], q: 'steering',
+  },
+  {
+    id: 'elektryka', title: 'Elektryka, akumulator i ładowanie',
+    how: 'Akumulator daje prąd do rozruchu i podtrzymuje elektronikę; po uruchomieniu silnika alternator ładuje go i zasila całe auto. Bezpieczniki i przekaźniki rozdzielają prąd na obwody (światła, szyby, wycieraczki, wentylator), a masa i złącza decydują, czy obwód w ogóle działa.',
+    fails: ['auto nie kręci — rozładowany akumulator, klemy, rozrusznik (P0560, P0615)', 'świeci kontrolka ładowania — pasek, alternator, regulator (P0620, P2509)', 'przygasające światła i słabe odbiorniki — słaba masa, korozja złącz, zużyty akumulator', 'przepalony bezpiecznik — zwarcie w obwodzie (wentylator, szyba, gniazdo)'],
+    cats: ['Electrical System', 'Engine Compartment'], q: 'battery',
+  },
+  {
+    id: 'klima', title: 'Klimatyzacja i ogrzewanie',
+    how: 'Klimatyzacja to zamknięty obieg czynnika: sprężarka spręża gaz, skraplacz oddaje ciepło na zewnątrz, zawór rozprężny ochładza go, a parownik w kabinie odbiera ciepło z nawiewanego powietrza. Ogrzewanie korzysta z ciepła silnika: płyn z nagrzewnicy oddaje je powietrzu dmuchawanemu przez wentylator.',
+    fails: ['klimatyzacja słabo chłodzi — brak czynnika po wycieku, zabrudzony skraplacz, sprężarka nie załącza', 'zapach z nawiewów — pleśń na parowniku, zabrudzony filtr kabinowy', 'brak nadmuchu / słaby — zapchany filtr kabinowy, wentylator, rezystor dmuchawy', 'para na szybach jesienią — wilgotny parownik, nieszczelności, recyrkulacja'],
+    cats: ['Air Conditioning System', 'Cooling System'], q: 'compressor',
+  },
+  {
+    id: 'komora', title: 'Komora silnika: płyny, filtry, paski',
+    how: 'W komorze silnika jest wszystko, co trzeba sprawdzać regularnie: olej silnikowy (smaruje i chłodzi), płyn chłodzący, płyn hamulcowy, wspomaganie, płyn do spryskiwaczy, filtr powietrza, akumulator i paski osprzętu. Olej krąży pod ciśnieniem z pompy przez filtr i kanały do łożysk i wałków.',
+    fails: ['kontrolka ciśnienia oleju — niski poziom, zużyta pompa, czujnik (P0520–P0524)', 'wyciek oleju — uszczelka pokrywy zaworów, uszczelniacz wału, miska', 'pasek osprzętu — piszczenie, przetarcia, zerwanie (ładowanie, wspomaganie, klimatyzacja przestają działać)', 'przegrzanie z powodu wycieku płynu — patrz układ chłodzenia'],
+    cats: ['Engine Compartment', 'Liquid Systems'], q: 'oil',
+  },
+];
+function renderHow() {
+  const box = $('#howList');
+  box.innerHTML = SYSTEMS.map((s) => `
+    <div class="card sys" id="sys-${esc(s.id)}">
+      <h3>${esc(s.title)}</h3>
+      <p>${esc(s.how)}</p>
+      <p class="small muted" style="margin-bottom:2px"><b>Co się zwykle psuje:</b></p>
+      <ul>${s.fails.map((f) => `<li class="small">${esc(f)}</li>`).join('')}</ul>
+      <div class="links">
+        <button class="chip" type="button" data-how-fault="${esc(s.cats[0])}">Awarie: ${esc(FAULTS.cats.find((c) => c.en === s.cats[0])?.pl || s.cats[0])} →</button>
+        <button class="chip" type="button" data-how-codes="${esc(s.q)}">Kody OBD-II: ${esc(s.q)} →</button>
+      </div>
+    </div>`).join('');
+  for (const b of $$('[data-how-fault]', box)) {
+    b.addEventListener('click', () => {
+      const cat = FAULTS.cats.findIndex((c) => c.en === b.dataset.howFault);
+      state.faultCat = cat >= 0 ? String(cat) : 'all';
+      state.faultQ = '';
+      state.faultDetail = null;
+      $('#faultQ').value = '';
+      showView('faults');
+    });
+  }
+  for (const b of $$('[data-how-codes]', box)) {
+    b.addEventListener('click', () => {
+      state.codeQ = b.dataset.howCodes;
+      state.fam = 'all';
+      state.codeShown = LIMIT;
+      state.codeDetail = null;
+      $('#codeQ').value = b.dataset.howCodes;
+      showView('codes');
+    });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Projekty                                                            */
+/* ------------------------------------------------------------------ */
+function renderProjChips() {
+  const counts = new Map();
+  for (const p of PROJECTS.items) counts.set(p.cat, (counts.get(p.cat) || 0) + 1);
+  const chips = [`<button class="chip" type="button" data-pcat="all" aria-pressed="${state.projCat === 'all'}">Wszystkie<small>${PROJECTS.items.length}</small></button>`];
+  for (const c of PROJECTS.categories) chips.push(`<button class="chip" type="button" data-pcat="${esc(c.id)}" aria-pressed="${state.projCat === c.id}">${esc(c.pl)}<small>${counts.get(c.id) || 0}</small></button>`);
+  const box = $('#projChips');
+  box.innerHTML = chips.join('');
+  for (const b of $$('button', box)) b.addEventListener('click', () => { state.projCat = b.dataset.pcat; renderProjList(); });
+}
+function renderProjList() {
+  renderProjChips();
+  const q = state.projQ.trim().toLowerCase();
+  const list = PROJECTS.items.filter((p) => {
+    if (state.projCat !== 'all' && p.cat !== state.projCat) return false;
+    if (!q) return true;
+    return [p.name, p.what, p.note, p.license, p.inAuto, p.cat].join(' ').toLowerCase().includes(q);
+  });
+  $('#projMeta').textContent = `${list.length} ${list.length === 1 ? 'projekt' : 'projektów'}` + (q ? ` dla „${state.projQ.trim()}”` : '');
+  $('#projEmpty').hidden = list.length > 0;
+  const catPl = Object.fromEntries(PROJECTS.categories.map((c) => [c.id, c.pl]));
+  $('#projList').innerHTML = list.map((p) => `
+    <article class="proj">
+      <h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></h3>
+      <div class="meta">
+        <span>${esc(catPl[p.cat] || p.cat)}</span>
+        ${p.stars != null ? `<span>★ ${p.stars}</span>` : ''}
+        <span>licencja: ${esc(p.license)}</span>
+        <span>ostatni push: ${esc(p.pushed)}</span>
+      </div>
+      <p>${esc(p.what)}</p>
+      <p class="small muted"><b>Uwagi:</b> ${esc(p.note)}</p>
+      <span class="in">${esc(p.inAuto)}</span>
+    </article>`).join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Formularze i routing                                                */
+/* ------------------------------------------------------------------ */
+$('#codeForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = $('#codeQ').value.trim();
+  if (/^[pbcu][0-9a-f]{2,4}$/i.test(v)) { state.codeQ = ''; state.codeShown = LIMIT; openCode(v); renderCodeList(); }
+  else { state.codeQ = v; state.codeShown = LIMIT; state.codeDetail = null; $('#codeDetail').innerHTML = ''; renderCodeList(); }
+});
+$('#codeQ').addEventListener('input', () => { state.codeQ = $('#codeQ').value.trim(); state.codeShown = LIMIT; renderCodeList(); });
+$('#codeClear').addEventListener('click', () => { $('#codeQ').value = ''; state.codeQ = ''; state.fam = 'all'; state.codeShown = LIMIT; state.codeDetail = null; $('#codeDetail').innerHTML = ''; renderCodeList(); });
+
+$('#faultForm').addEventListener('submit', (e) => { e.preventDefault(); state.faultQ = $('#faultQ').value.trim(); state.faultDetail = null; renderFaultList(); });
+$('#faultQ').addEventListener('input', () => { state.faultQ = $('#faultQ').value.trim(); state.faultDetail = null; renderFaultList(); });
+$('#faultClear').addEventListener('click', () => { $('#faultQ').value = ''; state.faultQ = ''; state.faultCat = 'all'; state.faultDetail = null; renderFaultList(); });
+
+$('#projForm').addEventListener('submit', (e) => { e.preventDefault(); state.projQ = $('#projQ').value.trim(); renderProjList(); });
+$('#projQ').addEventListener('input', () => { state.projQ = $('#projQ').value.trim(); renderProjList(); });
+$('#projClear').addEventListener('click', () => { $('#projQ').value = ''; state.projQ = ''; state.projCat = 'all'; renderProjList(); });
+
+function applyHash() {
+  const h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if (!h) return;
+  if (h.startsWith('cod=')) {
+    const code = h.slice(4).toUpperCase();
+    showView('codes', false);
+    openCode(code);
+    return;
+  }
+  const [view, q] = h.split('&q=');
+  if (VIEWS.includes(view)) {
+    showView(view, false);
+    if (q) {
+      if (view === 'codes') { $('#codeQ').value = q; state.codeQ = q; renderCodeList(); }
+      if (view === 'faults') { $('#faultQ').value = q; state.faultQ = q; renderFaultList(); }
+      if (view === 'projects') { $('#projQ').value = q; state.projQ = q; renderProjList(); }
+    }
+  }
+}
+window.addEventListener('hashchange', applyHash);
+
+/* ------------------------------------------------------------------ */
+/* Start                                                               */
+/* ------------------------------------------------------------------ */
+(async function start() {
+  try {
+    await loadIndex();
+    renderMeta();
+    renderHow();
+    renderCodeList();
+    renderFaultList();
+    renderProjList();
+    applyHash();
+  } catch (err) {
+    $('#codeMeta').textContent = 'Błąd: ' + err.message;
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
