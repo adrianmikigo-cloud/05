@@ -307,6 +307,18 @@ const SYN = {
   'klim': ['klimatyzacja', 'klimatyzacji', 'chłodzenie', 'ogrzewanie', 'nawiew'],
   'klimatyzacj': ['klimatyzacja', 'klimatyzacji', 'chłodzenie', 'ogrzewanie', 'nawiew'],
   'chlodz': ['chłodzenie', 'klimatyzacja', 'nawiew', 'wentylator'],
+  'chlodnic': ['chłodnica', 'chłodzenia', 'chłodziwo', 'płyn chłodzący', 'układ chłodzenia', 'zbiornik płynu chłodzącego'],
+  'chlodnicz': ['chłodnica', 'chłodniczy', 'chłodziwo', 'płyn chłodzący', 'układ chłodzenia'],
+  'chlodzeni': ['chłodzenie', 'układ chłodzenia', 'chłodziwo', 'płyn chłodzący', 'wentylator'],
+  'chłodzeni': ['chłodzenie', 'układ chłodzenia', 'chłodziwo', 'płyn chłodzący', 'wentylator'],
+  'nieszczeln': ['nieszczelność', 'wyciek', 'szczelność', 'przewody i zbiorniki', 'szczelne', 'płyn chłodzący'],
+  'wyciek': ['wyciek', 'nieszczelność', 'szczelne', 'przewody i zbiorniki', 'płyn chłodzący', 'poziom płynu'],
+  'maska': ['pokrywa komory silnika', 'komora silnika', 'pokrywa', 'maski'],
+  'maski': ['pokrywa komory silnika', 'komora silnika', 'pokrywa'],
+  'pokryw': ['pokrywa komory silnika', 'pokrywa', 'komora silnika'],
+  'komor': ['komora silnika', 'pokrywa komory silnika', 'silnik'],
+  'temperatur': ['temperatura', 'wskaźnik temperatury', 'płyn chłodzący', 'przegrzewanie'],
+  'wskazowk': ['wskaźnik', 'wskazówka', 'wskaźnik temperatury'],
   'ogrzewan': ['ogrzewanie', 'nagrzewnica', 'klimatyzacja', 'nawiew'],
   'grzani': ['ogrzewanie', 'nagrzewnica', 'klimatyzacja', 'nawiew'],
   'opon': ['opony', 'opon', 'ciśnienie', 'koła', 'TPMS', 'felgi'],
@@ -393,7 +405,7 @@ const SYN = {
   'kreci': ['rozruch', 'akumulator', 'starter'],
   'gasnie': ['gaśnięcie', 'silnik', 'rozruch', 'zapłon'],
   'dymi': ['dym', 'spaliny', 'silnik', 'katalizator'],
-  'przegrz': ['przegrzewanie', 'temperatura', 'chłodziwo', 'silnik'],
+  'przegrz': ['przegrzewanie', 'temperatura', 'chłodziwo', 'płyn chłodzący', 'chłodnica', 'silnik'],
   'slab': ['słaby', 'niskie napięcie', 'akumulator', 'spadek'],
   'sciag': ['ściąganie', 'prowadzenie', 'zbieżność', 'kierownica'],
   'drzy': ['drgania', 'wibracje', 'kierownica'],
@@ -418,7 +430,7 @@ const SYN = {
   'glosn': ['głośny', 'hałas', 'dźwięk'],
   'drgani': ['drgania', 'wibracje', 'hałas', 'koła'],
   'niski': ['niski', 'poziom', 'niskie ciśnienie', 'płyn'],
-  'dym': ['dym', 'spaliny', 'silnik'],
+  'dym': ['dym', 'spaliny', 'para', 'opary', 'przegrzewanie', 'silnik'],
 };
 const SYN_KEYS = [];
 for (const [k, arr] of Object.entries(SYN)) {
@@ -445,7 +457,7 @@ function synForToken(tok) {
   return synFor(st, tok);
 }
 
-const WEAK_WORDS = new Set(('swieci miga mruga zapala zapalal pokazuje wyswietla wlacza wlaczyla dziala nie brak jest sa bylo byla bywa oraz albo tylko juz jeszcze bardzo troche cos ktos moze mozna trzeba nalezy powinien ' + 'kreci robi dzieje stalo mam problem z tym ze go kontrolka kontrolki kontrolke lampka lampki lampke kontrolny kontrolne ostrzegawcza ostrzegawcze komunikat komunikaty wyswietlacz wyswietlaczu zolta czerwona pomaranczowa pomaranczowa na sie wlaczyl wlaczyla swieci sie').split(/\s+/));
+const WEAK_WORDS = new Set(('swieci miga mruga zapala zapalal pokazuje wyswietla wlacza wlaczyla dziala nie brak jest sa bylo byla bywa oraz albo tylko juz jeszcze bardzo troche cos ktos moze mozna trzeba nalezy powinien ' + 'kreci robi dzieje stalo mam problem z tym ze go kontrolka kontrolki kontrolke lampka lampki lampke kontrolny kontrolne ostrzegawcza ostrzegawcze komunikat komunikaty wyswietlacz wyswietlaczu zolta czerwona pomaranczowa pomaranczowa na sie wlaczyl wlaczyla swieci sie uklad ukladu ukladem uklady ukladow').split(/\s+/));
 
 function queryTerms(q) {
   const seen = new Set();
@@ -792,6 +804,7 @@ const SYMPTOM_RULES = [
   { key: 'cruise', re: /tempomat|kontrola\s+predkosci|kontroli\s+predkosci|regulacja\s+predkosci|\bacc\b|ogranicznik\s+predkosci/i, text: 'tempomat/ACC', boost: ['układ kontroli prędkości', 'ACC', 'adaptacyjny układ kontroli prędkości', 'RES'] },
   { key: 'tyre', re: /opon|koł|kol\b|ciśnien|cisnien|wulkaniz|felg|zbieżn/i, text: 'koła/opony', boost: ['koła i opony', 'ciśnienie powietrza w oponach', 'uszkodzenie opony', 'wymiana koła'] },
   { key: 'fuel', re: /paliwo|tankow|bak\b|wlewu|diesel|benzyn|spalanie/i, text: 'paliwo', boost: ['paliwo i tankowanie', 'korek wlewu paliwa', 'zużycie paliwa', 'filtr paliwa'] },
+  { key: 'cooling', re: /chlodnic|chlodz|nieszczeln|wyciek|przegrzew|temperatur|(?:para|dym|opary|mga)[a-z]*\s+(?:spod|z\s+komory)|spod\s+(?:maski|pokrywy)|komora silnika|płyn chłodzący|plyn chlodzacy/i, text: 'układ chłodzenia', boost: ['płyn chłodzący', 'Sprawdzenie płynu chłodzącego silnik', 'zbiornik płynu chłodzącego', 'wskaźnik temperatury', 'układ chłodzenia silnika', 'przewody i zbiorniki', 'pokrywa komory silnika', 'wentylator chłodzenia'] },
 ];
 
 /* IDF liczone na korpusie komunikatów (60 wierszy) — słowo „olej” jest rzadkie
@@ -939,6 +952,12 @@ function messageScore2(mRow, qTerms) {
 const PHRASES = [
   { re: /(?:auto|samochod|pojazd)\s+(?:sciaga|znosi|ciagnie)\s+na\s+(?:prawo|lewo)|sciaga\s+na\s+(?:prawo|lewo)/i,
     weak: ['przy'], add: ['zbieżność kół', 'prowadzenie pojazdu', 'kierownica', 'hamulce'] },
+  { re: /nieszczeln\w*\s+(?:ukladu\s+)?chlodz|wyciek\w*\s+(?:plynu\s+)?chlodz|(?:uklad|zbiornik|przewody)\s+chlodz\w*[^.]*(?:nieszczeln|wyciek|ciekn|szczeln)|chlodnic\w*[^.]*(?:nieszczeln|ciekn|wyciek)|ubywa\s+plyn\w*\s+chlodz|ginie\s+plyn\w*\s+chlodz/i,
+    weak: [],
+    add: ['Sprawdzenie płynu chłodzącego silnik', 'poziom płynu chłodzącego', 'zbiornik płynu chłodzącego', 'Przewody i zbiorniki (czy są szczelne)', 'dolewanie', 'płyn chłodzący', 'układ chłodzenia silnika'] },
+  { re: /(?:dym|para|opary|opar|mgla|mga)[^.]{0,24}spod\s+(?:maski|pokrywy|komory)|(?:spod|zza)\s+(?:maski|pokrywy)\s+(?:dym|para|opar|mga|wydobywa)/i,
+    weak: ['spod', 'maski', 'pokrywy', 'komory'],
+    add: ['pokrywa komory silnika', 'komora silnika', 'płyn chłodzący', 'przegrzewanie', 'temperatura silnika', 'Sprawdzenie płynu chłodzącego silnik', 'nieszczelność', 'wyciek'] },
   { re: /(?:silnik|auto|samochod)\s+(?:sie\s+)?przegrzew|temperatura\s+(?:silnika|cieczy)|czerwona\s+lampka\s+temperatury/i,
     weak: ['sie'], add: ['temperatura silnika', 'lampka ostrzegawcza temperatury silnika', 'chłodziwo', 'układ chłodzenia'] },
   { re: /dymi\s+z\s+(?:rury\s+)?wydech|dym\s+z\s+wydechu|niebieski\s+dym|biały\s+dym/i,
@@ -969,6 +988,7 @@ const PHRASES = [
 
 function analyseProblem(text, symptoms) {
   const q = (text || '').trim();
+  const topic = TOPICS.find(tp => tp.re.test(q) || tp.re.test(norm(q))) || null;
   const symKeys = new Set(symptoms || []);
   // objawy wykrywane z treści (np. „nie odpala” → rozruch/akumulator, „piszczy przy hamowaniu” → hamulce)
   for (const s of SYMPTOM_RULES) if (s.re.test(q)) symKeys.add(s.key);
@@ -1058,7 +1078,11 @@ function analyseProblem(text, symptoms) {
   const topScore = hits.length ? hits[0].score : 1;
   const goodHits = hits.filter(h => h.score >= topScore * 0.45).slice(0, 14);
   const stepTokens = new Set();
-  for (const t of qTerms) { stepTokens.add(t.st); for (const syn of t.syn) stepTokens.add(syn); }
+  for (const t of [...qTerms, ...symTerms, ...phraseTerms]) {
+    stepTokens.add(t.st);
+    for (const syn of t.syn || []) stepTokens.add(syn);
+    for (const tk of tokens(t.t)) stepTokens.add(stem(tk));
+  }
   // strony z dobrym trafieniem: kroki procedury z tej samej strony (np. „2. Wykręć śruby.”)
   // należą do właściwej procedury, nawet gdy same nie zawierają słów zapytania
   const goodPages = new Set(hits.filter(h => h.coverage >= 0.5).slice(0, 6).map(h => h.d.pdf));
@@ -1073,6 +1097,8 @@ function analyseProblem(text, symptoms) {
     const toks = tokens(txt);
     return toks.some(x => { const sx = stem(x); return stepTokens.has(sx) || stepTokens.has(x); });
   };
+  // strony wzmocnione przez objaw (np. „układ chłodzenia” → str. 220) też są dobrymi stronami procedur
+  const boostPages = new Set((symKeys.size ? hits.filter(h => h.boosted).map(h => h.d.pdf) : []));
   const addStep = (txt, d, h) => {
     const key = norm(txt).slice(0, 70);
     if (seenStep.has(key) || txt.length < 14 || txt.length > 260) return false;
@@ -1109,17 +1135,44 @@ function analyseProblem(text, symptoms) {
     }
   }
 
-  const warnings = hits.filter(h => h.d.kind === 'w' && h.score >= topScore * 0.25).slice(0, 4);
+  let warnings = hits.filter(h => h.d.kind === 'w' && h.score >= topScore * 0.25).slice(0, 4);
+  if (topic) warnings = warnings.filter(w => topic.points.some(pt => pt.n === w.d.printed)).slice(0, 4);
 
   const refs = [];
   for (const { m } of strongMsg.slice(0, 5)) {
     for (const r of m.refs || []) if (!refs.some(x => x.n === r.n && x.t === r.t)) refs.push(r);
   }
 
-  return { q, msgHits: strongMsg, hits, steps, warnings, refs, symptoms: [...symKeys] };
+  return { q, msgHits: strongMsg, hits, steps, warnings, refs, symptoms: [...symKeys], topic };
 }
 
+/* Tematyczne wskazówki analizy: gdy z opisu wynika konkretny układ (np. chłodzenie),
+   pokazujemy uporządkowaną listę stron z instrukcji, do których warto zajrzeć. */
+const TOPICS = [
+  { key: 'cooling', re: /chlodnic|chlodz|nieszczeln|wyciek|przegrzew|temperatur|(?:para|dym|opary|mga)[a-z]*\s+(?:spod|z\s+komory)|spod\s+(?:maski|pokrywy)|komora silnika|plyn chlodzacy|płyn chłodzący|ubywa\s+plyn|ginie\s+plyn/i,
+    title: 'Układ chłodzenia — co mówi instrukcja',
+    points: [
+      { n: 220, t: 'Sprawdzenie poziomu płynu chłodzącego (silnik zimny; poziom między MIN i MAX; „jeżeli poziom spadnie do MIN, należy niezwłocznie uzupełnić niedobór”).' },
+      { n: 220, t: 'Dolewanie: tylko na zimnym silniku (odczekaj 10 minut), korek powoli — „nagromadzone ciśnienie zostanie uwolnione powoli”.' },
+      { n: 209, t: 'Kontrola miesięczna: „Przewody i zbiorniki (czy są szczelne)” oraz poziom płynu chłodzącego.' },
+      { n: 80, t: 'Wskaźnik temperatury płynu chłodzącego: wskazówka w stronę 120°C oznacza przegrzewanie — zatrzymaj silnik, wyłącz zapłon i ustal przyczynę po ostygnięciu; nie uruchamiaj silnika ponownie, zanim przyczyna nie zostanie usunięta.' },
+      { n: 221, t: 'Specyfikacja płynu: „Płyn niskozamarzający Motorcraft…”, specyfikacja WSS-M97B44-D — dolewać tylko płyn zgodny ze specyfikacją Forda.' },
+      { n: 199, t: 'Bezpieczniki: wentylator chłodzenia silnika (F5 60 A w skrzynce w komorze silnika) — sprawdź, czy wentylator się załącza.' },
+      { n: 210, t: 'Otwieranie pokrywy komory silnika (i ostrzeżenie: nie zbliżaj rąk do wentylatora — może pracować jeszcze kilka minut po wyłączeniu silnika, str. 209).' },
+      { n: 116, t: 'Nagrzewnica postojowa: gdy jest włączona, „spod pojazdu mogą wydobywać się spaliny. Jest to zjawisko normalne” — para/dym spod maski przy pracującej nagrzewnicy postojowej to nie usterka układu chłodzenia.' },
+    ],
+    warnPages: [209, 220, 80, 210],
+    warnings: [
+      'Nigdy nie odkręcaj korka wlewu płynu chłodzącego na gorącym silniku (ostrzeżenie str. 220): gorący płyn pod ciśnieniem poparzy.',
+      'Dym/para spod maski + przegrzewanie: zatrzymaj pojazd w bezpiecznym miejscu i wyłącz zapłon (str. 80); nie kontynuuj jazdy.',
+      'Instrukcja nie opisuje naprawy chłodnicy ani przewodów — przy nieszczelności (wyciek, ubytek płynu) zgłoś się do właściwie wyszkolonego mechanika / Autoryzowanego Serwisu Forda (str. 209).',
+    ] },
+];
+
 function urgencyFor(a) {
+  if (a.topic && a.topic.key === 'cooling') {
+    return { cls: 'mid', text: 'Sprawdź wkrótce — układ chłodzenia', note: 'Instrukcja: przy ubytkach płynu i przegrzewaniu nie kontynuuj jazdy; sprawdź poziom płynu na zimnym silniku i szczelność przewodów (str. 220, 209).' };
+  }
   const red = a.msgHits.some(x => x.m.lamp === 'czerwona');
   const amber = a.msgHits.some(x => x.m.lamp === 'żółta');
   if (red) return { cls: 'high', text: 'Pilne — czerwona lampka ostrzegawcza', note: 'Instrukcja zaleca zatrzymanie pojazdu w bezpiecznym miejscu i sprawdzenie układu.' };
@@ -1128,6 +1181,10 @@ function urgencyFor(a) {
 }
 
 function verdictFor(a) {
+  if (a.topic) {
+    const pg = [...new Set(a.topic.points.map(pt => pt.n))].slice(0, 4).join(', ');
+    return `${a.topic.title.replace(' — co mówi instrukcja', '')} — instrukcja: str. ${pg}`;
+  }
   if (a.msgHits.length) {
     const m = a.msgHits[0].m;
     return `Najbardziej prawdopodobny komunikat: „${m.msg}” (${m.cat})`;
@@ -1159,6 +1216,21 @@ function renderAnalysis(a) {
   html += `<span class="urgency ${u.cls}">${esc(u.text)}</span>`;
   if (u.note) html += `<p class="muted small" style="margin:4px 0 0">${esc(u.note)}</p>`;
 
+  if (a.topic) {
+    html += `<div class="topic" style="margin-top:14px">
+      <h3 style="margin:0 0 6px">${esc(a.topic.title)}</h3>
+      <ol class="steps">`;
+    for (const pt of a.topic.points) {
+      html += `<li>${esc(pt.t)} <a href="#pdf=${pt.n + 2}" class="small" data-open="${pt.n + 2}">str. ${pt.n}</a></li>`;
+    }
+    html += `</ol>`;
+    if (a.topic.warnings && a.topic.warnings.length) {
+      html += `<div class="kind-w" style="margin-top:8px"><p style="margin:0"><b>Ważne (wg instrukcji):</b></p><ul style="margin:6px 0 0 18px;padding:0">`;
+      for (const w of a.topic.warnings) html += `<li>${esc(w)}</li>`;
+      html += `</ul></div>`;
+    }
+    html += `</div>`;
+  }
   if (a.msgHits.length) {
     html += `<h3 style="margin-top:14px">Komunikaty / lampki pasujące do opisu</h3>`;
     for (const { m } of a.msgHits) {
