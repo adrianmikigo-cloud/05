@@ -17,6 +17,12 @@ CARDS = [
         'Przeszukiwarka instrukcji Ford Galaxy / S-MAX (PDF 304 str.) z analizą problemów.',
     ),
     (
+        'AUTO',
+        'Narzędzie',
+        'AUTO — awarie auta',
+        'Kody OBD-II (9 533), objaw → kroki diagnozy i katalog baz wiedzy o awariach.',
+    ),
+    (
         'lista-stron',
         'Indeks',
         'LISTA STRON',

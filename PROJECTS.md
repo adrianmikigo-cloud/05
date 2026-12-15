@@ -33,6 +33,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **UNIVERSAL WEBSITE MODIFIER** | *Universal Website Modifier* | `universal-website-modifier/` | — | Narzędzie modyfikacji stron |
 | **ANIMATION STUDIO** | *Animation Studio* | `animation-studio/` | — | Materiały i testy animacji |
 | **SMAX** | *Instrukcja Ford Galaxy / S-MAX* | `SMAX/` | NARZĘDZIA | Przeszukiwarka instrukcji obsługi (PDF 304 strony) z analizą problemów |
+| **AUTO** | *Awarie samochodowe i jak działa auto* | `AUTO/` | NARZĘDZIA | Kody OBD-II (9 533), objaw → kroki diagnozy (99), opis układów, katalog projektów |
 
 ## Indeks stron na Pages
 
@@ -62,3 +63,22 @@ więc strona działa bez Pythona i bez internetu). Cała logika działa w przegl
 — nic nie jest wysyłane na serwer. Test integralności: `node tests/smax.mjs`.
 W CI `pages.yml` kopiuje `SMAX/index.html`, `SMAX/data/` i PDF do artefaktu,
 a strona główna dostaje kafelek SMAX.
+
+## AUTO — awarie samochodowe i jak działa samochód
+
+`AUTO/` to statyczna strona z otwartymi bazami wiedzy o diagnozie samochodu:
+
+- **kody OBD-II** — 9 533 kody generyczne SAE J2012 z bazy **OBDex** (dane CC0 1.0):
+  opis, przyczyny z prawdopodobieństwem, objawy, orientacyjny koszt i czas naprawy,
+  flagi (MIL, emisje, cykl jazdy, limp), powiązane kody; wyszukiwanie po kodzie
+  albo po polsku (słownik polskich słów → angielskie opisy),
+- **„objaw → kroki diagnozy”** — 99 przypadków w 13 układach auta z datasetu
+  **Automotive Faults Dataset** (Zenodo 15626055, CC BY 4.0), po polsku,
+- **„jak działa”** — 10 układów: zasada działania i typowe awarie,
+- **katalog projektów** — 19 otwartych repo: bazy kodów, zbiory objawów, modele
+  budowy, serwisy naprawcze (stan 2026-12-15, `AUTO/PROJEKTY.md`).
+
+Dane generuje `node scripts/build-auto-data.mjs --obdex <kopia OBDex>` (wynik leży
+w `AUTO/data/`: `index.json`, `codes-*.json.gz`, `faults.js`, `projects.js`).
+Test integralności: `node tests/auto.mjs`. W CI `pages.yml` kopiuje `AUTO/index.html`
+i `AUTO/data/` do artefaktu, a strona główna dostaje kafelek AUTO.

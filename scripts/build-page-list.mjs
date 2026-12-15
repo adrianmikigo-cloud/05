@@ -242,6 +242,11 @@ const GROUPS = {
     tag: 'Narzędzie',
     desc: 'Przeszukiwarka instrukcji obsługi (PDF 304 strony) z analizą problemów na podstawie treści manuala.',
   },
+  AUTO: {
+    label: 'AUTO — awarie samochodowe i jak działa auto',
+    tag: 'Narzędzie',
+    desc: 'Kody OBD-II (9 533), objaw → kroki diagnozy (99), opis układów auta i katalog otwartych projektów.',
+  },
 };
 
 const ORDER = [
@@ -274,6 +279,7 @@ const ORDER = [
   'warsaw-map',
   'warsaw-map/miejsce',
   'SMAX',
+  'AUTO',
   'city-reborn',
   'studio',
   'book',
