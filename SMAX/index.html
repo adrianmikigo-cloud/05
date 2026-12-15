@@ -1001,7 +1001,8 @@ function analyseProblem(text, symptoms) {
   // 1) komunikaty z tabeli wyświetlacza
   // pytania „jaki/gdzie/jak…” bez opisu usterki nie są dopasowywane do komunikatów
   const nq0 = norm(q);
-  const questionOnly = /^(?:jaki|jaka|jakie|jakim|gdzie|gdzie jest|kiedy|co to|czy mozna)\b/.test(nq0) && !symKeys.size;
+  const faultCue = /kontrolk|lampk|swieci|zapal|komunikat|blad|error|usterk|nie dziala|nie odpala|miga|mruga|ostrzeg|awari/.test(nq0);
+  const questionOnly = /^(?:jaki|jaka|jakie|jakim|gdzie|gdzie jest|kiedy|co to|czy mozna|jak)\b/.test(nq0) && !faultCue;
   const msgHits = [];
   if (qTerms.length && !questionOnly) {
     const nq = norm(q);
