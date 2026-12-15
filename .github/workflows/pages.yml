@@ -191,7 +191,7 @@ jobs:
           # ŚLAD DŹWIĘKU — static audio lab (Web Audio + Canvas), no build step.
           mkdir -p "$PAGES_ARTIFACT/slad-dzwieku"
           cp -R slad-dzwieku/. "$PAGES_ARTIFACT/slad-dzwieku/"
-          # PRAWO PDF — local-first library for acts of law and source PDFs.
+          # PRAWO PDF — public static catalogue of legal acts and source PDFs.
           mkdir -p "$PAGES_ARTIFACT/PrawoPDF"
           cp -R PrawoPDF/. "$PAGES_ARTIFACT/PrawoPDF/"
           # REKSIO PROMS — independent static gallery of promotional graphics.

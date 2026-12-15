@@ -1,48 +1,110 @@
-# PrawoPDF — prywatna biblioteka aktów prawnych
+# PrawoPDF — publiczna biblioteka aktów prawnych
 
-`index.html` jest samodzielną aplikacją do porządkowania plików PDF z aktami prawnymi. Zawiera przygotowany katalog przekazanych kodeksów i umożliwia tworzenie własnej struktury biblioteki.
+`PrawoPDF` jest statyczną stroną WWW z katalogiem źródłowych PDF-ów, wyszukiwarką metadanych, orientacyjnymi spisami treści oraz listą aktów rekomendowanych do uzupełnienia.
 
-## Co umożliwia aplikacja
+> **Zakres projektu:** publiczne akty prawne i dane katalogowe. Nie należy dodawać tutaj prywatnych akt spraw, danych osobowych ani dokumentów nieprzeznaczonych do publikacji.
 
-- dodawanie kolejnych plików PDF z własnym tytułem, oznaczeniem publikacji, datą stanu prawnego, tagami i notatką;
-- tworzenie dowolnych kolekcji, np. **Prawo pracy**, **Nieruchomości**, **Do nauki** lub **Sprawy firmowe**;
-- przypisanie jednego aktu do wielu kolekcji;
-- wyszukiwanie po tytule, oznaczeniu Dz.U., tagach, kolekcji i notatce;
-- sortowanie według własnej kolejności, daty dodania, daty stanu prawnego albo alfabetu;
-- zmianę własnej kolejności strzałkami na kartach dokumentów;
-- otwieranie PDF bezpośrednio z biblioteki;
-- eksport i import układu kolekcji oraz metadanych.
+## Adres publikacji
 
-## Uruchomienie
+Po publikacji GitHub Pages projekt jest dostępny pod adresem:
 
-Otwórz `index.html` przez dowolny serwer plików statycznych, np. z katalogu głównego repozytorium:
+```text
+https://adrianmikigo-cloud.github.io/05/PrawoPDF/
+```
+
+Aplikacja korzysta wyłącznie ze ścieżek względnych, dlatego działa również pod podścieżką GitHub Pages.
+
+## Struktura katalogu
+
+```text
+PrawoPDF/
+├── index.html              # statyczna strona katalogu
+├── styles.css              # style responsywnego interfejsu
+├── app.js                  # wyszukiwanie, filtry, okno szczegółów
+├── data/
+│   └── acts.json           # JEDYNE źródło danych katalogowych
+├── INDEKS.md               # opis obecnych dokumentów
+├── MAPA_SPRAW.md           # mapa zagadnień i kodeksów
+├── README.md               # ta instrukcja
+└── D*.pdf                  # źródłowe publiczne PDF-y
+```
+
+## Obecna biblioteka
+
+W katalogu znajdują się teksty jednolite:
+
+- Kodeks spółek handlowych — KSH,
+- Kodeks rodzinny i opiekuńczy — KRO,
+- Kodeks postępowania cywilnego — KPC,
+- Kodeks cywilny — KC,
+- Kodeks karny — KK.
+
+W folderze zachowano sześć PDF-ów. `D2026000079501.pdf` jest identyczną kopią pliku `D20260795.pdf` z tekstem jednolitym Kodeksu cywilnego; katalog pokazuje go jako dodatkową kopię, nie jako szósty unikalny kodeks.
+
+## Jak dodać kolejny publiczny akt prawny
+
+Dodanie dokumentu jest świadomie proste i wymaga aktualizacji jednego pliku danych.
+
+1. Umieść źródłowy, publiczny PDF w `PrawoPDF/`.
+   - Zachowaj jednoznaczną nazwę pliku.
+   - Nie zmieniaj nazw plików już używanych w `acts.json`.
+2. Dodaj jeden obiekt do tablicy `acts` w `PrawoPDF/data/acts.json`.
+3. Uzupełnij co najmniej:
+   - `id`, `title`, `shortName`, `journal`,
+   - `publicationDate`, `legalStateDate`, `legalStateNote`,
+   - `categoryId`, `tags`, `description`,
+   - `files`, `structure`, `startingArticles`, `status`.
+4. W `files` oznacz główny dokument jako `"role": "primary"`.
+   - Jeżeli zachowujesz identyczną kopię, dodaj ją jako `"role": "duplicate"` wraz z krótką notatką.
+5. Jeżeli akt występował w planie uzupełnień, zmień jego wpis w `missingActs` na `"status": "added"` albo usuń go z tej listy po dodaniu pełnego wpisu do `acts`.
+6. Uzupełnij `INDEKS.md`, jeżeli dokument ma być opisany również w wersji tekstowej.
+
+### Kategorie
+
+W pierwszej wersji są dostępne następujące `categoryId`:
+
+- `civil` — Prawo cywilne,
+- `family` — Prawo rodzinne,
+- `procedure` — Postępowania,
+- `business` — Prawo gospodarcze,
+- `criminal` — Prawo karne.
+
+W razie dodania nowej kategorii dopisz ją tylko raz w tablicy `categories` w `acts.json`; strona automatycznie utworzy filtr i przypisze nazwę do karty aktu.
+
+## Wyszukiwarka
+
+Wyszukiwanie działa całkowicie w przeglądarce i nie wymaga backendu. Indeksuje dane w `acts.json`:
+
+- nazwę aktu i skrót,
+- numer Dz.U.,
+- kategorię i tagi,
+- opis,
+- tytuły oraz zakresy w strukturze aktu,
+- artykuły startowe i ich temat.
+
+Kolejny etap może rozszerzyć ten model o indeks pełnej treści PDF-ów, wyniki z cytowanym fragmentem i numerem strony. Nie należy przedstawiać takiego wyniku jako porady prawnej.
+
+## Uruchomienie lokalne
+
+Z katalogu głównego repozytorium:
 
 ```bash
+npm ci
 npm run dev
 ```
 
-Następnie otwórz adres `http://localhost:5173/PrawoPDF/`.
+Następnie otwórz:
 
-Można także opublikować katalog `PrawoPDF` jako zwykłą stronę statyczną.
+```text
+http://localhost:5173/PrawoPDF/
+```
 
-## Gdzie są zapisywane nowe dokumenty
+Do działania katalogu potrzebny jest serwer statyczny, ponieważ strona odczytuje `data/acts.json` przez `fetch`.
 
-PDF-y dodane przez formularz są przechowywane w **IndexedDB**, czyli lokalnej pamięci przeglądarki na danym urządzeniu i w danej przeglądarce. Nie są wysyłane na serwer ani automatycznie dodawane do repozytorium Git.
+## Publikacja
 
-Eksport JSON zapisuje kolekcje i metadane, ale **nie zawiera lokalnie dodanych plików PDF**. Po imporcie układu do innej przeglądarki należy ponownie dołączyć własne PDF-y przez opcję „Edytuj”.
+Workflow `.github/workflows/pages.yml` kopiuje cały katalog `PrawoPDF/` do artefaktu GitHub Pages. Nie dodawaj dokumentów poufnych: wszystko opublikowane w tym katalogu będzie publicznie dostępne.
 
-Jeżeli dokument ma zostać trwale dodany do wspólnego katalogu projektu, należy umieścić jego PDF w `PrawoPDF/` i dodać go do `INDEKS.md`.
+## Informacja prawna
 
-## Zawartość startowa
-
-W bibliotece są od razu widoczne przekazane dokumenty:
-
-- Kodeks spółek handlowych,
-- Kodeks rodzinny i opiekuńczy,
-- Kodeks postępowania cywilnego,
-- Kodeks cywilny (wraz z zachowaną kopią duplikatu),
-- Kodeks karny.
-
-Szczegóły każdego pliku są w [INDEKS.md](./INDEKS.md), a ścieżki temat → kodeks → przepisy startowe w [MAPA_SPRAW.md](./MAPA_SPRAW.md).
-
-> Aplikacja służy do organizacji dokumentów. Przed wykorzystaniem przepisu należy zawsze sprawdzić aktualne brzmienie aktu, jego przepisy przejściowe oraz ewentualne regulacje szczególne.
+Materiały mają charakter informacyjny. Daty stanu prawnego są datami wskazanymi w konkretnych tekstach jednolitych PDF. Przed wykorzystaniem przepisu należy sprawdzić jego aktualne brzmienie, przepisy przejściowe oraz regulacje szczególne.

@@ -3,217 +3,173 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#10233c" />
+    <meta name="theme-color" content="#0b1d33" />
     <meta
       name="description"
-      content="Prywatna biblioteka aktów prawnych z własnymi kolekcjami, tagami i plikami PDF."
+      content="PrawoPDF — publiczny katalog aktów prawnych w PDF z wyszukiwarką, strukturą kodeksów i listą braków w bibliotece."
     />
-    <title>PrawoPDF — biblioteka aktów prawnych</title>
+    <title>PrawoPDF — katalog aktów prawnych</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Biblioteka i kolekcje">
-        <a class="brand" href="./" aria-label="PrawoPDF — strona główna">
-          <span class="brand-mark" aria-hidden="true">§</span>
-          <span>
-            <strong>PrawoPDF</strong>
-            <small>Twoja biblioteka prawa</small>
-          </span>
-        </a>
+    <a class="skip-link" href="#katalog">Przejdź do katalogu</a>
 
-        <button class="primary-action" id="addActButton" type="button">
-          <span aria-hidden="true">＋</span> Dodaj akt prawny
-        </button>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="PrawoPDF — strona główna">
+        <span class="brand-mark" aria-hidden="true">§</span>
+        <span class="brand-copy"><strong>PrawoPDF</strong><small>Biblioteka aktów prawnych</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        <a href="#katalog">Katalog</a>
+        <a href="#braki">Braki w bibliotece</a>
+        <a href="#jak-dodac">Jak dodać akt</a>
+      </nav>
+    </header>
 
-        <div class="sidebar-section">
-          <div class="section-heading">
-            <span>Kolekcje</span>
-            <button class="icon-button" id="addCollectionButton" type="button" aria-label="Dodaj kolekcję" title="Dodaj kolekcję">＋</button>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">PUBLICZNA BAZA WIEDZY</p>
+          <h1 id="page-title">Prawo uporządkowane.<br /><em>Źródła pod ręką.</em></h1>
+          <p class="hero-lead">Katalog tekstów jednolitych, ich struktury i punktów startowych. Otwieraj źródłowe PDF-y, przeszukuj bibliotekę i sprawdzaj, których aktów jeszcze brakuje.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#katalog">Przeglądaj katalog <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#braki">Zobacz braki</a>
           </div>
-          <nav class="collection-list" id="collectionList" aria-label="Kolekcje dokumentów"></nav>
         </div>
-
-        <div class="sidebar-bottom">
-          <a class="text-link" href="./INDEKS.md">Indeks dokumentów</a>
-          <a class="text-link" href="./MAPA_SPRAW.md">Mapa spraw</a>
-          <button class="text-link button-link" id="exportButton" type="button">Eksportuj układ</button>
-          <label class="text-link button-link import-label" for="importInput">Importuj układ</label>
-          <input id="importInput" type="file" accept="application/json,.json" hidden />
-          <p class="local-note">Dodane PDF-y i ich układ są zapisywane lokalnie w tej przeglądarce.</p>
-        </div>
-      </aside>
-
-      <main class="workspace">
-        <header class="topbar">
+        <aside class="hero-note" aria-label="Ważna informacja">
+          <span class="note-icon" aria-hidden="true">i</span>
           <div>
-            <p class="eyebrow" id="activeCollectionKicker">BIBLIOTEKA</p>
-            <h1 id="activeCollectionTitle">Wszystkie akty</h1>
+            <strong>Stan prawny z dokumentu</strong>
+            <p>Data na karcie pochodzi z tekstu jednolitego PDF. Przed wykorzystaniem przepisu należy zawsze zweryfikować jego aktualne brzmienie.</p>
           </div>
-          <div class="topbar-actions">
-            <button class="secondary-button" id="helpButton" type="button">Jak to działa?</button>
-            <button class="primary-action compact" id="addActButtonTop" type="button"><span aria-hidden="true">＋</span> Dodaj PDF</button>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Stan biblioteki">
+        <article class="metric-card">
+          <span>Unikalne akty</span>
+          <strong id="metricActs">—</strong>
+          <small>teksty jednolite w katalogu</small>
+        </article>
+        <article class="metric-card">
+          <span>Pliki PDF</span>
+          <strong id="metricPdfs">—</strong>
+          <small>w tym zachowany duplikat</small>
+        </article>
+        <article class="metric-card">
+          <span>Dziedziny prawa</span>
+          <strong id="metricCategories">—</strong>
+          <small>kategorie początkowe</small>
+        </article>
+        <article class="metric-card metric-card-wide">
+          <span>Biblioteka na dziś</span>
+          <strong id="metricLatest">—</strong>
+          <small>najnowszy stan wskazany w udostępnionym PDF</small>
+        </article>
+      </section>
+
+      <section class="notice" aria-label="Zastrzeżenie prawne">
+        <span aria-hidden="true">⚠</span>
+        <p><b>Materiał ma charakter informacyjny.</b> Przed wykorzystaniem przepisu należy zweryfikować jego aktualne brzmienie, przepisy przejściowe oraz regulacje szczególne. Katalog nie stanowi porady prawnej.</p>
+      </section>
+
+      <section class="catalog-section" id="katalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ZASOBY BIBLIOTEKI</p>
+            <h2 id="catalog-title">Katalog kodeksów</h2>
           </div>
-        </header>
+          <p class="section-intro">Wyszukuj po nazwie, skrócie, Dz.U., tagu, artykule albo nazwie części aktu.</p>
+        </div>
 
-        <section class="summary-grid" aria-label="Podsumowanie biblioteki">
-          <article class="summary-card">
-            <span class="summary-label">Akty w bibliotece</span>
-            <strong id="totalActsCount">0</strong>
-          </article>
-          <article class="summary-card">
-            <span class="summary-label">Własne kolekcje</span>
-            <strong id="customCollectionsCount">0</strong>
-          </article>
-          <article class="summary-card summary-wide">
-            <span class="summary-label">Stan katalogu</span>
-            <strong id="libraryStatus">Ładowanie…</strong>
-          </article>
-        </section>
-
-        <section class="controls" aria-label="Wyszukiwanie i sortowanie">
-          <label class="search-field" for="searchInput">
+        <div class="search-panel">
+          <label class="search-input" for="searchInput">
             <span aria-hidden="true">⌕</span>
-            <input id="searchInput" type="search" placeholder="Szukaj po tytule, Dz.U., tagu lub notatce" autocomplete="off" />
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Np. KC, art. 471, spadki, Dz.U. 2026, egzekucja…" />
           </label>
-          <label class="select-field" for="tagFilter">
-            <span>Tag</span>
-            <select id="tagFilter">
-              <option value="all">Wszystkie tagi</option>
-            </select>
-          </label>
-          <label class="select-field" for="sortSelect">
-            <span>Sortowanie</span>
-            <select id="sortSelect">
-              <option value="custom">Moja kolejność</option>
-              <option value="newest">Ostatnio dodane</option>
-              <option value="state">Najnowszy stan prawny</option>
-              <option value="title">Tytuł A–Z</option>
-            </select>
-          </label>
-        </section>
+          <div class="category-filters" id="categoryFilters" aria-label="Filtruj według dziedziny prawa"></div>
+        </div>
 
-        <section class="list-heading" aria-live="polite">
-          <p id="resultCount">0 dokumentów</p>
-          <p class="reorder-hint" id="reorderHint">Użyj strzałek na karcie, aby ustawić własną kolejność.</p>
-        </section>
+        <div class="result-summary" aria-live="polite">
+          <p id="resultSummary">Ładowanie katalogu…</p>
+          <button class="text-button" id="clearSearch" type="button" hidden>Wyczyść filtry</button>
+        </div>
 
-        <section class="acts-grid" id="actsGrid" aria-label="Lista aktów prawnych"></section>
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <div class="empty-results" id="emptyResults" hidden>
+          <span aria-hidden="true">⌁</span>
+          <h3>Brak pasujących aktów</h3>
+          <p>Spróbuj innej frazy, numeru artykułu albo wybierz wszystkie kategorie.</p>
+        </div>
+      </section>
 
-        <section class="empty-state" id="emptyState" hidden>
-          <div class="empty-icon" aria-hidden="true">⌁</div>
-          <h2 id="emptyTitle">Brak dokumentów</h2>
-          <p id="emptyText">Dodaj pierwszy PDF albo wybierz inną kolekcję.</p>
-          <button class="primary-action" id="emptyAddButton" type="button"><span aria-hidden="true">＋</span> Dodaj akt prawny</button>
-        </section>
-      </main>
-    </div>
-
-    <dialog id="actDialog" class="modal modal-large" aria-labelledby="actDialogTitle">
-      <form id="actForm" novalidate>
-        <div class="modal-header">
+      <section class="coverage-section" id="braki" aria-labelledby="coverage-title">
+        <div class="section-heading section-heading-light">
           <div>
-            <p class="eyebrow">DOKUMENT</p>
-            <h2 id="actDialogTitle">Dodaj akt prawny</h2>
+            <p class="eyebrow">PLAN ROZBUDOWY</p>
+            <h2 id="coverage-title">Braki w bibliotece</h2>
           </div>
-          <button class="icon-button close-button" type="button" data-close-dialog="actDialog" aria-label="Zamknij">×</button>
+          <p class="section-intro">Lista priorytetów do uzupełnienia. Statusy są częścią danych katalogowych i zmieniają się po dodaniu źródłowego PDF.</p>
         </div>
-
-        <div class="form-grid">
-          <label class="form-field form-span-2">
-            <span>Plik PDF <b>*</b></span>
-            <input id="actFile" name="file" type="file" accept="application/pdf,.pdf" />
-            <small id="currentFileInfo">Wybierz plik w formacie PDF.</small>
-          </label>
-          <label class="form-field form-span-2">
-            <span>Tytuł aktu <b>*</b></span>
-            <input id="actTitle" name="title" type="text" placeholder="np. Kodeks postępowania karnego" required maxlength="180" />
-          </label>
-          <label class="form-field">
-            <span>Oznaczenie publikacji</span>
-            <input id="actReference" name="reference" type="text" placeholder="np. Dz.U. 2026 poz. 123" maxlength="120" />
-          </label>
-          <label class="form-field">
-            <span>Data publikacji</span>
-            <input id="actPublished" name="published" type="date" />
-          </label>
-          <label class="form-field">
-            <span>Stan prawny na dzień</span>
-            <input id="actLegalState" name="legalState" type="date" />
-          </label>
-          <label class="form-field">
-            <span>Tagi</span>
-            <input id="actTags" name="tags" type="text" placeholder="np. praca, pracownik, umowa" maxlength="240" />
-            <small>Oddziel tagi przecinkami.</small>
-          </label>
-          <fieldset class="form-field form-span-2 collections-fieldset">
-            <legend>Przypisz do kolekcji</legend>
-            <div id="collectionCheckboxes" class="checkbox-grid"></div>
-            <button class="inline-add" id="addCollectionFromForm" type="button">＋ Utwórz nową kolekcję</button>
-          </fieldset>
-          <label class="form-field form-span-2">
-            <span>Notatka prywatna</span>
-            <textarea id="actNotes" name="notes" rows="3" placeholder="np. wersja do sprawdzenia, ważny rozdział, źródło pliku"></textarea>
-          </label>
+        <div class="status-legend" aria-label="Legenda statusów">
+          <span><i class="status-dot planned"></i> Planowany</span>
+          <span><i class="status-dot missing"></i> Brak w bibliotece</span>
+          <span><i class="status-dot added"></i> Dodany</span>
         </div>
+        <div class="missing-columns" id="missingActs"></div>
+      </section>
 
-        <p class="form-error" id="actFormError" role="alert" hidden></p>
-        <div class="modal-actions">
-          <button class="secondary-button" type="button" data-close-dialog="actDialog">Anuluj</button>
-          <button class="primary-action" type="submit">Zapisz w bibliotece</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog id="collectionDialog" class="modal" aria-labelledby="collectionDialogTitle">
-      <form id="collectionForm" novalidate>
-        <div class="modal-header">
+      <section class="how-section" id="jak-dodac" aria-labelledby="how-title">
+        <div class="section-heading">
           <div>
-            <p class="eyebrow">PORZĄDEK BIBLIOTEKI</p>
-            <h2 id="collectionDialogTitle">Nowa kolekcja</h2>
+            <p class="eyebrow">ROZBUDOWA KATALOGU</p>
+            <h2 id="how-title">Jak dodać kolejny akt</h2>
           </div>
-          <button class="icon-button close-button" type="button" data-close-dialog="collectionDialog" aria-label="Zamknij">×</button>
+          <p class="section-intro">Biblioteka jest celowo oparta na jednym pliku danych — dzięki temu nie trzeba zmieniać wielu części strony.</p>
         </div>
-        <label class="form-field">
-          <span>Nazwa kolekcji <b>*</b></span>
-          <input id="collectionName" name="name" type="text" placeholder="np. Prawo pracy" required maxlength="60" />
-        </label>
-        <label class="form-field color-field">
-          <span>Kolor oznaczenia</span>
-          <input id="collectionColor" name="color" type="color" value="#2f81f7" />
-        </label>
-        <p class="form-error" id="collectionFormError" role="alert" hidden></p>
-        <div class="modal-actions">
-          <button class="secondary-button" type="button" data-close-dialog="collectionDialog">Anuluj</button>
-          <button class="primary-action" type="submit">Utwórz kolekcję</button>
-        </div>
-      </form>
-    </dialog>
-
-    <dialog id="helpDialog" class="modal" aria-labelledby="helpDialogTitle">
-      <div>
-        <div class="modal-header">
-          <div>
-            <p class="eyebrow">PRAWO PDF</p>
-            <h2 id="helpDialogTitle">Jak działa biblioteka?</h2>
-          </div>
-          <button class="icon-button close-button" type="button" data-close-dialog="helpDialog" aria-label="Zamknij">×</button>
-        </div>
-        <ol class="help-list">
-          <li>Utwórz własne kolekcje, np. „Prawo pracy”, „Nieruchomości” albo „Do nauki”.</li>
-          <li>Wybierz <b>Dodaj akt prawny</b>, wskaż PDF i nadaj mu tytuł, tagi oraz kolekcje.</li>
-          <li>Otwórz dokument z karty, wyszukuj po metadanych i ustawiaj własną kolejność strzałkami.</li>
-          <li>Użyj eksportu, aby zapisać układ kolekcji i metadane. Samych dodanych PDF-ów eksport nie zawiera.</li>
+        <ol class="steps-list">
+          <li><span>1</span><div><strong>Dodaj źródłowy PDF</strong><p>Umieść publiczny plik w katalogu <code>PrawoPDF/</code>. Nie zmieniaj nazwy już istniejących dokumentów.</p></div></li>
+          <li><span>2</span><div><strong>Uzupełnij jeden wpis danych</strong><p>Dodaj akt, metadane, tagi, strukturę i artykuły startowe w <code>PrawoPDF/data/acts.json</code>.</p></div></li>
+          <li><span>3</span><div><strong>Oznacz status planu</strong><p>Przenieś odpowiedni akt z listy braków do katalogu albo zmień jego status na „dodany”.</p></div></li>
+          <li><span>4</span><div><strong>Zweryfikuj źródło</strong><p>Sprawdź numer Dz.U., datę publikacji, stan prawny wskazany w PDF oraz przepisy przejściowe.</p></div></li>
         </ol>
-        <p class="notice">Pliki dodane przez formularz są przechowywane w pamięci przeglądarki (IndexedDB) na tym urządzeniu. Nie są wysyłane na serwer ani automatycznie dodawane do repozytorium.</p>
-        <p class="notice">Zawartość biblioteki ma charakter organizacyjny. Zawsze weryfikuj aktualność tekstu aktu prawnego i jego przepisy przejściowe.</p>
-        <div class="modal-actions">
-          <button class="primary-action" type="button" data-close-dialog="helpDialog">Rozumiem</button>
+        <div class="reference-links">
+          <a href="./INDEKS.md">Indeks dokumentów <span aria-hidden="true">→</span></a>
+          <a href="./MAPA_SPRAW.md">Mapa spraw <span aria-hidden="true">→</span></a>
+          <a href="./README.md">Instrukcja projektu <span aria-hidden="true">→</span></a>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>PrawoPDF</span>
+      <p>Publiczny katalog źródłowych aktów prawnych · Dane katalogowe: <span id="dataVersion">—</span></p>
+    </footer>
+
+    <dialog class="act-dialog" id="actDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-content">
+        <button class="dialog-close" id="dialogClose" type="button" aria-label="Zamknij szczegóły">×</button>
+        <p class="eyebrow" id="dialogCategory">KODEKS</p>
+        <div class="dialog-title-row">
+          <h2 id="dialogTitle">Szczegóły aktu</h2>
+          <span class="code-badge" id="dialogCode">—</span>
+        </div>
+        <p class="dialog-description" id="dialogDescription"></p>
+        <dl class="metadata" id="dialogMetadata"></dl>
+        <div class="dialog-source" id="dialogSource"></div>
+        <section class="dialog-section">
+          <div class="dialog-section-heading"><h3>Struktura aktu</h3><span>spis orientacyjny</span></div>
+          <div class="structure-tree" id="dialogStructure"></div>
+        </section>
+        <section class="dialog-section">
+          <div class="dialog-section-heading"><h3>Artykuły startowe</h3><span>do dalszej lektury</span></div>
+          <div class="article-list" id="dialogArticles"></div>
+        </section>
+        <p class="dialog-disclaimer">Wskazane artykuły są punktami orientacyjnymi, a nie gotową oceną prawną. Należy przeczytać pełne brzmienie przepisu wraz z wyjątkami, przepisami przejściowymi i regulacjami powiązanymi.</p>
       </div>
     </dialog>
 
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="./app.js"></script>
   </body>
 </html>
