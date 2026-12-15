@@ -32,3 +32,12 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
 | **UNIVERSAL WEBSITE MODIFIER** | *Universal Website Modifier* | `universal-website-modifier/` | — | Narzędzie modyfikacji stron |
 | **ANIMATION STUDIO** | *Animation Studio* | `animation-studio/` | — | Materiały i testy animacji |
+
+## Indeks stron na Pages
+
+Wszystkie opublikowane strony pod `/05/` zbiera **LISTA STRON**:
+`https://adrianmikigo-cloud.github.io/05/lista-stron/` (manifest: `lista-stron/manifest.json`).
+Strona jest generowana w CI z gotowego artefaktu Pages przez
+`node scripts/build-page-list.mjs <artefakt>` — każda opublikowana strona HTML
+trafia na listę z tytułem, adresem i opisem, więc indeks nie rozjeżdża się z
+deployem. Skrypt nie wymaga żadnych zależności; test: `node tests/lista-stron.mjs`.

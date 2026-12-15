@@ -11,6 +11,12 @@ import sys
 
 CARDS = [
     (
+        'lista-stron',
+        'Indeks',
+        'LISTA STRON',
+        'Wszystkie strony opublikowane pod /05/ — projekty, podstrony, galerie.',
+    ),
+    (
         'galeria-grafik',
         'Grafiki',
         'GALERIA GRAFIK',

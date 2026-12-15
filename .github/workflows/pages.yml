@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/8a5745e0-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/8a5745e0-05, arena/65d52ea7-05]
   workflow_dispatch:
 
 permissions:
@@ -289,6 +289,8 @@ jobs:
           # Kontrola: kafelki galerii MUSZĄ być w artefakcie, inaczej build pada.
           grep -q 'href="galeria-grafik/"' "$PAGES_ARTIFACT/index.html" \
             || { echo "::error::Brak kafelka GALERIA GRAFIK w index.html"; exit 1; }
+          grep -q 'href="lista-stron/"' "$PAGES_ARTIFACT/index.html" \
+            || { echo "::error::Brak kafelka LISTA STRON w index.html"; exit 1; }
           echo "root index: kafelki obecne ($(grep -c 'class="card"' "$PAGES_ARTIFACT/index.html") kart)"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
           # No other site in the artifact references these files.
@@ -302,6 +304,18 @@ jobs:
           cd ..
           mkdir -p "$PAGES_ARTIFACT/onelove-orchestra"
           cp -R onelove-orchestra/dist/. "$PAGES_ARTIFACT/onelove-orchestra/"
+          # LISTA STRON — indeks WSZYSTKICH stron z artefaktu (po wszystkich kopiach).
+          # Generowany z gotowego artefaktu, więc nie rozjeżdża się z deployem:
+          # każda opublikowana strona HTML trafia na listę z tytułem i opisem.
+          node scripts/build-page-list.mjs "$PAGES_ARTIFACT"
+          # Kontrola: indeks stron MUSI istnieć i linkować do głównych projektów.
+          test -f "$PAGES_ARTIFACT/lista-stron/index.html" \
+            || { echo "::error::Brak artefaktu lista-stron/index.html"; exit 1; }
+          for target in 'QUBA/' 'QUBA-9/' 'Q34/' 'TRS-BERLIN/' 'REKSIO-FIGHT-IMMERSIVE/' 'my-ai-universe/' 'galeria-grafik/' 'ReksioProms/'; do
+            grep -q "href=\"../$target\"" "$PAGES_ARTIFACT/lista-stron/index.html" \
+              || { echo "::error::LISTA STRON nie zawiera projektu $target"; exit 1; }
+          done
+          echo "lista stron: $(grep -c 'class="page"' "$PAGES_ARTIFACT/lista-stron/index.html") stron"
       - name: Guard Pages size budget
         # Limit artefaktu GitHub Pages to ok. 1 GB. Raportujemy rozmiar i — jeśli
         # przekraczamy bezpieczny próg — usuwamy ~90 MB wygenerowanych duplikatów
