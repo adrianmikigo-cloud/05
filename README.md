@@ -108,6 +108,26 @@ workflow copies the directory into the existing site without changing its root.
 The ten Full HD images were upscaled from AI-generated images; generated details
 can differ from the original photographs.
 
+### LISTA STRON (indeks wszystkich stron)
+
+Every page published under `/05/` is indexed at
+`https://adrianmikigo-cloud.github.io/05/lista-stron/` (with `manifest.json`).
+The page is generated in CI from the finished Pages artifact by
+`node scripts/build-page-list.mjs .pages-out`, so it always matches what is
+actually deployed: each HTML page is listed with its `<title>`, description and
+relative link, grouped by project, with search and a project filter. The script
+has no dependencies; run `node tests/lista-stron.mjs` to test it.
+
+### SMAX — instrukcja Ford Galaxy / S-MAX
+
+`SMAX/` is a static page built from the owner's manual PDF
+(`SMAX/PLPOL_CG3533_GLX_og_200908.pdf`, 304 pages): full-text search over the
+whole manual, a "describe the problem" box that analyses symptoms against the
+manual (display messages, chapter, steps, warnings), the table of contents and
+the 60-row message table. The extracted data (`SMAX/data/guide.js`) is generated
+by `python3 scripts/build-smax-data.py` and committed, so the page needs no
+server or Python at runtime. Integrity test: `node tests/smax.mjs`.
+
 ## Status / roadmap
 
 - ✅ Auth (register/login/logout), per-user isolated data, export/import

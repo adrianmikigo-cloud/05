@@ -32,3 +32,33 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
 | **UNIVERSAL WEBSITE MODIFIER** | *Universal Website Modifier* | `universal-website-modifier/` | — | Narzędzie modyfikacji stron |
 | **ANIMATION STUDIO** | *Animation Studio* | `animation-studio/` | — | Materiały i testy animacji |
+| **SMAX** | *Instrukcja Ford Galaxy / S-MAX* | `SMAX/` | NARZĘDZIA | Przeszukiwarka instrukcji obsługi (PDF 304 strony) z analizą problemów |
+
+## Indeks stron na Pages
+
+Wszystkie opublikowane strony pod `/05/` zbiera **LISTA STRON**:
+`https://adrianmikigo-cloud.github.io/05/lista-stron/` (manifest: `lista-stron/manifest.json`).
+Strona jest generowana w CI z gotowego artefaktu Pages przez
+`node scripts/build-page-list.mjs <artefakt>` — każda opublikowana strona HTML
+trafia na listę z tytułem, adresem i opisem, więc indeks nie rozjeżdża się z
+deployem. Skrypt nie wymaga żadnych zależności; test: `node tests/lista-stron.mjs`.
+
+## SMAX — instrukcja Ford Galaxy / S-MAX
+
+`SMAX/` to strona-instrukcja zbudowana z PDF-a `SMAX/PLPOL_CG3533_GLX_og_200908.pdf`
+(Ford Galaxy / Ford S-MAX — Instrukcja obsługi, wyd. PL 08/2009, 304 strony):
+
+- **wyszukiwarka pełnotekstowa** całej instrukcji (pola: ranking z IDF, odmiana
+  przez przypadki, synonimy potoczne → słownictwo manuala, frazy w cudzysłowie),
+- **analiza problemu** — wpisujesz objaw („świeci się kontrolka oleju”, „auto nie
+  odpala”, „hamulec ręczny nie puszcza”), a strona szuka komunikatów z tabeli
+  wyświetlacza, wskazuje rozdział, wyciąga kroki postępowania i ostrzeżenia,
+- **spis treści** (zakładki PDF) i **tabela 60 komunikatów** z lampkami,
+- podgląd treści strony z numeracją jak w stopce (numer wydrukowany = PDF − 2).
+
+Dane są generowane z PDF skryptem `python3 scripts/build-smax-data.py`
+(wymaga `pypdf` i `pdfminer.six`; wynik `SMAX/data/guide.js` jest commitowany,
+więc strona działa bez Pythona i bez internetu). Cała logika działa w przeglądarce
+— nic nie jest wysyłane na serwer. Test integralności: `node tests/smax.mjs`.
+W CI `pages.yml` kopiuje `SMAX/index.html`, `SMAX/data/` i PDF do artefaktu,
+a strona główna dostaje kafelek SMAX.
