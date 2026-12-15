@@ -27,6 +27,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **FIVE VOICES** | *Ulica Pięciu Głosów* | `cinematic/` | FLOW / CITY REBORN | Interaktywny film: misje, wybory, dowody, dedukcje, finały |
 | **ONE LOVE ORCHESTRA** | *One Love Orchestra* | `onelove-orchestra/` | MUSIC | Strona zespołu reggae: koncerty, muzyka, galeria |
 | **ŚLAD DŹWIĘKU** | *Ślad Dźwięku* | `slad-dzwieku/` | MUSIC | Eksperyment dźwiękowy: tło i efekty strony |
+| **PRAWO PDF** | *Prywatna biblioteka aktów prawnych* | `PrawoPDF/` | NARZĘDZIA | Katalog PDF-ów, własne kolekcje, tagi i sortowanie lokalne |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
