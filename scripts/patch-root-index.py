@@ -11,6 +11,12 @@ import sys
 
 CARDS = [
     (
+        'SMAX',
+        'Narzędzie',
+        'SMAX — instrukcja',
+        'Przeszukiwarka instrukcji Ford Galaxy / S-MAX (PDF 304 str.) z analizą problemów.',
+    ),
+    (
         'lista-stron',
         'Indeks',
         'LISTA STRON',

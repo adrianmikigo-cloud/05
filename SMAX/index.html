@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMAX — wyszukiwarka instrukcji Ford Galaxy / S-MAX</title>
+<meta name="description" content="Przeszukiwarka instrukcji obsługi Ford Galaxy i Ford S-MAX (PDF, 304 strony) z analizą problemów na podstawie treści manuala.">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#fff; --ink:#14181f; --mut:#5b6676; --line:#dfe3ea;
+  --acc:#0b4f9c; --acc-soft:#e7f0fb; --red:#b3261e; --red-soft:#fdecea;
+  --amber:#9a6700; --amber-soft:#fff5d6; --ok:#146c43; --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1218; --panel:#161c25; --ink:#e8ecf2; --mut:#96a2b4; --line:#283242;
+    --acc:#6aa9ff; --acc-soft:#16263c; --red:#ff8a80; --red-soft:#3a1715;
+    --amber:#ffd166; --amber-soft:#3a2e0d; --ok:#5cd69a; --shadow:0 1px 2px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc)}
+button,input,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;letter-spacing:.02em}
+.brand .badge{background:var(--acc);color:#fff;border-radius:6px;padding:2px 8px;font-size:13px}
+.brand small{display:block;font-weight:400;color:var(--mut);font-size:12px;letter-spacing:0}
+nav.tabs{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{background:none;border:1px solid transparent;border-radius:8px;padding:7px 12px;color:var(--mut);cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--acc-soft);color:var(--acc);border-color:var(--line);font-weight:600}
+nav.tabs button:hover{color:var(--ink)}
+main{padding:22px 0 60px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 4px;font-size:24px;line-height:1.25}
+.hero p.sub{margin:0 0 16px;color:var(--mut)}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut);background:var(--bg)}
+.pill b{color:var(--ink);font-weight:600}
+.searchbar{display:flex;gap:8px;flex-wrap:wrap}
+.searchbar .field{flex:1 1 340px;position:relative;display:flex}
+.searchbar input[type=search],.searchbar input[type=text],textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);color:var(--ink);outline:none}
+.searchbar input:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:focus-visible,.tab:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{color:var(--mut);font-size:13px;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+section.view{display:none;margin-top:22px}
+section.view.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:18px}
+.card h3{margin:0 0 6px;font-size:15px}
+.muted{color:var(--mut)}
+.small{font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+fieldset.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px}
+fieldset.q legend{font-weight:600;font-size:13px;padding:0 6px;color:var(--mut)}
+fieldset.q label{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;cursor:pointer;font-size:14px}
+textarea#problem{min-height:96px;resize:vertical;line-height:1.5}
+textarea#problem::placeholder{color:var(--mut)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.analysis h2.verdict{margin:4px 0 8px;font-size:20px}
+.urgency{display:inline-block;border-radius:8px;padding:4px 10px;font-weight:700;font-size:13px;margin-bottom:10px}
+.urgency.high{background:var(--red-soft);color:var(--red)}
+.urgency.mid{background:var(--amber-soft);color:var(--amber)}
+.urgency.info{background:var(--acc-soft);color:var(--acc)}
+.steps{margin:8px 0 0;padding-left:22px}
+.steps li{margin:5px 0}
+.reasons{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:13.5px}
+.snippet{font-family:var(--mono);font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;white-space:pre-wrap;word-break:break-word}
+mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 2px}
+.tag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;border:1px solid var(--line);color:var(--mut);background:var(--bg);margin-right:5px;vertical-align:middle}
+.tag.red{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.tag.amber{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+.tag.cat{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
+.ref{display:inline-block;font-size:13px;margin:4px 6px 0 0;border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);text-decoration:none;color:var(--acc)}
+.ref:hover{border-color:var(--acc)}
+.ref small{color:var(--mut);margin-left:4px}
+.results-meta{color:var(--mut);font-size:13.5px;margin:0 0 10px}
+ol.hits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+ol.hits li.hit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.hit-head{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}
+.hit-head .where{font-size:12.5px;color:var(--mut)}
+.hit-head a.title{font-weight:600;text-decoration:none;color:var(--ink)}
+.hit-head a.title:hover{color:var(--acc);text-decoration:underline}
+.hit p{margin:4px 0 0}
+.kind-tip{border-left:3px solid var(--acc);padding-left:10px}
+.kind-w{border-left:3px solid var(--red);padding-left:10px}
+.kind-w .warn-head{font-weight:700;color:var(--red);text-transform:uppercase;font-size:13px;letter-spacing:.02em}
+.kind-h{border-left:3px solid var(--line);padding-left:10px}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.toc-ch{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.toc-ch h3{margin:0 0 6px;font-size:14.5px}
+.toc-ch h3 a{text-decoration:none;color:var(--ink)}
+.toc-ch h3 a:hover{color:var(--acc)}
+.toc-ch h3 small{color:var(--mut);font-weight:400;font-size:12px}
+.toc-ch ul{margin:0;padding-left:16px;font-size:13px}
+.toc-ch li{margin:2px 0}
+.toc-ch a{color:var(--mut);text-decoration:none}
+.toc-ch a:hover{color:var(--acc);text-decoration:underline}
+#pageView{display:none}
+#pageView.open{display:block}
+body.reading section.view{display:none}
+body.reading .hero{display:none}
+.pager{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 0}
+.page-body{max-width:860px}
+.page-body .blk{margin:0 0 10px}
+.page-body .h1{font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;margin:18px 0 8px}
+.page-body .h2{font-size:16px;font-weight:700;margin:16px 0 6px;color:var(--acc)}
+.page-body .h3{font-size:14.5px;font-weight:700;margin:12px 0 4px}
+.page-body .tip{background:var(--acc-soft);border-radius:8px;padding:8px 12px;font-style:italic}
+.page-body .tip::before{content:"Wskazówka: ";font-weight:700;font-style:normal;color:var(--acc)}
+.page-body .w{background:var(--red-soft);border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:8px 12px}
+.page-body .w::first-line{font-weight:700}
+.msg-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.msg-table th,.msg-table td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:7px 8px}
+.msg-table th{font-size:12px;color:var(--mut);font-weight:600}
+.msg-table tr.cat-row td{background:var(--acc-soft);font-weight:700;color:var(--acc);font-size:13px}
+.msg-table td.msg{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.msg-table td.msg.wrap{white-space:normal}
+.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid var(--line);background:transparent}
+.lamp.czerwona{background:#d93025;border-color:#d93025}
+.lamp.żółta{background:#f2b600;border-color:#f2b600}
+.mnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.mnav button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:var(--ink)}
+.mnav button[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.filter input{flex:1 1 260px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);color:var(--ink)}
+footer.foot{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:13px}
+.empty{padding:18px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
+.pk{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.pk.red{border-left-color:var(--red)}
+.pk.amber{border-left-color:var(--amber)}
+.pk h3{margin:0 0 4px;font-size:15px}
+.pk .kv{font-size:13.5px;margin:3px 0}
+.pk .kv b{color:var(--mut);font-weight:600}
+@media print{header.top,nav.tabs,.searchbar,.actions{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="badge">SMAX</span>
+      <span>Instrukcja obsługi<small>Ford Galaxy · Ford S-MAX · PDF 304 strony</small></span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Widoki">
+      <button role="tab" id="tab-search" aria-controls="view-search" aria-selected="true">Szukaj w instrukcji</button>
+      <button role="tab" id="tab-problem" aria-controls="view-problem" aria-selected="false">Analiza problemu</button>
+      <button role="tab" id="tab-toc" aria-controls="view-toc" aria-selected="false">Spis treści</button>
+      <button role="tab" id="tab-messages" aria-controls="view-messages" aria-selected="false">Komunikaty</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero" id="hero">
+    <h1>Wyszukiwarka instrukcji Ford Galaxy / S‑MAX</h1>
+    <p class="sub">Przeszukaj wszystkie 304 strony instrukcji obsługi (tekst z PDF, bez internetu) albo opisz problem — analiza wskaże właściwy rozdział, komunikaty z wyświetlacza i kroki z instrukcji.</p>
+    <form class="searchbar" id="searchForm" role="search">
+      <div class="field">
+        <label class="sr-only" for="q">Szukaj w instrukcji</label>
+        <input type="search" id="q" placeholder="np. wymiana żarówki, poziom oleju, światła przeciwmgielne, ciśnienie w oponach…" autocomplete="off">
+      </div>
+      <button class="btn" type="submit">Szukaj</button>
+      <button class="btn ghost" type="button" id="toggleProblem">Opisz problem</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Przykładowe zapytania"></div>
+    <div class="meta-row" id="metaRow"></div>
+  </div>
+
+  <section class="view" id="view-search" role="tabpanel" aria-labelledby="tab-search">
+    <p class="results-meta" id="searchMeta" aria-live="polite"></p>
+    <ol class="hits" id="hits"></ol>
+    <div class="empty" id="searchEmpty" hidden>Brak trafień. Spróbuj innych słów albo sprawdź polskie znaki (ą, ę, ł, ó…).</div>
+  </section>
+
+  <section class="view" id="view-problem" role="tabpanel" aria-labelledby="tab-problem">
+    <div class="card">
+      <h2>Opisz problem z samochodem</h2>
+      <p class="muted small" style="margin-top:-4px">Wpisz, co się dzieje (np. „świeci się kontrolka silnika”, „nie mogę otworzyć drzwi”, „szczeka kierownica”, „klimatyzacja słabo chłodzi”). Analiza przeszuka treść instrukcji i podpowie, co sprawdzić.</p>
+      <form id="problemForm">
+        <fieldset class="q">
+          <legend>Objawy (zaznacz, jeśli występują)</legend>
+          <label><input type="checkbox" name="sym" value="lamp"> kontrolka / komunikat na wyświetlaczu</label>
+          <label><input type="checkbox" name="sym" value="noise"> hałas / pukanie / piszczenie</label>
+          <label><input type="checkbox" name="sym" value="start"> problem z rozruchem / akumulatorem</label>
+          <label><input type="checkbox" name="sym" value="engine"> silnik / nierówna praca</label>
+          <label><input type="checkbox" name="sym" value="drive"> prowadzenie / hamulce</label>
+          <label><input type="checkbox" name="sym" value="elec"> elektryka / światła</label>
+          <label><input type="checkbox" name="sym" value="ac"> ogrzewanie / klimatyzacja</label>
+          <label><input type="checkbox" name="sym" value="lock"> zamki / kluczyk / alarm</label>
+        </fieldset>
+        <label class="sr-only" for="problem">Opis problemu</label>
+        <textarea id="problem" maxlength="600" placeholder="Co dokładnie się dzieje? Kiedy? W jakich warunkach? (max 600 znaków)"></textarea>
+        <div class="actions">
+          <button class="btn" type="submit">Analizuj problem</button>
+          <button class="btn ghost" type="button" id="clearProblem">Wyczyść</button>
+          <span class="muted small" id="problemCount"></span>
+        </div>
+      </form>
+    </div>
+    <div id="problemOut" class="analysis" aria-live="polite"></div>
+  </section>
+
+  <section class="view" id="view-toc" role="tabpanel" aria-labelledby="tab-toc">
+    <div class="card">
+      <h2>Spis treści instrukcji</h2>
+      <p class="muted small" style="margin-top:-4px">Rozdziały z zakładek PDF. Kliknij, aby przejść do tekstu strony (numer strony jak w stopce instrukcji = PDF − 2).</p>
+      <div class="filter">
+        <label class="sr-only" for="tocFilter">Filtruj rozdziały</label>
+        <input type="search" id="tocFilter" placeholder="Filtruj rozdziały i podrozdziały…">
+      </div>
+    </div>
+    <div class="toc-grid" id="tocGrid"></div>
+  </section>
+
+  <section class="view" id="view-messages" role="tabpanel" aria-labelledby="tab-messages">
+    <div class="card">
+      <h2>Komunikaty z wyświetlacza informacyjnego</h2>
+      <p class="muted small" style="margin-top:-4px">Tabela z instrukcji (wydr. str. 99–106): komunikat, lampka ostrzegawcza i znaczenie. Kliknij komunikat, aby zobaczyć stronę źródłową.</p>
+      <div class="mnav" id="msgNav" aria-label="Filtruj po lampce"></div>
+    </div>
+    <div class="card" style="padding:8px 12px;overflow-x:auto">
+      <table class="msg-table" id="msgTable">
+        <thead><tr><th scope="col">Komunikat</th><th scope="col">Lampka</th><th scope="col">Znaczenie</th><th scope="col">Strona</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pageView" aria-live="polite">
+    <div class="pager">
+      <button class="btn ghost" type="button" id="pageClose">← Wróć do wyszukiwania</button>
+      <span class="muted small" id="pageWhere"></span>
+      <span>
+        <button class="btn ghost" type="button" id="pagePrev">‹ Poprzednia</button>
+        <button class="btn ghost" type="button" id="pageNext">Następna ›</button>
+        <a class="btn ghost" id="pagePdf" target="_blank" rel="noopener">Otwórz PDF</a>
+      </span>
+    </div>
+    <div class="card page-body" id="pageBody"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Dane pochodzą z <a id="footPdf" href="./PLPOL_CG3533_GLX_og_200908.pdf">PLPOL_CG3533_GLX_og_200908.pdf</a> (Ford Galaxy / Ford S‑MAX — Instrukcja obsługi, © Ford Motor Company, 08/2009). Strona działa w całości w przeglądarce, bez wysyłania danych na serwer.</p>
+  </div>
+</footer>
+<script type="module">
+import { GUIDE } from './data/guide.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ------------------------------------------------------------------ */
+/* Normalizacja / tokenizacja                                          */
+/* ------------------------------------------------------------------ */
+const DIACRITICS = { 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z' };
+const norm = s => String(s || '').toLowerCase().replace(/[ąćęłńóśźż]/g, c => DIACRITICS[c]).normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
+
+const STOP = new Set(('a aby ale albo bez bo by byc byl byla bylo byly co czy do dla gdy gdzie go i ich im in iz jak jakas jakie jaki jest jestem jesli juz kazdy kiedy ktora ktore ktory lat lacznie lub ma maja mam mi mnie moj moze mozna mu na nad nas nie niego nia nim nich no o od oraz po pod podczas poza przed przez przy raz razie sam sie soba sposob swoje ta te tego tej ten teraz tez to tobie tak takie taki tu u w we wiec wszystko z za zawsze ze zeby zostac zostal sth cos ktos kiedys troche bardzo tylko jeszcze nawet czy raczej chyba pewnie powinien powinna powinno trzeba nalezy mozna auto auta autem samochod samochodu samochodem samochodzie aucie pojazd pojazdu pojazdem dzis dzisiaj wczoraj rano wieczorem nagle czasami czasem ciagle znowu znow razem takze mocno moim moja moje moich swoim swoja swoje jego jej ten tam tutaj wtedy wowczas gdyz poniewaz jednak ale wiec oraz ').split(/\s+/));
+
+function tokens(s) {
+  return norm(s).split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !STOP.has(w));
+}
+
+/* Prosty stemmer polski — zdejmuje najdłuższą pasującą końcówkę fleksyjną,
+   ale zostawia min. 4 znaki i nie ścina zbyt agresywnie krótkich form
+   (inaczej „głośny” → „głos”, „gaśnica” → „gaś”). */
+const SUFFIXES = ['iami', 'ami', 'ach', 'ymi', 'ych', 'ego', 'owa', 'owe', 'owi', 'ich', 'im', 'ym', 'ie', 'ii', 'ij',
+  'om', 'em', 'ow', 'ej', 'ia', 'iu', 'ny', 'na', 'ne', 'ni', 'ka', 'ki', 'ke', 'ko', 'ku', 'y', 'a', 'e', 'i', 'o', 'u']
+  .sort((a, b) => b.length - a.length);
+function stem(w) {
+  if (w.length < 4) return w;
+  for (const suf of SUFFIXES) {
+    if (!w.endsWith(suf)) continue;
+    const rest = w.slice(0, -suf.length);
+    if (rest.length < 3) continue;
+    if (w.length <= 4 && suf.length > 1) continue;
+    return rest;
+  }
+  return w;
+}
+
+/* ------------------------------------------------------------------ */
+/* Synonimy / potoczne nazwy → słownictwo instrukcji                   */
+/* ------------------------------------------------------------------ */
+const SYN = {
+  'kontrolk': ['kontrolka', 'lampka', 'wskaźnik', 'komunikat', 'ostrzegawcza'],
+  'swiatl': ['światła', 'oświetlenie', 'reflektor', 'lampy', 'żarówka'],
+  'swiatel': ['światła', 'oświetlenie', 'reflektor', 'lampy'],
+  'zarowk': ['żarówka', 'żarówki', 'żarówek', 'bulb', 'światła'],
+  'zarowek': ['żarówka', 'żarówki', 'bulb'],
+  'klim': ['klimatyzacja', 'klimatyzacji', 'chłodzenie', 'ogrzewanie', 'nawiew'],
+  'klimatyzacj': ['klimatyzacja', 'klimatyzacji', 'chłodzenie', 'ogrzewanie', 'nawiew'],
+  'chlodz': ['chłodzenie', 'klimatyzacja', 'nawiew', 'wentylator'],
+  'ogrzewan': ['ogrzewanie', 'nagrzewnica', 'klimatyzacja', 'nawiew'],
+  'grzani': ['ogrzewanie', 'nagrzewnica', 'klimatyzacja', 'nawiew'],
+  'opon': ['opony', 'opon', 'ciśnienie', 'koła', 'TPMS', 'felgi'],
+  'oponach': ['opony', 'ciśnienie', 'TPMS'],
+  'kol': ['koła', 'koło', 'opony', 'felgi', 'zmiana koła'],
+  'hamulc': ['hamulce', 'hamulca', 'hamulcowy', 'klocki', 'ABS'],
+  'hamow': ['hamulce', 'hamowanie', 'hamulca', 'hamulcowy', 'ABS'],
+  'reczn': ['hamulec postojowy', 'EPB', 'park brake'],
+  'postojow': ['hamulec postojowy', 'EPB', 'park brake'],
+  'kluczyk': ['kluczyki', 'pilot', 'klucz', 'zdalne'],
+  'klucz': ['kluczyki', 'pilot', 'klucz', 'zdalne'],
+  'akumulator': ['akumulator', 'bateria', 'ładowanie', 'napięcie'],
+  'bateri': ['akumulator', 'bateria', 'ładowanie', 'napięcie'],
+  'rozruch': ['rozruch', 'akumulator', 'zapłon', 'silnik'],
+  'olej': ['olej', 'poziom oleju', 'silnikowy', 'service oil'],
+  'plyn': ['płyn', 'chłodniczy', 'spryskiwaczy', 'hamulcowy'],
+  'wycieraczk': ['wycieraczki', 'pióra', 'spryskiwacz', 'szyba'],
+  'szyb': ['szyby', 'okna', 'szyba', 'podnośnik', 'ogrzewana'],
+  'okn': ['okna', 'szyby', 'podnośnik', 'szyba'],
+  'lusterk': ['lusterka', 'lusterko', 'zewnętrzne', 'składane'],
+  'siedzeni': ['siedzenia', 'fotel', 'zagłówek', 'pamięć', 'ISOFIX'],
+  'fotel': ['siedzenia', 'fotel', 'zagłówek', 'pamięć'],
+  'drzwi': ['drzwi', 'zamek', 'otwarte', 'bagażnik'],
+  'bagaznik': ['bagażnik', 'bagaż', 'pokrywa', 'klapa'],
+  'klap': ['klapa', 'bagażnik', 'pokrywa'],
+  'alarm': ['alarm', 'czujnik', 'immobiliser', 'zabezpieczenie'],
+  'immobiliser': ['immobiliser', 'układ unieruchamiania silnika', 'kluczyk'],
+  'silnik': ['silnik', 'engine', 'malfunction', 'check engine', 'rozruch', 'zapłon', 'układ silnika'],
+  'skrzyni': ['skrzynia biegów', 'biegi', 'automatyczna', 'sprzęgło'],
+  'bieg': ['biegi', 'skrzynia biegów', 'dźwignia', 'wsteczny'],
+  'biegow': ['skrzynia biegów', 'biegi', 'dźwignia'],
+  'tempomat': ['tempomat', 'ACC', 'kontrola prędkości', 'cruise'],
+  'kierownic': ['kierownica', 'wspomaganie', 'kolumna kierownicy'],
+  'parkow': ['parkowanie', 'cofanie', 'czujniki', 'PARK'],
+  'cofan': ['cofanie', 'parkowanie', 'czujniki', 'PARK'],
+  'nawigacj': ['nawigacja', 'GPS', 'mapa', 'trasa'],
+  'telefon': ['telefon', 'Bluetooth', 'zestaw głośnomówiący'],
+  'bezpiecznik': ['bezpieczniki', 'bezpiecznik', 'skrzynka', 'obwód'],
+  'bezpiecznikow': ['bezpieczniki', 'bezpiecznik', 'skrzynka'],
+  'holow': ['holowanie', 'przyczepa', 'haka', 'hol'],
+  'przyczep': ['przyczepa', 'holowanie', 'haka'],
+  'parow': ['zaparowane', 'odparowanie', 'nawiew', 'klimatyzacja'],
+  'zaparowan': ['zaparowane', 'odparowanie', 'nawiew'],
+  'abs': ['ABS', 'hamulce', 'stabilizacja'],
+  'esp': ['ESP', 'stabilizacja', 'poślizg'],
+  'stabilizacj': ['stabilizacja', 'ESP', 'poślizg'],
+  'poslizg': ['poślizg', 'ESP', 'stabilizacja'],
+  'swieci': ['świeci', 'kontrolka', 'lampka', 'komunikat', 'ostrzegawcza'],
+  'piszcz': ['piszczenie', 'hałas', 'hamulce', 'tarcze', 'klocki'],
+  'halas': ['hałas', 'dźwięk', 'wibracje', 'piszczenie'],
+  'stuk': ['stuk', 'hałas', 'dźwięk', 'wibracje'],
+  'drga': ['drgania', 'wibracje', 'hałas'],
+  'wibracj': ['wibracje', 'drgania', 'hałas'],
+  'zaplon': ['zapłon', 'rozruch', 'akumulator', 'silnik'],
+  'paliwo': ['paliwo', 'tankowanie', 'zbiornik', 'jakość paliwa'],
+  'tankowan': ['tankowanie', 'paliwo', 'zbiornik', 'wlew'],
+  'sprzegl': ['sprzęgło', 'skrzynia biegów', 'biegi'],
+  'zawieszen': ['zawieszenie', 'amortyzator', 'wahacz', 'koła'],
+  'amortyzator': ['amortyzator', 'zawieszenie'],
+  'swiatel': ['światła', 'oświetlenie', 'reflektor'],
+  'kierunkowskaz': ['kierunkowskazy', 'żarówka', 'światła'],
+  'ogrzewani': ['ogrzewanie', 'klimatyzacja', 'nawiew', 'szyba'],
+  'szyby': ['szyby', 'okna', 'podnośnik', 'odparowanie'],
+  'zatrza': ['zamknięcie', 'zamek', 'drzwi'],
+  'zamek': ['zamki', 'zamek', 'drzwi', 'pilot'],
+  'zamk': ['zamki', 'zamek', 'drzwi', 'pilot'],
+  'szyfr': ['immobiliser', 'kluczyk', 'alarm'],
+  'korek': ['korek wlewu', 'tankowanie', 'paliwo'],
+  'wlew': ['wlew paliwa', 'tankowanie', 'paliwo'],
+  'kolo': ['koło', 'koła', 'opony', 'zmiana koła'],
+  'zapasow': ['koło zapasowe', 'zmiana koła', 'opony'],
+  'podnosnik': ['podnośnik', 'zmiana koła', 'lewarek'],
+  'lewarek': ['podnośnik', 'zmiana koła'],
+  'swiatla': ['światła', 'oświetlenie', 'reflektor'],
+  'mijania': ['światła mijania', 'reflektor', 'żarówka'],
+  'drogowe': ['światła drogowe', 'reflektor'],
+  'przeciwmgieln': ['przeciwmgielne', 'światła', 'reflektor'],
+  'postojowe': ['światła postojowe', 'oświetlenie'],
+  'kierunek': ['kierunkowskazy', 'żarówka', 'światła'],
+  'sygnal': ['sygnał dźwiękowy', 'klakson'],
+  'klakson': ['sygnał dźwiękowy', 'klakson'],
+  'odpal': ['rozruch', 'uruchamianie silnika', 'zapłon', 'akumulator'],
+  'zapal': ['zapłon', 'rozruch', 'akumulator'],
+  'kreci': ['rozruch', 'akumulator', 'starter'],
+  'gasnie': ['gaśnięcie', 'silnik', 'rozruch', 'zapłon'],
+  'dymi': ['dym', 'spaliny', 'silnik', 'katalizator'],
+  'przegrz': ['przegrzewanie', 'temperatura', 'chłodziwo', 'silnik'],
+  'slab': ['słaby', 'niskie napięcie', 'akumulator', 'spadek'],
+  'sciag': ['ściąganie', 'prowadzenie', 'zbieżność', 'kierownica'],
+  'drzy': ['drgania', 'wibracje', 'kierownica'],
+  'szczek': ['szczekanie', 'dźwięk', 'hałas', 'kierownica'],
+  'zgrzyt': ['zgrzyt', 'hałas', 'skrzynia biegów', 'sprzęgło'],
+  'slizg': ['poślizg', 'ESP', 'stabilizacja'],
+  'slizga': ['poślizg', 'ESP', 'stabilizacja'],
+  'brzeczy': ['dźwięk', 'brzęczenie', 'hałas'],
+  'wymian': ['wymiana', 'wymienić', 'wymontowanie', 'zamontowanie'],
+  'wymienic': ['wymiana', 'wymienić'],
+  'przepal': ['przepalona', 'żarówka', 'usterka', 'przepalony'],
+  'pisk': ['piszczenie', 'hałas', 'hamulce', 'tarcze', 'klocki'],
+  'szarpi': ['szarpanie', 'skrzynia biegów', 'sprzęgło', 'nierówna praca'],
+  'sciag': ['ściąganie', 'prowadzenie', 'zbieżność', 'kierownica', 'opony'],
+  'zbiezn': ['zbieżność', 'prowadzenie', 'opony'],
+  'kopci': ['dym', 'spaliny', 'olej', 'silnik'],
+  'sciag': ['prowadzenie pojazdu', 'zbieżność', 'kierownica', 'opony', 'znosi'],
+  'znosi': ['znosi', 'prowadzenie pojazdu', 'zbieżność', 'stabilizacja toru jazdy'],
+  'przegrzew': ['temperatura', 'chłodziwo', 'chłodzący', 'przegrzewanie', 'lampka ostrzegawcza temperatury silnika'],
+  'wydech': ['wydech', 'spaliny', 'układ wydechowy', 'silnik', 'katalizator'],
+  'skrec': ['skręcanie', 'kierownica', 'zawieszenie', 'skręcanie kół'],
+  'glosn': ['głośny', 'hałas', 'dźwięk'],
+  'drgani': ['drgania', 'wibracje', 'hałas', 'koła'],
+  'niski': ['niski', 'poziom', 'niskie ciśnienie', 'płyn'],
+  'dym': ['dym', 'spaliny', 'silnik'],
+};
+const SYN_KEYS = [];
+for (const [k, arr] of Object.entries(SYN)) {
+  const key = norm(k);
+  const set = new Set();
+  for (const x of arr) for (const tk of tokens(x)) set.add(stem(tk));
+  SYN_KEYS.push([key, set]);
+}
+/* Klucze synonimów to rdzenie/prefixy pisane ręcznie („klim”, „hamulc”).
+   Termin pasuje, gdy jego rdzeń lub token zaczyna się od klucza (lub odwrotnie). */
+function synFor(st, t) {
+  const out = new Set();
+  for (const [k, set] of SYN_KEYS) {
+    if (k.length < 3) continue;
+    let hit = (st.length >= 3 && st.startsWith(k)) || (t.length >= 3 && t.startsWith(k));
+    if (!hit && st.length >= 5 && k.length >= 5) hit = k.startsWith(st) || k.startsWith(t);
+    if (!hit) continue;
+    for (const x of set) out.add(x);
+  }
+  return [...out];
+}
+function synForToken(tok) {
+  const st = stem(tok);
+  return synFor(st, tok);
+}
+
+const WEAK_WORDS = new Set(('swieci miga mruga zapala zapalal pokazuje wyswietla wlacza wlaczyla dziala nie brak jest sa bylo byla bywa oraz albo tylko juz jeszcze bardzo troche cos ktos moze mozna trzeba nalezy powinien ' + 'kreci robi dzieje stalo mam problem z tym ze go kontrolka kontrolki kontrolke lampka lampki lampke kontrolny kontrolne ostrzegawcza ostrzegawcze komunikat komunikaty wyswietlacz wyswietlaczu zolta czerwona pomaranczowa pomaranczowa na sie wlaczyl wlaczyla swieci sie').split(/\s+/));
+
+function queryTerms(q) {
+  const seen = new Set();
+  const out = [];
+  for (const t of tokens(q)) {
+    const st = stem(t);
+    if (seen.has(st)) continue;
+    seen.add(st);
+    const weak = WEAK_WORDS.has(t) || WEAK_WORDS.has(st) ||
+      /^(zapal|swiec|mig|mrug|pokaz|wyswietl|wlacz|dzial|rob|kre|dziej|stalo|zacz|przest|glosn|glosny)/.test(t);
+    out.push({ t, st, syn: synFor(st, t), weight: weak ? 0.42 : (t.length >= 4 ? 1 : 0.9) });
+  }
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Indeks pełnotekstowy                                               */
+/* ------------------------------------------------------------------ */
+/* documents: każdy blok treści na stronie + nagłówki strony + komunikaty. */
+const DOCS = [];
+const PAGE_BY_PDF = new Map();
+const MESSAGES = GUIDE.messages || [];
+const PDF_FILE = './' + (GUIDE.meta.pdf || 'PLPOL_CG3533_GLX_og_200908.pdf');
+
+const STYLE_NAMES = { h1: 'Nagłówek', h2: 'Sekcja', h3: 'Podsekcja', p: 'Treść', tip: 'Wskazówka', w: 'Ostrzeżenie', m: 'Komunikat' };
+
+for (const p of GUIDE.pages) {
+  PAGE_BY_PDF.set(p.pdf, p);
+  if (p.kind === 'index') continue;          // skorowidz: nie indeksujemy jako treść
+  const pageCtx = [p.head, p.sec].filter(Boolean).join(' · ');
+  p.blocks.forEach((b, i) => {
+    const [kind, text] = b;
+    if (!text || !text.trim()) return;
+    const toks = tokens(text);
+    DOCS.push({
+      idx: DOCS.length,
+      id: 'p' + p.pdf + 'b' + i,
+      pdf: p.pdf, printed: p.n, kind, label: STYLE_NAMES[kind] || 'Treść',
+      sec: p.sec || p.head || '', headCtx: pageCtx,
+      text,
+      norm: norm(text + (kind === 'h1' || kind === 'h2' || kind === 'h3' ? ' ' + p.sec + ' ' + p.head : '')),
+      toks,
+      toksSet: new Set(toks),
+      stemsSet: new Set(toks.map(stem)),
+      kindWeight: kind === 'h1' ? 1.8 : kind === 'h2' ? 1.45 : kind === 'h3' ? 1.3 : kind === 'w' ? 0.85 : 1.0,
+    });
+  });
+}
+
+/* Odwrócony indeks: token → lista indeksów dokumentów; posortowane słownictwo
+   do dopasowania po prefiksie (polskie końcówki: hamulc → hamulce, hamulca…). */
+const POST = new Map();
+for (const d of DOCS) {
+  for (const t of d.toksSet) {
+    let arr = POST.get(t);
+    if (!arr) POST.set(t, arr = []);
+    arr.push(d.idx);
+  }
+}
+const VOCAB = [...POST.keys()].sort();
+const DF_TOTAL = DOCS.length || 1;
+const idfRaw = df => Math.log(1 + (DF_TOTAL - df + 0.5) / (df + 0.5));
+const idfToken = t => { const arr = POST.get(t); return arr ? idfRaw(arr.length) : 0; };
+
+/* Końcówka fleksyjna po rdzeniu: samogłoska/dyftong na początku, max 4 znaki
+   (albo pojedyncze 's' — angielska liczba mnoga w komunikatach). Dzięki temu
+   „szyb” (szyba) nie łapie „szybk” (szybko). */
+function extOk(ext) {
+  if (!ext) return true;
+  if (ext.length > 4) return false;
+  if (ext === 's' || ext === 'es') return true;
+  return /^[aeiouyąęó]/.test(ext) || ext === 'ie' || ext === 'ii' || ext === 'ów' || ext === 'om' || ext === 'em';
+}
+
+function prefixRange(prefix) {
+  // [lo, hi) w VOCAB dla tokenów zaczynających się od prefix
+  let lo = 0, hi = VOCAB.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (VOCAB[mid] < prefix) lo = mid + 1; else hi = mid; }
+  const start = lo;
+  hi = VOCAB.length;
+  const upper = prefix + '\uffff';
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (VOCAB[mid] < upper) lo = mid + 1; else hi = mid; }
+  return [start, lo];
+}
+
+/* Dopasowanie jednego terminu zapytania do listy dokumentów.
+   Zwraca Map(docIdx → {w, idf, how}) z najlepszym dopasowaniem. */
+function matchTerm(term) {
+  const best = new Map();
+  const put = (docIdx, w, idf, how) => {
+    const cur = best.get(docIdx);
+    if (!cur || w > cur.w) best.set(docIdx, { w, idf, how });
+  };
+  // 1) dokładny token i jego rdzeń
+  for (const [variant, factor] of [[term.t, 1], [term.st, 0.92]]) {
+    const arr = POST.get(variant);
+    if (!arr) continue;
+    const idf = idfToken(variant);
+    for (const di of arr) put(di, factor, idf, 'exact');
+  }
+  // 2) prefiks rdzenia (odmiana przez przypadki) — im dłuższa końcówka, tym mniejsza waga
+  if (term.st.length >= 4) {
+    const [lo, hi] = prefixRange(term.st);
+    const limit = Math.min(hi, lo + 120);
+    for (let i = lo; i < limit; i++) {
+      const tok = VOCAB[i];
+      if (tok === term.st || tok === term.t) continue;
+      const extra = tok.length - term.st.length;
+      if (extra > 4 || !extOk(tok.slice(term.st.length))) continue;
+      const factor = extra <= 1 ? 0.94 : extra <= 2 ? 0.88 : extra <= 3 ? 0.8 : 0.7;
+      const idf = idfToken(tok) * 0.9;
+      for (const di of POST.get(tok)) put(di, factor, idf, 'prefix');
+    }
+  }
+  // 3) synonimy (rdzenie) — z mniejszą wagą niż dopasowanie wprost
+  for (const syn of term.syn) {
+    if (syn === term.st) continue;
+    const arr = POST.get(syn);
+    if (arr) {
+      const idf = idfToken(syn) * 0.65;
+      for (const di of arr) put(di, 0.36, idf, 'syn');
+    }
+    if (syn.length >= 4) {
+      const [lo, hi] = prefixRange(syn);
+      const limit = Math.min(hi, lo + 40);
+      for (let i = lo; i < limit; i++) {
+        const tok = VOCAB[i];
+        if (tok === syn) continue;
+        if (tok.length - syn.length > 4 || !extOk(tok.slice(syn.length))) continue;
+        const idf = idfToken(tok) * 0.55;
+        for (const di of POST.get(tok)) put(di, 0.28, idf, 'syn');
+      }
+    }
+  }
+  return best;
+}
+
+/* ------------------------------------------------------------------ */
+/* Wyszukiwanie pełnotekstowe + ranking                                */
+/* ------------------------------------------------------------------ */
+function runTerms(terms, { limit = 80, extraText = '' } = {}) {
+  if (!terms.length) return { hits: [], terms, total: 0 };
+  // ustal, które terminy zapytania w ogóle występują w instrukcji (rdzeń/prefix);
+  // słowa spoza instrukcji (np. „wydechowy”, „gaśnica”) nie mogą rozwadniać pokrycia
+  for (const t of terms) {
+    if (t._oov !== undefined) continue;
+    const m = matchTerm(t);
+    let inVocab = false;
+    for (const r of m.values()) if (r.how === 'exact' || r.how === 'prefix') { inVocab = true; break; }
+    t._oov = !inVocab;
+  }
+  const perDoc = new Map(); // docIdx → {score, strong:Map, weak:Map}
+  // waga każdego terminu = maksymalne IDF wśród jego dopasowań (np. ABS >> świeci)
+  const termIdf = terms.map(term => {
+    const m = matchTerm(term);
+    let max = 0;
+    for (const r of m.values()) if (r.how !== 'syn' && r.idf > max) max = r.idf;
+    if (!max) for (const r of m.values()) max = Math.max(max, r.idf);
+    if (!max) max = 3.2;
+    return { term, m, idf: max };
+  });
+  const totalIdf = termIdf.reduce((a, x) => a + x.idf * x.term.weight, 0) || 1;
+  const queryTermsList = terms.filter(t => t.fromQuery);
+  const covTerms = terms.filter(t => t.fromQuery || t.fromPhrase);
+  const wOf = new Map();
+  for (const t of terms) if (!wOf.has(t.st) || t.weight > wOf.get(t.st)) wOf.set(t.st, t.weight);
+  for (const { term, m } of termIdf) {
+    for (const [di, r] of m) {
+      let e = perDoc.get(di);
+      if (!e) perDoc.set(di, e = { score: 0, strong: new Map(), weak: new Map() });
+      if (r.how === 'exact' || r.how === 'prefix') {
+        if (!e.strong.has(term.st)) {
+          e.strong.set(term.st, r.idf);
+          e.score += r.idf * r.w * term.weight;
+        }
+      } else if (!e.strong.has(term.st) && !e.weak.has(term.st)) {
+        e.weak.set(term.st, r.idf);
+        e.score += r.idf * r.w * term.weight;
+      }
+    }
+  }
+  const qStems = new Set(covTerms.map(t => t.st));
+  const totalQ = covTerms.reduce((a, t) => a + (termIdf.find(x => x.term === t)?.idf || 1) * t.weight, 0) || 1;
+  // normalizacja pokrycia: słowa pospolite (weak) i słowa spoza instrukcji (oov) nie mogą rozwadniać pokrycia
+  const strongQ = covTerms.filter(t => t.weight >= 0.8 && !t._oov);
+  const totalStrong = strongQ.reduce((a, t) => a + (termIdf.find(x => x.term === t)?.idf || 1) * t.weight, 0) || totalQ;
+  const useStrong = strongQ.length > 0 && strongQ.length < covTerms.length;
+
+  const qn = norm(extraText || terms.filter(t => t.fromQuery).map(t => t.t).join(' ')).replace(/["']/g, '').replace(/\s+/g, ' ').trim();
+  const qToks = tokens(extraText || terms.filter(t => t.fromQuery).map(t => t.t).join(' '));
+  const hasPhrase = qToks.length > 1;
+  const hits = [];
+  for (const [di, e] of perDoc) {
+    const d = DOCS[di];
+    const matchedCount = e.strong.size + e.weak.size;
+    if (matchedCount < 1) continue;
+    let cov = 0, covStrong = 0;
+    const strongStems = new Set(strongQ.map(t => t.st));
+    for (const [k, v] of e.strong) {
+      if (!qStems.has(k)) continue;
+      const add = v * (wOf.get(k) ?? 1);
+      cov += add;
+      if (strongStems.has(k)) covStrong += add;
+    }
+    for (const [k, v] of e.weak) {
+      if (!qStems.has(k)) continue;
+      const add = v * (wOf.get(k) ?? 1) * 0.6;
+      cov += add;
+      if (strongStems.has(k)) covStrong += add;
+    }
+    const coverage = Math.min(1, (useStrong ? covStrong / totalStrong : cov / totalQ));
+    let score = e.score;
+    score *= (0.28 + 0.72 * coverage);
+    if (coverage > 0.85) score *= 1.5;
+    else if (coverage > 0.65) score *= 1.18;
+    score *= d.kindWeight;
+    if (hasPhrase) {
+      if (d.norm.includes(qn)) score += 7;
+      const idxs = qToks.map(t => d.toks.indexOf(t)).filter(i => i >= 0).sort((a, b) => a - b);
+      let near = 0;
+      for (let i = 1; i < idxs.length; i++) if (idxs[i] - idxs[i - 1] <= 5) near++;
+      score += near * 1.8;
+    }
+    const secN = norm(d.sec + ' ' + d.headCtx);
+    if (terms.some(t => t.fromQuery && t.st.length >= 4 && secN.includes(t.st))) score *= 1.28;
+    score *= 1 / (1 + Math.log(1 + d.toks.length / 70));
+    if (score > 0.3) hits.push({ d, score, coverage, strong: e.strong.size });
+  }
+  hits.sort((a, b) => b.score - a.score || (a.d.pdf - b.d.pdf));
+  return { hits: hits.slice(0, limit), terms, total: hits.length };
+}
+
+function search(query, opts = {}) {
+  const q = String(query || '').trim();
+  if (!q) return { hits: [], terms: [], total: 0 };
+  const terms = queryTerms(q).map(t => ({ ...t, fromQuery: true }));
+  return runTerms(terms, { ...opts, extraText: q });
+}
+
+/* Podświetlanie znormalizowanych dopasowań w oryginalnym tekście:
+   proste — szukamy form podstawowych tokenów w tekście (case-insensitive). */
+function highlight(text, q) {
+  const toks = [...new Set(tokens(q))];
+  if (!toks.length) return esc(text);
+  // zbuduj regex z formami o wspólnym rdzeniu (synonimy odpytujemy przez synForToken —
+  // klucze SYN to rdzenie/prefixy, więc bezpośrednie SYN[t] ich nie znajdowało)
+  const patterns = new Set();
+  for (const t of toks) {
+    patterns.add(t);
+    for (const s of synForToken(t)) patterns.add(norm(s).split(/[^a-z0-9]+/).filter(Boolean)[0] || s);
+  }
+  const arr = [...patterns].filter(p => p && p.length >= 3).sort((a, b) => b.length - a.length).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').slice(0, Math.max(4, p.length - 2)));
+  if (!arr.length) return esc(text);
+  const rx = new RegExp('(' + arr.join('|') + ')[a-ząćęłńóśźż]*', 'gi');
+  return esc(text).replace(rx, m => '<mark>' + m + '</mark>');
+}
+
+/* Wycinek z dopasowanym terminem */
+function snippet(text, q, len = 300) {
+  const n = norm(text);
+  const toks = tokens(q);
+  let pos = -1;
+  for (const t of toks) {
+    const frag = t.length > 4 ? t.slice(0, Math.max(4, t.length - 2)) : t;
+    const i = n.indexOf(frag);
+    if (i >= 0 && (pos < 0 || i < pos)) pos = i;
+  }
+  if (pos < 0) pos = 0;
+  let start = Math.max(0, pos - 90);
+  if (start > 0) {
+    const sp = text.indexOf(' ', start);
+    if (sp > 0 && sp < start + 40) start = sp + 1;
+  }
+  let end = Math.min(text.length, start + len);
+  if (end < text.length) {
+    const sp = text.lastIndexOf(' ', end);
+    if (sp > start + len * 0.6) end = sp;
+  }
+  return (start > 0 ? '… ' : '') + text.slice(start, end) + (end < text.length ? ' …' : '');
+}
+
+/* ------------------------------------------------------------------ */
+/* Widoki                                                              */
+/* ------------------------------------------------------------------ */
+const state = { view: 'search', q: '', page: null, history: [] };
+
+function showView(name) {
+  state.view = name;
+  $$('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.id === 'tab-' + name)));
+  $$('section.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + name));
+}
+
+const TYPE_LABEL = { h1: 'Nagłówek', h2: 'Sekcja', h3: 'Podsekcja', p: 'Treść', tip: 'Wskazówka', w: 'Ostrzeżenie', m: 'Komunikat' };
+
+function hitCard(h, q) {
+  const d = h.d;
+  const where = `str. ${d.printed ?? '—'} (PDF ${d.pdf})${d.sec ? ' · ' + d.sec : ''}`;
+  const title = d.kind.startsWith('h') ? d.text : (d.sec || d.headCtx || 'Instrukcja');
+  const body = d.kind.startsWith('h')
+    ? (d.text.length > 260 ? d.text.slice(0, 260) + '…' : '')
+    : snippet(d.text, q, 320);
+  const cls = d.kind === 'tip' ? 'kind-tip' : d.kind === 'w' ? 'kind-w' : d.kind.startsWith('h') ? 'kind-h' : '';
+  return `<li class="hit" data-pdf="${d.pdf}">
+    <div class="hit-head">
+      <span class="tag">${TYPE_LABEL[d.kind] || 'Treść'}</span>
+      <a class="title" href="#pdf=${d.pdf}">${esc(title.slice(0, 140))}</a>
+      <span class="where">${esc(where)}</span>
+    </div>
+    ${body ? `<p class="${cls}">${d.kind === 'w' && /^[A-ZĄĆĘŁŃÓŚŹŻ ]{4,}:/.test(d.text)
+      ? `<span class="warn-head">${esc(d.text.split(':')[0])}</span>${esc(d.text.slice(d.text.indexOf(':') + 1))}`
+      : highlight(body, q)}</p>` : ''}
+  </li>`;
+}
+
+function runSearch(q) {
+  state.q = q;
+  showView('search');
+  history.replaceState(null, '', q ? '#q=' + encodeURIComponent(q) : location.pathname + location.search);
+  const { hits, total } = search(q);
+  $('#q').value = q;
+  const meta = $('#searchMeta'), list = $('#hits'), empty = $('#searchEmpty');
+  if (!q.trim()) { meta.textContent = ''; list.innerHTML = ''; empty.hidden = true; return; }
+  if (!hits.length) {
+    meta.textContent = `Brak wyników dla „${q}”.`;
+    list.innerHTML = ''; empty.hidden = false; return;
+  }
+  empty.hidden = true;
+  meta.textContent = `${total} ${total === 1 ? 'trafienie' : (total % 10 >= 2 && total % 10 <= 4 && (total % 100 < 12 || total % 100 > 14) ? 'trafienia' : 'trafień')} dla „${q}” — pokazuję ${hits.length} najlepszych.`;
+  list.innerHTML = hits.map(h => hitCard(h, q)).join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Analiza problemu                                                    */
+/* ------------------------------------------------------------------ */
+const SYMPTOM_RULES = [
+  { key: 'lamp', re: /kontrolk|kontrolka|lampk|świeci|swieci|zapala|zapali|komunikat|wyświetlacz|wyswietlacz|ostrzeg|miga|mruga|błąd|blad|error/i, text: 'kontrolka/komunikat', boost: ['komunikat', 'lampka', 'wyświetlacz', 'ostrzegawcza', 'malfunction', 'komunikaty'] },
+  { key: 'noise', re: /hałas|halas|puk|piszcz|skrzyp|stuk|trzask|zgrzyt|warkot|świst|swist|telepie|wibruj|drga/i, text: 'hałas', boost: ['hałas', 'dźwięk', 'wibracje', 'piszczenie', 'stuk'] },
+  { key: 'start', re: /nie odpala|nie zapala|nie chce (?:odpali|zapali|odpalić)|akumulator|bateria|rozruch|starter|kręci ale|kreci ale|słaba bateria|slaba bateria|nie kręci|nie kreci/i, text: 'rozruch/akumulator', boost: ['akumulator', 'rozruch', 'ładowanie', 'napięcie', 'silnik nie', 'zaplon'] },
+  { key: 'engine', re: /silnik|obroty|nierówn|nierown|gaśnie|gasnie|dymi|spalanie|moc|check engine|żółta sprężynka|czerwona sprężynka|temperatur|przegrzew/i, text: 'silnik', boost: ['silnik', 'engine malfunction', 'temperatura', 'olej', 'paliwo', 'układ silnika'] },
+  { key: 'drive', re: /hamulc|hamowanie|piszcz|drż|drz|ściąga|sciaga|kierownic|prowadzen|poślizg|poslizg|stabiliz|esp|abs|sprzęgło|sprzeglo|bieg|skrzyni|automat|zawieszen|amortyz|gór|gor|ruszani|wzniesie/i, text: 'prowadzenie/hamulce', boost: ['hamulce', 'układ stabilizacji', 'skrzynia biegów', 'zawieszenie', 'kierownica', 'hamulec'] },
+  { key: 'elec', re: /światł|swiatl|reflektor|lamp|żarówk|zarowk|kierunkowskaz|kierunek|klakson|sygnał|sygnal|radio|ekran|wyświetlacz|wyswietlacz|szyba|okno|podnośnik|podnosnik|lusterk|wycieracz|spryskiwacz|nawiew|wentylator|bezpiecznik|prąd|prad/i, text: 'elektryka/światła', boost: ['światła', 'żarówka', 'bezpieczniki', 'wycieraczki', 'szyby', 'lusterka', 'oświetlenie'] },
+  { key: 'ac', re: /klima|chłodz|chlodz|ciepł|ciepl|zimno|grzani|ogrzewan|nawiew|paruj|parow|szyba zaparowana|szyby zaparow|dmuchaw/i, text: 'klimatyzacja/ogrzewanie', boost: ['klimatyzacja', 'ogrzewanie', 'wentylacja', 'nawiew', 'odparowanie'] },
+  { key: 'lock', re: /zamek|zamk|otworzyć drzwi|otworzyc drzwi|kluczyk|klucz|pilot|centralny|alarm|immobiliser|bagażnik|bagaznik|klapa|paliwo wle|cystern|korek/i, text: 'zamki/kluczyk', boost: ['zamki', 'kluczyki', 'alarm', 'immobiliser', 'otwarte drzwi', 'bagażnik', 'pilot'] },
+  { key: 'cruise', re: /tempomat|kontrola\s+predkosci|kontroli\s+predkosci|regulacja\s+predkosci|\bacc\b|ogranicznik\s+predkosci/i, text: 'tempomat/ACC', boost: ['układ kontroli prędkości', 'ACC', 'adaptacyjny układ kontroli prędkości', 'RES'] },
+  { key: 'tyre', re: /opon|koł|kol\b|ciśnien|cisnien|wulkaniz|felg|zbieżn/i, text: 'koła/opony', boost: ['koła i opony', 'ciśnienie powietrza w oponach', 'uszkodzenie opony', 'wymiana koła'] },
+  { key: 'fuel', re: /paliwo|tankow|bak\b|wlewu|diesel|benzyn|spalanie/i, text: 'paliwo', boost: ['paliwo i tankowanie', 'korek wlewu paliwa', 'zużycie paliwa', 'filtr paliwa'] },
+];
+
+/* IDF liczone na korpusie komunikatów (60 wierszy) — słowo „olej” jest rzadkie
+   w komunikatach, a „silnik” częste, więc wagi są inne niż w całej instrukcji. */
+const MSG_TOK = MESSAGES.map(m => {
+  const msgT = tokens(m.msg), meanT = tokens(m.meaning), catT = tokens(m.cat);
+  return {
+    m, msgT, meanT, catT,
+    msgS: new Set(msgT.map(stem)), meanS: new Set(meanT.map(stem)), catS: new Set(catT.map(stem)),
+    allS: new Set([...msgT, ...meanT, ...catT].map(stem)),
+  };
+});
+const msgIdfCache = new Map();
+function msgIdf(term) {
+  if (msgIdfCache.has(term.st)) return msgIdfCache.get(term.st);
+  let df = 0;
+  for (const x of MSG_TOK) {
+    let hit = x.allS.has(term.st);
+    if (!hit && term.st.length >= 4) {
+      for (const w of x.allS) {
+        if (w.length >= 4 && Math.abs(w.length - term.st.length) <= 2 && (w.startsWith(term.st) || term.st.startsWith(w))) { hit = true; break; }
+      }
+    }
+    if (hit) df++;
+  }
+  const res = df ? Math.log(1 + (MSG_TOK.length - df + 0.5) / (df + 0.5)) : 0;
+  msgIdfCache.set(term.st, res);
+  return res;
+}
+
+/* Słownik polsko→angielski dla pól komunikatów (msg w tabeli jest po angielsku):
+   dopasowanie do wyświetlanego komunikatu jest mocniejszym sygnałem niż do opisu. */
+const EN_GLOSS = [
+  ['silni', 'engine'], ['olej', 'oil'], ['akumulator', 'battery'], ['bateri', 'battery'],
+  ['ladowani', 'battery overvoltage'], ['opon', 'tyre'], ['kol', 'tyre'], ['zarow', 'bulb'],
+  ['swiatl', 'light beam'], ['mijani', 'low beam'], ['przeciwmgieln', 'fog light'], ['kierunkowskaz', 'turnl'],
+  ['stop', 'stop lamps'], ['hamulc', 'brake'], ['reczn', 'park brake'], ['postojow', 'park brake'],
+  ['epb', 'park brake'], ['drzwi', 'door'], ['bagaznik', 'luggage'], ['klap', 'luggage'],
+  ['pokryw', 'bonnet'], ['mask', 'bonnet'], ['skrzyni', 'transmission'], ['bieg', 'transmission'],
+  ['kierownic', 'steering'], ['tempomat', 'cruise'], ['cruis', 'cruise'], ['acc', 'acc'],
+  ['spryskiwacz', 'washer'], ['alarm', 'alarm'], ['immobiliser', 'immobiliser'],
+  ['unieruchami', 'immobiliser'], ['kluczyk', 'immobiliser'], ['szyba', 'window'], ['okn', 'window'],
+  ['prad', 'steering generator'], ['napieci', 'battery overvoltage'], ['woda', 'water'], ['paliw', 'fuel'],
+  ['poduszk', 'crash'], ['zawieszeni', 'ivdc'], ['radar', 'radar'], ['czujnik', 'radar sensor'],
+];
+function enGloss(term) {
+  const out = [];
+  const st = term.st, t = term.t;
+  for (const [pl, en] of EN_GLOSS) {
+    if (st.startsWith(pl) || t.startsWith(pl) || (pl.startsWith(st) && st.length >= 4)) {
+      for (const w of en.split(/\s+/)) if (w.length >= 3) out.push(w);
+    }
+  }
+  return out;
+}
+
+/* Warianty rdzenia z ruchomym „e” (świateł→światł, żarówek→żarówk, okien→okn). */
+function rootVariants(st) {
+  const out = new Set([st]);
+  const re = /([^aeiouy])e(?=[^aeiouy]|$)/g;
+  let m;
+  while ((m = re.exec(st))) {
+    const v = st.slice(0, m.index + 1) + st.slice(m.index + 2);
+    if (v.length >= 3) out.add(v);
+  }
+  return out;
+}
+
+/* Czy dwa rdzenie to ta sama forma (z ruchomym „e” i odmianą przez końcówki). */
+function stemMatch(a, b) {
+  if (a === b) return 1;
+  const va = rootVariants(a), vb = rootVariants(b);
+  for (const x of va) if (vb.has(x)) return 0.96;
+  for (const x of va) for (const y of vb) {
+    if (x.length < 4 || y.length < 4) continue;
+    const [sh, lg] = x.length <= y.length ? [x, y] : [y, x];
+    if (lg.startsWith(sh) && lg.length - sh.length <= 3 && extOk(lg.slice(sh.length))) return 0.82;
+  }
+  return 0;
+}
+
+/* Dopasowanie komunikatu z wyświetlacza do zapytania.
+   Mianownik = słowa znaczące zapytania (waga wg IDF w tabeli komunikatów;
+   słowa spoza tabeli z karą 4.5) — dzięki temu np. „płyn chłodzący” nie pasuje
+   do „Low washer fluid level”. Słowa pospolite („świeci”, „kontrolka”,
+   „czerwona”) wchodzą z małą wagą i tylko gdy trafią. Wymagane jest trafienie
+   dokładne rdzenia (w komunikacie lub jego znaczeniu). */
+function messageScore2(mRow, qTerms) {
+  const { msgT, msgS, meanT, meanS, catS } = mRow;
+  const matchSet = (set, term) => {
+    let best = 0;
+    for (const s of set) {
+      const m = stemMatch(term.st, s);
+      if (m > best) best = m;
+      if (best >= 1) break;
+    }
+    return best;
+  };
+  const matchMean = term => {
+    let best = 0, subject = false;
+    meanT.forEach((tok, i) => {
+      const m = stemMatch(term.st, stem(tok));
+      if (m > best) { best = m; subject = i < 5; }
+    });
+    return { b: best, subject };
+  };
+  let score = 0, W = 0, M = 0, matched = 0, hard = 0, absentPen = 0;
+  for (const term of qTerms) {
+    const present = msgIdf(term) > 0;
+    const significant = term.weight >= 0.8;
+    let a = matchSet(msgS, term);
+    if (!a) {
+      for (const en of enGloss(term)) {
+        const sm = stemMatch(term.st, en);
+        if (sm >= 0.8) break;
+        if (msgS.has(stem(en)) || msgS.has(en)) { a = 0.9; break; }
+      }
+    }
+    const { b, subject } = matchMean(term);
+    const c = (a || b) ? 0 : matchSet(catS, term);
+    const anyHit = a || b || c;
+    if (!present && !anyHit) {
+      if (significant && !term._oov) absentPen = Math.max(absentPen, term.weight * 4.5);  // kara za słowo znaczące spoza tabeli (liczy się najgorsze, nie suma)
+      continue;
+    }
+
+    const w = significant ? term.weight : 0.3;
+    const idf = present ? msgIdf(term) : ((a || b) ? 1.3 : 4.5);
+    W += w * idf;
+    if (a) { score += idf * w * 4.2 * a; M += w * idf * a; matched++; if (a >= 0.8) hard++; }
+    else if (b) {
+      const f = subject ? 1.0 : 0.85;
+      score += idf * w * 2.2 * b * f; M += w * idf * 0.8 * b * f; matched++; if (b >= 0.8) hard++;
+    }
+    else if (c) { score += idf * w * 0.3 * c; M += w * idf * 0.3 * c; matched++; }
+  }
+  W += absentPen;
+  const ratio = W ? M / W : 0;
+  return { score, ratio, matched, hard };
+}
+
+/* Utarte opisy problemów → słownictwo instrukcji.
+   „nie odpala” dosłownie znaczy też „nie wystrzeliła (poduszka)”, więc
+   osłabiamy dosłowny termin i dodajemy właściwe słowa z instrukcji. */
+const PHRASES = [
+  { re: /(?:auto|samochod|pojazd)\s+(?:sciaga|znosi|ciagnie)\s+na\s+(?:prawo|lewo)|sciaga\s+na\s+(?:prawo|lewo)/i,
+    weak: ['przy'], add: ['zbieżność kół', 'prowadzenie pojazdu', 'kierownica', 'hamulce'] },
+  { re: /(?:silnik|auto|samochod)\s+(?:sie\s+)?przegrzew|temperatura\s+(?:silnika|cieczy)|czerwona\s+lampka\s+temperatury/i,
+    weak: ['sie'], add: ['temperatura silnika', 'lampka ostrzegawcza temperatury silnika', 'chłodziwo', 'układ chłodzenia'] },
+  { re: /dymi\s+z\s+(?:rury\s+)?wydech|dym\s+z\s+wydechu|niebieski\s+dym|biały\s+dym/i,
+    weak: ['rury'], add: ['katalizator', 'spaliny', 'olej silnikowy', 'układ wydechowy'] },
+  { re: /(?:glosny\s+)?halas\s+(?:z\s+)?(?:przodu|tylu|kol)|stukanie|skrzypienie|piski\s+(?:przy|z)\s+(?:skrecaniu|hamowaniu)/i,
+    weak: ['glosny'], add: ['koła i opony', 'zawieszenie', 'łożysko koła', 'hamulce'] },
+  { re: /tempomat|(?:kontrola|regulacja)\s+predkosci/i,
+    weak: ['nie'], add: ['układ kontroli prędkości', 'adaptacyjny układ kontroli prędkości', 'ACC', 'przełącznik RES'] },
+  { re: /nie\s+(?:chce\s+|mozna\s+|mozę\s+)?(?:odpal|zapal|uruchom)/i,
+    weak: ['odpala', 'odpal', 'zapala', 'zapal'],
+    add: ['Rozruch silnika', 'uruchamianie silnika', 'akumulator', 'rozładowany akumulator', 'zapłon'] },
+  { re: /(?:piszcz|pisk|zgrzyt|stuk|halas|telepie|drga|wibruj)/i,
+    weak: [], add: ['hałas', 'dźwięk', 'wibracje', 'usterka'] },
+  { re: /szarpi|szarpie|nie\s+zmienia\s+bieg/i,
+    weak: [], add: ['skrzynia biegów', 'sprzęgło', 'automatyczna skrzynia biegów'] },
+  { re: /(?:klima|klimatyzacja)[^.]*(?:slabo|nie\s+dziala|nie\s+chlodzi)|paruj|zaparow/i,
+    weak: [], add: ['klimatyzacja', 'odparowanie szyb', 'nawiew', 'ogrzewanie'] },
+  { re: /(?:nie\s+dziala|nie\s+dzialaja|nie\s+chodzi|nie\s+reaguje)/i,
+    weak: ['dziala', 'dzialaja', 'chodzi'],
+    add: ['usterka', 'bezpieczniki', 'sprawdzenie'] },
+  { re: /(?:drzwi|zamek|zamykanie|pilot|kluczyk|klucz)[^.]*(?:nie|otworz|zamk|zarygl|odrygl)|(?:nie|otworz|zamk|zarygl|odrygl)[^.]*(?:drzwi|zamek|pilot|kluczyk)/i,
+    weak: [],
+    add: ['Zamki', 'Zamek centralny', 'Pilot zdalnego sterowania', 'Ryglowanie i odryglowywanie drzwi', 'kluczyki i piloty zdalnego sterowania'] },
+  { re: /(?:szyba|szyby|okno|okna)[^.]*(?:paruj|zaparow|zaparowan)|paruj/i,
+    weak: [],
+    add: ['odparowanie szyb', 'ogrzewanie szyb', 'klimatyzacja', 'nawiew'] },
+];
+
+function analyseProblem(text, symptoms) {
+  const q = (text || '').trim();
+  const symKeys = new Set(symptoms || []);
+  // objawy wykrywane z treści (np. „nie odpala” → rozruch/akumulator, „piszczy przy hamowaniu” → hamulce)
+  for (const s of SYMPTOM_RULES) if (s.re.test(q)) symKeys.add(s.key);
+  const qTerms = queryTerms(q).map(t => ({ ...t, fromQuery: true }));
+  const phraseTerms = [];
+  const weakStems = new Set();
+  for (const ph of PHRASES) {
+    if (!ph.re.test(norm(q)) && !ph.re.test(q)) continue;
+    for (const w of ph.weak) weakStems.add(stem(norm(w)));
+    for (const a of ph.add) for (const tk of tokens(a)) {
+      const st = stem(tk);
+      phraseTerms.push({ t: tk, st, syn: [], weight: 0.8, fromQuery: false, fromPhrase: true });
+    }
+  }
+  for (const t of qTerms) if (weakStems.has(t.st)) t.weight *= 0.2;
+
+  // terminy z zaznaczonych objawów (uzupełniają zapytanie, ale z mniejszą wagą)
+  const symTerms = [];
+  const seen = new Set(qTerms.map(t => t.st));
+  for (const s of SYMPTOM_RULES) {
+    if (!symKeys.has(s.key)) continue;
+    for (const b of s.boost) for (const tk of tokens(b)) {
+      const st = stem(tk);
+      if (seen.has(st)) continue;
+      seen.add(st);
+      symTerms.push({ t: tk, st, syn: [], weight: 0.45, fromQuery: false });
+    }
+  }
+
+  // 1) komunikaty z tabeli wyświetlacza
+  // pytania „jaki/gdzie/jak…” bez opisu usterki nie są dopasowywane do komunikatów
+  const nq0 = norm(q);
+  const questionOnly = /^(?:jaki|jaka|jakie|jakim|gdzie|gdzie jest|kiedy|co to|czy mozna)\b/.test(nq0) && !symKeys.size;
+  const msgHits = [];
+  if (qTerms.length && !questionOnly) {
+    const nq = norm(q);
+    const color = /\bzolta\b/.test(nq) ? 'żółta' : (/\bczerwona\b/.test(nq) ? 'czerwona' : '');
+    for (const row of MSG_TOK) {
+      const lampFit = !color ? 1 : (row.m.lamp === color ? 1.12 : 0.82);
+      const r = messageScore2(row, qTerms);
+      if (r.hard >= 1 && r.matched >= 1 && r.ratio >= 0.5 && r.score >= 1.8) {
+        msgHits.push({ m: row.m, score: r.score * (0.5 + r.ratio) * lampFit, ratio: r.ratio });
+      }
+    }
+    msgHits.sort((a, b) => b.score - a.score || (a.m.n - b.m.n));
+  }
+  // jeden komunikat na tę samą treść (np. „Hamulec postojowy włączony” x2 — żółta/czerwona)
+  const uniq = [], seenKey = new Set();
+  for (const h of msgHits) {
+    const k = h.m.msg + '|' + h.m.meaning.slice(0, 48);
+    if (seenKey.has(k)) continue;
+    seenKey.add(k);
+    uniq.push(h);
+  }
+  // komunikat liczy się tylko, jeśli jest wiarygodny względem najlepszego dopasowania
+  const topMsg = uniq.length ? uniq[0].score : 0;
+  const strongMsg = uniq.filter(h => h.score >= Math.max(2.2, topMsg * 0.5)).slice(0, 5);
+
+  // 2) wyszukiwanie pełnotekstowe (zapytanie + objawy)
+  const res = runTerms([...qTerms, ...symTerms, ...phraseTerms], { limit: 240, extraText: q });
+  let hits = res.hits;
+
+  // 3) boost: strony wskazane w odwołaniach znalezionych komunikatów
+  const refPages = new Set();
+  for (const { m } of strongMsg.slice(0, 4)) for (const r of m.refs || []) refPages.add(r.n);
+  if (refPages.size) {
+    for (const h of hits) if (refPages.has(h.d.printed)) h.score *= 1.55;
+    hits.sort((a, b) => b.score - a.score || (a.d.pdf - b.d.pdf));
+  }
+
+  // 4) różnorodność: max 3 bloki z tej samej strony
+  const perPage = new Map();
+  const diverse = [];
+  for (const h of hits) {
+    const c = perPage.get(h.d.pdf) || 0;
+    if (c >= 3) continue;
+    perPage.set(h.d.pdf, c + 1);
+    diverse.push(h);
+    if (diverse.length >= 36) break;
+  }
+  hits = diverse;
+
+  // 5) kroki: z najlepszych trafień — najpierw numerowane procedury, potem zdania czynnościowe
+  const steps = [];
+  const seenStep = new Set();
+  const topScore = hits.length ? hits[0].score : 1;
+  const goodHits = hits.filter(h => h.score >= topScore * 0.45).slice(0, 14);
+  const stepTokens = new Set();
+  for (const t of qTerms) { stepTokens.add(t.st); for (const syn of t.syn) stepTokens.add(syn); }
+  // strony z dobrym trafieniem: kroki procedury z tej samej strony (np. „2. Wykręć śruby.”)
+  // należą do właściwej procedury, nawet gdy same nie zawierają słów zapytania
+  const goodPages = new Set(hits.filter(h => h.coverage >= 0.5).slice(0, 6).map(h => h.d.pdf));
+  // bloki procedur (numerowane kroki) z dobrych stron bierzemy PRZED ogólnymi trafieniami
+  const procHits = hits
+    .filter(h => goodPages.has(h.d.pdf) && /\d+\.\s+\S/.test(h.d.text) && !/\.{4,}/.test(h.d.text))
+    .sort((a, b) => b.coverage - a.coverage || a.d.pdf - b.d.pdf || b.score - a.score)
+    .slice(0, 8);
+  const stepHits = [...procHits, ...hits.filter(h => !procHits.includes(h) && h.score >= topScore * 0.45).slice(0, 14)];
+  const stepRelevant = (txt, h) => {
+    if (h.coverage >= 0.5 || goodPages.has(h.d.pdf)) return true;
+    const toks = tokens(txt);
+    return toks.some(x => { const sx = stem(x); return stepTokens.has(sx) || stepTokens.has(x); });
+  };
+  const addStep = (txt, d, h) => {
+    const key = norm(txt).slice(0, 70);
+    if (seenStep.has(key) || txt.length < 14 || txt.length > 260) return false;
+    if (!stepRelevant(txt, h)) return false;
+    if (/^[A-ZĄĆĘŁŃÓŚŹŻ ]{14,}$/.test(txt)) return false;   // czysty nagłówek wielkimi literami
+    // nawigacja po menu („Naciśnij przycisk ze strzałką w prawo…”, „Zaznacz Setup…”) to nie krok naprawy
+    if (/przycisk\w* ze strza|menu główn|zaznacz \p{Lu}|za pomocą przycisków ze strzałk|naciśnij przycisk ze strzałk/iu.test(txt)) return false;
+    if (steps.length && steps[steps.length - 1].pdf !== d.pdf && steps.length >= 4) return false;
+    for (const other of steps) if (norm(other.text).includes(key) || key.includes(norm(other.text).slice(0, 70))) return false;
+    seenStep.add(key);
+    steps.push({ text: txt, pdf: d.pdf, printed: d.printed, sec: d.sec });
+    return steps.length >= 7;
+  };
+  for (const h of stepHits) {
+    const t = h.d.text;
+    if (/\d+\.\s+\S/.test(t) && !/\.{4,}/.test(t)) {
+      const parts = t.split(/(?=\b\d+\.\s)/).map(x => x.trim()).filter(x => x.length > 12);
+      // z jednego bloku bierzemy maks. 3 kolejne punkty procedury
+      let taken = 0;
+      for (const part of parts) { if (addStep(part, h.d, h)) break; if (++taken >= 3) break; }
+    }
+    if (steps.length >= 7) break;
+  }
+  if (steps.length < 4) {
+    const ACT = /\b(sprawdź|wykonaj|upewnij się|zatrzymaj|poczekaj|naciśnij|obróć|ustaw|wybierz|włącz|wyłącz|zwolnij|przekręć|pociągnij|podnieś|opuść|wymień|napełnij|podłącz|przestaw|zablokuj|odblokuj|skontaktuj|wezwij|weź|wyjmij|włóż|zdejmij|załóż|dokręć|odkręć|zamknij|otwórz|nie (?:włączaj|używaj|próbuj|uruchamiaj)|unikaj)\b/i;
+    const NEG = /\bnie należy\b/i;
+    for (const h of stepHits) {
+      if (h.d.kind === 'w') continue;
+      const sentences = h.d.text.split(/(?<=[.!?])\s+/).filter(x => x.length >= 24 && x.length <= 240);
+      for (const sent of sentences) {
+        if (ACT.test(sent) && !NEG.test(sent) && !/\.{4,}/.test(sent) && addStep(sent, h.d, h)) break;
+      }
+      if (steps.length >= 7) break;
+    }
+  }
+
+  const warnings = hits.filter(h => h.d.kind === 'w' && h.score >= topScore * 0.25).slice(0, 4);
+
+  const refs = [];
+  for (const { m } of strongMsg.slice(0, 5)) {
+    for (const r of m.refs || []) if (!refs.some(x => x.n === r.n && x.t === r.t)) refs.push(r);
+  }
+
+  return { q, msgHits: strongMsg, hits, steps, warnings, refs, symptoms: [...symKeys] };
+}
+
+function urgencyFor(a) {
+  const red = a.msgHits.some(x => x.m.lamp === 'czerwona');
+  const amber = a.msgHits.some(x => x.m.lamp === 'żółta');
+  if (red) return { cls: 'high', text: 'Pilne — czerwona lampka ostrzegawcza', note: 'Instrukcja zaleca zatrzymanie pojazdu w bezpiecznym miejscu i sprawdzenie układu.' };
+  if (amber) return { cls: 'mid', text: 'Ważne — żółta lampka ostrzegawcza', note: 'Instrukcja zaleca jak najszybsze sprawdzenie układu.' };
+  return { cls: 'info', text: 'Informacyjnie', note: '' };
+}
+
+function verdictFor(a) {
+  if (a.msgHits.length) {
+    const m = a.msgHits[0].m;
+    return `Najbardziej prawdopodobny komunikat: „${m.msg}” (${m.cat})`;
+  }
+  const first = a.hits.find(h => h.d.kind !== 'w' && h.d.kind !== 'm') || a.hits[0];
+  if (first) {
+    const d = first.d;
+    if (d.kind.startsWith('h')) {
+      return `Temat w instrukcji: ${d.text}${d.sec && !d.text.includes(d.sec) ? ' (' + d.sec + ')' : ''}`;
+    }
+    const sec = d.sec || d.headCtx || d.label;
+    return `Temat w instrukcji: ${sec} — ${d.label.toLowerCase()}`;
+  }
+  return '';
+}
+
+function pdfLink(pdf) { return `#pdf=${pdf}`; }
+
+function renderAnalysis(a) {
+  const out = $('#problemOut');
+  if (!a.hits.length && !a.msgHits.length) {
+    out.innerHTML = `<div class="card"><h2>Brak dopasowania</h2><p class="muted">Nie udało się znaleźć w instrukcji nic sensownego dla tego opisu. Spróbuj krótszych fraz (np. „kontrolka oleju”, „światła mijania”, „opona”), albo skorzystaj z <a href="#" data-goto="search">wyszukiwarki</a>.</p></div>`;
+    return;
+  }
+  const u = urgencyFor(a);
+  const v = verdictFor(a);
+  let html = `<div class="card">`;
+  if (v) html += `<h2 class="verdict">${esc(v)}</h2>`;
+  html += `<span class="urgency ${u.cls}">${esc(u.text)}</span>`;
+  if (u.note) html += `<p class="muted small" style="margin:4px 0 0">${esc(u.note)}</p>`;
+
+  if (a.msgHits.length) {
+    html += `<h3 style="margin-top:14px">Komunikaty / lampki pasujące do opisu</h3>`;
+    for (const { m } of a.msgHits) {
+      const cls = m.lamp === 'czerwona' ? 'red' : m.lamp === 'żółta' ? 'amber' : '';
+      html += `<div class="pk ${cls}">
+        <h3><span class="lamp ${m.lamp === 'żółta' ? 'żółta' : m.lamp}"></span>${esc(m.msg)} <span class="tag cat">${esc(m.cat)}</span></h3>
+        <div class="kv"><b>Znaczenie:</b> ${esc(m.meaning)}</div>
+        <div class="kv"><b>Lampka:</b> ${m.lamp === 'brak' ? 'brak / informacja' : (m.lamp === 'czerwona' ? 'czerwona — pilne' : 'żółta — sprawdź wkrótce')} · <b>Instrukcja:</b> str. ${m.n} <button class="btn ghost" style="padding:2px 8px;font-size:12px" data-open="${m.pdf}">pokaż stronę</button></div>
+      </div>`;
+    }
+  }
+  if (a.steps.length) {
+    html += `<h3 style="margin-top:14px">Co zrobić — wg instrukcji</h3><ol class="steps">`;
+    for (const s of a.steps) {
+      html += `<li>${esc(s.text)} <a href="#" class="small" data-open="${s.pdf}">str. ${s.printed ?? s.pdf}</a></li>`;
+    }
+    html += `</ol>`;
+  }
+  if (a.refs.length) {
+    html += `<h3 style="margin-top:14px">Odwołania z instrukcji</h3><div>`;
+    for (const r of a.refs) html += `<a class="ref" href="#pdf=${r.n + 2}" data-open="${r.n + 2}" data-n="${r.n + 2}">${esc(r.t)}<small>str. ${r.n}</small></a>`;
+    html += `</div>`;
+  }
+  if (a.warnings.length) {
+    html += `<h3 style="margin-top:14px">Ostrzeżenia i uwagi</h3>`;
+    for (const w of a.warnings) {
+      html += `<div class="kind-w" style="margin-bottom:8px"><p style="margin:0">${esc(w.d.text)} <a href="#" class="small" data-open="${w.d.pdf}">str. ${w.d.printed ?? w.d.pdf}</a></p></div>`;
+    }
+  }
+  html += `<h3 style="margin-top:14px">Powiązane fragmenty instrukcji (${a.hits.length})</h3>`;
+  html += `<ol class="hits">` + a.hits.slice(0, 10).map(h => hitCard(h, a.q)).join('') + `</ol>`;
+  html += `<p class="hint">Wynik jest wskazówką z instrukcji, a nie diagnozą warsztatową. W razie wątpliwości skontaktuj się z serwisem Forda.</p>`;
+  html += `</div>`;
+  out.innerHTML = html;
+}
+
+/* ------------------------------------------------------------------ */
+/* Strona z instrukcji                                                 */
+/* ------------------------------------------------------------------ */
+function renderPage(pdf, { push = true } = {}) {
+  const p = PAGE_BY_PDF.get(pdf);
+  if (!p) return;
+  state.page = pdf;
+  document.body.classList.add('reading');
+  const view = $('#pageView');
+  view.classList.add('open');
+  if (push) history.pushState({ pdf }, '', '#pdf=' + pdf);
+  $('#pageWhere').textContent = `Strona ${p.n ?? '—'} instrukcji (PDF ${p.pdf})${p.head ? ' · ' + p.head : ''}`;
+  $('#pagePdf').href = PDF_FILE + '#page=' + pdf;
+  $('#pagePrev').disabled = !PAGE_BY_PDF.has(pdf - 1);
+  $('#pageNext').disabled = !PAGE_BY_PDF.has(pdf + 1);
+
+  const msgByText = new Map(MESSAGES.map(m => [m.msg, m]));
+  let html = `<h2 style="margin-bottom:2px">${esc(p.head || 'Instrukcja')} <span class="muted small" style="font-weight:400">— strona ${p.n ?? '—'}</span></h2>`;
+  for (const [kind, text] of p.blocks) {
+    if (kind === 'm') {
+      const m = msgByText.get(text);
+      html += `<div class="blk" style="border-left:3px solid var(--line);padding-left:10px">
+        <b style="font-family:var(--mono);font-size:13px">${esc(text)}</b>${m ? ` <span class="tag ${m.lamp === 'czerwona' ? 'red' : m.lamp === 'żółta' ? 'amber' : ''}">${m.lamp === 'brak' ? 'info' : m.lamp}</span>
+        <div class="small muted" style="margin-top:2px">${esc(m.meaning)}</div>` : ''}
+      </div>`;
+      continue;
+    }
+    if (kind === 'w') {
+      const idx = text.indexOf(':');
+      const head = idx > 0 && idx < 24 ? text.slice(0, idx) : 'Uwaga';
+      const rest = idx > 0 && idx < 24 ? text.slice(idx + 1).trim() : text;
+      html += `<div class="blk w"><div style="font-weight:700;color:var(--red);text-transform:uppercase;font-size:12.5px;letter-spacing:.02em">${esc(head)}</div>${esc(rest)}</div>`;
+      continue;
+    }
+    html += `<div class="blk ${kind}">${esc(text)}</div>`;
+  }
+  if (!p.blocks.length) html += `<p class="muted">Ta strona zawiera tylko ilustracje — otwórz PDF, aby zobaczyć rysunki.</p>`;
+  html += `<p class="small muted" style="margin-top:16px">Źródło: ${esc(GUIDE.meta.title)}, strona ${p.pdf} pliku PDF. <a href="${PDF_FILE}#page=${pdf}" target="_blank" rel="noopener">Otwórz w PDF</a></p>`;
+  $('#pageBody').innerHTML = html;
+  if (view.scrollIntoView) view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function closePage() {
+  $('#pageView').classList.remove('open');
+  document.body.classList.remove('reading');
+  state.page = null;
+  if (location.hash.startsWith('#pdf=')) history.replaceState(null, '', location.pathname + location.search);
+}
+
+/* ------------------------------------------------------------------ */
+/* Spis treści                                                         */
+/* ------------------------------------------------------------------ */
+function renderToc(filter = '') {
+  const f = norm(filter);
+  const grid = $('#tocGrid');
+  const items = (GUIDE.outline || []).map(ch => {
+    const kids = (ch.c || []).filter(k => !f || norm(k.t).includes(f) || norm(ch.t).includes(f));
+    const chMatches = !f || norm(ch.t).includes(f);
+    if (!chMatches && !kids.length) return '';
+    const shownKids = chMatches && !kids.length ? (ch.c || []) : kids;
+    return `<div class="toc-ch">
+      <h3><a href="#pdf=${ch.p}" data-open="${ch.p}">${esc(ch.t)}</a> <small>str. ${ch.p - 2}</small></h3>
+      ${shownKids.length ? `<ul>${shownKids.map(k => `<li><a href="#pdf=${k.p}" data-open="${k.p}">${esc(k.t)}</a> <span class="muted">${k.p - 2}</span></li>`).join('')}</ul>` : ''}
+    </div>`;
+  }).join('');
+  grid.innerHTML = items || `<div class="empty">Brak rozdziałów dla „${esc(filter)}”.</div>`;
+  bindOpeners(grid);
+}
+
+/* ------------------------------------------------------------------ */
+/* Komunikaty                                                          */
+/* ------------------------------------------------------------------ */
+let msgFilter = 'all';
+function renderMessages() {
+  const nav = $('#msgNav');
+  const counts = { all: MESSAGES.length, czerwona: 0, 'żółta': 0, brak: 0 };
+  for (const m of MESSAGES) counts[m.lamp] = (counts[m.lamp] || 0) + 1;
+  const defs = [['all', 'Wszystkie'], ['czerwona', 'Czerwona lampka'], ['żółta', 'Żółta lampka'], ['brak', 'Bez lampki / info']];
+  nav.innerHTML = defs.map(([k, t]) => `<button type="button" aria-pressed="${msgFilter === k}" data-mf="${k}">${t} (${counts[k] || 0})</button>`).join('');
+  nav.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { msgFilter = b.dataset.mf; renderMessages(); }));
+
+  const rows = MESSAGES.filter(m => msgFilter === 'all' || m.lamp === msgFilter);
+  const tbody = $('#msgTable tbody');
+  let html = '', lastCat = null;
+  for (const m of rows) {
+    if (m.cat !== lastCat) {
+      lastCat = m.cat;
+      html += `<tr class="cat-row"><td colspan="4">${esc(m.cat)}</td></tr>`;
+    }
+    html += `<tr>
+      <td class="msg wrap">${esc(m.msg)}</td>
+      <td><span class="lamp ${m.lamp}"></span>${m.lamp === 'brak' ? '—' : m.lamp}</td>
+      <td>${esc(m.meaning)}</td>
+      <td><a href="#pdf=${m.pdf}" data-open="${m.pdf}">str. ${m.n}</a></td>
+    </tr>`;
+  }
+  tbody.innerHTML = html || `<tr><td colspan="4" class="muted">Brak komunikatów w tym filtrze.</td></tr>`;
+  bindOpeners(tbody);
+}
+
+/* ------------------------------------------------------------------ */
+/* Zdarzenia                                                           */
+/* ------------------------------------------------------------------ */
+function bindOpeners(root) {
+  // obsługa kliknięć przez delegację globalną (patrz init)
+}
+
+function openPage(pdf) {
+  state.history.push(state.view);
+  renderPage(pdf);
+  try { window.scrollTo({ top: Math.max(0, ($('#pageView').offsetTop || 0) - 76), behavior: 'smooth' }); } catch (e) {}
+}
+
+function initHero() {
+  const m = GUIDE.meta;
+  $('#metaRow').innerHTML = [
+    `<span class="pill"><b>${m.pages}</b> stron PDF</span>`,
+    `<span class="pill">${esc(m.edition)}</span>`,
+    `<span class="pill">nr części <b>${esc(m.code)}</b></span>`,
+    `<span class="pill">${MESSAGES.length} komunikatów z wyświetlacza</span>`,
+    `<span class="pill">wersja offline · dane z ${esc(m.generated)}</span>`,
+  ].join('');
+  const examples = ['wymiana żarówki', 'poziom oleju', 'ciśnienie w oponach', 'światła przeciwmgielne', 'hamulec postępowy', 'klimatyzacja', 'wycieraczki', 'immobiliser'];
+  $('#chips').innerHTML = examples.map(e => `<button type="button" class="chip" data-q="${esc(e)}">${esc(e)}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { showView('search'); runSearch(c.dataset.q); }));
+}
+
+function init() {
+  initHero();
+  $$('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+    const name = b.id.replace('tab-', '');
+    if (state.page !== null) closePage();
+    if (name === 'search') showView('search');
+    else { showView(name); if (name === 'toc') renderToc($('#tocFilter').value); if (name === 'messages') renderMessages(); }
+  }));
+  $('#toggleProblem').addEventListener('click', () => { showView('problem'); $('#problem').focus(); });
+  $('#searchForm').addEventListener('submit', ev => { ev.preventDefault(); runSearch($('#q').value); });
+  $('#q').addEventListener('input', () => {
+    clearTimeout(state._deb);
+    state._deb = setTimeout(() => { if ($('#q').value.trim().length >= 2) runSearch($('#q').value); else { $('#hits').innerHTML = ''; $('#searchMeta').textContent = ''; $('#searchEmpty').hidden = true; } }, 180);
+  });
+  $('#problemForm').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const text = $('#problem').value;
+    if (!text.trim() && !$$('input[name=sym]:checked').length) { $('#problem').focus(); return; }
+    const syms = $$('input[name=sym]:checked').map(c => c.value);
+    renderAnalysis(analyseProblem(text, syms));
+    showView('problem');
+  });
+  const updCount = () => { $('#problemCount').textContent = `${$('#problem').value.length} / 600 znaków`; };
+  $('#problem').addEventListener('input', updCount);
+  updCount();
+  $('#clearProblem').addEventListener('click', () => { $('#problem').value = ''; $$('input[name=sym]').forEach(c => c.checked = false); $('#problemOut').innerHTML = ''; updCount(); });
+  $('#tocFilter').addEventListener('input', () => renderToc($('#tocFilter').value));
+  $('#pageClose').addEventListener('click', closePage);
+  $('#pagePrev').addEventListener('click', () => state.page > 9 && renderPage(state.page - 1, { push: true }));
+  $('#pageNext').addEventListener('click', () => state.page < 302 && renderPage(state.page + 1, { push: true }));
+  document.addEventListener('click', ev => {
+    const go = ev.target.closest('[data-goto]');
+    if (go) { ev.preventDefault(); showView(go.dataset.goto); return; }
+    const op = ev.target.closest('[data-open]');
+    if (op) { ev.preventDefault(); openPage(+op.dataset.open); return; }
+    const hit = ev.target.closest('li.hit');
+    if (hit && ev.target.closest('a.title')) { ev.preventDefault(); openPage(+hit.dataset.pdf); return; }
+    const ref = ev.target.closest('a.ref');
+    if (ref) { ev.preventDefault(); const m = /^(\d+)$/.exec(ref.dataset.n || ''); if (m) openPage(+m[1]); }
+  });
+  window.addEventListener('popstate', ev => {
+    if (ev.state && ev.state.pdf) renderPage(ev.state.pdf, { push: false });
+    else { closePage(); handleHash(); }
+  });
+  window.addEventListener('hashchange', handleHash);
+
+  function handleHash() {
+    const h = location.hash;
+    if (h.startsWith('#q=')) { closePage(); const q = decodeURIComponent(h.slice(3)); if (q) runSearch(q); }
+    else if (h.startsWith('#pdf=')) renderPage(+h.slice(5), { push: false });
+    else { closePage(); }
+  }
+  handleHash();
+  if (!location.hash) showView('search');
+
+  // Escape zamyka podgląd strony
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && state.page !== null) closePage();
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

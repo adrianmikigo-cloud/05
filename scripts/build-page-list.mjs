@@ -237,6 +237,11 @@ const GROUPS = {
     tag: 'Galeria',
     desc: 'Cinematic character wallpapers 16:9 w stylu olejnym.',
   },
+  SMAX: {
+    label: 'SMAX — instrukcja Ford Galaxy / S-MAX',
+    tag: 'Narzędzie',
+    desc: 'Przeszukiwarka instrukcji obsługi (PDF 304 strony) z analizą problemów na podstawie treści manuala.',
+  },
 };
 
 const ORDER = [
@@ -268,6 +273,7 @@ const ORDER = [
   'universal-website-modifier',
   'warsaw-map',
   'warsaw-map/miejsce',
+  'SMAX',
   'city-reborn',
   'studio',
   'book',
