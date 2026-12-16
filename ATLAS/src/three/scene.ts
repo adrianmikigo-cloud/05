@@ -1048,16 +1048,6 @@ export class GlbCarScene {
 
   // ——————————————————————————————————————————————— materiały: X-ray / siatka / matcap
 
-  private isXrayable(p: PartInfo): boolean {
-    const m = this.origMat.get(p.id);
-    if (!m) return false;
-    if (m.name === "glass" || m.name === "carbon_fiber" || m.name === "license_plate") return true;
-    if (m.name === "body") return true;
-    // ciemne osłony dachu / ramy szyb / czarne detale też prześwitują,
-    // żeby „rentgen” naprawdę odsłaniał środek auta
-    return m.name === "pure_black" || m.name === "matte_black" || m.name === "black";
-  }
-
   private applyStateToMaterials() {
     if (!this.loaded) return;
     const x = this.xrayMix;
@@ -1077,21 +1067,22 @@ export class GlbCarScene {
       }
     }
     this.xrayMat.opacity = Math.max(0.02, Math.min(0.95, x * this.ghost));
+    // szyby przygasają do tego samego poziomu krycia co nadwozie — po co „podwójne szkło”
+    const glassOp = 0.48 * (1 - x) + Math.max(0.02, Math.min(0.95, x * this.ghost)) * x;
     this.xrayMat.color.setHex(this.latest.studio === "day" ? 0x86d2ff : 0x8fd3ff);
 
     for (const p of this.parts) {
       const orig = this.origMat.get(p.id);
       if (!orig) continue;
+      if (orig.name === "glass") {
+        orig.opacity = glassOp;
+        orig.depthWrite = false;
+      }
       let mat: T.Material = orig;
-      if (wantXray && this.isXrayable(p)) mat = this.xrayMat;
+      if (wantXray) mat = this.xrayMat;
       if (wantWire) mat = this.wireMat;
       else if (useMatcap) mat = this.matcapMats[matcapKind];
       if (p.mesh.material !== mat) p.mesh.material = mat;
-      // wybrana część w X-ray lekko promienieje — nie ginie w tle
-      const isSel = p.id === this.latest.selected;
-      if (wantXray && this.isXrayable(p) && isSel && !wantWire) {
-        // nie podmieniamy materiału ponownie — obrys robi OutlinePass
-      }
     }
 
   }

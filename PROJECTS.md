@@ -32,6 +32,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
 | **UNIVERSAL WEBSITE MODIFIER** | *Universal Website Modifier* | `universal-website-modifier/` | — | Narzędzie modyfikacji stron |
 | **ANIMATION STUDIO** | *Animation Studio* | `animation-studio/` | — | Materiały i testy animacji |
+| **AUDI ATLAS** | *Atlas 3D Audi R8* | `ATLAS/` | 3D / WIZUALIZACJA | Interaktywny atlas 3D Audi R8: 94 części, rozkładanka, lakier, X-ray, siatka, matcap, studia i pokaz automatyczny |
 | **SMAX** | *Instrukcja Ford Galaxy / S-MAX* | `SMAX/` | NARZĘDZIA | Przeszukiwarka instrukcji obsługi (PDF 304 strony) z analizą problemów |
 | **AUTO** | *Awarie samochodowe i jak działa auto* | `AUTO/` | NARZĘDZIA | Kody OBD-II (9 533), objaw → kroki diagnozy (99), opis układów, katalog projektów |
 
@@ -91,3 +92,26 @@ w `AUTO/data/`: `index.json`, `codes-*.json.gz`, `symptoms.json.gz`, `codes-pl.j
 `flowcharts.js` + `flowcharts/*.png`, `faults.js`, `projects.js`).
 Test integralności: `node tests/auto.mjs`. W CI `pages.yml` kopiuje `AUTO/index.html`
 i `AUTO/data/` do artefaktu, a strona główna dostaje kafelek AUTO.
+
+## AUDI ATLAS — atlas 3D Audi R8
+
+`ATLAS/` to interaktywny atlas 3D **Audi R8** (React 19 + Three.js 0.159 + Vite 8 + Tailwind 4),
+publikowany pod `/05/ATLAS/`:
+
+- **94 osobne części** (152 700 trójkątów, 14 materiałów, kompresja Draco z dekoderem lokalnie
+  w `public/draco/`), każda z polską i angielską nazwą (`src/data/names.ts`) oraz kategorią,
+- **rozkładanka** z suwakiem 0–100 % (płynne rozsuwanie części od środka auta),
+- **lakier** — 12 gotowych lakierów + własny kolor + połysk/mat (re-tint materiału `body`),
+  osobny kolor zacisków hamulcowych,
+- **efekty**: X-ray (szklane nadwozie z regulowaną przezroczystością), siatka, matcap
+  (glina/grafit/lód), etykiety 3D 24 kluczowych części, obrys zaznaczenia (`OutlinePass`),
+  poświata (`UnrealBloomPass`), 4 studia świetlne (Dzień/Noc/Neon/Mono z odbiciem podłogi),
+- **pokaz automatyczny** (pętla 10 ujęć), 8 widoków kamer z płynnymi przelotami, wyszukiwarka
+  i filtry części, ukrywanie/izolacja, eksport PNG, PL/EN, jasny/ciemny motyw.
+
+Model: **„Audi R8” by wallon** (Sketchfab, CC BY 4.0) — atrybucja w UI, README i manifeście.
+Manifest `ATLAS/public/data/manifest.json` generuje `node scripts/extract-manifest.mjs`;
+spójność modelu, manifestu, dekodera, źródeł efektów i tabeli 94 nazw pilnuje
+`node scripts/verify-model.mjs` (test główny: `node tests/atlas.mjs`).
+W CI `pages.yml` buduje `ATLAS/` z `BASE=/05/ATLAS/`, kopiuje `ATLAS/dist/.` do artefaktu
+i sprawdza obecność modelu, dekodera, manifestu oraz kafelka ATLAS na stronie głównej.
