@@ -70,15 +70,24 @@ a strona główna dostaje kafelek SMAX.
 
 - **kody OBD-II** — 9 533 kody generyczne SAE J2012 z bazy **OBDex** (dane CC0 1.0):
   opis, przyczyny z prawdopodobieństwem, objawy, orientacyjny koszt i czas naprawy,
-  flagi (MIL, emisje, cykl jazdy, limp), powiązane kody; wyszukiwanie po kodzie
-  albo po polsku (słownik polskich słów → angielskie opisy),
+  flagi (MIL, emisje, cykl jazdy, limp), powiązane kody; wyszukiwanie po kodzie,
+  po polsku (słownik polskich słów → angielskie opisy) albo po objawie; dla 298
+  najczęstszych kodów polska nazwa i pilność („można jechać” / „do warsztatu wkrótce” / „nie jechać”)
+  — nazwy z **AI ELM (aielm.online)** przez anetesa/obd2-fault-codes (CC BY 4.0),
+- **objawy z OBDex** — indeks 16 465 objawów → kody (26 762 powiązania): wpisz
+  „rough idle”, „limp mode”, „biały dym” albo „tryb awaryjny” i zobacz pasujące
+  objawy oraz kody, w których występują (126 najczęstszych objawów z polską nazwą),
 - **„objaw → kroki diagnozy”** — 99 przypadków w 13 układach auta z datasetu
   **Automotive Faults Dataset** (Zenodo 15626055, CC BY 4.0), po polsku,
+- **schematy blokowe** — 4 schematy z Zenodo (hamulce, elektryka, skrzynia biegów,
+  przegrzewanie silnika): oryginalne PNG + tekstowe drzewa decyzyjne po polsku
+  (czytelne na telefonie i w czytnikach ekranu),
 - **„jak działa”** — 10 układów: zasada działania i typowe awarie,
-- **katalog projektów** — 19 otwartych repo: bazy kodów, zbiory objawów, modele
+- **katalog projektów** — 20 otwartych repo: bazy kodów, zbiory objawów, modele
   budowy, serwisy naprawcze (stan 2026-12-15, `AUTO/PROJEKTY.md`).
 
 Dane generuje `node scripts/build-auto-data.mjs --obdex <kopia OBDex>` (wynik leży
-w `AUTO/data/`: `index.json`, `codes-*.json.gz`, `faults.js`, `projects.js`).
+w `AUTO/data/`: `index.json`, `codes-*.json.gz`, `symptoms.json.gz`, `codes-pl.js`,
+`flowcharts.js` + `flowcharts/*.png`, `faults.js`, `projects.js`).
 Test integralności: `node tests/auto.mjs`. W CI `pages.yml` kopiuje `AUTO/index.html`
 i `AUTO/data/` do artefaktu, a strona główna dostaje kafelek AUTO.

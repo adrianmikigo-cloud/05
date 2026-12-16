@@ -339,15 +339,22 @@ jobs:
           grep -q 'export const GUIDE' "$PAGES_ARTIFACT/SMAX/data/guide.js" \
             || { echo "::error::guide.js bez danych GUIDE"; exit 1; }
           echo "SMAX: strona + $(du -h "$PAGES_ARTIFACT/SMAX/data/guide.js" | cut -f1) danych + PDF w artefakcie"
-          # AUTO: strona, indeks kodów, 7 rodzin .json.gz, awarie i projekty muszą być w artefakcie.
-          for f in AUTO/index.html AUTO/data/index.json AUTO/data/faults.js AUTO/data/projects.js; do
+          # AUTO: strona, indeks kodów, 7 rodzin .json.gz, objawy, nazwy PL, schematy, awarie i projekty muszą być w artefakcie.
+          for f in AUTO/index.html AUTO/data/index.json AUTO/data/faults.js AUTO/data/projects.js AUTO/data/symptoms.json.gz AUTO/data/codes-pl.js AUTO/data/flowcharts.js; do
             test -s "$PAGES_ARTIFACT/$f" || { echo "::error::Brak pliku $f w artefakcie"; exit 1; }
           done
           for fam in B0 C0 P0 P2 P3 U0 U3; do
             test -s "$PAGES_ARTIFACT/AUTO/data/codes-$fam.json.gz" || { echo "::error::Brak AUTO/data/codes-$fam.json.gz"; exit 1; }
           done
+          for png in brake_faults_flowchart.png electrical_faults_flowchart.png transmission_faults_flowchart.png engine_overheating_flowchart.png; do
+            test -s "$PAGES_ARTIFACT/AUTO/data/flowcharts/$png" || { echo "::error::Brak AUTO/data/flowcharts/$png"; exit 1; }
+          done
           grep -q 'export const FAULTS' "$PAGES_ARTIFACT/AUTO/data/faults.js" \
             || { echo "::error::faults.js bez danych FAULTS"; exit 1; }
+          grep -q 'export const CODES_PL' "$PAGES_ARTIFACT/AUTO/data/codes-pl.js" \
+            || { echo "::error::codes-pl.js bez danych CODES_PL"; exit 1; }
+          grep -q 'export const FLOWCHARTS' "$PAGES_ARTIFACT/AUTO/data/flowcharts.js" \
+            || { echo "::error::flowcharts.js bez danych FLOWCHARTS"; exit 1; }
           echo "AUTO: strona + $(du -sh "$PAGES_ARTIFACT/AUTO/data" | cut -f1) danych w artefakcie"
       - name: Guard Pages size budget
         # Limit artefaktu GitHub Pages to ok. 1 GB. Raportujemy rozmiar i — jeśli

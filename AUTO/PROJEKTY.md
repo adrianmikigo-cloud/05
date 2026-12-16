@@ -2,7 +2,7 @@
 
 Stan sprawdzony **2026-12-15** (gwiazdki GitHuba, licencja, ostatni push) — dane w `projects.json`,
 z których strona generuje `data/projects.js`. To katalog odnośników: treść wymienionych
-projektów nie jest kopiowana do tego repo (poza OBDex i datasetem Zenodo — patrz `source/README.md`).
+projektów nie jest kopiowana do tego repo (poza OBDex, datasetem Zenodo i nazwami kodów AI ELM — patrz `source/README.md`).
 
 **Wniosek w skrócie:** jednego repo „wszystko o awariach każdego samochodu” nie ma.
 Bazy kodów OBD-II są dobre (OBDex: 9 533 kody z przyczynami i źródłami; dtc-database:
@@ -20,6 +20,7 @@ _Bazy kodów diagnostycznych: opis, przyczyny, objawy, naprawa._
 | [foerbsnavi/OBDex](https://github.com/foerbsnavi/OBDex) | 23 | CC0 1.0 (dane) / MIT (kod) | 2026-11-07 | 9 533 kody generyczne SAE J2012 (P0, P2, P3, B0, C0, U0, U3), każdy z opisem EN+DE, przyczynami z prawdopodobieństwem, objawami, kosztem i czasem naprawy, powiązanymi kodami i źródłami. 132 PID-y (Mode 01/09). | Kody generyczne — markowe (P1xxx itd.) są poza zakresem. Każdy kod ma źródła w repo. Zbiór zbudowany przez AI i „reviewed”, ale z odnośnikami do regulacji (CARB 13 CCR 1968.2) i dokumentacji producentów. |
 | [Wal33D/dtc-database](https://github.com/Wal33D/dtc-database) | 66 | MIT | 2026-02-16 | SQLite z 18 805 definicjami: 9 415 generycznych + 9 390 markowych dla 33 marek (m.in. FORD 413 kodów, MAZDA 233, VW 528, BMW 250) + wrappery Python/Java/Android/TypeScript. | Opisy krótkie (śr. 45 znaków), angielskie. Marka w kolumnie manufacturer; kody FORD/MAZDA pasują do S-MAX (silniki Duratec/Duratec-HE 2,3 l to konstrukcje Ford/Mazda). |
 | [tekseport/obd2-codes](https://github.com/tekseport/obd2-codes) | 0 | wolne z atrybucją (OBD Codes List) | 2026-10-06 | 9 414 kodów generycznych w CSV (1 MB) i JSON (1,6 MB): kod, krótki opis, kategoria, lampka. | Tylko krótkie opisy, bez przyczyn. Licencja: atrybucja wobec obdcodeslist.com. |
+| [anetesa/obd2-fault-codes](https://github.com/anetesa/obd2-fault-codes) | 0 | CC BY 4.0 | 2026-12-15 | 298 najczęstszych kodów generycznych: nazwa w 12 językach (w tym polskim `names.pl`), system, pilność (niska/średnia/wysoka — czy można jechać). JSON i CSV. | Wszystkie 298 kodów są już w OBDex; ten zbiór dodaje polskie nazwy i pilność. Nazwy własne AI ELM, nie kopiowane ze standardu; wymagana atrybucja „Fault code names: AI ELM (aielm.online), CC BY 4.0”. |
 
 ## Objaw → przyczyna
 
@@ -67,8 +68,9 @@ _Narzędzia diagnostyczne, API i zbiory sygnałów._
 
 ## Co jest w AUTO
 
-- **OBDex** (CC0) — skopiowane: 9 533 kody generyczne w `data/codes-*.json.gz`.
-- **Automotive Faults Dataset** (CC BY 4.0) — skopiowane: `source/automotive_faults_aktc_obike_et_al.json` (1:1) → `data/faults.js`.
+- **OBDex** (CC0) — skopiowane: 9 533 kody generyczne w `data/codes-*.json.gz`; z ich pól `symptoms` zbudowany indeks 16 465 objawów → 26 762 powiązań w `data/symptoms.json.gz` (+ 126 polskich nazw objawów w `source/pl/symptoms-top.json`).
+- **Automotive Faults Dataset** (CC BY 4.0) — skopiowane: `source/automotive_faults_aktc_obike_et_al.json` (1:1) → `data/faults.js`; 4 schematy blokowe `source/flowcharts/*.png` (1:1, md5 z Zenodo) → `data/flowcharts/`, drzewa decyzyjne PL/EN w `source/flowcharts.json` → `data/flowcharts.js`.
+- **anetesa/obd2-fault-codes (AI ELM)** (CC BY 4.0) — skopiowane: `source/obd2-fault-codes.json` (299 438 B, 1:1) → `data/codes-pl.js` (298 polskich nazw + pilność).
 - Pozostałe — tylko linki. W szczególności:
   - **OBDb/Ford-S-Max** (CC BY-SA 4.0) — istnieje profil 160 komend / 165 sygnałów dla Ford S-Max
     (temperatura płynu `S_MAX_ECT`, głowica, olej, EGR, DPF). OBDb prosi o kontakt przed

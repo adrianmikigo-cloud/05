@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AUTO — awarie samochodowe i jak działa samochód</title>
-<meta name="description" content="Otwarta baza wiedzy o awariach samochodu: 9 533 kody OBD-II (P/B/C/U), 99 przypadków objaw → kroki diagnozy, opis jak działają układy auta i katalog projektów.">
+<meta name="description" content="Otwarta baza wiedzy o awariach samochodu: 9 533 kody OBD-II (P/B/C/U), indeks 16 465 objawów → kody, 99 przypadków objaw → kroki diagnozy, 4 schematy blokowe jako drzewa decyzyjne, opis jak działają układy auta i katalog projektów.">
 <style>
 :root{
   --bg:#f5f6f8; --panel:#fff; --ink:#14181f; --mut:#5b6676; --line:#dfe3ea;
@@ -106,6 +106,23 @@ ol.rows li button.row:hover,ol.rows li button.row:focus-visible{background:var(-
 .empty{padding:18px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
 footer.foot{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:13px}
 footer.foot p{margin:4px 0}
+.sev{display:inline-block;font-size:11px;border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap;margin-left:6px;align-self:center}
+.sev.low{background:var(--ok-soft);color:var(--ok)}
+.sev.medium{background:var(--amber-soft);color:var(--amber)}
+.sev.high{background:var(--red-soft);color:var(--red)}
+.froot{margin:12px 0 16px}
+.flabel{font-weight:700;font-size:15px}
+.fnode{margin:4px 0}
+.fq{font-weight:600}
+.ftree{list-style:none;margin:4px 0 8px;padding-left:16px;border-left:2px solid var(--line)}
+.ftree>li{margin:6px 0}
+.ftree>li::before{content:"→ ";color:var(--acc)}
+.br{font-weight:600;color:var(--acc)}
+.act{font-weight:600}
+.act.ok{color:var(--ok)}
+.fnum{color:var(--mut);font-weight:600;margin-right:4px}
+figure.flow{margin:10px 0 14px}
+figure.flow img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
 @media print{header.top,nav.tabs,.searchbar,.chips{display:none}section.view{display:block!important}}
 </style>
 </head>
@@ -128,14 +145,14 @@ footer.foot p{margin:4px 0}
 <main class="wrap">
   <div class="hero">
     <h1>AUTO — awarie samochodowe i jak działa samochód</h1>
-    <p class="sub">Otwarte dane o diagnozie samochodu: <b>9 533 kody błędów OBD-II</b> z przyczynami, objawami i orientacyjnym kosztem naprawy, <b>99 przypadków „objaw → kroki diagnozy → możliwe wyniki”</b> oraz polski opis, jak działają układy auta i co się w nich zwykle psuje. Wszystko działa w przeglądarce — kody ładują się z plików <code>.json.gz</code> leżących obok strony.</p>
+    <p class="sub">Otwarte dane o diagnozie samochodu: <b>9 533 kody błędów OBD-II</b> z przyczynami, objawami i orientacyjnym kosztem naprawy, <b>indeks 16 465 objawów</b> (np. „rough idle”, „limp mode”, „smoke”) → kody, <b>99 przypadków „objaw → kroki diagnozy → możliwe wyniki”</b>, <b>4 schematy blokowe</b> jako drzewa decyzyjne po polsku oraz opis, jak działają układy auta i co się w nich zwykle psuje. Wszystko działa w przeglądarce — dane ładują się z plików <code>.json.gz</code> leżących obok strony.</p>
     <div class="meta-row" id="metaRow"></div>
   </div>
 
   <section class="view active" id="view-codes" role="tabpanel" aria-labelledby="tab-codes">
     <div class="card">
       <h2>Kody błędów OBD-II</h2>
-      <p class="muted small" style="margin-top:-2px">Wpisz kod (np. <code>P0420</code>, <code>P0128</code>, <code>U0001</code>) albo słowo — po polsku lub angielsku (np. „termostat”, „sonda lambda”, „wypadanie zapłonów”, „coolant”). Opisy kodu są w oryginale angielskim (źródło OBDex); interfejs i podpowiedzi po polsku.</p>
+      <p class="muted small" style="margin-top:-2px">Wpisz kod (np. <code>P0420</code>, <code>P0128</code>, <code>U0001</code>) albo objaw / słowo — po polsku lub angielsku (np. „termostat”, „rough idle”, „limp mode”, „wypadanie zapłonów”). Szukanie obejmuje kod, tytuł, kategorię i <b>16 465 objawów</b> z OBDex. Opisy kodu są w oryginale angielskim (źródło OBDex); interfejs i podpowiedzi po polsku; dla 298 najczęstszych kodów jest też polska nazwa i pilność.</p>
       <form class="searchbar" id="codeForm" role="search">
         <label class="sr-only" for="codeQ">Szukaj kodu lub słowa</label>
         <input type="search" id="codeQ" placeholder="np. P0420, termostat, sonda lambda, misfire…" autocomplete="off">
@@ -145,6 +162,7 @@ footer.foot p{margin:4px 0}
       <div class="chips" id="famChips" aria-label="Filtruj po rodzinie kodów"></div>
       <p class="results-meta" id="codeMeta" aria-live="polite"></p>
     </div>
+    <div class="card" id="symBox" style="margin-bottom:14px" hidden></div>
     <div id="codeDetail" aria-live="polite"></div>
     <ol class="rows" id="codeRows"></ol>
     <div class="empty" id="codeEmpty" hidden>Brak kodów dla tego zapytania. Spróbuj samego kodu (np. P0300) albo innego słowa.</div>
@@ -165,6 +183,13 @@ footer.foot p{margin:4px 0}
     </div>
     <ol class="rows" id="faultRows"></ol>
     <div class="empty" id="faultEmpty" hidden>Brak przypadków dla tego zapytania.</div>
+
+    <div class="card" id="flowCard">
+      <h2>Schematy blokowe: drzewa decyzyjne</h2>
+      <p class="muted small" style="margin-top:-2px">Cztery schematy z tego samego zbioru Zenodo (CC BY 4.0): hamulce, elektryka, skrzynia i przegrzewanie silnika. Oryginał to obrazek — poniżej to samo drzewo jako tekst po polsku (z angielskimi etykietami), czytelne na telefonie i w czytniku ekranu. Numery (1, 1.1, 1.2…) to kolejność kroków jak na schemacie.</p>
+      <div class="chips" id="flowChips" aria-label="Wybierz schemat"></div>
+      <div id="flowView"></div>
+    </div>
   </section>
 
   <section class="view" id="view-how" role="tabpanel" aria-labelledby="tab-how">
@@ -195,7 +220,7 @@ footer.foot p{margin:4px 0}
 
 <footer class="foot">
   <div class="wrap">
-    <p><b>Źródła danych.</b> Kody OBD-II: <a href="https://github.com/foerbsnavi/OBDex" target="_blank" rel="noopener">OBDex</a> (dane CC0 1.0, kod MIT) — kopia 1:1 treści w <code>AUTO/data/codes-*.json.gz</code>. Przypadki awarii: <a href="https://zenodo.org/records/15626055" target="_blank" rel="noopener">Automotive Faults Dataset</a>, Peter Obike (2025), DOI 10.5281/zenodo.15626055, CC BY 4.0 — oryginał w <code>AUTO/source/</code>. Katalog projektów i pełne opisy: <a href="PROJEKTY.md">PROJEKTY.md</a> (<code>AUTO/projects.json</code>).</p>
+    <p><b>Źródła danych.</b> Kody OBD-II i indeks objawów: <a href="https://github.com/foerbsnavi/OBDex" target="_blank" rel="noopener">OBDex</a> (dane CC0 1.0, kod MIT) — kopia 1:1 treści w <code>AUTO/data/codes-*.json.gz</code> i <code>AUTO/data/symptoms.json.gz</code>. Polskie nazwy 298 kodów i pilność: Fault code names: <a href="https://aielm.online" target="_blank" rel="noopener">AI ELM (aielm.online)</a>, CC BY 4.0 (<a href="https://github.com/anetesa/obd2-fault-codes" target="_blank" rel="noopener">anetesa/obd2-fault-codes</a>). Przypadki awarii i schematy blokowe: <a href="https://zenodo.org/records/15626055" target="_blank" rel="noopener">Automotive Faults Dataset</a>, Peter Obike (2025), DOI 10.5281/zenodo.15626055, CC BY 4.0 — oryginał w <code>AUTO/source/</code>. Katalog projektów i pełne opisy: <a href="PROJEKTY.md">PROJEKTY.md</a> (<code>AUTO/projects.json</code>).</p>
     <p><b>Uwaga.</b> Kod błędu opisuje objaw, nie diagnozę — to trop, nie wyrok. Opisy kodu pochodzą z otwartej bazy OBDex (po angielsku) i wymagają potwierdzenia w dokumentacji pojazdu. Instrukcja konkretnego auta: <a href="../SMAX/">SMAX — Ford Galaxy / S‑MAX</a>. Strona działa bez serwera i bez internetu (poza plikami, które leżą obok).</p>
   </div>
 </footer>
@@ -203,6 +228,8 @@ footer.foot p{margin:4px 0}
 <script type="module">
 import { FAULTS } from './data/faults.js';
 import { PROJECTS } from './data/projects.js';
+import { CODES_PL } from './data/codes-pl.js';
+import { FLOWCHARTS } from './data/flowcharts.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -217,6 +244,11 @@ const state = {
   codeQ: '',
   codeShown: 60,
   codeDetail: null,
+  symIndex: null,
+  symLoading: null,
+  symCtx: null,
+  symShown: 12,
+  symSel: null,
   faultCat: 'all',
   faultQ: '',
   faultDetail: null,
@@ -250,7 +282,7 @@ const PL2EN = [
   ['termostat', 'thermostat'], ['chlodnic', 'radiator cooling'], ['chłodnic', 'radiator cooling'],
   ['chlodz', 'coolant cooling'], ['chłodz', 'coolant cooling'], ['plyn chlodzacy', 'coolant'], ['płyn chłodzący', 'coolant'],
   ['wentylator', 'fan'], ['pompa wody', 'water pump'], ['pompa paliwa', 'fuel pump'], ['pompa oleju', 'oil pump'],
-  ['katalizator', 'catalyst'], ['sonda lambda', 'oxygen sensor'], ['lambda', 'oxygen sensor'], ['sond', 'oxygen sensor'],
+  ['katalizator', 'catalyst'], ['sonda lambda', 'o2 sensor'], ['lambda', 'o2 sensor'], ['sond', 'o2 sensor'],
   ['wtryskiwacz', 'injector'], ['wtrysk', 'injection'], ['swiec', 'glow plug spark'], ['świec', 'glow plug spark'],
   ['cewka', 'ignition coil'], ['zaplon', 'ignition'], ['zapłon', 'ignition'], ['rozrzad', 'timing'], ['rozrząd', 'timing'],
   ['pasek', 'belt'], ['akumulator', 'battery'], ['alternator', 'alternator'], ['ladowanie', 'charging'], ['ładowanie', 'charging'],
@@ -264,6 +296,19 @@ const PL2EN = [
   ['wypadanie', 'misfire'], ['zaplonu', 'misfire'], ['zapłonu', 'misfire'], ['emulacja', 'evap leak'], ['nieszczeln', 'leak'], ['wyciek', 'leak'],
   ['czujnik', 'sensor'], ['temperatur', 'temperature'], ['poziom', 'level'], ['EGR'.toLowerCase(), 'egr'], ['filtr', 'filter'], ['DPF'.toLowerCase(), 'particulate filter'], ['czast', 'particulate'], ['cząst', 'particulate'],
   ['kierownic', 'steering'], ['zawieszeni', 'suspension'], ['abs', 'abs'], ['immobiliser', 'immobilizer'], ['immobilizer', 'immobilizer'],
+  // objawy (słowa z indeksu OBDex): polski opis → angielskie słowa
+  ['tryb awaryjny', 'limp'], ['limp mode', 'limp'], ['ograniczona moc', 'reduced power'], ['brak mocy', 'loss of power'], ['utrata mocy', 'loss of power'],
+  ['nierowna praca', 'rough idle'], ['nierówna praca', 'rough idle'], ['szarpanie', 'jerking'], ['drgania', 'vibration'], ['wibracje', 'vibration'],
+  ['bialy dym', 'white smoke'], ['biały dym', 'white smoke'], ['czarny dym', 'black smoke'], ['niebieski dym', 'blue smoke'], ['dym', 'smoke'],
+  ['stukanie', 'knock'], ['stuk', 'knock'], ['halas', 'noise'], ['hałas', 'noise'], ['piszczenie', 'squeal'], ['pisk', 'squeal'], ['swist', 'whistle'], ['świst', 'whistle'],
+  ['gasnie', 'stall'], ['gaśnie', 'stall'], ['zgasl', 'stall'], ['zgasł', 'stall'], ['nie odpala', 'does not start'], ['nie chce odpalic', 'does not start'], ['nie chce odpalić', 'does not start'],
+  ['dlugo kreci', 'cranking'], ['długo kręci', 'cranking'], ['ciezko odpala', 'hard start'], ['ciężko odpala', 'hard start'], ['przerywa', 'hesitation'],
+  ['przegrzewanie', 'overheating'], ['przegrzewa', 'overheat'], ['przegrzany', 'overheat'],
+  ['spalanie', 'consumption'], ['zuzycie paliwa', 'fuel consumption'], ['zużycie paliwa', 'fuel consumption'], ['zuzycie oleju', 'oil consumption'], ['zużycie oleju', 'oil consumption'],
+  ['kontrolka', 'lamp'], ['kontrolki', 'lamp'], ['brak ladowania', 'charging'], ['brak ładowania', 'charging'], ['nie laduje', 'charging'], ['nie ładuje', 'charging'],
+  ['zaczopowany', 'blocked'], ['zapchany', 'blocked'], ['nieszczelnosc', 'leak'], ['nieszczelność', 'leak'], ['wyciek', 'leak'],
+  ['zapłonów', 'misfire'], ['zaplonow', 'misfire'], ['wypadanie zapłonów', 'misfire'], ['wypadanie zaplonow', 'misfire'],
+  ['szum', 'noise'], ['trzeszczenie', 'rattle'], ['skrzypienie', 'squeak'], ['wycie', 'noise'], ['wyciek', 'leak'],
 ];
 
 /* ------------------------------------------------------------------ */
@@ -295,12 +340,15 @@ for (const v of VIEWS) $('#tab-' + v).addEventListener('click', () => showView(v
 /* ------------------------------------------------------------------ */
 function renderMeta() {
   const m = state.indexPath.meta;
+  const syms = state.symIndex ? state.symIndex.meta.symptoms.toLocaleString('pl-PL') : null;
   $('#metaRow').innerHTML = [
     `<span class="pill"><b>${m.codes.toLocaleString('pl-PL')}</b> kodów OBD-II</span>`,
+    syms ? `<span class="pill"><b>${syms}</b> objawów → kody</span>` : '',
     `<span class="pill"><b>${FAULTS.records.length}</b> przypadków awarii</span>`,
+    `<span class="pill"><b>${FLOWCHARTS.charts.length}</b> schematy blokowe</span>`,
     `<span class="pill"><b>${FAULTS.cats.length}</b> układów auta</span>`,
     `<span class="pill"><b>${PROJECTS.items.length}</b> projektów w katalogu</span>`,
-    `<span class="pill">OBDex: dane <b>CC0</b> · Zenodo: <b>CC BY 4.0</b></span>`,
+    `<span class="pill">OBDex: <b>CC0</b> · Zenodo: <b>CC BY 4.0</b> · AI ELM: <b>CC BY 4.0</b></span>`,
   ].join('');
 }
 
@@ -314,46 +362,91 @@ async function loadIndex() {
   state.indexPath = await res.json();
   return state.indexPath;
 }
+async function fetchGzJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Nie udało się wczytać ' + url.replace('./data/', '') + ' (HTTP ' + res.status + ').');
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  let text;
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    if (typeof DecompressionStream === 'undefined') throw new Error('Ta przeglądarka nie umie rozpakować .gz.');
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    text = await new Response(stream).text();
+  } else {
+    text = new TextDecoder().decode(bytes);
+  }
+  return JSON.parse(text);
+}
 async function loadFamily(fam) {
   if (state.famCache[fam]) return state.famCache[fam];
   if (state.famLoading[fam]) return state.famLoading[fam];
-  state.famLoading[fam] = (async () => {
-    const res = await fetch('./data/codes-' + fam + '.json.gz');
-    if (!res.ok) throw new Error('Nie udało się wczytać rodziny ' + fam + ' (HTTP ' + res.status + ').');
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    let text;
-    if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
-      if (typeof DecompressionStream === 'undefined') throw new Error('Ta przeglądarka nie umie rozpakować .gz.');
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      text = await new Response(stream).text();
-    } else {
-      text = new TextDecoder().decode(bytes);
-    }
-    const doc = JSON.parse(text);
+  state.famLoading[fam] = fetchGzJson('./data/codes-' + fam + '.json.gz').then((doc) => {
     state.famCache[fam] = doc;
     return doc;
-  })();
+  }).catch((err) => {
+    throw new Error('Nie udało się wczytać rodziny ' + fam + ': ' + err.message);
+  });
   return state.famLoading[fam];
+}
+async function ensureSymptoms() {
+  if (state.symIndex) return state.symIndex;
+  if (!state.symLoading) {
+    state.symLoading = fetchGzJson('./data/symptoms.json.gz').then((doc) => {
+      state.symIndex = doc;
+      state.symLower = doc.list.map(([s, codes]) => [s.toLowerCase(), s, codes]);
+      return doc;
+    }).catch((err) => {
+      state.symError = err.message;
+      return null;
+    });
+  }
+  return state.symLoading;
+}
+function symScoreMap(q) {
+  // objawy z OBDex, które zawierają wszystkie słowa zapytania (po rozszerzeniu PL→EN)
+  if (!q || !state.symLower) return null;
+  // w objawach OBDex mówi się „oxygen sensor” (o2 prawie nie występuje)
+  const words = [...new Set(expandQuery(q).map((w) => (w === 'o2' ? 'oxygen' : w)))].filter((w) => w.length >= 2);
+  if (!words.length) return null;
+  const hits = [];
+  const byCode = new Map();
+  for (const [low, orig, codes] of state.symLower) {
+    let ok = true;
+    for (const w of words) if (!low.includes(w)) { ok = false; break; }
+    if (!ok) continue;
+    hits.push([orig, codes]);
+    const sc = 50 + Math.min(40, Math.round(4 * Math.log2(codes.length + 1)));
+    for (const c of codes) if (!byCode.has(c) || byCode.get(c) < sc) byCode.set(c, sc);
+  }
+  return hits.length ? { hits, byCode } : null;
 }
 
 function expandQuery(q) {
-  // słowo po polsku → słowa angielskie z opisu OBDex; nieznane słowa zostają bez zmian
-  const words = q.toLowerCase().split(/[^a-z0-9ąćęłńóśźż]+/i).filter(Boolean);
+  // słowo po polsku → słowa angielskie z opisu OBDex; nieznane słowa zostają bez zmian.
+  // Dopasowanie: całe słowo, przedrostek (od 4 znaków: „chlodnic” → „chłodnicę”) lub fraza w zapytaniu.
+  const ql = q.toLowerCase();
   const out = [];
+  let rest = ql;
+  for (const [pl, en] of PL2EN) {
+    if (pl.includes(' ') && rest.includes(pl)) {
+      rest = rest.split(pl).join(' ');
+      out.push(...en.split(' '));
+    }
+  }
+  const words = rest.split(/[^a-z0-9ąćęłńóśźż]+/i).filter(Boolean);
   for (const w of words) {
-    const hit = PL2EN.find(([pl]) => w === pl || (pl.includes(' ') && q.toLowerCase().includes(pl)));
-    if (hit) {
-      if (w === hit[0] || hit[0].includes(' ')) out.push(...hit[1].split(' '));
-      else out.push(w);
-    } else out.push(w);
+    const hit = PL2EN.find(([pl]) => !pl.includes(' ') && (w === pl || (pl.length >= 4 && w.startsWith(pl))));
+    if (hit) out.push(...hit[1].split(' '));
+    else out.push(w);
   }
   return out;
 }
+function plInfo(code) { return CODES_PL.codes[code] || null; }
 function codeScore(item, q) {
   // 0 = bez zapytania; -1 = brak trafienia; 100+ = wszystkie słowa; 1..n = część słów
   if (!q) return 0;
   const [code, title, , cat] = item;
-  const hay = (code + ' ' + title + ' ' + cat).toLowerCase();
+  const cp = plInfo(code);
+  const hay = (code + ' ' + title + ' ' + cat + (cp ? ' ' + cp.pl : '')).toLowerCase();
   if (/^[pbcu][0-9a-f]{2,4}$/i.test(q.trim())) return code.toUpperCase().startsWith(q.trim().toUpperCase()) ? 999 : -1;
   const all = expandQuery(q);
   if (!all.length) return -1;
@@ -363,6 +456,13 @@ function codeScore(item, q) {
   return hit === all.length ? 100 + all.length : hit;
 }
 function codeMatches(item, q) { return codeScore(item, q) >= 0; }
+
+const SEV_LABEL = { low: 'można jechać', medium: 'do warsztatu wkrótce', high: 'nie jechać' };
+const SEV_DESC = {
+  low: 'pilność niska — auto jedzie normalnie, naprawa, gdy będzie czas',
+  medium: 'pilność średnia — jedź spokojnie i sprawdź usterkę wkrótce',
+  high: 'pilność wysoka — lepiej nie jechać, najwyżej do najbliższego warsztatu',
+};
 
 function renderFamChips() {
   const idx = state.indexPath;
@@ -400,8 +500,13 @@ function codeDetailHtml(fam, code) {
   const relHtml = (related || []).length
     ? (related || []).map((c) => `<button class="rel" type="button" data-rel="${esc(c)}">${esc(c)}</button>`).join('')
     : '<span class="muted small">brak</span>';
+  const cp = plInfo(code);
+  const plHtml = cp
+    ? `<p class="small"><span class="sev ${esc(cp.sev)}" title="${esc(SEV_DESC[cp.sev] || '')}">${esc(SEV_LABEL[cp.sev] || cp.sev)}</span> <b>${esc(cp.pl)}</b> <span class="muted">· nazwa PL i pilność: <a href="${esc(CODES_PL.meta.url)}" target="_blank" rel="noopener">AI ELM (aielm.online)</a>, CC BY 4.0</span></p>`
+    : '';
   return `
     <h2><span class="code-id">${esc(code)}</span> ${esc(title)}</h2>
+    ${plHtml}
     <p class="small muted">Rodzina ${fam} — ${esc(FAMS[fam] || '')} · opis: OBDex (EN)</p>
     <p>${esc(desc || '')}</p>
     <h3>Najczęstsze przyczyny</h3>
@@ -414,7 +519,7 @@ function codeDetailHtml(fam, code) {
     ${compsHtml ? '<h3>Dotyczy podzespołów</h3>' + compsHtml : ''}
     <h3>Powiązane kody</h3>
     <p>${relHtml}</p>
-    <p class="hint">Kod opisuje objaw, nie diagnozę — potwierdź go w dokumentacji pojazdu. Źródło: <a href="https://github.com/foerbsnavi/OBDex" target="_blank" rel="noopener">foerbsnavi/OBDex</a> (CC0 1.0).</p>`;
+    <p class="hint">Kod opisuje objaw, nie diagnozę — potwierdź go w dokumentacji pojazdu. Źródło: <a href="https://github.com/foerbsnavi/OBDex" target="_blank" rel="noopener">foerbsnavi/OBDex</a> (CC0 1.0).${cp ? ' Nazwa PL i pilność: AI ELM (aielm.online), CC BY 4.0.' : ''}</p>`;
 }
 
 async function openCode(code) {
@@ -441,13 +546,21 @@ async function openCode(code) {
   }
 }
 
+function codeScoreFull(item, q, byCode) {
+  // wynik = lepszy z: trafienie w kod/tytuł/kategorię/nazwę PL  albo  trafienie w objaw z indeksu OBDex
+  const base = codeScore(item, q);
+  if (!q || !byCode || !byCode.has(item[0])) return base;
+  const sym = byCode.get(item[0]);
+  return base >= 100 ? base : Math.max(base, sym);
+}
 function filteredCodes() {
   const idx = state.indexPath;
   const q = state.codeQ.trim();
+  const byCode = q && state.symCtx ? state.symCtx.byCode : null;
   const scored = [];
   for (const it of idx.index) {
     if (state.fam !== 'all' && it[2] !== state.fam) continue;
-    const sc = codeScore(it, q);
+    const sc = codeScoreFull(it, q, byCode);
     if (sc >= 0) scored.push([sc, it]);
   }
   if (q) scored.sort((a, b) => b[0] - a[0]);
@@ -458,20 +571,93 @@ function renderCodeList() {
   renderFamChips();
   const list = filteredCodes();
   const q = state.codeQ.trim();
+  const sm = q ? state.symCtx : null;
+  const bySym = sm && sm.byCode.size ? list : [];
+  const titleHit = q && list.length && codeScore(list[0], q) >= 100;
   $('#codeMeta').textContent = list.length
     ? `${list.length.toLocaleString('pl-PL')} ${list.length === 1 ? 'kod' : 'kodów'}` + (q ? ` dla „${q}”` : '') + ` · pokazano ${Math.min(list.length, state.codeShown)}`
-      + (q && list.length && codeScore(list[0], q) < 100 ? ' · dopasowanie częściowe (któreś ze słów)' : '')
+      + (!q ? '' : titleHit ? '' : bySym.length ? ` · dopasowanie przez objawy w OBDex` : ' · dopasowanie częściowe (któreś ze słów)')
     : `Brak kodów dla „${q}”.`;
   const rows = list.slice(0, state.codeShown);
   const ol = $('#codeRows');
-  ol.innerHTML = rows.map(([code, title, fam, cat]) =>
-    `<li><button class="row" type="button" data-code="${esc(code)}"><span class="code-id">${esc(code)}</span><span>${esc(title)}</span><span class="famtag">${esc(fam)}${cat && cat !== 'powertrain' ? ' · ' + esc(cat) : ''}</span></button></li>`
-  ).join('') + (list.length > state.codeShown
+  ol.innerHTML = rows.map(([code, title, fam, cat]) => {
+    const cp = plInfo(code);
+    const sv = cp ? `<span class="sev ${esc(cp.sev)}" title="${esc(SEV_DESC[cp.sev] || '')}">${esc(SEV_LABEL[cp.sev] || cp.sev)}</span>` : '';
+    return `<li><button class="row" type="button" data-code="${esc(code)}"><span class="code-id">${esc(code)}</span><span>${esc(title)}${cp && state.symCtx ? `<br><span class="small muted">${esc(cp.pl)}</span>` : ''}</span>${sv}<span class="famtag">${esc(fam)}${cat && cat !== 'powertrain' ? ' · ' + esc(cat) : ''}</span></button></li>`;
+  }).join('') + (list.length > state.codeShown
     ? `<li><button class="row" type="button" id="codeMore"><span>Pokaż więcej (${Math.min(LIMIT, list.length - state.codeShown)} z ${list.length - state.codeShown} pozostałych)</span></button></li>` : '');
   $('#codeEmpty').hidden = list.length > 0;
   for (const b of $$('button.row[data-code]', ol)) b.addEventListener('click', () => openCode(b.dataset.code));
   const more = $('#codeMore', ol);
   if (more) more.addEventListener('click', () => { state.codeShown += LIMIT; renderCodeList(); });
+  renderSymBox(bySym);
+}
+
+/* Objawy z OBDex: „rough idle” → kody, które mają ten objaw */
+function renderSymBox(bySym) {
+  const box = $('#symBox');
+  if (!box) return;
+  const q = state.codeQ.trim();
+  const sm = state.symCtx;
+  box.hidden = !q;
+  if (!q) { box.innerHTML = ''; return; }
+  if (state.symError) { box.innerHTML = `<div class="card"><p class="muted">Nie udało się wczytać indeksu objawów: ${esc(state.symError)}</p></div>`; return; }
+  if (!sm || !sm.hits.length) {
+    box.innerHTML = `<p class="small muted">Brak objawu w indeksie OBDex pasującego do „${esc(q)}”. Spróbuj słowa po angielsku (np. <b>rough idle</b>, <b>limp mode</b>, <b>smoke</b>, <b>misfire</b>, <b>knock</b>) albo polskiej nazwy z listy (np. „nierówna praca”, „tryb awaryjny”, „dym”).</p>`;
+    return;
+  }
+  const hits = sm.hits.length;
+  const codes = sm.byCode.size;
+  const shown = sm.hits.slice(0, state.symShown);
+  const selCode = state.symSel && state.symSel.code;
+  const sel = state.symSel;
+  const more = hits > state.symShown
+    ? `<p style="margin-top:8px"><button class="btn ghost" type="button" id="symMore">Pokaż więcej objawów (${Math.min(LIMIT, hits - state.symShown)} z ${hits - state.symShown} pozostałych)</button></p>` : '';
+  box.innerHTML = `
+    <h3 style="margin:0 0 4px;font-size:15px">Objawy w OBDex pasujące do „${esc(q)}”</h3>
+    <p class="small muted" style="margin:0 0 8px">${hits.toLocaleString('pl-PL')} ${hits === 1 ? 'objaw' : 'objawów'} → ${codes.toLocaleString('pl-PL')} ${codes === 1 ? 'kod' : 'kodów'}. Objawy są po angielsku (dosłownie z OBDex); 126 najczęstszych ma polską nazwę.</p>
+    <div class="chips" style="margin:0 0 8px">${shown.map(([orig, cs], i) => {
+      const pl = state.symIndex.pl[orig];
+      const active = sel && sel.sym === orig;
+      return `<button class="chip" type="button" data-sym="${esc(orig)}" aria-pressed="${active ? 'true' : 'false'}" title="${esc(orig)}">${esc(pl || orig)}<small>${cs.length}</small></button>`;
+    }).join('')}</div>
+    ${more}
+    ${sel && sm.hits.some(([s]) => s === sel.sym) ? symDetailHtml(sel, q) : ''}`;
+  for (const b of $$('button[data-sym]', box)) b.addEventListener('click', () => {
+    const orig = b.dataset.sym;
+    const rec = sm.hits.find(([s]) => s === orig);
+    if (!rec) return;
+    state.symSel = { sym: orig, codes: rec[1], shown: LIMIT };
+    renderSymBox(bySym);
+    const el = $('#symDetail');
+    el?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+  });
+  const moreBtn = $('#symMore', box);
+  if (moreBtn) moreBtn.addEventListener('click', () => { state.symShown += LIMIT; renderSymBox(bySym); });
+  for (const b of $$('button[data-symcode]', box)) b.addEventListener('click', () => openCode(b.dataset.symcode));
+  const moreCodes = $('#symMoreCodes', box);
+  if (moreCodes) moreCodes.addEventListener('click', () => { state.symSel.shown += LIMIT; renderSymBox(bySym); });
+}
+function symDetailHtml(sel, q) {
+  const idx = state.indexPath;
+  const pl = state.symIndex.pl[sel.sym];
+  const all = sel.codes;
+  const shown = all.slice(0, sel.shown);
+  const rows = shown.map((code) => {
+    const it = idx.index.find((x) => x[0] === code);
+    if (!it) return '';
+    const cp = plInfo(code);
+    return `<li><button class="row" type="button" data-symcode="${esc(code)}"><span class="code-id">${esc(code)}</span><span>${esc(it[1])}${cp ? `<br><span class="small muted">${esc(cp.pl)}</span>` : ''}</span>${cp ? `<span class="sev ${esc(cp.sev)}">${esc(SEV_LABEL[cp.sev] || cp.sev)}</span>` : ''}<span class="famtag">${esc(it[2])}</span></button></li>`;
+  }).join('');
+  const more = all.length > sel.shown
+    ? `<li><button class="row" type="button" id="symMoreCodes"><span>Pokaż więcej kodów (${Math.min(LIMIT, all.length - sel.shown)} z ${all.length - sel.shown} pozostałych)</span></button></li>` : '';
+  return `
+    <div id="symDetail" class="detail" style="margin-top:10px">
+      <h2 style="font-size:17px">${esc(pl || sel.sym)} ${pl ? `<span class="small muted" style="font-weight:400">(${esc(sel.sym)})</span>` : ''}</h2>
+      <p class="small muted">Objaw z OBDex → ${all.length.toLocaleString('pl-PL')} ${all.length === 1 ? 'kod' : 'kodów'}, w których ten objaw występuje. Kliknij kod, żeby zobaczyć przyczyny, naprawę i powiązane kody.</p>
+      <ol class="rows">${rows}${more}</ol>
+      <p class="hint">Objawy pochodzą z pól <code>symptoms</code> kodów OBDex (CC0 1.0) — są opisem tego, co zgłaszają kierowcy, a nie diagnozą.</p>
+    </div>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -545,6 +731,45 @@ function renderFaultList() {
     const r = FAULTS.records[Number(state.faultDetail)];
     if (r) renderFaultDetail(r);
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Schematy blokowe → drzewa decyzyjne (tekst PL, oryginał EN)         */
+/* ------------------------------------------------------------------ */
+state.flowChart = FLOWCHARTS.charts[0]?.id || null;
+function flowPathNum(path) { return path.map((n) => n + 1).join('.'); }
+function flowBranchHtml(b, path) {
+  const num = `<span class="fnum">${flowPathNum(path)}</span>`;
+  const lab = b.l ? `<span class="br">${esc(b.l[1])}</span> <span class="orig">(${esc(b.l[0])})</span>` : '';
+  if (b.a) {
+    return `<li>${num}${lab} ${lab ? '→ ' : ''}<span class="act${b.ok ? ' ok' : ''}">${esc(b.a[1])}</span> <span class="orig">(${esc(b.a[0])})</span></li>`;
+  }
+  if (b.q) return `<li>${num}${lab}${lab ? ' → ' : ''}${flowNodeHtml(b.q, path)}` + '</li>';
+  return `<li>${num}${lab} <span class="small muted">(gałąź opisana tylko na schemacie, bez dalszych kroków)</span></li>`;
+}
+function flowNodeHtml(node, path) {
+  // node.q = [en, pl]; node.br = gałęzie (każda: l:[en,pl], potem q albo a:[en,pl] + ok)
+  const [qEn, qPl] = node.q;
+  return `<span class="fq">${esc(qPl)}</span> <span class="orig">(${esc(qEn)})</span>
+    <ul class="ftree">${node.br.map((b, i) => flowBranchHtml(b, [...path, i])).join('')}</ul>`;
+}
+function renderFlow() {
+  const chipsBox = $('#flowChips');
+  const box = $('#flowView');
+  if (!chipsBox || !box) return;
+  chipsBox.innerHTML = FLOWCHARTS.charts.map((c) => `<button class="chip" type="button" data-flow="${esc(c.id)}" aria-pressed="${state.flowChart === c.id}">${esc(c.nav)}<small>${c.branches.length}</small></button>`).join('');
+  for (const b of $$('button[data-flow]', chipsBox)) b.addEventListener('click', () => {
+    state.flowChart = b.dataset.flow;
+    renderFlow();
+  });
+  const chart = FLOWCHARTS.charts.find((c) => c.id === state.flowChart) || FLOWCHARTS.charts[0];
+  if (!chart) { box.innerHTML = ''; return; }
+  const tree = chart.branches.map((b, i) => flowBranchHtml(b, [i])).join('');
+  box.innerHTML = `
+    <p class="small muted" style="margin:0 0 6px"><b>${esc(chart.titlePl)}</b> · <a href="data/flowcharts/${esc(chart.png)}" target="_blank" rel="noopener">oryginalny schemat (PNG, ${chart.w}×${chart.h})</a> · źródło: Automotive Faults Dataset, Peter Obike (2025), CC BY 4.0</p>
+    <figure class="flow"><img src="data/flowcharts/${esc(chart.png)}" alt="Schemat blokowy: ${esc(chart.titlePl)} (${esc(chart.titleEn)}), oryginał z datasetu Zenodo" width="${chart.w}" height="${chart.h}" loading="lazy"></figure>
+    <ul class="ftree" style="margin-top:10px">${tree}</ul>
+    <p class="hint">Drzewo to tekstowa wersja schematu: etykiety angielskie z diagramu, tłumaczenie polskie własne. Numery (1, 1.1, 1.2…) to kolejność kroków jak na schemacie. Kroki są ogólne (bez marek i modeli) — to punkt wyjścia, nie instrukcja serwisowa.</p>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -688,14 +913,30 @@ function renderProjList() {
 /* ------------------------------------------------------------------ */
 /* Formularze i routing                                                */
 /* ------------------------------------------------------------------ */
+async function applyCodeQuery(v, opts = {}) {
+  // ustawia zapytanie i przelicza indeks objawów (po wczytaniu symptoms.json.gz)
+  const seq = (state.codeSeq = (state.codeSeq || 0) + 1);
+  state.codeQ = v;
+  state.codeShown = LIMIT;
+  state.symSel = null;
+  state.symShown = 12;
+  state.symCtx = null;
+  if (v && !/^[pbcu][0-9a-f]{2,4}$/i.test(v)) {
+    await ensureSymptoms();
+    if (seq !== state.codeSeq) return; // przyszło nowsze zapytanie
+    state.symCtx = symScoreMap(v);
+  }
+  if (seq !== state.codeSeq) return;
+  renderCodeList();
+}
 $('#codeForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = $('#codeQ').value.trim();
-  if (/^[pbcu][0-9a-f]{2,4}$/i.test(v)) { state.codeQ = ''; state.codeShown = LIMIT; openCode(v); renderCodeList(); }
-  else { state.codeQ = v; state.codeShown = LIMIT; state.codeDetail = null; $('#codeDetail').innerHTML = ''; renderCodeList(); }
+  if (/^[pbcu][0-9a-f]{2,4}$/i.test(v)) { state.codeQ = ''; state.codeShown = LIMIT; state.symCtx = null; state.symSel = null; openCode(v); renderCodeList(); }
+  else { state.codeDetail = null; $('#codeDetail').innerHTML = ''; applyCodeQuery(v); }
 });
-$('#codeQ').addEventListener('input', () => { state.codeQ = $('#codeQ').value.trim(); state.codeShown = LIMIT; renderCodeList(); });
-$('#codeClear').addEventListener('click', () => { $('#codeQ').value = ''; state.codeQ = ''; state.fam = 'all'; state.codeShown = LIMIT; state.codeDetail = null; $('#codeDetail').innerHTML = ''; renderCodeList(); });
+$('#codeQ').addEventListener('input', () => { state.codeDetail = null; applyCodeQuery($('#codeQ').value.trim()); });
+$('#codeClear').addEventListener('click', () => { $('#codeQ').value = ''; state.fam = 'all'; state.codeDetail = null; $('#codeDetail').innerHTML = ''; applyCodeQuery(''); });
 
 $('#faultForm').addEventListener('submit', (e) => { e.preventDefault(); state.faultQ = $('#faultQ').value.trim(); state.faultDetail = null; renderFaultList(); });
 $('#faultQ').addEventListener('input', () => { state.faultQ = $('#faultQ').value.trim(); state.faultDetail = null; renderFaultList(); });
@@ -718,7 +959,7 @@ function applyHash() {
   if (VIEWS.includes(view)) {
     showView(view, false);
     if (q) {
-      if (view === 'codes') { $('#codeQ').value = q; state.codeQ = q; renderCodeList(); }
+      if (view === 'codes') { $('#codeQ').value = q; applyCodeQuery(q); }
       if (view === 'faults') { $('#faultQ').value = q; state.faultQ = q; renderFaultList(); }
       if (view === 'projects') { $('#projQ').value = q; state.projQ = q; renderProjList(); }
     }
@@ -734,6 +975,8 @@ window.addEventListener('hashchange', applyHash);
     await loadIndex();
     renderMeta();
     renderHow();
+    renderFlow();
+    ensureSymptoms().then(() => { renderMeta(); if (state.codeQ.trim()) applyCodeQuery(state.codeQ.trim()); });
     renderCodeList();
     renderFaultList();
     renderProjList();

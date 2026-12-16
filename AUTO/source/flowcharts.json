@@ -1,0 +1,517 @@
+{
+  "meta": {
+    "source": "Automotive Faults Dataset for Diagnostic and Maintenance Systems — flowcharts",
+    "author": "Peter Obike (2025)",
+    "doi": "10.5281/zenodo.15626055",
+    "license": "CC-BY-4.0",
+    "note": "Cztery schematy blokowe z datasetu Zenodo 15626055 (pliki PNG 1:1, md5 zgodne z metadanymi Zenodo). Drzewa decyzyjne w formie tekstu: węzły i etykiety angielskie z diagramów, tłumaczenie polskie własne (ten projekt)."
+  },
+  "charts": [
+    {
+      "id": "hamulce",
+      "nav": "Hamulce",
+      "png": "brake_faults_flowchart.png",
+      "md5": "6cfa59bbf90f57ac2992e7be35cc8470",
+      "bytes": 66944,
+      "w": 781,
+      "h": 721,
+      "titleEn": "Brake Faults",
+      "titlePl": "Awarie hamulców",
+      "branches": [
+        {
+          "l": [
+            "Brake Pedal Soft",
+            "miękki pedał hamulca"
+          ],
+          "q": {
+            "q": [
+              "Check Brake Fluid Level",
+              "Sprawdź poziom płynu hamulcowego"
+            ],
+            "br": [
+              {
+                "l": [
+                  "Low",
+                  "niski"
+                ],
+                "a": [
+                  "Refill brake fluid",
+                  "Dolej płyn hamulcowy"
+                ]
+              },
+              {
+                "l": [
+                  "Normal",
+                  "prawidłowy"
+                ],
+                "q": {
+                  "q": [
+                    "Check for Brake Fluid Leaks",
+                    "Sprawdź, czy nie ma wycieków płynu hamulcowego"
+                  ],
+                  "br": [
+                    {
+                      "l": [
+                        "Leak found",
+                        "znaleziono wyciek"
+                      ],
+                      "a": [
+                        "Repair leaks",
+                        "Napraw wycieki"
+                      ]
+                    },
+                    {
+                      "l": [
+                        "No leaks",
+                        "brak wycieków"
+                      ],
+                      "q": {
+                        "q": [
+                          "Check Brake Pads and Rotors",
+                          "Sprawdź klocki i tarcze hamulcowe"
+                        ],
+                        "br": [
+                          {
+                            "l": [
+                              "Worn",
+                              "zużyte"
+                            ],
+                            "a": [
+                              "Replace brake pads or rotors",
+                              "Wymień klocki lub tarcze hamulcowe"
+                            ]
+                          },
+                          {
+                            "l": [
+                              "Good",
+                              "w dobrym stanie"
+                            ],
+                            "q": {
+                              "q": [
+                                "Check Brake Master Cylinder",
+                                "Sprawdź pompę hamulcową"
+                              ],
+                              "br": [
+                                {
+                                  "l": [
+                                    "Faulty",
+                                    "uszkodzona"
+                                  ],
+                                  "a": [
+                                    "Replace master cylinder",
+                                    "Wymień pompę hamulcową"
+                                  ]
+                                },
+                                {
+                                  "l": [
+                                    "Working",
+                                    "sprawna"
+                                  ],
+                                  "a": [
+                                    "No further action required",
+                                    "Nie trzeba nic więcej robić"
+                                  ],
+                                  "ok": true
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "l": [
+            "Brake Noise",
+            "hałas hamulców (piszczenie, zgrzyt)"
+          ]
+        },
+        {
+          "l": [
+            "Brake Fluid Leak",
+            "wyciek płynu hamulcowego"
+          ]
+        },
+        {
+          "l": [
+            "ABS Light On",
+            "świeci się kontrolka ABS"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elektryka",
+      "nav": "Elektryka",
+      "png": "electrical_faults_flowchart.png",
+      "md5": "90eccaedd6733324a099ccb3e40dcbd2",
+      "bytes": 54559,
+      "w": 722,
+      "h": 604,
+      "titleEn": "Electrical Faults",
+      "titlePl": "Awarie elektryki",
+      "branches": [
+        {
+          "l": [
+            "Battery Dead",
+            "rozładowany akumulator"
+          ],
+          "q": {
+            "q": [
+              "Check Battery Terminals",
+              "Sprawdź klemy akumulatora"
+            ],
+            "br": [
+              {
+                "l": [
+                  "Corroded",
+                  "skorodowane"
+                ],
+                "a": [
+                  "Clean terminals",
+                  "Wyczyść klemy"
+                ]
+              },
+              {
+                "l": [
+                  "Clean",
+                  "czyste"
+                ],
+                "q": {
+                  "q": [
+                    "Check Battery Voltage",
+                    "Zmierz napięcie akumulatora"
+                  ],
+                  "br": [
+                    {
+                      "l": [
+                        "Low voltage",
+                        "niskie napięcie"
+                      ],
+                      "a": [
+                        "Charge or replace battery",
+                        "Naładuj lub wymień akumulator"
+                      ]
+                    },
+                    {
+                      "l": [
+                        "Normal voltage",
+                        "prawidłowe napięcie"
+                      ],
+                      "q": {
+                        "q": [
+                          "Check Alternator Output",
+                          "Sprawdź ładowanie alternatora"
+                        ],
+                        "br": [
+                          {
+                            "l": [
+                              "Low output",
+                              "za niskie ładowanie"
+                            ],
+                            "a": [
+                              "Replace alternator",
+                              "Wymień alternator"
+                            ]
+                          },
+                          {
+                            "l": [
+                              "Normal output",
+                              "prawidłowe ładowanie"
+                            ],
+                            "a": [
+                              "No further action required",
+                              "Nie trzeba nic więcej robić"
+                            ],
+                            "ok": true
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "l": [
+            "Alternator Failure",
+            "awaria alternatora"
+          ]
+        },
+        {
+          "l": [
+            "Starter Motor Issues",
+            "problemy z rozrusznikiem"
+          ]
+        },
+        {
+          "l": [
+            "Fuse Issues",
+            "problemy z bezpiecznikami"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skrzynia",
+      "nav": "Skrzynia biegów",
+      "png": "transmission_faults_flowchart.png",
+      "md5": "9fcd5df56462ef1cadc123c635292fdc",
+      "bytes": 55781,
+      "w": 671,
+      "h": 604,
+      "titleEn": "Transmission Faults",
+      "titlePl": "Awarie skrzyni biegów",
+      "branches": [
+        {
+          "l": [
+            "Slipping",
+            "poślizg (obroty rosną, auto nie przyspiesza)"
+          ],
+          "q": {
+            "q": [
+              "Check Transmission Fluid Level",
+              "Sprawdź poziom oleju skrzyni biegów"
+            ],
+            "br": [
+              {
+                "l": [
+                  "Low",
+                  "niski"
+                ],
+                "a": [
+                  "Refill fluid",
+                  "Uzupełnij olej"
+                ]
+              },
+              {
+                "l": [
+                  "Normal",
+                  "prawidłowy"
+                ],
+                "q": {
+                  "q": [
+                    "Check Transmission Fluid Condition",
+                    "Sprawdź stan oleju skrzyni biegów"
+                  ],
+                  "br": [
+                    {
+                      "l": [
+                        "Contaminated",
+                        "zanieczyszczony (przepalony, z opiłkami)"
+                      ],
+                      "a": [
+                        "Replace fluid and filter",
+                        "Wymień olej i filtr"
+                      ]
+                    },
+                    {
+                      "l": [
+                        "Clean",
+                        "czysty"
+                      ],
+                      "q": {
+                        "q": [
+                          "Check for Internal Wear",
+                          "Sprawdź zużycie wewnętrzne skrzyni"
+                        ],
+                        "br": [
+                          {
+                            "l": [
+                              "Signs of wear",
+                              "widać zużycie"
+                            ],
+                            "a": [
+                              "Repair or replace transmission",
+                              "Napraw lub wymień skrzynię biegów"
+                            ]
+                          },
+                          {
+                            "l": [
+                              "No wear",
+                              "brak zużycia"
+                            ],
+                            "a": [
+                              "No further action required",
+                              "Nie trzeba nic więcej robić"
+                            ],
+                            "ok": true
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "l": [
+            "Noisy Operation",
+            "głośna praca skrzyni (wycie, szum)"
+          ]
+        },
+        {
+          "l": [
+            "Fluid Leaks",
+            "wycieki oleju ze skrzyni"
+          ]
+        },
+        {
+          "l": [
+            "Shifting Issues",
+            "problemy ze zmianą biegów"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "przegrzewanie",
+      "nav": "Przegrzewanie silnika",
+      "png": "engine_overheating_flowchart.png",
+      "md5": "736959a47c78622c86c9ca3e75f80d07",
+      "bytes": 59143,
+      "w": 935,
+      "h": 741,
+      "titleEn": "Engine Overheating",
+      "titlePl": "Przegrzewanie silnika",
+      "branches": [
+        {
+          "q": {
+            "q": [
+              "Check Coolant Level",
+              "Sprawdź poziom płynu chłodzącego"
+            ],
+            "br": [
+              {
+                "l": [
+                  "Low",
+                  "niski"
+                ],
+                "a": [
+                  "Refill coolant and check for leaks",
+                  "Dolej płyn i sprawdź, czy nie ma wycieków"
+                ]
+              },
+              {
+                "l": [
+                  "Normal",
+                  "prawidłowy"
+                ],
+                "q": {
+                  "q": [
+                    "Check Radiator Fan Operation",
+                    "Sprawdź działanie wentylatora chłodnicy"
+                  ],
+                  "br": [
+                    {
+                      "l": [
+                        "Not working",
+                        "nie działa"
+                      ],
+                      "a": [
+                        "Check fan motor, relay, and fuse",
+                        "Sprawdź silnik wentylatora, przekaźnik i bezpiecznik"
+                      ]
+                    },
+                    {
+                      "l": [
+                        "Working",
+                        "działa"
+                      ],
+                      "q": {
+                        "q": [
+                          "Check Thermostat",
+                          "Sprawdź termostat"
+                        ],
+                        "br": [
+                          {
+                            "l": [
+                              "Stuck closed",
+                              "zablokowany zamknięty"
+                            ],
+                            "a": [
+                              "Replace thermostat",
+                              "Wymień termostat"
+                            ]
+                          },
+                          {
+                            "l": [
+                              "Functioning normally",
+                              "działa prawidłowo"
+                            ],
+                            "q": {
+                              "q": [
+                                "Inspect Radiator",
+                                "Obejrzyj chłodnicę"
+                              ],
+                              "br": [
+                                {
+                                  "l": [
+                                    "Blocked or damaged",
+                                    "zatkana lub uszkodzona"
+                                  ],
+                                  "a": [
+                                    "Clean or replace radiator",
+                                    "Wyczyść lub wymień chłodnicę"
+                                  ]
+                                },
+                                {
+                                  "l": [
+                                    "Clear",
+                                    "drożna"
+                                  ],
+                                  "q": {
+                                    "q": [
+                                      "Check for Head Gasket Failure",
+                                      "Sprawdź, czy uszczelka głowicy jest uszkodzona"
+                                    ],
+                                    "br": [
+                                      {
+                                        "l": [
+                                          "Symptoms of failure",
+                                          "objawy uszkodzenia (dym z wydechu, bąbelki w zbiorniku, majonez pod korkiem oleju)"
+                                        ],
+                                        "a": [
+                                          "Replace head gasket",
+                                          "Wymień uszczelkę głowicy"
+                                        ]
+                                      },
+                                      {
+                                        "l": [
+                                          "No symptoms",
+                                          "brak objawów"
+                                        ],
+                                        "a": [
+                                          "No further action required",
+                                          "Nie trzeba nic więcej robić"
+                                        ],
+                                        "ok": true
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
