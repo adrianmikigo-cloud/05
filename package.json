@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test:auto": "node tests/auto.mjs",
     "test:lista-stron": "node tests/lista-stron.mjs",
-    "test:smax": "node tests/smax.mjs"
+    "test:smax": "node tests/smax.mjs",
+    "test:atlas": "node tests/atlas.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

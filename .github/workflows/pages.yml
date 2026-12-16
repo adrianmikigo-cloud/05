@@ -173,6 +173,21 @@ jobs:
         env:
           BASE: /05/REKSIO-FIGHT-IMMERSIVE/
           SITE_URL: https://adrianmikigo-cloud.github.io
+      - name: Set up Node 24 for AUDI ATLAS (Vite 8 needs Node ≥ 20.19)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install AUDI ATLAS dependencies
+        working-directory: ATLAS
+        run: npm ci
+      - name: Verify AUDI ATLAS model and sources
+        working-directory: ATLAS
+        run: npm run verify
+      - name: Build AUDI ATLAS
+        working-directory: ATLAS
+        run: npm run build
+        env:
+          BASE: /05/ATLAS/
       - name: Assemble both sites without overwriting WARSAW MAP
         run: |
           set -euo pipefail
@@ -294,6 +309,15 @@ jobs:
           cp AUTO/index.html "$PAGES_ARTIFACT/AUTO/index.html"
           cp -R AUTO/data "$PAGES_ARTIFACT/AUTO/data"
           cp AUTO/PROJEKTY.md "$PAGES_ARTIFACT/AUTO/PROJEKTY.md"
+          # AUDI ATLAS — atlas 3D Audi R8 (React + Three.js + Draco). Build w kroku wyżej.
+          mkdir -p "$PAGES_ARTIFACT/ATLAS"
+          cp -R ATLAS/dist/. "$PAGES_ARTIFACT/ATLAS/"
+          for f in ATLAS/index.html ATLAS/models/audi-r8.glb ATLAS/draco/draco_decoder.wasm ATLAS/draco/draco_wasm_wrapper.js ATLAS/draco/draco_decoder.js ATLAS/data/manifest.json; do
+            test -s "$PAGES_ARTIFACT/$f" || { echo "::error::Brak pliku $f w artefakcie ATLAS"; exit 1; }
+          done
+          grep -q '/05/ATLAS/assets/' "$PAGES_ARTIFACT/ATLAS/index.html" \
+            || { echo "::error::ATLAS index.html nie wskazuje na /05/ATLAS/assets/"; exit 1; }
+          echo "ATLAS: $(du -sh "$PAGES_ARTIFACT/ATLAS" | cut -f1) w artefakcie"
           # Root: strona WARSAW FIVE + kafelki galerii (GALERIA GRAFIK, REKSIO, FRIGHT WORLD).
           # Musi być PO `cp dist/.`, bo dist ma własny index.html i nadpisywał kafelkowy.
           cp warsaw-source/index.html "$PAGES_ARTIFACT/index.html"
@@ -307,6 +331,8 @@ jobs:
             || { echo "::error::Brak kafelka SMAX w index.html"; exit 1; }
           grep -q 'href="AUTO/"' "$PAGES_ARTIFACT/index.html" \
             || { echo "::error::Brak kafelka AUTO w index.html"; exit 1; }
+          grep -q 'href="ATLAS/"' "$PAGES_ARTIFACT/index.html" \
+            || { echo "::error::Brak kafelka ATLAS w index.html"; exit 1; }
           echo "root index: kafelki obecne ($(grep -c 'class="card"' "$PAGES_ARTIFACT/index.html") kart)"
           # ONE LOVE ORCHESTRA — independent Vite app in onelove-orchestra/.
           # No other site in the artifact references these files.
@@ -327,7 +353,7 @@ jobs:
           # Kontrola: indeks stron MUSI istnieć i linkować do głównych projektów.
           test -f "$PAGES_ARTIFACT/lista-stron/index.html" \
             || { echo "::error::Brak artefaktu lista-stron/index.html"; exit 1; }
-          for target in 'QUBA/' 'QUBA-9/' 'Q34/' 'TRS-BERLIN/' 'REKSIO-FIGHT-IMMERSIVE/' 'my-ai-universe/' 'galeria-grafik/' 'ReksioProms/' 'SMAX/' 'AUTO/'; do
+          for target in 'QUBA/' 'QUBA-9/' 'Q34/' 'TRS-BERLIN/' 'REKSIO-FIGHT-IMMERSIVE/' 'my-ai-universe/' 'galeria-grafik/' 'ReksioProms/' 'SMAX/' 'AUTO/' 'ATLAS/'; do
             grep -q "href=\"../$target\"" "$PAGES_ARTIFACT/lista-stron/index.html" \
               || { echo "::error::LISTA STRON nie zawiera projektu $target"; exit 1; }
           done

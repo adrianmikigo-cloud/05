@@ -237,6 +237,11 @@ const GROUPS = {
     tag: 'Galeria',
     desc: 'Cinematic character wallpapers 16:9 w stylu olejnym.',
   },
+  ATLAS: {
+    label: 'AUDI ATLAS — atlas 3D Audi R8',
+    tag: '3D',
+    desc: 'Interaktywny atlas 3D Audi R8: 94 części, rozkładanka, lakier, X-ray, siatka, etykiety, matcap, pokaz automatyczny.',
+  },
   SMAX: {
     label: 'SMAX — instrukcja Ford Galaxy / S-MAX',
     tag: 'Narzędzie',
@@ -280,6 +285,7 @@ const ORDER = [
   'warsaw-map/miejsce',
   'SMAX',
   'AUTO',
+  'ATLAS',
   'city-reborn',
   'studio',
   'book',

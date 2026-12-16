@@ -11,6 +11,12 @@ import sys
 
 CARDS = [
     (
+        'ATLAS',
+        '3D',
+        'AUDI ATLAS — Audi R8 3D',
+        'Interaktywny atlas 3D Audi R8: 94 części, rozkładanka, lakier, X-ray, siatka, pokaz.',
+    ),
+    (
         'SMAX',
         'Narzędzie',
         'SMAX — instrukcja',
