@@ -116,8 +116,15 @@ zapytania dają szum — zawsze szukamy po konkretnej nazwie + adresie.
 - **50 firm** w analizie (pola podstawowe + status www + źródła + daty) —
   `analizy/warszawa-mechanik-50.json`,
 - **10 leadów** z kontaktem i statusem „bez strony" — `data/leads.json`,
-- **1 lead w pełni wzbogacony** (Alemar): NIP, REGON, rok założenia, link
-  Google My Business, **3 prawdziwe zdjęcia** z opisami, oferta,
-- **9 plików** w `image-search/` (1 potwierdzone prawdziwe foto warsztatu),
+- **10 leadów w pełni wzbogaconych** (2026-12-17, poziom Alemara): NIP
+  (wszystkie), REGON (8), KRS (AJK), rok założenia, 4 e-maile, social
+  (GMB Alemar, profil MaXserwis Dax, wpisy Aleo), oferta z kart
+  (zakres działalności), galeria: **Alemar — 3 prawdziwe zdjęcia** z
+  opisami; pozostali — pusto (foto do zrobienia u klienta),
+- **weryfikacja ujawniła 2 ukryte strony**: Krzeczkowski → chlodnica.pl
+  (wspólna, rodzinna) i Maciej Fogiel z analizy → fogielauto.pl —
+  oba wpisy w analizie skorygowane,
+- pliki w `image-search/` (2 potwierdzone prawdziwe: foto warsztatu
+  Alemar, medal AJK),
 - potwierdzona ścieżka do **Google My Business** (link z karty pkt.pl),
 - znane ograniczenie: brak bezpośredniego pobierania z CDN-ów z sandboxa.

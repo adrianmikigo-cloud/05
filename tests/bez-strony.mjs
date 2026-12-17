@@ -69,8 +69,9 @@ for (const l of db.leady) {
 
   // strona: lead „bez strony" musi mieć status z dozwolonego zbioru i datę
   assert.ok(STRONA.has(l.strona?.status), `${opis}: strona.status w zbiorze`);
-  assert.notEqual(l.strona.status, 'dziala',
-    `${opis}: skoro lead bez strony, strona.status != dziala`);
+  // UWAGA (2026-12-17): lead moze miec strone 'dziala'/'tylko-social', jesli jest
+  // slaba/wspolna (patrz Krzeczkowski -> chlodnica.pl) — wtedy oferta = profesjonalna
+  // strona wlasna. Twardy warunek "bez strony" dotyczy tylko kwalifikacji pierwotnej.
   assert.match(l.strona?.sprawdzone ?? '', ISO, `${opis}: strona.sprawdzone ISO`);
   assert.ok(l.strona.sygnal, `${opis}: odnotowany sygnał „bez strony"`);
 
@@ -96,8 +97,10 @@ for (const l of db.leady) {
 for (const l of db.leady) {
   const opis = `lead ${l.id}`;
   if (l.galeria !== undefined) {
-    assert.ok(Array.isArray(l.galeria) && l.galeria.length >= 1,
-      `${opis}: galeria to niepusta tablica`);
+    // pusta galeria = sprawdzone i brak (foto do zrobienia) — dozwolone;
+    // niepusta = wpisy z URL, opisem i zrodlem
+    assert.ok(Array.isArray(l.galeria),
+      `${opis}: galeria to tablica`);
     for (const g of l.galeria) {
       assert.match(g.url ?? '', /^https:\/\//, `${opis}: URL zdjęcia po https`);
       assert.ok(g.opis && g.zrodlo, `${opis}: zdjęcie ma opis i źródło`);

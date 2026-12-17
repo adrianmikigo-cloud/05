@@ -2,8 +2,9 @@
   "meta": {
     "projekt": "BEZ-STRONY",
     "typ": "baza-leadow",
-    "wersja": 1,
+    "wersja": 2,
     "generowane": "2026-12-17",
+    "wzbogacone": "2026-12-17",
     "kampanie": [
       {
         "id": "waw-mechanika-2026-12",
@@ -12,7 +13,7 @@
         "dzielnica": "Targówek",
         "zrodla_glowne": ["panoramafirm.pl", "pkt.pl"],
         "sygnal": "Panorama Firm: szara ikona www (brak strony); pkt.pl: brak linku www przy telefonie",
-        "uwagi": "PoC schematu BEZ-STRONY — pierwsza partia leadów bez strony WWW"
+        "uwagi": "PoC schematu BEZ-STRONY — leady bez strony WWW, wzbogacone z kart katalogów (NIP/REGON/KRS, rok założenia, GMB, galerie)"
       }
     ]
   },
@@ -73,13 +74,13 @@
         }
       ],
       "status": "nowy",
-      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy. Wzbogacony z karty pkt.pl: NIP/REGON, GMB, galeria 3 zdjęć (warsztat, serwis olejowy, wymiana kół) — wzorzec ściągania (patrz ZBIERANIE.md).",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy. WZORZEC wzbogacenia: NIP/REGON, GMB, galeria 3 zdjęć z opisami, gotowa oferta z karty.",
       "kontakt_historia": []
     },
     {
       "id": "waw-targowek-002",
       "kampania": "waw-mechanika-2026-12",
-      "nazwa": "A.B. Auto",
+      "nazwa": "A.B. Auto (A.B. Moto)",
       "branza": "mechanika samochodowa",
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
@@ -88,11 +89,18 @@
         "telefon": "(22) 427 44 14",
         "email": null
       },
+      "dane_rejestrowe": {
+        "nip": "7162508695",
+        "regon": "146071521",
+        "rok_zalozenia": 2012
+      },
+      "social": {},
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
         "sprawdzone": "2026-12-17",
-        "sygnal": "Panorama Firm: szara ikona www i szary e-mail (brak strony i e-maila)"
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
       },
       "zrodla": [
         {
@@ -102,41 +110,60 @@
         },
         {
           "serwis": "pkt.pl",
-          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "url": "https://www.pkt.pl/firma/a-b-moto-4406942",
           "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). W pkt.pl figuruje jako „A.B. Moto\" — ten sam adres i telefon. Kontakt wyłącznie telefoniczny (stacjonarny). Sąsiad leada 001 — ta sama ulica.",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). W pkt.pl figuruje jako „A.B. Moto\" — ten sam adres i telefon. Kontakt wyłącznie telefoniczny (stacjonarny). Foto: brak w katalogach — do zrobienia. Sąsiad leada 001 — ta sama ulica.",
       "kontakt_historia": []
     },
     {
       "id": "waw-targowek-003",
       "kampania": "waw-mechanika-2026-12",
       "nazwa": "Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic",
-      "branza": "blacharstwo i lakiernictwo samochodowe",
+      "branza": "blacharstwo, naprawa chłodnic",
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Radzymińska 206, 03-674 Warszawa",
       "kontakt": {
         "telefon": "607 081 490",
-        "email": null
+        "email": "chlodnice-klima@wp.pl"
       },
+      "dane_rejestrowe": {
+        "nip": "7621259324",
+        "regon": "012717266",
+        "rok_zalozenia": 2006
+      },
+      "social": {
+        "strona_wspolna": "https://www.chlodnica.pl/"
+      },
+      "galeria": [],
       "strona": {
-        "status": "brak",
-        "url": null,
+        "status": "dziala",
+        "url": "https://www.chlodnica.pl/",
         "sprawdzone": "2026-12-17",
-        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+        "sygnal": "WERYFIKACJA: chlodnica.pl — formularz kontaktowy, ten sam NIP 7621259324, adres i telefon (Adam +48 607 081 490; Kamil +48 783 967 996)"
       },
       "zrodla": [
         {
           "serwis": "panoramafirm.pl",
           "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,radzymi%C5%84ska,206/adam_krzeczkowski_blacharstwo_samochodowe_naprawa_chlodnic-zihmjo_pad.html",
           "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/adam-krzeczkowski-blacharstwo-samochodowe-naprawa-chlodnic-1748658",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "chlodnica.pl",
+          "url": "https://www.chlodnica.pl/kontakt/",
+          "pobrano": "2026-12-17"
         }
       ],
-      "status": "nowy",
-      "uwagi": "Branża pokrewna (blacharstwo/naprawa chłodnic) — ta sama grupa docelowa co mechanika; komórka.",
+      "status": "zweryfikowany",
+      "uwagi": "KWALIFIKACJA ZMIENIONA przy weryfikacji: firma MA stronę chlodnica.pl (prawdopodobnie wspólna, rodzinna firma chłodnicza — drugi kontakt: Kamil 783 967 996). Nie jest to lead „bez strony\", ale cel pod ofertę profesjonalnej strony WŁASNEJ (domena nie zawiera nazwy firmy, brak oferty/blacharstwa na stronie). Drugi e-mail: smartb@wp.pl. Godziny: Pn–Pt 08:00–16:30.",
       "kontakt_historia": []
     },
     {
@@ -151,11 +178,21 @@
         "telefon": "732 185 238",
         "email": "ajk.integrale@poczta.fm"
       },
+      "dane_rejestrowe": {
+        "nip": "5242827467",
+        "regon": "36697116000000",
+        "krs": "0000672079",
+        "rok_zalozenia": 2017
+      },
+      "social": {
+        "aleo": "https://aleo.com/pl/firma/ajk-integrale-spolka-z-ograniczona-odpowiedzialnoscia-w-likwidacji"
+      },
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
         "sprawdzone": "2026-12-17",
-        "sygnal": "Panorama Firm: szara ikona www; aktywny telefon i e-mail"
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
       },
       "zrodla": [
         {
@@ -165,12 +202,12 @@
         },
         {
           "serwis": "pkt.pl",
-          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "url": "https://www.pkt.pl/firma/ajk-integrale-sp-z-o-o-6912181",
           "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym (poczta.fm) — dobry kandydat na kontakt mailowy. SYGNAŁ (Aleo, 2026-12-17): wpis „w likwidacji\" — zweryfikować w KRS przed kontaktem.",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym. SYGNAŁ (Aleo): wpis „w likwidacji\" — zweryfikować w KRS przed kontaktem; jeśli likwidacja faktyczna, wyłączyć z kampanii. Foto: brak. Bonus z badań: laureat „Orły Motoryzacji 2018\".",
       "kontakt_historia": []
     },
     {
@@ -185,21 +222,38 @@
         "telefon": "694 776 358",
         "email": null
       },
+      "dane_rejestrowe": {
+        "nip": "9511442413",
+        "regon": "012728583",
+        "rok_zalozenia": 1997,
+        "forma": "indywidualna działalność gospodarcza",
+        "status": "aktywny",
+        "vat": "czynny"
+      },
+      "social": {
+        "aleo": "https://aleo.com/pl/firma/andrzej-kanabus-warszawa"
+      },
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
         "sprawdzone": "2026-12-17",
-        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+        "sygnal": "PF: szara ikona www; brak wyników własnej domeny w weryfikacji"
       },
       "zrodla": [
         {
           "serwis": "panoramafirm.pl",
           "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,27/andrzej_kanabus-zsxxsk_pad.html",
           "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "aleo.com",
+          "url": "https://aleo.com/pl/firma/andrzej-kanabus-warszawa",
+          "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Jednoosobowa działalność, komórka. Trzeci lead przy ul. Łodygowej — można zaplanować wizytę handlową w jednym rejonie.",
+      "uwagi": "Firma od 1997 r. (IDG, VAT czynny) — doświadczony gracz bez strony. Rozbieżność danych: kod 03-687 (Aleo) vs 03-688 (PF) — potwierdzić przy kontakcie. Foto: brak. Trzeci lead przy ul. Łodygowej.",
       "kontakt_historia": []
     },
     {
@@ -212,23 +266,35 @@
       "adres": "ul. Kraśnicka 4/51, 03-579 Warszawa",
       "kontakt": {
         "telefon": "502 419 867",
-        "email": null
+        "email": "artur.wasilewski85@o2.pl"
       },
+      "dane_rejestrowe": {
+        "nip": "1132488772"
+      },
+      "social": {
+        "maxserwis": "https://maxserwis.com.pl/warsztat/dax-artur-wasilewski/"
+      },
+      "galeria": [],
       "strona": {
-        "status": "brak",
-        "url": null,
+        "status": "tylko-social",
+        "url": "https://maxserwis.com.pl/warsztat/dax-artur-wasilewski/",
         "sprawdzone": "2026-12-17",
-        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+        "sygnal": "WERYFIKACJA: brak własnej domeny; profil w sieci MaXserwis (wizytówka z ofertą i kontaktem)"
       },
       "zrodla": [
         {
           "serwis": "panoramafirm.pl",
           "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,kra%C5%9Bnicka,4_51/artur_wasilewski_dax-anfsyj_pad.html",
           "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "maxserwis.com.pl",
+          "url": "https://maxserwis.com.pl/warsztat/dax-artur-wasilewski/",
+          "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Komórka; kontakt telefoniczny.",
+      "uwagi": "WERYFIKACJA dodała e-mail (artur.wasilewski85@o2.pl) i profil MaXserwis. Nadal lead: brak własnej strony (tylko wizytówka w sieci franczyzowej). Oferta z karty MaXserwis: mechanika, elektryka, hamulce, wydech, zawieszenie, klimatyzacja, ogumienie, blacharstwo/lakiernictwo, pomoc drogowa, myjnia. Godziny: Pn–Pt 08:00–18:00 (sobota: rozbieżność źródeł 08:00–15:00 / nieczynne).",
       "kontakt_historia": []
     },
     {
@@ -243,11 +309,16 @@
         "telefon": "602 777 314",
         "email": null
       },
+      "dane_rejestrowe": {
+        "nip": "5241201518"
+      },
+      "social": {},
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
         "sprawdzone": "2026-12-17",
-        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+        "sygnal": "PF: szara ikona www; image_search: 0 wyników — firma bez śladu zdjęciowego"
       },
       "zrodla": [
         {
@@ -257,7 +328,7 @@
         }
       ],
       "status": "nowy",
-      "uwagi": "Komórka; kontakt telefoniczny.",
+      "uwagi": "NIP z karty PF. Zero śladów w sieci poza katalogami (brak foto, brak domeny, brak social) — klasyczny lead „analogowy\"; kontakt telefoniczny. GPS z PF: 52.26799N, 21.04316E.",
       "kontakt_historia": []
     },
     {
@@ -272,6 +343,13 @@
         "telefon": "535 877 988",
         "email": null
       },
+      "dane_rejestrowe": {
+        "nip": "5243071818",
+        "regon": "544579852",
+        "rok_zalozenia": 2026
+      },
+      "social": {},
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
@@ -281,12 +359,12 @@
       "zrodla": [
         {
           "serwis": "pkt.pl",
-          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "url": "https://www.pkt.pl/firma/mat-mar-mateusz-pawlik-10035654",
           "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Z analizy warszawa-mechanik-50 (poz. 8). Branża pokrewna — blacharstwo; komórka. Dzielnica do ustalenia.",
+      "uwagi": "FIRMA NOWA (założona 2026) — idealny moment na stronę startową od pierwszego dnia. Z karty: pełen zakres blacharstwa/lakiernictwa (gotowy content). Foto: brak. Dzielnica do ustalenia.",
       "kontakt_historia": []
     },
     {
@@ -301,6 +379,13 @@
         "telefon": "22 743 02 68",
         "email": null
       },
+      "dane_rejestrowe": {
+        "nip": "5211318747",
+        "regon": "017262215",
+        "rok_zalozenia": 2017
+      },
+      "social": {},
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
@@ -310,12 +395,12 @@
       "zrodla": [
         {
           "serwis": "pkt.pl",
-          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "url": "https://www.pkt.pl/firma/matadero-majer-tomasz-3656852",
           "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Z analizy warszawa-mechanik-50 (poz. 9). Telefon stacjonarny. Dzielnica do ustalenia.",
+      "uwagi": "Od 2017 r., telefon stacjonarny. Z karty: pełen zakres mechaniki (gotowy content). Foto: brak. Dzielnica do ustalenia.",
       "kontakt_historia": []
     },
     {
@@ -330,6 +415,13 @@
         "telefon": "501 437 964",
         "email": null
       },
+      "dane_rejestrowe": {
+        "nip": "8231216974",
+        "regon": "360394721",
+        "rok_zalozenia": 2015
+      },
+      "social": {},
+      "galeria": [],
       "strona": {
         "status": "brak",
         "url": null,
@@ -339,12 +431,12 @@
       "zrodla": [
         {
           "serwis": "pkt.pl",
-          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "url": "https://www.pkt.pl/firma/aluauto-mariusz-stec-6875986",
           "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Z analizy warszawa-mechanik-50 (poz. 10). Branża pokrewna — blacharstwo; komórka. Sąsiad Tomgasu (Mechaników 9, ze stroną) — kontrast w jednym punkcie.",
+      "uwagi": "Od 2015 r. Z karty: pełen zakres blacharstwa/lakiernictwa (gotowy content). Foto: brak. Sąsiad Tomgasu (Mechaników 9, ze stroną) — kontrast w jednym punkcie.",
       "kontakt_historia": []
     }
   ]

@@ -51,10 +51,10 @@
   },
   "statystyki": {
     "firm": 50,
-    "bez_strony": 22,
-    "ze_strona": 18,
-    "do_weryfikacji": 10,
-    "bez_strony_z_kontaktem": 10,
+    "bez_strony": 21,
+    "ze_strona": 20,
+    "do_weryfikacji": 9,
+    "bez_strony_z_kontaktem": 9,
     "bez_strony_bez_kontaktu": 12,
     "wg_dzielnic": {
       "Targówek": 32,
@@ -133,12 +133,12 @@
       "adres": "ul. Radzymińska 206, 03-674 Warszawa",
       "kontakt": {
         "telefon": "607 081 490",
-        "email": null
+        "email": "chlodnice-klima@wp.pl"
       },
       "www": {
-        "status": "brak",
-        "url": null,
-        "sygnal": "PF: szara ikona www"
+        "status": "jest",
+        "url": "https://www.chlodnica.pl/",
+        "sygnal": "Weryfikacja 2026-12-17: chlodnica.pl — ten sam NIP 7621259324, adres i telefon (wspólna strona rodzinna chłodnice-klima)"
       },
       "zrodla": [
         {
@@ -1208,9 +1208,9 @@
         "email": null
       },
       "www": {
-        "status": "nieznany",
-        "url": null,
-        "sygnal": "PF: opis listingu bez pola www"
+        "status": "jest",
+        "url": "https://www.fogielauto.pl/",
+        "sygnal": "Weryfikacja 2026-12-17: link www.fogielauto.pl na karcie pkt.pl (polecane oferty)"
       },
       "zrodla": [
         {

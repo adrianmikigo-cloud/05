@@ -26,12 +26,15 @@ orzeczono sygnałami ze schematu:
 | Wskaźnik | Wartość |
 |---|---|
 | Przebadane warsztaty | **50** |
-| **Bez strony WWW** | **22 (44%)** |
-| Ze stroną WWW | 18 (36%) |
-| Do weryfikacji | 10 (20%) |
-| Firm bez strony **z kontaktem** (telefon/e-mail) → gotowy lead | **10** |
+| **Bez strony WWW** | **21 (42%)** |
+| Ze stroną WWW | 20 (40%) |
+| Do weryfikacji | 9 (18%) |
+| Firm bez strony **z kontaktem** (telefon/e-mail) → gotowy lead | **9** |
+
 | Firm bez strony **bez jakichkolwiek danych kontaktowych** | 12 |
 | Łącznie telefonów w próbie | 28 |
+
+\* **Weryfikacja krzyżowa (2026-12-17)** skorygowała 2 wpisy: Adam Krzeczkowski ma stronę **chlodnica.pl** (wspólna, rodzinna firma chłodnice-klima — ten sam NIP/telefon/adres), a Maciej Fogiel — **fogielauto.pl**; oba wyszły dopiero z kart wtórnych (pkt.pl/wyszukiwarka), mimo że w katalogach źródłowych wyglądały na firmy bez strony. Dlatego filtr „bez strony" zawsze wymaga kroku weryfikacji przed kampanią.
 
 Rozkład dzielnic (tam gdzie znana): Targówek 32 · Bemowo 3 · Wilanów 2 ·
 Wawer 2 · Włochy 1 · Mokotów 1 · Wesoła 1 · Praga-Południe 1 · Ochota 1 ·
@@ -42,8 +45,8 @@ nie podano 6.
 1. **Prawie połowa małych warsztatów nie ma własnej strony** — mimo że
    prowadzą działalność, mają opinie i są obecne w katalogach. To potwierdza
    sens projektu BEZ STRONY: popyt na strony jest realny i duży.
-2. **Kontaktowalność jest wąskim gardłem:** z 22 firm bez strony tylko
-   **10 (45%)** ma telefon lub e-mail w katalogu. Pozostałe 12 to martwe
+2. **Kontaktowalność jest wąskim gardłem:** z 21 firm bez strony tylko
+   **9 (43%)** ma telefon lub e-mail w katalogu. Pozostałe 12 to martwe
    wizytówki — bez obdzwonu z ulicy albo poszukiwania w CEIDG/KRS nie da się
    ich ruszyć. Dlatego filtr „brak strony + kontakt" jest kluczowy w lejku.
 3. **Klastry geograficzne** ułatwiają sprzedaż: samej ul. Łodygowej są
@@ -61,7 +64,7 @@ nie podano 6.
 |---|---|---|---|---|---|
 | 1 | Alemar Auto Serwis i Wulkanizacja Marek Słodkowicz | ul. Łodygowa 43, 03-687 Warszawa | Targówek | 513 226 047 | **BRAK** |
 | 2 | A.B. Auto (A.B. Moto) | ul. Łodygowa 39A, 03-687 Warszawa | Targówek | (22) 427 44 14 | **BRAK** |
-| 3 | Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic | ul. Radzymińska 206, 03-674 Warszawa | Targówek | 607 081 490 | **BRAK** |
+| 3 | Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic | ul. Radzymińska 206, 03-674 Warszawa | Targówek | 607 081 490 | jest — chlodnica.pl (wspólna)* |
 | 4 | AJK Integrale Sp. z o.o. | ul. Niesulicka 19, 03-873 Warszawa | Targówek | 732 185 238 | **BRAK** |
 | 5 | Andrzej Kanabus | ul. Łodygowa 27, 03-688 Warszawa | Targówek | 694 776 358 | **BRAK** |
 | 6 | Artur Wasilewski "Dax" | ul. Kraśnicka 4/51, 03-579 Warszawa | Targówek | 502 419 867 | **BRAK** |
@@ -105,7 +108,7 @@ nie podano 6.
 | 44 | Artkar Artur Frelek | ul. Kobylańska 68, Warszawa | Targówek | — | do weryfikacji |
 | 45 | Zdzisław Nielipiński Blacharstwo i mechanika pojazdowa | ul. Wschodnia (d. Wesoła) 21A, Warszawa | Wesoła | — | do weryfikacji |
 | 46 | Amg Auto Mechanika Giziński | ul. Wydawnicza 70, 04-601 Warszawa | Wawer | — | do weryfikacji |
-| 47 | Maciej Fogiel Mechanika pojazdowa | ul. Mlądzka 17, 04-136 Warszawa | Praga-Południe | — | do weryfikacji |
+| 47 | Maciej Fogiel Mechanika pojazdowa | ul. Mlądzka 17, 04-136 Warszawa | Praga-Południe | — | jest — fogielauto.pl* |
 | 48 | Cartech s.c. Mechanika pojazdowa | ul. Raszyńska 16, 02-026 Warszawa | Ochota | 22 823 44 19 | do weryfikacji |
 | 49 | AUTOLIZAK | ul. Połczyńska 114, 01-304 Warszawa | Bemowo | — | do weryfikacji |
 | 50 | Automaty Wawer | ul. Widoczna 41, 04-647 Warszawa | Wawer | — | do weryfikacji |

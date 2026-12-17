@@ -39,6 +39,9 @@ baza-firm.com.pl, dobrymechanik.pl, targeo, Facebook, wizytówki Google
 > Pełny audyt ściągania — co daje karta katalogu (NIP, REGON, oferta,
 > galeria zdjęć, Google My Business), skąd brać **prawdziwe zdjęcia** i na
 > jakie pułapki uważać: **`BEZ-STRONY/ZBIERANIE.md`**.
+>
+> **Wszystkie 10 leadów w jednym pliku** (dane, kontakty, galerie,
+> argumenty): **`BEZ-STRONY/LISTA.md`**.
 
 **Sygnały „firma bez strony":**
 
