@@ -74,10 +74,38 @@ function replayScene(name) {
 
 document.querySelectorAll('[data-replay]').forEach((button) => button.addEventListener('click', () => replayScene(button.dataset.replay)));
 
-function playSequence() {
-  ['console', 'run', 'build', 'dream'].forEach((name, index) => {
-    window.setTimeout(() => replayScene(name), index * 420);
+const sequencePlayer = document.getElementById('sequencePlayer');
+const playerIndex = document.getElementById('playerIndex');
+const playerLabel = document.getElementById('playerLabel');
+const sequenceSteps = [
+  { scene: 'console', label: 'START / SYSTEM ONLINE' },
+  { scene: 'run', label: 'RUCH / TRAJEKTORIA' },
+  { scene: 'build', label: 'BUDOWA / ŚWIATŁO' },
+  { scene: 'dream', label: 'SEN / KADR KOŃCOWY' },
+];
+let sequenceTimer;
+
+function showSequenceStep(index) {
+  const step = sequenceSteps[index];
+  sequencePlayer.querySelectorAll('[data-player-scene]').forEach((image) => {
+    image.classList.toggle('active', image.dataset.playerScene === step.scene);
   });
+  playerIndex.textContent = String(index + 1).padStart(2, '0');
+  playerLabel.textContent = step.label;
+  selectScene(step.scene);
+  replayScene(step.scene);
+}
+
+function playSequence() {
+  window.clearTimeout(sequenceTimer);
+  if (body.classList.contains('motion-paused')) setMotion(false);
+  sequencePlayer.classList.remove('is-playing');
+  void sequencePlayer.offsetWidth;
+  sequencePlayer.classList.add('is-playing');
+  sequenceSteps.forEach((_, index) => {
+    window.setTimeout(() => showSequenceStep(index), index * 1150);
+  });
+  sequenceTimer = window.setTimeout(() => sequencePlayer.classList.remove('is-playing'), sequenceSteps.length * 1150);
 }
 playAll.addEventListener('click', playSequence);
 replayEffects.addEventListener('click', playSequence);

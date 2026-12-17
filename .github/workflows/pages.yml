@@ -212,6 +212,9 @@ jobs:
           # PIKO 05 — original computer-animation scene showcase.
           mkdir -p "$PAGES_ARTIFACT/05-v5"
           cp -R 05-v5/. "$PAGES_ARTIFACT/05-v5/"
+          # PIKO MOTION 06 — independent gallery, horizontal rail and live loop.
+          mkdir -p "$PAGES_ARTIFACT/06"
+          cp -R 06/. "$PAGES_ARTIFACT/06/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,

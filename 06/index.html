@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#10184d" />
+  <meta name="description" content="PIKO MOTION 06 — autorska galeria ruchu, kadrów i efektów komputerowych." />
+  <title>PIKO MOTION 06 — Stacja kadrów</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="PIKO MOTION 06 — początek">PIKO <span>06</span></a>
+    <nav aria-label="Nawigacja główna">
+      <a href="#slajdy">POKAZ</a>
+      <a href="#przewijaj">PRZEWIJAJ</a>
+      <a href="#galeria">GALERIA</a>
+      <a href="#loop">LOOP</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="motionToggle" type="button" aria-label="Pauza ruchu" aria-pressed="false" title="Pauza ruchu">Ⅱ</button>
+      <a class="mini-link" href="../05-v5/">05 ↗</a>
+    </div>
+  </header>
+
+  <main id="start">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><i></i> WERSJA 06 / STACJA KADRÓW</p>
+        <h1>Ruch ma<br />własny <em>kadr.</em></h1>
+        <p class="lead">Piko wraca z pięcioma nowymi sytuacjami. Zatrzymaj je, przesuwaj jak taśmę, otwieraj i wprawiaj w ruch — wszystko działa bez scenariusza w tle.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#slajdy">Zobacz pokaz <b>↓</b></a>
+          <button class="text-button" type="button" id="heroReplay">Uruchom intro <span>↻</span></button>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>05</dt><dd>NOWYCH UJĘĆ</dd></div>
+          <div><dt>∞</dt><dd>PRZEJŚĆ</dd></div>
+          <div><dt>12″</dt><dd>ŻYWEGO LOOPA</dd></div>
+        </dl>
+      </div>
+      <div class="hero-stage reveal" aria-label="Piko w ruchu">
+        <div class="stage-sun"></div>
+        <div class="stage-grid"></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-image-wrap">
+          <img src="./assets/shot-02.jpg" width="1200" height="900" alt="Piko przeskakuje między kolorowymi formami" />
+          <span class="scan-line"></span>
+        </div>
+        <span class="floating-tag tag-one">01 / HOP</span>
+        <span class="floating-tag tag-two">MOTION</span>
+        <button class="expand-corner open-photo" type="button" data-photo="./assets/shot-02.jpg" data-caption="Kadr 02 — HOP / dynamiczny skok Piko." aria-label="Powiększ kadr Piko w skoku">+</button>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Cechy doświadczenia"><div><span>AUTORSKIE KADRY</span><b>✦</b><span>RUCH OD RAZU</span><b>✦</b><span>PRZEWIJANA TAŚMA</span><b>✦</b><span>ŚWIATŁO W PĘTLI</span><b>✦</b><span>AUTORSKIE KADRY</span><b>✦</b></div></section>
+
+    <section class="slideshow-section" id="slajdy" aria-labelledby="slideshow-title">
+      <div class="section-kicker reveal"><p class="eyebrow"><i></i> 01 / POKAZ SLIDE</p><p>WIDOCZNY OD RAZU</p></div>
+      <div class="slideshow-layout">
+        <div class="slideshow-copy reveal">
+          <h2 id="slideshow-title">Nie czekaj na<br /><em>pierwszy ruch.</em></h2>
+          <p>Ten pokaz wystartował już w chwili wejścia. Każdy kadr dostaje własny tytuł, ton światła i rytm. Zmień go strzałką, dotknij numeru albo zostaw Piko prowadzenie.</p>
+          <div class="show-controls" aria-label="Sterowanie pokazem slajdów">
+            <button class="circle-control" type="button" id="prevSlide" aria-label="Poprzedni slajd">←</button>
+            <button class="play-control" type="button" id="slideshowToggle" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> PAUZA POKAZU</button>
+            <button class="circle-control" type="button" id="nextSlide" aria-label="Następny slajd">→</button>
+          </div>
+        </div>
+        <div class="slideshow reveal" id="slideshow" tabindex="0" aria-label="Automatyczny pokaz pięciu ujęć Piko">
+          <div class="slides">
+            <figure class="slide active" data-name="REŻYSER" data-number="01" data-color="peach"><img src="./assets/shot-01.jpg" width="1200" height="900" alt="Piko przy kamerze w kreatywnym studio" /></figure>
+            <figure class="slide" data-name="HOP" data-number="02" data-color="blue"><img src="./assets/shot-02.jpg" width="1200" height="900" alt="Piko skacze między geometrycznymi platformami" /></figure>
+            <figure class="slide" data-name="WSTĘGA" data-number="03" data-color="violet"><img src="./assets/shot-03.jpg" width="1200" height="900" alt="Piko maluje świetlną wstęgę" /></figure>
+            <figure class="slide" data-name="PREMIERA" data-number="04" data-color="neon"><img src="./assets/shot-04.jpg" width="1200" height="900" alt="Piko prezentuje projekcję małym robotom" /></figure>
+            <figure class="slide" data-name="OGRÓD" data-number="05" data-color="night"><img src="./assets/shot-05.jpg" width="1200" height="900" alt="Piko spaceruje po cyfrowym ogrodzie" /></figure>
+          </div>
+          <div class="slide-overlay" aria-hidden="true"><span id="slideNumber">01</span><b id="slideName">REŻYSER</b><i></i></div>
+          <div class="slide-progress" aria-hidden="true"><span id="slideProgress"></span></div>
+          <div class="slide-dots" role="tablist" aria-label="Wybór kadru"><button class="active" type="button" data-slide="0" aria-label="Kadr 1: Reżyser" aria-selected="true"></button><button type="button" data-slide="1" aria-label="Kadr 2: Hop" aria-selected="false"></button><button type="button" data-slide="2" aria-label="Kadr 3: Wstęga" aria-selected="false"></button><button type="button" data-slide="3" aria-label="Kadr 4: Premiera" aria-selected="false"></button><button type="button" data-slide="4" aria-label="Kadr 5: Ogród" aria-selected="false"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail-section" id="przewijaj" aria-labelledby="rail-title">
+      <div class="rail-heading reveal"><div><p class="eyebrow"><i></i> 02 / TAŚMA POZIOMA</p><h2 id="rail-title">Przewiń<br /><em>nieoczywiste.</em></h2></div><p>To nie jest atrapą karuzeli: karty naprawdę przesuwają się poziomo. Przeciągnij taśmę palcem lub kursorem, skorzystaj ze strzałek albo klawiszy w polu galerii.</p></div>
+      <div class="rail-controls reveal"><button id="railBack" type="button" aria-label="Przewiń galerię w lewo">←</button><span><b id="railCurrent">01</b> / 05</span><button id="railForward" type="button" aria-label="Przewiń galerię w prawo">→</button></div>
+      <div class="horizontal-rail" id="horizontalRail" tabindex="0" aria-label="Pozioma galeria ujęć">
+        <article class="rail-card coral"><img src="./assets/shot-01.jpg" width="1200" height="900" alt="Piko reżyseruje przy kamerze" /><div><span>01</span><h3>Reżyser</h3><button class="open-photo" type="button" data-photo="./assets/shot-01.jpg" data-caption="Kadr 01 — REŻYSER / ustawienie sceny." aria-label="Powiększ kadr Reżyser">+</button></div></article>
+        <article class="rail-card blue"><img src="./assets/shot-02.jpg" width="1200" height="900" alt="Piko wykonuje skok" /><div><span>02</span><h3>Hop</h3><button class="open-photo" type="button" data-photo="./assets/shot-02.jpg" data-caption="Kadr 02 — HOP / rytm i trajektoria." aria-label="Powiększ kadr Hop">+</button></div></article>
+        <article class="rail-card lilac"><img src="./assets/shot-03.jpg" width="1200" height="900" alt="Piko maluje świecącą linię" /><div><span>03</span><h3>Wstęga</h3><button class="open-photo" type="button" data-photo="./assets/shot-03.jpg" data-caption="Kadr 03 — WSTĘGA / rysowanie światłem." aria-label="Powiększ kadr Wstęga">+</button></div></article>
+        <article class="rail-card dark"><img src="./assets/shot-04.jpg" width="1200" height="900" alt="Piko prezentuje ekran" /><div><span>04</span><h3>Premiera</h3><button class="open-photo" type="button" data-photo="./assets/shot-04.jpg" data-caption="Kadr 04 — PREMIERA / światło dla widowni." aria-label="Powiększ kadr Premiera">+</button></div></article>
+        <article class="rail-card night"><img src="./assets/shot-05.jpg" width="1200" height="900" alt="Piko w cyfrowym ogrodzie" /><div><span>05</span><h3>Ogród</h3><button class="open-photo" type="button" data-photo="./assets/shot-05.jpg" data-caption="Kadr 05 — OGRÓD / nocne odkrywanie." aria-label="Powiększ kadr Ogród">+</button></div></article>
+      </div>
+    </section>
+
+    <section class="atlas-section" id="galeria" aria-labelledby="atlas-title">
+      <div class="atlas-intro reveal"><p class="eyebrow"><i></i> 03 / GALERIA ZWYKŁA</p><h2 id="atlas-title">Pięć sytuacji.<br /><em>Jedna iskra.</em></h2><p>Stała galeria dla tych, którzy wolą oglądać każdy moment naraz. Kliknij dowolny obraz, by otworzyć kadr bez rozproszeń.</p></div>
+      <div class="atlas-grid">
+        <button class="atlas-item tall reveal open-photo" type="button" data-photo="./assets/shot-04.jpg" data-caption="PREMIERA — ekran, widownia i światło."><img src="./assets/shot-04.jpg" width="1200" height="900" alt="Piko prezentuje kolorową projekcję" /><span>04 / PREMIERA <b>↗</b></span></button>
+        <button class="atlas-item reveal open-photo" type="button" data-photo="./assets/shot-03.jpg" data-caption="WSTĘGA — Piko rysuje rytm światłem."><img src="./assets/shot-03.jpg" width="1200" height="900" alt="Piko maluje świetlne orbity" /><span>03 / WSTĘGA <b>↗</b></span></button>
+        <button class="atlas-item reveal open-photo" type="button" data-photo="./assets/shot-01.jpg" data-caption="REŻYSER — Piko ustawia pierwszy kadr."><img src="./assets/shot-01.jpg" width="1200" height="900" alt="Piko z kamerą" /><span>01 / REŻYSER <b>↗</b></span></button>
+        <button class="atlas-item wide reveal open-photo" type="button" data-photo="./assets/shot-05.jpg" data-caption="OGRÓD — świetlne formy po zmroku."><img src="./assets/shot-05.jpg" width="1200" height="900" alt="Piko w cyfrowym ogrodzie" /><span>05 / OGRÓD <b>↗</b></span></button>
+      </div>
+    </section>
+
+    <section class="loop-section" id="loop" aria-labelledby="loop-title">
+      <div class="loop-visual reveal" id="loopVisual" data-phase="0">
+        <div class="loop-grid"></div><div class="loop-flare"></div><div class="loop-disc disc-a"></div><div class="loop-disc disc-b"></div><div class="loop-disc disc-c"></div>
+        <img src="./assets/shot-03.jpg" width="1200" height="900" alt="Piko malujący światłem" id="loopImage" />
+        <div class="loop-readout"><span>LIVE LOOP</span><b id="loopCounter">00:00</b></div>
+      </div>
+      <div class="loop-copy reveal">
+        <p class="eyebrow"><i></i> 04 / PĘTLA ŻYWA</p>
+        <h2 id="loop-title">Dwanaście sekund,<br /><em>pięć zmian.</em></h2>
+        <p>Przycisk uruchamia widoczny montaż: kolory, obraz i status przechodzą przez pięć etapów. Możesz też wybrać pojedynczy etap poniżej.</p>
+        <div class="loop-actions"><button class="button button-light" id="startLoop" type="button">Odtwórz loop <b>↻</b></button><button class="text-button" id="stopLoop" type="button">Zatrzymaj</button></div>
+        <ol class="phase-list" id="phaseList">
+          <li class="active"><button type="button" data-phase="0"><span>00</span> ZAPŁON <i></i></button></li>
+          <li><button type="button" data-phase="1"><span>03</span> TRAJEKTORIA <i></i></button></li>
+          <li><button type="button" data-phase="2"><span>06</span> PROJEKCJA <i></i></button></li>
+          <li><button type="button" data-phase="3"><span>09</span> OGRÓD <i></i></button></li>
+          <li><button type="button" data-phase="4"><span>12</span> POWRÓT <i></i></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="ending reveal"><p class="eyebrow"><i></i> KONIEC TRANSMISJI / 06</p><h2>Jeszcze jeden<br /><em>kadr?</em></h2><p>PIKO MOTION 06 jest niezależną, autorską demonstracją frontendową: lokalne ilustracje, CSS i JavaScript bez bibliotek oraz bez zewnętrznych zapytań.</p><div><a class="button button-dark" href="#start">Wróć na początek ↑</a><a class="footer-link" href="../05-v5/">Otwórz PIKO 05 <span>↗</span></a></div></section>
+  </main>
+
+  <footer><p>PIKO MOTION / 06 / 2026</p><p>PIĘĆ KADRÓW · JEDEN RUCH</p></footer>
+
+  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Zamknij powiększenie">×</button><img id="lightboxImage" src="" alt="" /><p id="lightboxCaption"></p></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
