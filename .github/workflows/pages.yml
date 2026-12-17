@@ -196,10 +196,18 @@ jobs:
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "warsaw-source/$site/." "$PAGES_ARTIFACT/$site/"
           done
-          # Restore static showcases previously served from the animation branch.
-          # These numbered pages are the GSAP / motion experiments and must ship
-          # with the main Pages artifact too (a Pages deploy replaces the whole site).
-          for site in 02 03 04 05-v5 06 07 motion-lab; do
+          # Auto-publish root-level numbered showcases (02, 03 … 08, 09, 10 …)
+          # when they contain an index.html. The generated manifest below will then
+          # discover every page in them, so the catalog needs no manual link edits.
+          for site in [0-9][0-9]; do
+            [ -d "$site" ] || continue
+            [ -s "$site/index.html" ] || continue
+            mkdir -p "$PAGES_ARTIFACT/$site"
+            cp -R "$site/." "$PAGES_ARTIFACT/$site/"
+            echo "Auto-published numbered site: $site"
+          done
+          # Non-numbered showcase siblings are explicit projects, not version folders.
+          for site in 05-v5 motion-lab; do
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "$site/." "$PAGES_ARTIFACT/$site/"
           done
