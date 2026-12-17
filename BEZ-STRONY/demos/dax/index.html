@@ -22,7 +22,8 @@
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
-  /* header — glass */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
   .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
@@ -30,29 +31,29 @@
   nav{display:flex;gap:28px;font-size:.92rem;font-weight:600}
   nav a{color:var(--muted);text-decoration:none;transition:color .2s}
   nav a:hover{color:var(--blue)}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;font-weight:700;text-decoration:none;font-size:.97rem;transition:transform .18s, box-shadow .18s}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;font-weight:700;text-decoration:none;font-size:.97rem;transition:transform .18s, box-shadow .18s;will-change:transform}
   .btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.32)}
   .btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,99,235,.4)}
   .btn-s{padding:11px 22px;font-size:.88rem;border-radius:12px}
   .btn-g{background:#fff;color:var(--blue);border:2px solid var(--line)}
   .btn-g:hover{border-color:var(--blue)}
 
-  /* hero */
   .hero{position:relative;padding:92px 0 84px;overflow:hidden;background:var(--soft)}
-  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;will-change:transform}
   .b1{width:480px;height:480px;background:#bfdbfe;top:-160px;right:-80px}
   .b2{width:380px;height:380px;background:#a5f3fc;bottom:-160px;left:-90px}
   .hero .wrap{position:relative}
   .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 18px;font-size:.85rem;font-weight:600;color:var(--blue);margin-bottom:22px}
   .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);letter-spacing:-.02em;max-width:17ch}
   .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+  .hero .word > span{display:inline-block}
   .hero p{max-width:54ch;color:var(--muted);font-size:1.14rem;margin:22px 0 34px}
   .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
   .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
   .chip{background:#fff;border:1px solid var(--line);border-radius:100px;padding:9px 18px;font-size:.87rem;font-weight:600;box-shadow:0 4px 14px rgba(15,23,38,.05)}
   .chip::before{content:"✓";color:var(--blue);margin-right:8px;font-weight:800}
 
-  /* pasy */
   section{padding:84px 0}
   .soft{background:var(--soft)}
   .sec{max-width:640px;margin-bottom:48px}
@@ -60,7 +61,6 @@
   .sec h2{font-size:clamp(1.85rem,3.8vw,2.6rem);letter-spacing:-.02em}
   .sec p{color:var(--muted);margin-top:14px;font-size:1.05rem}
 
-  /* usługi */
   .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
   .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:transform .22s, box-shadow .22s, border-color .22s}
   .card:hover{transform:translateY(-7px);box-shadow:0 22px 44px rgba(15,23,38,.1);border-color:#bcd3fb}
@@ -69,20 +69,26 @@
   .card h3{font-size:1.02rem;font-weight:700}
   .card p{color:var(--muted);font-size:.88rem;margin-top:7px}
 
-  /* liczby */
   .numbers{background:var(--grad);border-radius:26px;padding:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;color:#fff;text-align:center}
   .numbers .v{font-size:3rem;font-weight:800;letter-spacing:-.03em}
   .numbers .l{opacity:.85;font-weight:600;margin-top:6px}
 
-  /* kroki */
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;position:relative}
   .step .n{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:18px}
   .step h3{font-size:1.12rem}
   .step p{color:var(--muted);margin-top:8px;font-size:.93rem}
 
-  /* kontakt */
-  .contact{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+  /* mapa */
+  .map-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 48px rgba(15,23,38,.08)}
+  .map-wrap iframe{width:100%;height:400px;border:0;display:block}
+  .map-card{position:absolute;top:18px;left:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:18px 22px;max-width:300px}
+  .map-card h3{font-size:1.05rem}
+  .map-card p{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .map-card a{color:var(--blue);font-weight:700;text-decoration:none;font-size:.88rem}
+
+  /* formularz */
+  .contact{display:grid;grid-template-columns:1fr 1.05fr;gap:22px}
   .cbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px}
   .cbox.dark{background:#0e1726;color:#fff;border-color:#0e1726}
   .tel-big{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:800;letter-spacing:-.02em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
@@ -93,6 +99,17 @@
   .cbox.dark .row b{color:#8fa3bb}
   .row a{color:var(--blue);text-decoration:none;font-weight:600}
   .cbox.dark .row a{color:#7dd3fc}
+
+  form .field{margin-bottom:16px}
+  form label.lb{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  form input, form textarea{width:100%;background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:13px 16px;border-radius:12px;font:inherit;font-size:.96rem;transition:border-color .2s, box-shadow .2s}
+  form input:focus, form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.13)}
+  form textarea{min-height:120px;resize:vertical}
+  .rodo{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:4px 0 16px}
+  .rodo input{width:16px;height:16px;margin-top:3px;accent-color:var(--blue)}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:12px}
+  .form-ok{display:none;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;padding:16px;border-radius:12px;margin-top:14px;font-weight:600}
+  .form-ok.show{display:block}
 
   footer{padding:36px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
   .demo{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:13px 17px;margin-bottom:18px;color:#9a5b13}
@@ -112,12 +129,15 @@
 </head>
 <body>
 
+<div id="progress"></div>
+
 <header>
   <div class="wrap bar">
     <div class="logo">Dax<span class="dot"></span></div>
     <nav>
       <a href="#uslugi">Usługi</a>
       <a href="#jak">Jak działamy</a>
+      <a href="#mapa">Mapa</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="btn btn-p btn-s" href="tel:+48502419867">502 419 867</a>
@@ -128,7 +148,7 @@
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
     <div class="pill">🚗 Warsztat samochodowy · Warszawa Targówek</div>
-    <h1>Kompleksowa obsługa Twojego auta <span class="g">w jednym miejscu</span></h1>
+    <h1 id="hero-h1">Kompleksowa obsługa Twojego auta <span class="g">w jednym miejscu</span></h1>
     <p>Warsztat Dax Artura Wasilewskiego prowadzi kompleksową obsługę samochodów:
     od bieżących napraw, przez klimatyzację i ogumienie, po blacharstwo,
     lakiernictwo i pomoc drogową. Mechanika, elektryka i więcej — przy
@@ -155,7 +175,7 @@
       <p>Nie musisz jeździć po mieście. Hamulce, klimatyzacja, blacha po
       stłuczce? Zrobimy to u siebie.</p>
     </div>
-    <div class="grid">
+    <div class="grid" id="grid-uslug">
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg></div><h3>Mechanika</h3><p>Naprawy bieżące i główne.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Elektryka</h3><p>Diagnostyka i naprawy instalacji.</p></div>
       <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><h3>Hamulce</h3><p>Wymiana i naprawy układu.</p></div>
@@ -173,9 +193,9 @@
 <section class="soft" style="padding-top:0;padding-bottom:0">
   <div class="wrap" style="padding-block:84px">
     <div class="numbers reveal">
-      <div><div class="v">10</div><div class="l">zakresów usług w jednym miejscu</div></div>
-      <div><div class="v">5 dni</div><div class="l">w tygodniu · pon.–pt. 08:00–18:00</div></div>
-      <div><div class="v">1 adres</div><div class="l">ul. Kraśnicka 4/51, Targówek</div></div>
+      <div><div class="v" data-count="10">10</div><div class="l">zakresów usług w jednym miejscu</div></div>
+      <div><div class="v" data-count="5" data-suffix=" dni">5 dni</div><div class="l">w tygodniu · pon.–pt. 08:00–18:00</div></div>
+      <div><div class="v" data-count="1" data-suffix=" adres">1 adres</div><div class="l">ul. Kraśnicka 4/51, Targówek</div></div>
     </div>
   </div>
 </section>
@@ -194,6 +214,24 @@
   </div>
 </section>
 
+<section id="mapa" class="soft" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec reveal">
+      <div class="tag">Dojazd</div>
+      <h2>Znajdź nas</h2>
+    </div>
+    <div class="map-wrap reveal">
+      <iframe title="Mapa — Warsztat Dax, ul. Kraśnicka 4/51 Warszawa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=ul.%20Kra%C5%9Bnicka%204%2C%20Warszawa&t=m&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+      <div class="map-card">
+        <h3>Warsztat Dax</h3>
+        <p>ul. Kraśnicka 4/51<br>03-579 Warszawa (Targówek)</p>
+        <a href="https://maps.google.com/maps?q=ul.+Kra%C5%9Bnicka+4,+Warszawa" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="kontakt" class="soft">
   <div class="wrap">
     <div class="sec reveal">
@@ -208,15 +246,39 @@
           <div class="row"><b>E-mail</b><a href="mailto:artur.wasilewski85@o2.pl">artur.wasilewski85@o2.pl</a></div>
           <div class="row"><b>Właściciel</b><span>Artur Wasilewski</span></div>
         </div>
-        <a class="btn btn-p" style="margin-top:26px" href="tel:+48502419867">📞 Zadzwoń i umów termin</a>
+        <div class="cbox dark" style="padding:26px;margin-top:22px">
+          <h3 style="font-size:1.12rem;margin-bottom:8px">Godziny otwarcia</h3>
+          <div class="row"><b>Pon.–Pt.</b><span>08:00 – 18:00</span></div>
+          <div class="row"><b>Sobota</b><span>08:00 – 15:00 (do potwierdzenia)</span></div>
+          <div class="row"><b>Niedziela</b><span>zamknięte</span></div>
+        </div>
       </div>
-      <div class="cbox dark reveal">
-        <h3 style="font-size:1.25rem;margin-bottom:8px">Godziny otwarcia</h3>
-        <div class="row"><b>Pon.–Pt.</b><span>08:00 – 18:00</span></div>
-        <div class="row"><b>Sobota</b><span>08:00 – 15:00 (do potwierdzenia)</span></div>
-        <div class="row"><b>Niedziela</b><span>zamknięte</span></div>
-        <p style="margin-top:22px;color:#8fa3bb;font-size:.9rem">Warsztat Dax · mechanika, elektryka, blacharstwo,
-        lakiernictwo, klimatyzacja, ogumienie, pomoc drogowa i myjnia — wszystko przy Kraśnickiej.</p>
+      <div class="cbox reveal">
+        <h3 style="font-size:1.35rem">Napisz do nas</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin:8px 0 20px">Wypełnij formularz — odpiszemy lub oddzwonimy.</p>
+        <form id="form-kontakt" novalidate>
+          <div class="field">
+            <label class="lb" for="f-imie">Imię i nazwisko *</label>
+            <input id="f-imie" name="imie" type="text" required autocomplete="name" placeholder="Jan Kowalski">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-telefon">Telefon *</label>
+            <input id="f-telefon" name="telefon" type="tel" required autocomplete="tel" placeholder="500 000 000">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="jan@przyklad.pl">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-wiadomosc">Wiadomość *</label>
+            <textarea id="f-wiadomosc" name="wiadomosc" required placeholder="Opisz krótko sprawę — model auta, usterka, preferowany termin…"></textarea>
+          </div>
+          <label class="rodo"><input type="checkbox" name="zgoda" required>
+            <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania (RODO). *</span></label>
+          <button class="btn btn-p" type="submit" style="width:100%;justify-content:center;cursor:pointer;border:0">Wyślij zapytanie →</button>
+          <div class="form-ok" id="form-ok">✅ Dziękujemy! Otwieramy Twojego klienta pocztowego — wyślij gotową wiadomość. (W wersji produkcyjnej formularz wysyła na serwer.)</div>
+          <p class="form-note">Formularz demonstracyjny — wysyłka przez program pocztowy. Przed publikacją podłączyć backend (np. Formspree) i politykę prywatności.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -229,11 +291,107 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+  // fallback scroll-reveal (bez GSAP)
   const io = new IntersectionObserver((es) => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progress').style.width =
+      (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // hero: slowane wejscie
+    const h1 = document.getElementById('hero-h1');
+    h1.innerHTML = h1.innerHTML.replace(/(<span class="g">.*?<\/span>)/s, '§G§')
+      .split(/\s+/).filter(Boolean)
+      .map(w => w === '§G§' ? `<span class="word"><span class="g">${h1.querySelector('.g') ? h1.querySelector('.g').textContent : ''}</span></span>`
+        : `<span class="word"><span>${w}</span></span>`).join(' ');
+    gsap.from('#hero-h1 .word > span', {
+      yPercent: 110, duration: .85, ease: 'power4.out', stagger: .055, delay: .1
+    });
+    gsap.from('.hero .pill, .hero p, .hero .cta, .hero .chip', {
+      opacity: 0, y: 24, duration: .75, ease: 'power3.out', stagger: .07, delay: .45
+    });
+
+    // plywajace bloby + parallax
+    gsap.to('.b1', { y: 46, x: -22, duration: 7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to('.b2', { y: -38, x: 26, duration: 8.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to('.blob', {
+      yPercent: 24, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .8 }
+    });
+
+    // karty uslug: stagger przy scrollu
+    gsap.utils.toArray('#grid-uslug .card').forEach((card, i) => {
+      gsap.from(card, {
+        opacity: 0, y: 38, rotate: i % 2 ? 1.2 : -1.2, duration: .7, ease: 'power3.out',
+        scrollTrigger: { trigger: card, start: 'top 92%', once: true }
+      });
+    });
+
+    // liczniki w pasie liczb
+    document.querySelectorAll('.numbers .v[data-count]').forEach(el => {
+      const end = parseFloat(el.dataset.count);
+      const suffix = el.dataset.suffix || '';
+      const obj = { v: 0 };
+      ScrollTrigger.create({
+        trigger: el, start: 'top 88%', once: true,
+        onEnter: () => gsap.to(obj, {
+          v: end, duration: 1.2, ease: 'power2.out',
+          onUpdate: () => { el.textContent = Math.round(obj.v) + suffix; }
+        })
+      });
+    });
+
+    // kroki: numerowane kafelki unosza sie kolejno
+    gsap.utils.toArray('.step').forEach((step, i) => {
+      gsap.from(step, {
+        opacity: 0, x: i % 2 ? 34 : -34, duration: .75, ease: 'power3.out',
+        scrollTrigger: { trigger: step, start: 'top 90%', once: true }
+      });
+    });
+
+    // magnes na przyciskach
+    document.querySelectorAll('.btn').forEach(btn => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: .35, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: .35, ease: 'power3' });
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * .18);
+        yTo((e.clientY - r.top - r.height / 2) * .3);
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+  }
+
+  // formularz
+  document.getElementById('form-kontakt').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const d = new FormData(f);
+    const body =
+      `Imię i nazwisko: ${d.get('imie')}\n` +
+      `Telefon: ${d.get('telefon')}\n` +
+      `E-mail: ${d.get('email') || '—'}\n\n` +
+      `${d.get('wiadomosc')}`;
+    const ok = document.getElementById('form-ok');
+    ok.classList.add('show');
+    if (window.gsap) gsap.from(ok, { scale: .92, opacity: 0, duration: .5, ease: 'back.out(1.8)' });
+    window.location.href =
+      'mailto:artur.wasilewski85@o2.pl' +
+      '?subject=' + encodeURIComponent('Zapytanie ze strony — ' + d.get('imie')) +
+      '&body=' + encodeURIComponent(body);
+  });
 </script>
 </body>
 </html>

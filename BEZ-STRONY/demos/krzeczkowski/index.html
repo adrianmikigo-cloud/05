@@ -22,7 +22,8 @@
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
-  /* header */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--copper));z-index:100}
+
   header{position:sticky;top:0;z-index:50;background:rgba(247,242,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
   .logo{font-family:'Playfair Display';font-size:1.28rem;font-weight:700;color:var(--green)}
@@ -31,14 +32,13 @@
   nav a{color:var(--green);text-decoration:none;position:relative}
   nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--copper);transition:width .25s}
   nav a:hover::after{width:100%}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .2s}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .2s;will-change:transform}
   .btn-p{background:var(--green);color:var(--cream);border:2px solid var(--green)}
   .btn-p:hover{background:var(--green2);transform:translateY(-2px)}
   .btn-c{border:2px solid var(--copper);color:var(--copper)}
   .btn-c:hover{background:var(--copper);color:#fff}
   .btn-s{padding:10px 20px;font-size:.86rem}
 
-  /* hero */
   .hero{position:relative;padding:104px 0 92px;background:
     radial-gradient(720px 420px at 88% 12%, rgba(180,113,61,.13), transparent 62%),
     var(--cream)}
@@ -46,6 +46,8 @@
   .hero .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--copper);margin-bottom:16px}
   .hero h1{font-size:clamp(2.35rem,5.6vw,4.05rem);color:var(--green);max-width:16ch}
   .hero h1 em{font-style:italic;color:var(--copper)}
+  .hero .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em}
+  .hero .word > span{display:inline-block}
   .hero p{max-width:54ch;font-size:1.17rem;color:#495444;margin:24px 0 36px}
   .cta{display:flex;gap:14px;flex-wrap:wrap}
   .hero-cols{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
@@ -64,7 +66,6 @@
   .sec-lead{color:var(--muted);max-width:58ch;margin-top:16px;font-size:1.06rem}
   .band .sec-lead{color:#cfd8c9}
 
-  /* specjalizacje */
   .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
   .sp{background:#fff;border:1px solid var(--line);padding:38px 32px;position:relative;transition:transform .25s, box-shadow .25s}
   .sp:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(23,53,44,.13)}
@@ -73,9 +74,10 @@
   .sp p{color:var(--muted);font-size:1rem}
   .sp::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--copper),transparent)}
 
-  /* oś czasu */
-  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px}
-  .tl{border-top:2px solid var(--copper2);padding-top:22px}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px;position:relative}
+  .timeline::before{content:"";position:absolute;top:0;left:0;height:2px;width:100%;background:rgba(210,146,92,.35)}
+  .timeline .fill{position:absolute;top:0;left:0;height:2px;width:0;background:var(--copper2)}
+  .tl{border-top:2px solid transparent;padding-top:22px}
   .tl .y{font-family:'Playfair Display';font-size:1.9rem;color:var(--copper2)}
   .tl h3{color:var(--cream);font-size:1.18rem;margin:8px 0 8px}
   .tl p{color:#cfd8c9;font-size:.97rem}
@@ -86,7 +88,15 @@
   .fcard a{color:var(--cream);text-decoration:none;font-weight:600;border-bottom:1px solid var(--copper2)}
   .fcard p{color:#cfd8c9;margin-top:10px}
 
-  /* kontakt */
+  /* mapa */
+  .map-frame{position:relative;border:1px solid var(--line);background:#fff;padding:10px;box-shadow:0 20px 44px rgba(23,53,44,.1)}
+  .map-frame iframe{width:100%;height:400px;border:0;display:block;filter:sepia(.18) saturate(.92)}
+  .map-card{position:absolute;top:28px;left:28px;background:rgba(247,242,231,.96);border:1px solid var(--line);border-left:4px solid var(--copper);padding:18px 22px;max-width:300px}
+  .map-card h3{font-size:1.08rem;color:var(--green)}
+  .map-card p{color:var(--muted);font-size:.9rem;margin-top:6px}
+  .map-card a{color:var(--copper);font-weight:700;text-decoration:none;font-size:.88rem}
+
+  /* formularz */
   .contact{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
   .c\boxed{background:#fff;border:1px solid var(--line);padding:42px}
   .cbox h3{color:var(--green);font-size:1.45rem;margin-bottom:18px}
@@ -96,6 +106,17 @@
   .tel-big{font-family:'Playfair Display';font-size:clamp(1.95rem,4.2vw,2.75rem);color:var(--green);text-decoration:none;display:inline-block;transition:color .2s}
   .tel-big:hover{color:var(--copper)}
   .tel-sub{color:var(--muted);font-size:.95rem;margin-top:4px}
+
+  form .field{margin-bottom:17px}
+  form label.lb{display:block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--copper);margin-bottom:7px}
+  form input, form textarea{width:100%;background:var(--cream);border:1px solid var(--line);color:var(--ink);padding:13px 15px;border-radius:0;font:inherit;font-size:.98rem;transition:border-color .2s, box-shadow .2s}
+  form input:focus, form textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(180,113,61,.15)}
+  form textarea{min-height:120px;resize:vertical}
+  .rodo{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--muted);margin:4px 0 16px}
+  .rodo input{width:16px;height:16px;margin-top:3px;accent-color:var(--copper)}
+  .form-note{font-size:.8rem;color:var(--muted);margin-top:12px}
+  .form-ok{display:none;background:#fff;border:1px solid var(--copper2);border-left:4px solid var(--copper);padding:16px;margin-top:14px;color:#7c5227;font-weight:600}
+  .form-ok.show{display:block}
 
   footer{background:var(--cream2);border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.88rem}
   .demo{background:#fff;border:1px solid var(--copper2);border-left:4px solid var(--copper);padding:13px 17px;margin-bottom:18px;color:#7c5227}
@@ -114,12 +135,15 @@
 </head>
 <body>
 
+<div id="progress"></div>
+
 <header>
   <div class="wrap bar">
     <div class="logo">Adam Krzeczkowski<small>Blacharstwo · Chłodnice · Klimatyzacja</small></div>
     <nav>
       <a href="#specjalizacje">Specjalizacje</a>
       <a href="#o-nas">O firmie</a>
+      <a href="#mapa">Mapa</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="btn btn-p btn-s" href="tel:+48607081490">607 081 490</a>
@@ -131,7 +155,7 @@
     <div>
       <div class="rule"></div>
       <div class="kicker">Warszawa Targówek · od 2006 roku</div>
-      <h1>Blacharstwo, <em>chłodnice</em> i klimatyzacja</h1>
+      <h1 id="hero-h1">Blacharstwo, <em>chłodnice</em> i klimatyzacja</h1>
       <p>Firma rodzinna z Targówka z <b>20-letnim doświadczeniem</b>. Naprawiamy
       chłodnice, zajmujemy się blacharstwem samochodowym i serwisem
       klimatyzacji — przy ul. Radzymińskiej 206.</p>
@@ -141,7 +165,7 @@
       </div>
     </div>
     <div class="years reveal">
-      <div class="n">20</div>
+      <div class="n" data-count="20">20</div>
       <div class="t">lat</div>
       <div class="s">doświadczenia</div>
     </div>
@@ -188,7 +212,8 @@
       Krzeczkowski. Dwie dekady doświadczenia, stali klienci z okolicy
       i jedna zasada: mówimy wprost, co jest do zrobienia.</p>
     </div>
-    <div class="timeline">
+    <div class="timeline" id="timeline">
+      <div class="fill" id="tl-fill"></div>
       <div class="tl reveal"><div class="y">2006</div><h3>Początek</h3><p>Powstaje firma Adama Krzeczkowskiego — blacharstwo i naprawa chłodnic na Targówku.</p></div>
       <div class="tl reveal"><div class="y">20 lat</div><h3>Doświadczenie</h3><p>Dwie dekady napraw, tysiące chłodnic i setki aut przywróconych do stanu po usterce.</p></div>
       <div class="tl reveal"><div class="y">Dziś</div><h3>Firma rodzinna</h3><p>Adam i Kamil — blacharstwo, chłodnice i klimatyzacja pod jednym adresem.</p></div>
@@ -208,13 +233,31 @@
   </div>
 </section>
 
+<section id="mapa" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-kicker">Dojazd</div>
+      <h2 class="sec-title">Znajdź nas</h2>
+    </div>
+    <div class="map-frame reveal" style="margin-top:44px">
+      <iframe title="Mapa — Adam Krzeczkowski, ul. Radzymińska 206 Warszawa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=ul.%20Radzymi%C5%84ska%20206%2C%20Warszawa&t=m&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+      <div class="map-card">
+        <h3>Adam Krzeczkowski</h3>
+        <p>ul. Radzymińska 206<br>03-674 Warszawa (Targówek)</p>
+        <a href="https://maps.google.com/maps?q=ul.+Radzymi%C5%84ska+206,+Warszawa" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="kontakt">
   <div class="wrap">
     <div class="reveal">
       <div class="sec-kicker">Kontakt</div>
       <h2 class="sec-title">Odwiedź nas lub zadzwoń</h2>
       <p class="sec-lead">Najszybciej załatwimy sprawę telefonicznie —
-      opisz usterkę, powiemy co dalej.</p>
+      albo napisz przez formularz, oddzwonimy.</p>
     </div>
     <div class="contact">
       <div class="cbox reveal">
@@ -225,16 +268,36 @@
           <div class="row"><b>Adres</b><span>ul. Radzymińska 206, 03-674 Warszawa (Targówek)</span></div>
           <div class="row"><b>E-mail</b><span><a href="mailto:chlodnice-klima@wp.pl">chlodnice-klima@wp.pl</a> · <a href="mailto:smartb@wp.pl">smartb@wp.pl</a></span></div>
           <div class="row"><b>Od</b><span>2006 roku · NIP 7621259324</span></div>
+          <div class="row"><b>Godziny</b><span>pon.–pt. 08:00–16:30 · sob. 08:00–12:00 (do potwierdzenia)</span></div>
         </div>
         <a class="btn btn-p" style="margin-top:26px" href="tel:+48607081490">📞 Zadzwoń do Adama</a>
       </div>
-      <div class="cbox reveal" style="background:var(--cream2)">
-        <h3>Godziny otwarcia</h3>
-        <div class="row"><b>Pon.–Pt.</b><span>08:00 – 16:30</span></div>
-        <div class="row"><b>Sobota</b><span>08:00 – 12:00 (do potwierdzenia telefonicznie)</span></div>
-        <div class="row"><b>Niedziela</b><span>zamknięte</span></div>
-        <p style="margin-top:22px;color:var(--muted)">Przy większych naprawach blacharskich warto
-        umówić się wcześniej — przygotujemy stanowisko i wycenę.</p>
+      <div class="cbox reveal">
+        <h3>Napisz do nas</h3>
+        <p style="color:var(--muted);font-size:.95rem;margin:-8px 0 20px">Wypełnij formularz — odpiszemy lub oddzwonimy.</p>
+        <form id="form-kontakt" novalidate>
+          <div class="field">
+            <label class="lb" for="f-imie">Imię i nazwisko *</label>
+            <input id="f-imie" name="imie" type="text" required autocomplete="name" placeholder="Jan Kowalski">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-telefon">Telefon *</label>
+            <input id="f-telefon" name="telefon" type="tel" required autocomplete="tel" placeholder="500 000 000">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="jan@przyklad.pl">
+          </div>
+          <div class="field">
+            <label class="lb" for="f-wiadomosc">Wiadomość *</label>
+            <textarea id="f-wiadomosc" name="wiadomosc" required placeholder="Opisz krótko sprawę — chłodnica, blacha, klimatyzacja, preferowany termin…"></textarea>
+          </div>
+          <label class="rodo"><input type="checkbox" name="zgoda" required>
+            <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania (RODO). *</span></label>
+          <button class="btn btn-p" type="submit" style="width:100%;justify-content:center;cursor:pointer">Wyślij zapytanie →</button>
+          <div class="form-ok" id="form-ok">✅ Dziękujemy! Otwieramy Twojego klienta pocztowego — wyślij gotową wiadomość. (W wersji produkcyjnej formularz wysyła na serwer.)</div>
+          <p class="form-note">Formularz demonstracyjny — wysyłka przez program pocztowy. Przed publikacją podłączyć backend (np. Formspree) i politykę prywatności.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -247,11 +310,108 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+  // fallback scroll-reveal (bez GSAP)
   const io = new IntersectionObserver((es) => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progress').style.width =
+      (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // hero: linia + eleganckie wejscie slow
+    const h1 = document.getElementById('hero-h1');
+    const parts = h1.innerHTML.split(/(<em>.*?<\/em>)/s);
+    h1.innerHTML = parts.flatMap(p => p.startsWith('<em>')
+      ? [`<span class="word"><span><em>${p.slice(4, -5)}</em></span></span>`]
+      : p.trim().split(/\s+/).filter(Boolean).map(w => `<span class="word"><span>${w}</span></span>`)).join(' ');
+    gsap.from('.hero .rule', { width: 0, duration: .9, ease: 'power3.inOut' });
+    gsap.from('#hero-h1 .word > span', {
+      yPercent: 108, opacity: 0, duration: 1, ease: 'power4.out', stagger: .08, delay: .25
+    });
+    gsap.from('.hero .kicker, .hero p, .hero .cta', {
+      opacity: 0, y: 22, duration: .9, ease: 'power3.out', stagger: .12, delay: .6
+    });
+
+    // plakietka 20 lat — obrot + licznik
+    const yearsN = document.querySelector('.years .n');
+    ScrollTrigger.create({
+      trigger: '.years', start: 'top 85%', once: true,
+      onEnter: () => {
+        gsap.from('.years', { rotation: -8, scale: .82, opacity: 0, duration: 1, ease: 'back.out(1.5)' });
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: 20, duration: 1.2, ease: 'power2.out',
+          onUpdate: () => { yearsN.textContent = Math.round(obj.v); }
+        });
+      }
+    });
+
+    // oś czasu: rysowanie linii + punkty
+    gsap.to('#tl-fill', {
+      width: '100%', ease: 'none',
+      scrollTrigger: { trigger: '#timeline', start: 'top 80%', end: 'bottom 55%', scrub: .6 }
+    });
+    gsap.utils.toArray('.tl .y').forEach(y => {
+      gsap.from(y, {
+        opacity: 0, y: 18, duration: .7, ease: 'power3.out',
+        scrollTrigger: { trigger: y, start: 'top 88%', once: true }
+      });
+    });
+
+    // karty specjalizacji — delikatne unoszenie
+    gsap.utils.toArray('.sp').forEach((sp, i) => {
+      gsap.from(sp, {
+        opacity: 0, y: 42, duration: .85, delay: i * .12, ease: 'power3.out',
+        scrollTrigger: { trigger: sp, start: 'top 90%', once: true }
+      });
+    });
+
+    // mapa: delikatny zoom przy wejsciu
+    gsap.from('.map-frame', {
+      opacity: 0, scale: .97, duration: .9, ease: 'power2.out',
+      scrollTrigger: { trigger: '.map-frame', start: 'top 88%', once: true }
+    });
+
+    // magnes na przyciskach
+    document.querySelectorAll('.btn').forEach(btn => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: .35, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: .35, ease: 'power3' });
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * .14);
+        yTo((e.clientY - r.top - r.height / 2) * .24);
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+  }
+
+  // formularz
+  document.getElementById('form-kontakt').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const d = new FormData(f);
+    const body =
+      `Imię i nazwisko: ${d.get('imie')}\n` +
+      `Telefon: ${d.get('telefon')}\n` +
+      `E-mail: ${d.get('email') || '—'}\n\n` +
+      `${d.get('wiadomosc')}`;
+    document.getElementById('form-ok').classList.add('show');
+    window.location.href =
+      'mailto:chlodnice-klima@wp.pl' +
+      '?subject=' + encodeURIComponent('Zapytanie ze strony — ' + d.get('imie')) +
+      '&body=' + encodeURIComponent(body);
+  });
 </script>
 </body>
 </html>

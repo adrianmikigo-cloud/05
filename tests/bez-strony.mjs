@@ -138,6 +138,9 @@ for (const [plik, tel] of [
   assert.ok(d.includes(tel), `${plik}: numer ${tel}`);
   assert.ok(d.includes('Demo robocze'), `${plik}: notka demo robocze`);
   assert.ok(d.includes('noindex'), `${plik}: meta robots noindex (publikacja testowa)`);
+  assert.ok(d.includes('maps.google.com/maps'), `${plik}: mapa Google`);
+  assert.ok(d.includes('<form'), `${plik}: formularz kontaktowy`);
+  assert.ok(d.includes('gsap'), `${plik}: animacje GSAP`);
 }
 
 // --- SZKICE-TRESCI.md: gotowe copy dla firm przykladowych ---
