@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/8a5745e0-05, arena/65d52ea7-05, arena/20a6c882-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/8a5745e0-05, arena/65d52ea7-05, arena/20a6c882-05, arena/eb056772-05]
   workflow_dispatch:
 
 permissions:
@@ -395,6 +395,22 @@ jobs:
           grep -q 'export const FLOWCHARTS' "$PAGES_ARTIFACT/AUTO/data/flowcharts.js" \
             || { echo "::error::flowcharts.js bez danych FLOWCHARTS"; exit 1; }
           echo "AUTO: strona + $(du -sh "$PAGES_ARTIFACT/AUTO/data" | cut -f1) danych w artefakcie"
+          # BEZ-STRONY DEMO — trzy strony demo warsztatow (testy tresci/szkicow).
+          # UWAGA: publikujemy WYLACZNIE BEZ-STRONY/demos/ — baza leadow
+          # (BEZ-STRONY/data/) nigdy nie trafia na Pages (zasada RODO z README
+          # projektu). Same demo maja meta robots=noindex (test, link prywatny).
+          mkdir -p "$PAGES_ARTIFACT/bez-strony-demo"
+          cp -R BEZ-STRONY/demos/. "$PAGES_ARTIFACT/bez-strony-demo/"
+          for f in index.html alemar/index.html dax/index.html krzeczkowski/index.html; do
+            test -s "$PAGES_ARTIFACT/bez-strony-demo/$f" \
+              || { echo "::error::Brak bez-strony-demo/$f w artefakcie"; exit 1; }
+          done
+          grep -q 'noindex' "$PAGES_ARTIFACT/bez-strony-demo/index.html" \
+            || { echo "::error::Demo bez meta noindex — nie publikujemy bez noindex"; exit 1; }
+          if find "$PAGES_ARTIFACT/bez-strony-demo" -name '*.json' | grep -q .; then
+            echo "::error::W demo znalazl sie plik JSON — publikujemy tylko HTML demo"; exit 1
+          fi
+          echo "bez-strony-demo: $(find "$PAGES_ARTIFACT/bez-strony-demo" -name '*.html' | wc -l) stron HTML (noindex)"
       - name: Guard Pages size budget
         # Limit artefaktu GitHub Pages to ok. 1 GB. Raportujemy rozmiar i — jeśli
         # przekraczamy bezpieczny próg — usuwamy ~90 MB wygenerowanych duplikatów

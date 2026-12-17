@@ -6,9 +6,13 @@ narzędzi dostępnych w tym środowisku (internet → GitHub → Gmail → Verce
 Kalendarz → Drive). Pierwsza kampania: **mechanicy z Warszawy**
 (`data/leads.json`).
 
-> **Ważne:** ten projekt **nie jest** publikowany na GitHub Pages (brak
-> kafelka i `index.html`). Dane kontaktowe leadów zostają w repozytorium;
-> gdy baza urośnie, przenieś ją do arkusza na Google Drive (patrz „Zasady").
+> **Ważne:** **baza leadów i dane kampanii nie są** publikowane na GitHub
+> Pages ani w żadnym publicznym katalogu (zasada RODO). Wyjątek testowy
+> (2026-12-17, decyzja właściciela): same **strony demo** z `demos/` idą na
+> Pages pod `/bez-strony-demo/` — zawsze z meta `noindex`, bez plików bazy,
+> wyłącznie na próbę (do zdjęcia po teście). Dane kontaktowe leadów zostają
+> w repozytorium; gdy baza urośnie, przenieś ją do arkusza na Google Drive
+> (patrz „Zasady").
 
 ## Schemat w skrócie
 
@@ -147,8 +151,10 @@ Struktura rekordu:
    rezygnacja = natychmiastowy koniec kontaktu (status `odrzucony`).
 3. **Źródła i daty:** każdy lead ma `zrodla[]` i `strona.sprawdzone` — bez
    tego nie wchodzi do bazy (pilnuje test).
-4. **Nie na Pages:** projektu nie publikujemy na GitHub Pages ani w żadnym
-   publicznym katalogu.
+4. **Nie na Pages — baza:** bazy leadów i danych kampanii nie publikujemy
+   na GitHub Pages ani w żadnym publicznym katalogu. Wyłącznie strony demo
+   (`demos/`) wolno publikować tymczasowo na próbę — zawsze z `noindex`,
+   bez plików bazy i za zgodą właściciela danych.
 5. **Skala:** gdy baza urośnie (setki leadów), trzymaj ją w arkuszu Google
    Drive (prywatnie), a w repo zostaw schemat, szablony i okresowy eksport.
 

@@ -137,6 +137,7 @@ for (const [plik, tel] of [
   assert.ok(d.includes('tel:+48'), `${plik}: link telefoniczny`);
   assert.ok(d.includes(tel), `${plik}: numer ${tel}`);
   assert.ok(d.includes('Demo robocze'), `${plik}: notka demo robocze`);
+  assert.ok(d.includes('noindex'), `${plik}: meta robots noindex (publikacja testowa)`);
 }
 
 // --- SZKICE-TRESCI.md: gotowe copy dla firm przykladowych ---
