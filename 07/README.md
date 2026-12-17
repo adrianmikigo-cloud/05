@@ -15,11 +15,16 @@
 - dziesięć autorskich, transparentnych logo SVG **Natan Studio** (wersje poziome, kwadratowe i wielowarstwowe), z wyborem aktywnego znaku i opcją wyświetlania go na kadrach, galeriach oraz aktywnych scenach,
 - mikser CHROMA z czterema materiałami, suwakiem energii, akcentami kolorów i odtwarzaniem pełnego miksu,
 - drugi automatyczny pokaz „Fala koloru” z pauzą, kropkami, strzałkami i klawiaturą,
-- globalna kontrola pauzy i odtwarzania oraz ręcznie uruchamiany efekt `KEEP MOVING` w finale.
+- globalna kontrola pauzy i odtwarzania oraz ręcznie uruchamiany efekt `KEEP MOVING` w finale,
+- pierwszy-visit test możliwości przeglądarki i trzy niezależnie zapamiętywane budżety animacji: **Prosta**, **Średnia** oraz **Wydajna**.
 
 ## Technologia
 
 Projekt wykorzystuje wyłącznie lokalne pliki HTML, CSS, JavaScript i grafiki. Nie korzysta z backendu, CDN, zewnętrznych bibliotek ani kluczy API. Ustawienia panelu są zachowywane lokalnie w `localStorage`.
+
+### Tryb ruchu
+
+Pojawiający się przy pierwszej wizycie panel wykonuje krótki test klatek i łączy go z dostępnymi wskazówkami przeglądarki (`prefers-reduced-motion`, oszczędzanie danych, pamięć oraz liczba rdzeni). To świadoma sugestia, a nie automatyczna blokada efektów: można wybrać **Prosta**, **Średnia** albo **Wydajna**, a następnie wrócić do wyboru dolnym przyciskiem **TRYB RUCHU**. Trzy poziomy różnią się liczbą aktywnych dekoracji i tempem ruchu; wybrany profil zapisuje się lokalnie wyłącznie dla PIKO 07.
 
 ## Publikacja
 

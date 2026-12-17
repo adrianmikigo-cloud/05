@@ -33,6 +33,10 @@ PIKO 05 to przykładowa strona studia animacji komputerowej. Wykorzystuje cztery
 
 Menu boczne wybiera scenę i odpowiadającą jej paletę. Wybór sceny oraz pauza ruchu są zapisywane lokalnie w przeglądarce. Strona szanuje ustawienie `prefers-reduced-motion`.
 
+### Tryb ruchu
+
+Przy pierwszej wizycie lekki test płynności proponuje profil efektów: **Prosta**, **Średnia** lub **Wydajna**. Pod uwagę brane są m.in. preferencja ograniczenia ruchu, oszczędzanie danych, podstawowe dane przeglądarki i krótki pomiar klatek — jest to tylko sugestia, nie blokada. Użytkownik może zawsze wybrać dowolny profil oraz zmienić go później pływającym przyciskiem **TRYB RUCHU**. Wybór jest zapisywany lokalnie osobno dla tej strony.
+
 ## Obrazy
 
 Pliki w `assets/` są wygenerowanymi na potrzeby demonstracji ilustracjami AI. Przedstawiają autorską postać Piko. Nie są zdjęciami stockowymi ani materiałami pobranymi z zewnętrznych stron.
@@ -49,5 +53,6 @@ Pliki w `assets/` są wygenerowanymi na potrzeby demonstracji ilustracjami AI. P
 ├── index.html
 ├── styles.css
 ├── app.js
+├── motion-profile.js
 └── README.md
 ```
