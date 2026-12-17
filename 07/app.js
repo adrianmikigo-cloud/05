@@ -58,6 +58,8 @@ const waveNumber = document.getElementById('waveNumber');
 const waveTitleText = document.getElementById('waveTitleText');
 const waveTime = document.getElementById('waveTime');
 const waveToggle = document.getElementById('waveToggle');
+const finaleEffect = document.getElementById('finaleEffect');
+const finaleReplay = document.getElementById('finaleReplay');
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightboxImage');
 const lightboxCaption = document.getElementById('lightboxCaption');
@@ -83,6 +85,9 @@ const effects = {
   shutter:{ code:'03 / MIGAWKA', status:'KADR CIĘTY', image:'./assets/frame-02.jpg', notice:'MODUŁ 03 GOTOWY / TRZY CIĘCIA MIGAWKI' },
   ribbon:{ code:'04 / WSTĘGA', status:'ŚLAD PROWADZI', image:'./assets/frame-04.jpg', notice:'MODUŁ 04 GOTOWY / WSTĘGA PRZESUWA KADR' },
   bloom:{ code:'05 / BLOOM', status:'KOLOR ROŚNIE', image:'./assets/frame-01.jpg', notice:'MODUŁ 05 GOTOWY / BLOOM ROZŚWIETLA SCENĘ' },
+  prism:{ code:'06 / PRYZMAT', status:'ŚWIATŁO DZIELI SIĘ', image:'./assets/plus-06.jpg', notice:'MODUŁ 06 GOTOWY / PRYZMAT ROZSZCZEPIA KADR' },
+  echo:{ code:'07 / ECHO', status:'WARSTWY WRACAJĄ', image:'./assets/plus-08.jpg', notice:'MODUŁ 07 GOTOWY / ECHO WIELOKROTNI SCENĘ' },
+  bend:{ code:'08 / FLEX', status:'KADR SIĘ ODGINA', image:'./assets/plus-09.jpg', notice:'MODUŁ 08 GOTOWY / FLEX ZMIENIA PERSPEKTYWĘ' },
 };
 const chromaModes = {
   flare:{ code:'01 / FLARE', label:'ŚWIATŁO STARTU', image:'./assets/plus-01.jpg', notice:'MATERIAŁ 01 / ŚWIATŁO STARTU' },
@@ -103,7 +108,7 @@ const timelineScenes = [
   { image:'./assets/frame-04.jpg', label:'PODKRĘĆ PRĘDKOŚĆ', time:'00:09' },
   { image:'./assets/frame-05.jpg', label:'ZMIEŃ PERSPEKTYWĘ', time:'00:12' },
 ];
-const themeNames = { signal:'SYGNAŁ', ice:'LODOWY', mango:'MANGO', moss:'MECH', dusk:'ZMIERZCH', pop:'POP', ink:'ATRAMENT', mono:'MONO', solar:'SOLARYS', lagoon:'LAGUNA', candy:'CANDY', clay:'GLINA' };
+const themeNames = { signal:'SYGNAŁ', ice:'LODOWY', mango:'MANGO', moss:'MECH', dusk:'ZMIERZCH', pop:'POP', ink:'ATRAMENT', mono:'MONO', solar:'SOLARYS', lagoon:'LAGUNA', candy:'CANDY', clay:'GLINA', azure:'AZUR', lilac:'LILIA', forest:'LASER', ember:'ŻAR' };
 const layoutNames = { split:'DWIE KOLUMNY', stack:'STOS', wide:'SZEROKI KADR' };
 let heroIndex = 0;
 let heroTimer;
@@ -284,6 +289,15 @@ document.querySelectorAll('.image-open[data-photo]').forEach((button) => button.
 lightboxClose.addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
 
+function playFinaleEffect() {
+  if (motionPaused) setMotion(false);
+  finaleEffect.classList.remove('is-running'); void finaleEffect.offsetWidth; finaleEffect.classList.add('is-running');
+  finaleEffect.setAttribute('aria-pressed','true');
+  window.setTimeout(() => { finaleEffect.classList.remove('is-running'); finaleEffect.setAttribute('aria-pressed','false'); }, 2900);
+}
+finaleEffect.addEventListener('click', playFinaleEffect);
+finaleReplay.addEventListener('click', playFinaleEffect);
+
 function setMotion(paused) {
   motionPaused = paused; body.classList.toggle('motion-paused', paused);
   motionToggle.textContent = paused ? '▶' : 'Ⅱ'; motionToggle.title = paused ? 'Wznów ruch' : 'Pauza ruchu'; motionToggle.setAttribute('aria-label', motionToggle.title); motionToggle.setAttribute('aria-pressed', String(paused));
@@ -296,7 +310,7 @@ function replayIntro() {
 }
 function globalSequence() {
   if (motionPaused) setMotion(false);
-  showHero(0); selectRadar(0); selectEffect('pulse'); selectChroma('flare'); showWave(0); scheduleWave(); startTimelineSequence(); replayIntro();
+  showHero(0); selectRadar(0); selectEffect('pulse'); selectChroma('flare'); showWave(0); scheduleWave(); startTimelineSequence(); replayIntro(); playFinaleEffect();
 }
 motionToggle.addEventListener('click', () => setMotion(!motionPaused));
 introReplay.addEventListener('click', replayIntro); globalReplay.addEventListener('click', globalSequence);

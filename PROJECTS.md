@@ -35,7 +35,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **FRAME 04** | *FRAME 04 — fotografia w ruchu* | `04/` | LABORATORIUM | Długa strona z lokalnymi zdjęciami stockowymi i dziesięcioma efektami fotograficznymi |
 | **PIKO 05** | *PIKO 05 — animacje komputerowe* | `05-v5/` | LABORATORIUM | Przykładowa historia autorskiego bohatera 3D w czterech scenach z efektami CSS |
 | **PIKO MOTION 06** | *PIKO MOTION 06 — stacja kadrów* | `06/` | LABORATORIUM | Niezależna galeria pięciu nowych ujęć Piko: automatyczny pokaz, przewijana taśma, atlas i odtwarzalna pętla |
-| **PIKO 07** | *PIKO 07 — katalog ruchu* | `07/` | LABORATORIUM | Długa, niezależna odsłona z dziewięcioma nowymi scenami, panelem dwunastu stylów i trzema układami, półką kadrów, mikserem CHROMA oraz laboratorium efektów |
+| **PIKO 07** | *PIKO 07 — katalog ruchu* | `07/` | LABORATORIUM | Długa, niezależna odsłona z czternastoma nowymi scenami, panelem szesnastu stylów i trzema układami, rozbudowanym atlasem, mikserem CHROMA oraz laboratorium ośmiu efektów |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
