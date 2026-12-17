@@ -27,6 +27,8 @@ const EMAIL = /^\S+@\S+\.\S+$/;
 for (const f of [
   'README.md',
   'ZBIERANIE.md',
+  'LISTA.md',
+  'SZKICE-TRESCI.md',
   'data/leads.json',
   'templates/email-pierwszy-kontakt.md',
   'templates/email-followup.md',
@@ -120,6 +122,12 @@ assert.ok(alemar?.galeria?.length === 3, 'Alemar: galeria 3 zdjęć z karty pkt.
 assert.ok(alemar?.dane_rejestrowe?.nip, 'Alemar: NIP z karty pkt.pl');
 assert.ok(alemar?.social?.google_maps?.startsWith('https://maps.google.com/'),
   'Alemar: link Google My Business');
+
+// --- SZKICE-TRESCI.md: gotowe copy dla firm przykladowych ---
+const szkice = fs.readFileSync(path.join(dir, 'SZKICE-TRESCI.md'), 'utf8');
+for (const slowo of ['Alemar', 'LPG', 'szkic', 'UZUPEŁNIĆ']) {
+  assert.ok(szkice.includes(slowo), `SZKICE-TRESCI.md zawiera: ${slowo}`);
+}
 
 // --- ZBIERANIE.md: audyt ściągania informacji i zdjęć ---
 const zbieranie = fs.readFileSync(path.join(dir, 'ZBIERANIE.md'), 'utf8');

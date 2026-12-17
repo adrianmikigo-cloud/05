@@ -42,6 +42,9 @@ baza-firm.com.pl, dobrymechanik.pl, targeo, Facebook, wizytówki Google
 >
 > **Wszystkie 10 leadów w jednym pliku** (dane, kontakty, galerie,
 > argumenty): **`BEZ-STRONY/LISTA.md`**.
+>
+> **Gotowe teksty na stronę** (szkice treści — Alemar, Dax, Krzeczkowski
+> + szablon): **`BEZ-STRONY/SZKICE-TRESCI.md`**.
 
 **Sygnały „firma bez strony":**
 
