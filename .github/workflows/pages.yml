@@ -224,6 +224,9 @@ jobs:
           # KINEMATIC STUDIO 09 — ten-shot thriller trailer with local voice segments.
           mkdir -p "$PAGES_ARTIFACT/09"
           cp -R 09/. "$PAGES_ARTIFACT/09/"
+          # KINEMATIC STUDIO 10 — bright ten-shot comedy with local voice segments.
+          mkdir -p "$PAGES_ARTIFACT/10"
+          cp -R 10/. "$PAGES_ARTIFACT/10/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,
