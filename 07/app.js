@@ -45,15 +45,7 @@ const atlasGrid = document.getElementById('atlasGrid');
 const atlasShuffle = document.getElementById('atlasShuffle');
 const timelineStage = document.getElementById('timelineStage');
 const timelineImage = document.getElementById('timelineImage');
-const timelineNumber = document.getElementById('timelineNumber');
-const timelineLabel = document.getElementById('timelineLabel');
-const timelineTime = document.getElementById('timelineTime');
 const timelineSubtitle = document.getElementById('timelineSubtitle');
-const filmProgress = document.getElementById('filmProgress');
-const filmProgressBar = document.getElementById('filmProgressBar');
-const timelinePrev = document.getElementById('timelinePrev');
-const timelineNext = document.getElementById('timelineNext');
-const timelineStops = [...document.querySelectorAll('#timelineStops [data-stop]')];
 const startTimeline = document.getElementById('startTimeline');
 const stopTimeline = document.getElementById('stopTimeline');
 const waveStage = document.getElementById('waveStage');
@@ -292,19 +284,9 @@ function typeFilmSubtitle(text) {
 function showTimeline(index) {
   timelineIndex = (index + timelineScenes.length) % timelineScenes.length;
   const scene = timelineScenes[timelineIndex];
-  timelineStops.forEach((button, buttonIndex) => {
-    const active = buttonIndex === timelineIndex;
-    button.closest('li').classList.toggle('active', active);
-    button.setAttribute('aria-current', active ? 'step' : 'false');
-  });
   timelineStage.classList.remove('changing'); void timelineStage.offsetWidth; timelineStage.classList.add('changing');
   timelineImage.src = scene.image;
   timelineImage.alt = scene.label;
-  timelineNumber.textContent = String(timelineIndex + 1).padStart(2,'0');
-  timelineLabel.textContent = scene.label;
-  timelineTime.textContent = scene.time;
-  filmProgress.textContent = String(timelineIndex + 1).padStart(2,'0');
-  filmProgressBar.style.width = `${((timelineIndex + 1) / timelineScenes.length) * 100}%`;
   typeFilmSubtitle(scene.subtitle);
   timelineTimers.push(window.setTimeout(() => timelineStage.classList.remove('changing'), 850));
 }
@@ -335,12 +317,6 @@ function startTimelineSequence() {
   startTimeline.innerHTML = 'Film leci… <b>▶</b>';
   scheduleFilmFrame();
 }
-timelineStops.forEach((button) => button.addEventListener('click', () => {
-  stopTimelineSequence();
-  showTimeline(Number(button.dataset.stop));
-}));
-timelinePrev.addEventListener('click', () => { stopTimelineSequence(); showTimeline(timelineIndex - 1); });
-timelineNext.addEventListener('click', () => { stopTimelineSequence(); showTimeline(timelineIndex + 1); });
 startTimeline.addEventListener('click', startTimelineSequence);
 stopTimeline.addEventListener('click', stopTimelineSequence);
 
@@ -382,6 +358,13 @@ introReplay.addEventListener('click', replayIntro); globalReplay.addEventListene
 
 const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold:.12 });
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+const filmAutoPlayObserver = new IntersectionObserver((entries) => {
+  if (entries.some((entry) => entry.isIntersecting) && !motionPaused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    startTimelineSequence();
+    filmAutoPlayObserver.disconnect();
+  }
+}, { threshold: .45 });
+filmAutoPlayObserver.observe(document.getElementById('film'));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { window.clearInterval(heroTimer); window.clearInterval(waveTimer); } else if (!motionPaused) { scheduleHero(); if (!wavePaused) scheduleWave(); } });
 
 selectTheme(localStorage.getItem('piko-07-theme') || 'signal');
