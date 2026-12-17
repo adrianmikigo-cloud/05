@@ -9,6 +9,8 @@ Niezależny, autorski trailer thriller w katalogu `09/`. Jest kontynuacją kieru
 - szybkie przejścia w stylu trailera: skany, błyski, alarm, migawka, deszcz i promień świtu;
 - dziesięć lokalnych fragmentów MP3 z tym samym wybranym wcześniej głosem lektora, jeden plik dla każdego etapu;
 - rozpoczęcie, pauza/wznowienie, ponowne uruchomienie, klawiatura (strzałki i spacja), wybór każdego kadru z mapy historii, regulacja głośności i wyciszenie;
+- automatyczne przejście dopiero po zakończeniu całej kwestii lektora i krótkim filmowym oddechu po niej; przy wyciszonym dźwięku zachowany jest rytm trailera;
+- biały, kontrastowy tekst w stylu filmowych napisów — pełna kwestia jest stale widoczna na ciemnym półprzezroczystym polu.
 - opcjonalny profil efektów **Prosta**, **Średnia** i **Wydajna**, z ręczną zmianą i lokalnym zapisem ustawienia.
 
 ## Lektor

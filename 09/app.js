@@ -14,8 +14,10 @@
   const progress = document.querySelector('#progressFill');
   const voiceStatus = document.querySelector('#voiceStatus');
 
-  const timings = [4200, 4200, 4200, 4200, 4200, 4200, 4200, 4200, 4200, 4500];
+  // Silent mode keeps a trailer rhythm; audible mode always waits for the whole spoken line.
+  const silentTimings = [4200, 4200, 4200, 4200, 4200, 4200, 4200, 4200, 4200, 4500];
   const readouts = ['00:00', '00:04', '00:08', '00:12', '00:16', '00:21', '00:25', '00:29', '00:33', '00:37'];
+  const postNarrationHold = 900;
   let current = 0;
   let timer = null;
   let running = false;
@@ -32,13 +34,25 @@
   function stopOtherVoices() {
     voices.forEach((voice) => {
       voice.pause();
-      try { voice.currentTime = 0; } catch { /* media is not seekable yet */ }
+      try { voice.currentTime = 0; } catch { /* media metadata may not be ready */ }
     });
+  }
+
+  function render(index) {
+    clearTimer();
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, slideIndex) => slide.classList.toggle('is-active', slideIndex === current));
+    chapters.forEach((chapter, chapterIndex) => chapter.classList.toggle('is-current', chapterIndex === current));
+    currentCount.textContent = pad(current);
+    timeReadout.textContent = readouts[current];
+    progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+    screen.setAttribute('aria-label', `Trailer, kadr ${current + 1} z ${slides.length}`);
   }
 
   async function playVoice(index) {
     if (muted) {
       setStatus('LEKTOR / WYCISZONY');
+      if (running) scheduleSilentNext();
       return;
     }
     const voice = voices[index];
@@ -50,36 +64,30 @@
       await voice.play();
       setStatus('LEKTOR / W TRAKCIE');
     } catch {
-      setStatus('LEKTOR / KLIKNIJ START');
+      setStatus('LEKTOR / BRAK ODTWARZANIA');
+      if (running) scheduleSilentNext();
     }
   }
 
-  function render(index, narration = false) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, slideIndex) => slide.classList.toggle('is-active', slideIndex === current));
-    chapters.forEach((chapter, chapterIndex) => chapter.classList.toggle('is-current', chapterIndex === current));
-    currentCount.textContent = pad(current);
-    timeReadout.textContent = readouts[current];
-    progress.style.width = `${((current + 1) / slides.length) * 100}%`;
-    screen.setAttribute('aria-label', `Trailer, kadr ${current + 1} z ${slides.length}`);
-    if (narration) playVoice(current);
-  }
-
-  function scheduleNext() {
+  function advanceTrailer() {
     clearTimer();
     if (!running) return;
-    timer = window.setTimeout(() => {
-      if (current === slides.length - 1) {
-        finishTrailer();
-        return;
-      }
-      render(current + 1, true);
-      scheduleNext();
-    }, timings[current]);
+    if (current === slides.length - 1) {
+      finishTrailer();
+      return;
+    }
+    render(current + 1);
+    playVoice(current);
+  }
+
+  function scheduleSilentNext() {
+    clearTimer();
+    if (!running) return;
+    timer = window.setTimeout(advanceTrailer, silentTimings[current]);
   }
 
   function startTrailer(restart = false) {
-    if (restart || current === slides.length - 1) render(0, false);
+    if (restart || current === slides.length - 1) render(0);
     startCard.classList.add('is-hidden');
     running = true;
     document.body.classList.add('is-running');
@@ -87,7 +95,6 @@
     pauseButton.textContent = 'PAUZA';
     playButton.innerHTML = '<span>↻</span><b>OD POCZĄTKU</b>';
     playVoice(current);
-    scheduleNext();
   }
 
   function pauseTrailer() {
@@ -120,7 +127,8 @@
     chapter.addEventListener('click', () => {
       pauseTrailer();
       startCard.classList.add('is-hidden');
-      render(Number(chapter.dataset.jump), true);
+      render(Number(chapter.dataset.jump));
+      playVoice(current);
       document.querySelector('#trailer').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
@@ -131,7 +139,11 @@
     muteButton.setAttribute('aria-pressed', String(muted));
     muteButton.textContent = muted ? 'DŹWIĘK: WYŁ.' : 'DŹWIĘK: WŁ.';
     setStatus(muted ? 'LEKTOR / WYCISZONY' : (running ? 'LEKTOR / W TRAKCIE' : 'LEKTOR / GOTOWY'));
-    if (!muted && running) playVoice(current);
+    if (running) {
+      clearTimer();
+      if (muted) scheduleSilentNext();
+      else playVoice(current);
+    }
   });
 
   volume.addEventListener('input', () => {
@@ -141,15 +153,10 @@
 
   window.addEventListener('keydown', (event) => {
     if (event.target instanceof Element && event.target.matches('input')) return;
-    if (event.key === 'ArrowRight') {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
-      render(current + 1, true);
-      if (running) scheduleNext();
-    }
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      render(current - 1, true);
-      if (running) scheduleNext();
+      render(current + (event.key === 'ArrowRight' ? 1 : -1));
+      playVoice(current);
     }
     if (event.key === ' ') {
       event.preventDefault();
@@ -157,9 +164,21 @@
     }
   });
 
-  voices.forEach((voice) => {
+  voices.forEach((voice, index) => {
     voice.volume = Number(volume.value);
-    voice.addEventListener('error', () => setStatus('LEKTOR / PLIK NIEDOSTĘPNY'));
+    voice.addEventListener('ended', () => {
+      // A slide cannot advance until its own spoken line has reached the end.
+      if (!running || muted || index !== current) return;
+      setStatus('LEKTOR / WYBRZMIAŁO');
+      clearTimer();
+      timer = window.setTimeout(advanceTrailer, postNarrationHold);
+    });
+    voice.addEventListener('error', () => {
+      if (index !== current) return;
+      setStatus('LEKTOR / PLIK NIEDOSTĘPNY');
+      if (running) scheduleSilentNext();
+    });
   });
-  render(0, false);
+
+  render(0);
 })();
