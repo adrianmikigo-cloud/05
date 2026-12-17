@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#182358" />
+    <meta name="description" content="PIKO 05 — przykładowa strona o animacji komputerowej z autorskim bohaterem w czterech scenach." />
+    <title>PIKO 05 — animacje komputerowe</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-scene="console">
+    <div class="transition-flash" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <header class="topbar" id="top">
+      <a class="mark" href="#top" aria-label="PIKO 05, początek strony">P</a>
+      <nav aria-label="Nawigacja główna">
+        <a href="#story">Historia</a>
+        <a href="#scenes">Sceny</a>
+        <a href="#effects">Efekty</a>
+      </nav>
+      <div class="controls"><button id="playAll" class="icon-button" type="button" aria-label="Odtwórz całą sekwencję" title="Odtwórz całą sekwencję">▶</button><button id="motionToggle" class="icon-button" type="button" aria-pressed="false" aria-label="Pauza ruchu" title="Pauza ruchu">Ⅱ</button></div>
+    </header>
+
+    <aside class="scene-rail" aria-label="Wybór sceny">
+      <p>SCENY</p>
+      <button class="scene-choice active" data-scene-choice="console" type="button" aria-pressed="true"><span>01</span><b>Start</b></button>
+      <button class="scene-choice" data-scene-choice="run" type="button" aria-pressed="false"><span>02</span><b>Bieg</b></button>
+      <button class="scene-choice" data-scene-choice="build" type="button" aria-pressed="false"><span>03</span><b>Budowa</b></button>
+      <button class="scene-choice" data-scene-choice="dream" type="button" aria-pressed="false"><span>04</span><b>Sen</b></button>
+    </aside>
+
+    <main id="content">
+      <section class="hero" id="story">
+        <div class="hero-copy reveal"><p class="eyebrow">PIKO / MOTION STUDY / 05</p><h1>Od ekranu<br />do <em>wyobraźni.</em></h1><p class="lead">Przykładowa strona dla studia animacji komputerowej. Piko jest autorskim, wygenerowanym bohaterem 3D — pracuje, biegnie, buduje cyfrowe sceny i odpoczywa po długiej podróży.</p><div class="hero-actions"><a href="#scenes" class="primary-button">Wejdź do historii <span>↓</span></a><button class="replay-button" type="button" data-replay="console">↻ Odtwórz start</button></div><p class="caption-line">CZTERY KADRY · JEDEN BOHATER · CSS MOTION</p></div>
+        <figure class="hero-scene scene-console reveal" data-photo="assets/scene-01.jpg" data-caption="Piko przy komputerze — scena startowa">
+          <img src="./assets/scene-01.jpg" width="1200" height="900" alt="Biały robot Piko z niebieskim wizjerem pracuje przy koralowym biurku i komputerze" />
+          <div class="boot-grid"></div><i class="scan-beam"></i><i class="boot-orb"></i>
+          <figcaption><span>01</span> SYSTEM ONLINE</figcaption><button class="open-photo" type="button" aria-label="Powiększ scenę startową">+</button>
+        </figure>
+      </section>
+
+      <section class="intro-band"><p>Animacja komputerowa nie zaczyna się od ruchu. <em>Zaczyna się od postaci.</em></p><span>✦</span></section>
+
+      <section class="story-section" id="scenes">
+        <div class="section-head reveal"><p class="eyebrow">CZTERY SCENY / OŚEM EFEKTÓW</p><h2>Jedna postać.<br /><em>Różne</em> energie.</h2><p>Każdy rozdział ma własny kolor, charakter i dwa efekty animacji. Przyciski pozwalają uruchomić daną scenę ponownie w dowolnym momencie.</p></div>
+
+        <article class="story-card card-run reveal" id="runScene" data-photo="assets/scene-02.jpg" data-caption="Piko biegnie przez kolorowy cyfrowy korytarz">
+          <div class="story-visual"><img src="./assets/scene-02.jpg" width="1200" height="900" alt="Piko biegnie przez jasny kolorowy korytarz z geometrycznych paneli" /><div class="speed-lines"><i></i><i></i><i></i><i></i></div><div class="camera-frame"></div></div>
+          <div class="story-copy"><span>02 / BIEG</span><h3>Ruch dostaje<br />swój <em>kierunek.</em></h3><p>Piko opuszcza stanowisko i biegnie przez cyfrowy tunel. Ślady prędkości oraz ruch kamery wzmacniają jedno proste wrażenie: scena jest w drodze.</p><div><button class="replay-button" type="button" data-replay="run">↻ Uruchom bieg</button><button class="scene-link" type="button" data-scene-jump="run">Wybierz kolor biegu →</button></div></div>
+          <button class="open-photo" type="button" aria-label="Powiększ scenę biegu">+</button>
+        </article>
+
+        <article class="story-card card-build reveal" id="buildScene" data-photo="assets/scene-03.jpg" data-caption="Piko buduje cyfrowy interfejs wśród orbitujących kart">
+          <div class="story-copy"><span>03 / BUDOWA</span><h3>Elementy zaczynają<br />ze sobą <em>rozmawiać.</em></h3><p>W trzeciej scenie Piko układa warstwy interfejsu. Orbitujące linie i unoszące się karty pokazują relacje między ruchem, strukturą oraz informacją.</p><div><button class="replay-button" type="button" data-replay="build">↻ Uruchom budowę</button><button class="scene-link" type="button" data-scene-jump="build">Wybierz kolor budowy →</button></div></div>
+          <div class="story-visual"><img src="./assets/scene-03.jpg" width="1200" height="900" alt="Piko stoi przy pływających przezroczystych panelach interfejsu" /><i class="orbit-line orbit-one"></i><i class="orbit-line orbit-two"></i><i class="float-card float-a"></i><i class="float-card float-b"></i></div>
+          <button class="open-photo" type="button" aria-label="Powiększ scenę budowy">+</button>
+        </article>
+
+        <article class="story-card card-dream reveal" id="dreamScene" data-photo="assets/scene-04.jpg" data-caption="Piko odpoczywa na chmurze pod cyfrową zorzą">
+          <div class="story-visual"><img src="./assets/scene-04.jpg" width="1200" height="900" alt="Piko siedzi na chmurze pod zielono fioletową cyfrową zorzą" /><i class="aurora a-one"></i><i class="aurora a-two"></i><i class="spark s-one"></i><i class="spark s-two"></i><i class="spark s-three"></i></div>
+          <div class="story-copy"><span>04 / SEN</span><h3>Po ruchu zostaje<br /><em>światło.</em></h3><p>Ostatni rozdział zwalnia tempo. Płynące wstęgi zorzy i delikatne iskry domykają historię, dając użytkownikowi spokojną scenę końcową.</p><div><button class="replay-button" type="button" data-replay="dream">↻ Uruchom aurorę</button><button class="scene-link" type="button" data-scene-jump="dream">Wybierz kolor snu →</button></div></div>
+          <button class="open-photo" type="button" aria-label="Powiększ scenę snu">+</button>
+        </article>
+      </section>
+
+      <section class="effects-section" id="effects">
+        <div class="effects-copy reveal"><p class="eyebrow">EFEKTY W UŻYCIU</p><h2>Ruch, który<br /><em>opowiada.</em></h2><p>Ta przykładowa strona łączy osiem efektów: skan uruchomienia, puls punktu, ślady prędkości, ruch kamery, orbity, pływające karty, aurorę i migotanie iskier.</p><button id="replayEffects" class="primary-button" type="button">Odtwórz sekwencję <span>↻</span></button></div>
+        <div class="effect-list reveal"><article><span>01</span><b>Skan i puls</b><p>Rozpoczynają scenę pracy przy komputerze.</p></article><article><span>02</span><b>Prędkość i kadr</b><p>Wspólnie prowadzą postać przez tunel.</p></article><article><span>03</span><b>Orbity i warstwy</b><p>Budują przestrzeń dookoła interfejsu.</p></article><article><span>04</span><b>Aurora i iskry</b><p>Domykają historię spokojnym światłem.</p></article></div>
+      </section>
+
+      <section class="ending reveal"><p class="eyebrow">PIKO 05 / KONIEC SEKWENCJI</p><h2>Komputerowa animacja<br />może być <em>opowieścią.</em></h2><p>Piko pokazuje jedynie przykładowy kierunek: spójny bohater, dobrze dobrane kolory, obrazy 3D oraz lekkie efekty CSS, które można wielokrotnie odtwarzać.</p><a href="#top" class="primary-button">Wróć do startu <span>↑</span></a></section>
+    </main>
+
+    <footer><a class="mark" href="#top" aria-label="Wróć do początku">P</a><p>PIKO 05 · autorska demonstracja komputerowej animacji</p><a href="./README.md">Opis techniczny</a></footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Powiększona scena"><button class="lightbox-close" type="button" aria-label="Zamknij podgląd">×</button><img id="lightboxImage" src="" alt="" /><p id="lightboxCaption"></p></dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>
