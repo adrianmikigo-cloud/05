@@ -206,6 +206,9 @@ jobs:
           # RUCH 03 — original five-page atlas of ten animation effects.
           mkdir -p "$PAGES_ARTIFACT/03"
           cp -R 03/. "$PAGES_ARTIFACT/03/"
+          # FRAME 04 — original long-form photographic animation showcase.
+          mkdir -p "$PAGES_ARTIFACT/04"
+          cp -R 04/. "$PAGES_ARTIFACT/04/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,

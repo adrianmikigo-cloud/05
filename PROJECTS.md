@@ -32,6 +32,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **MOTION LAB** | *Motion Lab — demonstracja interfejsu* | `motion-lab/` | LABORATORIUM | Autorski landing page prezentujący ruch, mikrointerakcje i efekty interfejsu |
 | **KOLOR 02** | *KOLOR 02 — cztery barwne podstrony* | `02/` | LABORATORIUM | Autorska, wielostronicowa prezentacja palet, przejść i lekkich animacji |
 | **RUCH 03** | *RUCH 03 — atlas dziesięciu efektów* | `03/` | LABORATORIUM | Pięć kolorowych podstron z dziesięcioma autorskimi efektami animacji |
+| **FRAME 04** | *FRAME 04 — fotografia w ruchu* | `04/` | LABORATORIUM | Długa strona z lokalnymi zdjęciami stockowymi i dziesięcioma efektami fotograficznymi |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
