@@ -9,7 +9,7 @@ Po wyborze profilu ruchu i kliknięciu startu strona przechodzi w pełny ekran. 
 - pełnoekranowa animacja;
 - aktualna kwestia lektora jako **biały napis filmowy bez tła**.
 
-Tekst jest wyświetlany bez białego pola, ramki czy panelu. Dla czytelności ma klasyczny efekt kinowych napisów: jasne litery, ciemny obrys i wielowarstwowy cień nałożony bezpośrednio na obraz. Nie przyciemnia przy tym zdjęcia ani nie zakrywa animacji.
+Tekst jest wyświetlany bez białego pola, ramki czy panelu. Używa prostego, uniwersalnego kroju `Arial Narrow` / `Helvetica Neue` / Arial, większej wysokości wiersza oraz wyłącznie lekkiego pojedynczego cienia dla czytelności. Nie ma obrysu ani ozdobnych efektów, nie przyciemnia zdjęcia i nie zakrywa animacji.
 
 Każdy kolejny kadr czeka na zakończenie całej kwestii lektora i krótką pauzę na puentę.
 
