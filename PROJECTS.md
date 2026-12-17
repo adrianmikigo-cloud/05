@@ -30,6 +30,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **PRAWO PDF** | *Publiczna biblioteka aktów prawnych* | `PrawoPDF/` | NARZĘDZIA | Katalog aktów, spisy treści, wyszukiwarka i plan rozbudowy |
 | **INSTRUKCJE PDF** | *Instrukcje obsługi i serwisowania* | `InstrukcjePDF/` | NARZĘDZIA | Publiczne, źródłowe przewodniki użytkownika i serwisowe |
 | **MOTION LAB** | *Motion Lab — demonstracja interfejsu* | `motion-lab/` | LABORATORIUM | Autorski landing page prezentujący ruch, mikrointerakcje i efekty interfejsu |
+| **KOLOR 02** | *KOLOR 02 — cztery barwne podstrony* | `02/` | LABORATORIUM | Autorska, wielostronicowa prezentacja palet, przejść i lekkich animacji |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |

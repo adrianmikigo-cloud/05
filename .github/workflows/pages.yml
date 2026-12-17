@@ -200,6 +200,9 @@ jobs:
           # MOTION LAB — original static showcase of interface effects and motion.
           mkdir -p "$PAGES_ARTIFACT/motion-lab"
           cp -R motion-lab/. "$PAGES_ARTIFACT/motion-lab/"
+          # KOLOR 02 — original multi-page colour and transition showcase.
+          mkdir -p "$PAGES_ARTIFACT/02"
+          cp -R 02/. "$PAGES_ARTIFACT/02/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,
