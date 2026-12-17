@@ -29,6 +29,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **ŚLAD DŹWIĘKU** | *Ślad Dźwięku* | `slad-dzwieku/` | MUSIC | Eksperyment dźwiękowy: tło i efekty strony |
 | **PRAWO PDF** | *Publiczna biblioteka aktów prawnych* | `PrawoPDF/` | NARZĘDZIA | Katalog aktów, spisy treści, wyszukiwarka i plan rozbudowy |
 | **INSTRUKCJE PDF** | *Instrukcje obsługi i serwisowania* | `InstrukcjePDF/` | NARZĘDZIA | Publiczne, źródłowe przewodniki użytkownika i serwisowe |
+| **MOTION LAB** | *Motion Lab — demonstracja interfejsu* | `motion-lab/` | LABORATORIUM | Autorski landing page prezentujący ruch, mikrointerakcje i efekty interfejsu |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |

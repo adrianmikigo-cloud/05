@@ -197,6 +197,9 @@ jobs:
           # INSTRUKCJE PDF — public, source-linked user and service guides.
           mkdir -p "$PAGES_ARTIFACT/InstrukcjePDF"
           cp -R InstrukcjePDF/. "$PAGES_ARTIFACT/InstrukcjePDF/"
+          # MOTION LAB — original static showcase of interface effects and motion.
+          mkdir -p "$PAGES_ARTIFACT/motion-lab"
+          cp -R motion-lab/. "$PAGES_ARTIFACT/motion-lab/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,

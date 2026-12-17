@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b12" />
+    <meta name="description" content="Motion Lab — autorska strona demonstracyjna prezentująca mikrointerakcje, ruch, warstwy i efekty interfejsu." />
+    <title>Motion Lab — demonstracja interfejsu</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="Motion Lab — początek strony">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>MOTION LAB</span>
+      </a>
+      <nav aria-label="Nawigacja główna">
+        <a href="#effects">Efekty</a>
+        <a href="#flow">Przepływ</a>
+        <a href="#about">O projekcie</a>
+      </nav>
+      <a class="header-action" href="#effects">Zobacz demo <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="content">
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> PRZYKŁADOWA STRONA / 01</p>
+          <h1>Pomysły<br />wprawione <em>w ruch.</em></h1>
+          <p class="hero-lead">Autorska strona demonstracyjna inspirowana współczesnym układem technologicznego landing page. Pokazuje, jak typografia, przestrzeń i subtelne interakcje mogą prowadzić odbiorcę przez treść.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#effects">Odkryj efekty <span aria-hidden="true">↓</span></a>
+            <button class="button ghost" id="toggleMotion" type="button" aria-pressed="false">Pauza ruchu</button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Interaktywna, abstrakcyjna wizualizacja przepływu informacji">
+          <div class="visual-label label-one"><span>01</span> sygnał wejściowy</div>
+          <div class="visual-label label-two"><span>02</span> ruch i rytm</div>
+          <div class="visual-label label-three"><span>03</span> gotowy efekt</div>
+          <div class="grid-plane"></div>
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="wire wire-one"></div>
+          <div class="wire wire-two"></div>
+          <div class="wire wire-three"></div>
+          <div class="stage-card card-a"><span class="card-index">A</span><b>Wejście</b><small>krótka wiadomość</small></div>
+          <div class="stage-card card-b"><span class="card-index">B</span><b>Struktura</b><small>hierarchia i rytm</small></div>
+          <div class="stage-card card-c"><span class="card-index">C</span><b>Ruch</b><small>interakcja odbiorcy</small></div>
+          <div class="visual-caption">Przesuń kursor po wizualizacji</div>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="Lista cech demonstracji">
+        <div class="ticker-track">
+          <span>ORYGINALNY KOD <i>✦</i></span><span>CSS MOTION <i>✦</i></span><span>RESPONSYWNY UKŁAD <i>✦</i></span><span>BEZ ZEWNĘTRZNYCH BIBLIOTEK <i>✦</i></span><span>ORYGINALNY KOD <i>✦</i></span><span>CSS MOTION <i>✦</i></span><span>RESPONSYWNY UKŁAD <i>✦</i></span><span>BEZ ZEWNĘTRZNYCH BIBLIOTEK <i>✦</i></span>
+        </div>
+      </section>
+
+      <section class="effects-section" id="effects">
+        <div class="section-intro reveal">
+          <p class="eyebrow"><span></span> INTERFEJS / 02</p>
+          <h2>Efekty użyte<br />na stronie.</h2>
+          <p>Każdy efekt wspiera orientację albo buduje odczucie głębi. Nie jest potrzebny zewnętrzny framework, obraz ani film — całość powstaje z HTML, CSS i niewielkiej ilości JavaScriptu.</p>
+        </div>
+
+        <div class="effects-grid">
+          <article class="effect-card tilt-card reveal">
+            <div class="effect-no">01</div>
+            <div class="mini-scene glow-scene"><span></span><span></span><span></span></div>
+            <h3>Światło kursora</h3>
+            <p>Delikatna poświata reaguje na pozycję wskaźnika i prowadzi uwagę bez przeszkadzania treści.</p>
+            <button class="card-button" type="button" data-effect="glow">Podświetl efekt <span>↗</span></button>
+          </article>
+          <article class="effect-card tilt-card reveal">
+            <div class="effect-no">02</div>
+            <div class="mini-scene line-scene"><i></i><i></i><i></i><b></b></div>
+            <h3>Żywe połączenia</h3>
+            <p>Animowane linie porządkują relacje pomiędzy elementami, modułami i etapami procesu.</p>
+            <button class="card-button" type="button" data-effect="lines">Uruchom przepływ <span>↗</span></button>
+          </article>
+          <article class="effect-card tilt-card reveal">
+            <div class="effect-no">03</div>
+            <div class="mini-scene type-scene"><b>01</b><i></i><i></i><i></i></div>
+            <h3>Rytm typografii</h3>
+            <p>Duże, spokojne nagłówki są równoważone przez małe etykiety, numerację i opis pomocniczy.</p>
+            <button class="card-button" type="button" data-effect="type">Pokaż rytm <span>↗</span></button>
+          </article>
+          <article class="effect-card tilt-card reveal">
+            <div class="effect-no">04</div>
+            <div class="mini-scene depth-scene"><i></i><i></i><i></i></div>
+            <h3>Warstwy głębi</h3>
+            <p>Przezroczystość, przesunięcie i łagodny cień tworzą przestrzeń bez ciężkich grafik.</p>
+            <button class="card-button" type="button" data-effect="depth">Przesuń warstwy <span>↗</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="flow-section" id="flow">
+        <div class="flow-heading reveal">
+          <p class="eyebrow"><span></span> PRZEPŁYW / 03</p>
+          <h2>Od pierwszego spojrzenia<br />do jasnego działania.</h2>
+        </div>
+        <div class="flow-steps">
+          <article class="flow-step reveal">
+            <span class="step-number">01</span>
+            <div><h3>Przyciągnij uwagę</h3><p>Mocny nagłówek, jeden prosty komunikat i jeden wyraźny kolejny krok.</p></div>
+          </article>
+          <article class="flow-step reveal">
+            <span class="step-number">02</span>
+            <div><h3>Wyjaśnij wartość</h3><p>Karty przedstawiają cechy w krótkiej, skanowalnej formie i pozwalają wejść głębiej.</p></div>
+          </article>
+          <article class="flow-step reveal">
+            <span class="step-number">03</span>
+            <div><h3>Wzmocnij decyzję</h3><p>Ruch jest oszczędny: pojawia się wtedy, gdy użytkownik wchodzi w interakcję albo przewija stronę.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-panel reveal">
+          <p class="eyebrow"><span></span> DEMONSTRACJA / 04</p>
+          <h2>Szablon jako kierunek,<br /><em>nie kopia.</em></h2>
+          <p>Ta strona jest niezależną realizacją demonstracyjną. Wykorzystuje ogólny kierunek: ciemną scenę, wyrazistą typografię i technologiczny rytm — bez kopiowania cudzej nazwy, tekstów, obrazów, logo ani kodu.</p>
+          <a class="button primary" href="#top">Wróć na początek <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="about-metrics reveal" aria-label="Parametry demonstracji">
+          <div><strong data-counter="100">0</strong><span>% autorskiego kodu</span></div>
+          <div><strong data-counter="0">0</strong><span>zewnętrznych bibliotek</span></div>
+          <div><strong data-counter="4">0</strong><span>interaktywne efekty</span></div>
+          <div><strong data-counter="1">0</strong><span>statyczna strona Pages</span></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>MOTION LAB</span></a>
+      <p>Przykładowa strona demonstracyjna · GitHub Pages</p>
+      <a href="#top">Na górę ↑</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
