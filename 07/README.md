@@ -4,14 +4,16 @@
 
 ## Zawartość
 
-- pięć nowych, lokalnych ilustracji Piko (`assets/frame-01.jpg`–`frame-05.jpg`),
+- dziewięć nowych, lokalnych ilustracji Piko (`assets/frame-01.jpg`–`frame-05.jpg` i `assets/plus-01.jpg`–`plus-04.jpg`),
 - automatyczny hero deck z ręcznym wyborem pięciu ujęć,
 - radar scen z wyraźnym przejściem obrazu i opisu,
 - pozioma półka kadrów: touchpad/palec, pasek przewijania, przyciski i klawiatura,
 - laboratorium pięciu efektów: puls, orbita, migawka, wstęga i bloom oraz funkcja pełnej próby,
 - klasyczny atlas obrazów z lightboxem i przełączanym układem,
 - 12-sekundowy mikro-montaż z pięcioma stacjami i ręcznym wyborem etapu,
-- boczny panel **STYLE**: osiem zapamiętywanych profili kolorystycznych oraz trzy przełączane układy strony,
+- boczny panel **STYLE**: dwanaście zapamiętywanych profili kolorystycznych oraz trzy przełączane układy strony,
+- mikser CHROMA z czterema materiałami, suwakiem energii, akcentami kolorów i odtwarzaniem pełnego miksu,
+- drugi automatyczny pokaz „Fala koloru” z pauzą, kropkami, strzałkami i klawiaturą,
 - globalna kontrola pauzy i odtwarzania.
 
 ## Technologia

@@ -31,6 +31,16 @@ const labStatus = document.getElementById('labStatus');
 const labNotice = document.getElementById('labNotice');
 const effectButtons = [...document.querySelectorAll('[data-effect-choice]')];
 const runLab = document.getElementById('runLab');
+const chromaStage = document.getElementById('chromaStage');
+const chromaImage = document.getElementById('chromaImage');
+const chromaCode = document.getElementById('chromaCode');
+const chromaLabel = document.getElementById('chromaLabel');
+const chromaNotice = document.getElementById('chromaNotice');
+const chromaButtons = [...document.querySelectorAll('[data-chroma-choice]')];
+const sparkButtons = [...document.querySelectorAll('.spark-swatches [data-spark]')];
+const energyRange = document.getElementById('energyRange');
+const energyOutput = document.getElementById('energyOutput');
+const playChroma = document.getElementById('playChroma');
 const atlasGrid = document.getElementById('atlasGrid');
 const atlasShuffle = document.getElementById('atlasShuffle');
 const timelineStage = document.getElementById('timelineStage');
@@ -41,6 +51,13 @@ const timelineTime = document.getElementById('timelineTime');
 const timelineStops = [...document.querySelectorAll('#timelineStops [data-stop]')];
 const startTimeline = document.getElementById('startTimeline');
 const stopTimeline = document.getElementById('stopTimeline');
+const waveStage = document.getElementById('waveStage');
+const waveImages = [...document.querySelectorAll('.wave-slides img')];
+const waveDots = [...document.querySelectorAll('[data-wave]')];
+const waveNumber = document.getElementById('waveNumber');
+const waveTitleText = document.getElementById('waveTitleText');
+const waveTime = document.getElementById('waveTime');
+const waveToggle = document.getElementById('waveToggle');
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightboxImage');
 const lightboxCaption = document.getElementById('lightboxCaption');
@@ -67,6 +84,18 @@ const effects = {
   ribbon:{ code:'04 / WSTĘGA', status:'ŚLAD PROWADZI', image:'./assets/frame-04.jpg', notice:'MODUŁ 04 GOTOWY / WSTĘGA PRZESUWA KADR' },
   bloom:{ code:'05 / BLOOM', status:'KOLOR ROŚNIE', image:'./assets/frame-01.jpg', notice:'MODUŁ 05 GOTOWY / BLOOM ROZŚWIETLA SCENĘ' },
 };
+const chromaModes = {
+  flare:{ code:'01 / FLARE', label:'ŚWIATŁO STARTU', image:'./assets/plus-01.jpg', notice:'MATERIAŁ 01 / ŚWIATŁO STARTU' },
+  gate:{ code:'02 / BRAMA', label:'PORTALE W RUCHU', image:'./assets/plus-02.jpg', notice:'MATERIAŁ 02 / KOLOROWE PORTALE' },
+  cloud:{ code:'03 / CHMURA', label:'POGODA NA ŻYCZENIE', image:'./assets/plus-03.jpg', notice:'MATERIAŁ 03 / MIĘKKA POGODA' },
+  dance:{ code:'04 / TANIEC', label:'NEONOWY RYTM', image:'./assets/plus-04.jpg', notice:'MATERIAŁ 04 / SCENA TAŃCA' },
+};
+const waveScenes = [
+  { title:'START ŚWIATŁA', image:'./assets/plus-01.jpg' },
+  { title:'PRZEJŚCIE PRZEZ BRAMĘ', image:'./assets/plus-02.jpg' },
+  { title:'POGODA KOLORU', image:'./assets/plus-03.jpg' },
+  { title:'RYTM NEONU', image:'./assets/plus-04.jpg' },
+];
 const timelineScenes = [
   { image:'./assets/frame-01.jpg', label:'ZBIERZ RYTM', time:'00:00' },
   { image:'./assets/frame-02.jpg', label:'USTAW FORMĘ', time:'00:03' },
@@ -74,10 +103,14 @@ const timelineScenes = [
   { image:'./assets/frame-04.jpg', label:'PODKRĘĆ PRĘDKOŚĆ', time:'00:09' },
   { image:'./assets/frame-05.jpg', label:'ZMIEŃ PERSPEKTYWĘ', time:'00:12' },
 ];
-const themeNames = { signal:'SYGNAŁ', ice:'LODOWY', mango:'MANGO', moss:'MECH', dusk:'ZMIERZCH', pop:'POP', ink:'ATRAMENT', mono:'MONO' };
+const themeNames = { signal:'SYGNAŁ', ice:'LODOWY', mango:'MANGO', moss:'MECH', dusk:'ZMIERZCH', pop:'POP', ink:'ATRAMENT', mono:'MONO', solar:'SOLARYS', lagoon:'LAGUNA', candy:'CANDY', clay:'GLINA' };
 const layoutNames = { split:'DWIE KOLUMNY', stack:'STOS', wide:'SZEROKI KADR' };
 let heroIndex = 0;
 let heroTimer;
+let chromaTimers = [];
+let waveTimer;
+let waveIndex = 0;
+let wavePaused = false;
 let labTimers = [];
 let timelineTimers = [];
 let timelinePlaying = false;
@@ -175,6 +208,47 @@ runLab.addEventListener('click', () => {
   labNotice.textContent = 'PEŁNA PRÓBA W TOKU / PIĘĆ MODUŁÓW';
 });
 
+function clearChromaTimers() { chromaTimers.forEach((timer) => window.clearTimeout(timer)); chromaTimers = []; }
+function selectChroma(mode, preserveTimers = false) {
+  const config = chromaModes[mode]; if (!config) return;
+  if (!preserveTimers) clearChromaTimers();
+  chromaButtons.forEach((button) => button.classList.toggle('active', button.dataset.chromaChoice === mode));
+  chromaStage.dataset.chroma = mode; chromaImage.src = config.image; chromaImage.alt = config.label;
+  chromaCode.textContent = config.code; chromaLabel.textContent = config.label; chromaNotice.textContent = `${config.notice} / ENERGIA ${energyRange.value}%`;
+  chromaStage.classList.remove('is-mixing'); void chromaStage.offsetWidth; chromaStage.classList.add('is-mixing');
+  chromaTimers.push(window.setTimeout(() => chromaStage.classList.remove('is-mixing'), 1600));
+}
+chromaButtons.forEach((button) => button.addEventListener('click', () => selectChroma(button.dataset.chromaChoice)));
+energyRange.addEventListener('input', () => {
+  const value = Number(energyRange.value); chromaStage.style.setProperty('--energy', String(value / 100)); energyOutput.value = `${value}%`; chromaNotice.textContent = `ENERGIA USTAWIONA / ${value}%`;
+});
+sparkButtons.forEach((button) => button.addEventListener('click', () => {
+  sparkButtons.forEach((item) => item.classList.toggle('active', item === button)); chromaStage.dataset.spark = button.dataset.spark; chromaNotice.textContent = `AKCENT ${button.dataset.spark.toUpperCase()} / GOTOWY`;
+}));
+playChroma.addEventListener('click', () => {
+  if (motionPaused) setMotion(false);
+  clearChromaTimers(); const modes = Object.keys(chromaModes);
+  modes.forEach((mode,index) => chromaTimers.push(window.setTimeout(() => selectChroma(mode, true), index * 1200)));
+  chromaNotice.textContent = 'MIKS W TOKU / CZTERY MATERIAŁY';
+});
+
+function showWave(index) {
+  waveIndex = (index + waveScenes.length) % waveScenes.length;
+  const scene = waveScenes[waveIndex];
+  waveImages.forEach((image,imageIndex) => image.classList.toggle('active', imageIndex === waveIndex));
+  waveDots.forEach((dot,dotIndex) => { const active = dotIndex === waveIndex; dot.classList.toggle('active', active); dot.setAttribute('aria-selected', String(active)); });
+  waveNumber.textContent = String(waveIndex + 1).padStart(2,'0'); waveTitleText.textContent = scene.title; waveTime.textContent = wavePaused ? 'PAUZA' : 'AUTOPLAY';
+  waveStage.classList.remove('is-running'); void waveStage.offsetWidth; if (!wavePaused) waveStage.classList.add('is-running');
+}
+function scheduleWave() { window.clearInterval(waveTimer); if (!wavePaused && !motionPaused) waveTimer = window.setInterval(() => showWave(waveIndex + 1), 4600); }
+function pauseWave() { wavePaused = true; window.clearInterval(waveTimer); waveStage.classList.remove('is-running'); waveTime.textContent = 'PAUZA'; waveToggle.setAttribute('aria-pressed','true'); waveToggle.innerHTML = '<span aria-hidden="true">▶</span> WZNÓW'; }
+function resumeWave() { wavePaused = false; waveToggle.setAttribute('aria-pressed','false'); waveToggle.innerHTML = '<span aria-hidden="true">Ⅱ</span> PAUZA'; showWave(waveIndex); scheduleWave(); }
+document.getElementById('wavePrev').addEventListener('click', () => { showWave(waveIndex - 1); scheduleWave(); });
+document.getElementById('waveNext').addEventListener('click', () => { showWave(waveIndex + 1); scheduleWave(); });
+waveDots.forEach((button) => button.addEventListener('click', () => { showWave(Number(button.dataset.wave)); scheduleWave(); }));
+waveToggle.addEventListener('click', () => wavePaused ? resumeWave() : pauseWave());
+waveStage.addEventListener('keydown', (event) => { if (event.key === 'ArrowLeft') { event.preventDefault(); showWave(waveIndex - 1); scheduleWave(); } if (event.key === 'ArrowRight') { event.preventDefault(); showWave(waveIndex + 1); scheduleWave(); } if (event.key === ' ') { event.preventDefault(); wavePaused ? resumeWave() : pauseWave(); } });
+
 atlasShuffle.addEventListener('click', () => {
   atlasGrid.classList.toggle('shuffled');
   atlasShuffle.innerHTML = atlasGrid.classList.contains('shuffled') ? 'Przywróć układ <span>↺</span>' : 'Przemieszaj układ <span>↻</span>';
@@ -214,23 +288,24 @@ function setMotion(paused) {
   motionPaused = paused; body.classList.toggle('motion-paused', paused);
   motionToggle.textContent = paused ? '▶' : 'Ⅱ'; motionToggle.title = paused ? 'Wznów ruch' : 'Pauza ruchu'; motionToggle.setAttribute('aria-label', motionToggle.title); motionToggle.setAttribute('aria-pressed', String(paused));
   localStorage.setItem('piko-07-motion-paused', String(paused));
-  if (paused) { window.clearInterval(heroTimer); stopTimelineSequence(); clearLabTimers(); }
-  else scheduleHero();
+  if (paused) { window.clearInterval(heroTimer); window.clearInterval(waveTimer); waveStage.classList.remove('is-running'); stopTimelineSequence(); clearLabTimers(); clearChromaTimers(); }
+  else { scheduleHero(); if (!wavePaused) { showWave(waveIndex); scheduleWave(); } }
 }
 function replayIntro() {
   body.classList.remove('intro-replay'); void body.offsetWidth; body.classList.add('intro-replay'); window.setTimeout(() => body.classList.remove('intro-replay'), 1000);
 }
 function globalSequence() {
   if (motionPaused) setMotion(false);
-  showHero(0); selectRadar(0); selectEffect('pulse'); startTimelineSequence(); replayIntro();
+  showHero(0); selectRadar(0); selectEffect('pulse'); selectChroma('flare'); showWave(0); scheduleWave(); startTimelineSequence(); replayIntro();
 }
 motionToggle.addEventListener('click', () => setMotion(!motionPaused));
 introReplay.addEventListener('click', replayIntro); globalReplay.addEventListener('click', globalSequence);
 
 const observer = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold:.12 });
 document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-document.addEventListener('visibilitychange', () => { if (document.hidden) window.clearInterval(heroTimer); else if (!motionPaused) scheduleHero(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { window.clearInterval(heroTimer); window.clearInterval(waveTimer); } else if (!motionPaused) { scheduleHero(); if (!wavePaused) scheduleWave(); } });
 
 selectTheme(localStorage.getItem('piko-07-theme') || 'signal');
 selectLayout(localStorage.getItem('piko-07-layout') || 'split');
-if (localStorage.getItem('piko-07-motion-paused') === 'true') setMotion(true); else scheduleHero();
+showWave(0);
+if (localStorage.getItem('piko-07-motion-paused') === 'true') setMotion(true); else { scheduleHero(); scheduleWave(); }

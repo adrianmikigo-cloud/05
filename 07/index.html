@@ -23,6 +23,10 @@
       <button class="theme-option" data-theme-choice="pop" type="button"><i></i><span>POP</span><b>róż / limonka</b></button>
       <button class="theme-option" data-theme-choice="ink" type="button"><i></i><span>ATRAMENT</span><b>granat / biel</b></button>
       <button class="theme-option" data-theme-choice="mono" type="button"><i></i><span>MONO</span><b>czerń / kość</b></button>
+      <button class="theme-option" data-theme-choice="solar" type="button"><i></i><span>SOLARYS</span><b>słońce / błękit</b></button>
+      <button class="theme-option" data-theme-choice="lagoon" type="button"><i></i><span>LAGUNA</span><b>turkus / atrament</b></button>
+      <button class="theme-option" data-theme-choice="candy" type="button"><i></i><span>CANDY</span><b>malina / wanilia</b></button>
+      <button class="theme-option" data-theme-choice="clay" type="button"><i></i><span>GLINA</span><b>cegła / piasek</b></button>
     </div></div>
     <div class="panel-block"><p class="panel-label">UKŁAD KADRÓW</p><div class="layout-options" role="group" aria-label="Wybierz układ strony">
       <button class="layout-option active" data-layout-choice="split" type="button"><i class="layout-split"></i><span>DWIE KOLUMNY</span></button>
@@ -35,7 +39,7 @@
 
   <header class="topbar">
     <a class="brand" href="#start" aria-label="PIKO 07 — start">P<span>07</span></a>
-    <nav aria-label="Główna nawigacja"><a href="#radar">RADAR</a><a href="#shelf">PÓŁKA</a><a href="#lab">LAB</a><a href="#atlas">ATLAS</a><a href="#finale">FINAŁ</a></nav>
+    <nav aria-label="Główna nawigacja"><a href="#radar">RADAR</a><a href="#shelf">PÓŁKA</a><a href="#lab">LAB</a><a href="#mix">MIKS</a><a href="#atlas">ATLAS</a><a href="#wave">FALA</a><a href="#finale">FINAŁ</a></nav>
     <div class="header-actions"><button class="tiny-button" id="globalReplay" type="button" title="Odtwórz sekwencje" aria-label="Odtwórz sekwencje">↻</button><button class="tiny-button" id="motionToggle" type="button" title="Pauza ruchu" aria-label="Pauza ruchu" aria-pressed="false">Ⅱ</button><button class="style-trigger" id="styleTrigger" type="button" aria-controls="stylePanel" aria-expanded="false">STYLE <span>☰</span></button></div>
   </header>
 
@@ -112,7 +116,15 @@
       </div>
     </section>
 
-    <section class="numbers" aria-label="Parametry katalogu"><div><b>05</b><span>NOWYCH UJĘĆ</span></div><div><b>08</b><span>ZAPISYWANYCH STYLÓW</span></div><div><b>03</b><span>UKŁADY STRONY</span></div><div><b>01</b><span>BOHATER PIKO</span></div></section>
+    <section class="chroma section-shell" id="mix" aria-labelledby="chromaTitle">
+      <div class="chroma-intro reveal"><div><p class="eyebrow"><i></i> 03.5 / MIKSER CHROMA</p><h2 id="chromaTitle">Dodaj więcej<br /><em>do światła.</em></h2></div><p>Nowy stół do mieszania scen działa w czasie rzeczywistym: wybierz jeden z czterech materiałów, ustaw energię i zobacz jak zmieniają się warstwy oraz kadr.</p></div>
+      <div class="chroma-layout">
+        <div class="chroma-stage reveal" id="chromaStage" data-chroma="flare" style="--energy:.72"><img id="chromaImage" src="./assets/plus-01.jpg" width="1200" height="900" alt="Piko uruchamia świetlny samolot" /><div class="chroma-rays"></div><div class="chroma-portal portal-one"></div><div class="chroma-portal portal-two"></div><div class="chroma-particle particle-one"></div><div class="chroma-particle particle-two"></div><div class="chroma-particle particle-three"></div><div class="chroma-readout"><span id="chromaCode">01 / FLARE</span><b id="chromaLabel">ŚWIATŁO STARTU</b></div></div>
+        <div class="chroma-console reveal"><p class="console-label">WYBIERZ MATERIAŁ</p><div class="chroma-buttons" role="tablist" aria-label="Tryby miksera chroma"><button class="active" type="button" data-chroma-choice="flare"><span>01</span> FLARE <i>samolot</i></button><button type="button" data-chroma-choice="gate"><span>02</span> BRAMA <i>portale</i></button><button type="button" data-chroma-choice="cloud"><span>03</span> CHMURA <i>pogoda</i></button><button type="button" data-chroma-choice="dance"><span>04</span> TANIEC <i>neon</i></button></div><label class="energy-control" for="energyRange"><span>ENERGIA SCENY</span><output id="energyOutput">72%</output><input id="energyRange" type="range" min="20" max="100" value="72" /></label><div class="spark-swatches" aria-label="Przełącz akcent koloru"><button class="active" type="button" data-spark="coral" aria-label="Koralowy akcent"></button><button type="button" data-spark="aqua" aria-label="Turkusowy akcent"></button><button type="button" data-spark="lemon" aria-label="Cytrynowy akcent"></button><button type="button" data-spark="violet" aria-label="Fioletowy akcent"></button></div><button class="primary" id="playChroma" type="button">Uruchom miks <b>↻</b></button><p id="chromaNotice" aria-live="polite">MATERIAŁ 01 ZAŁADOWANY / ENERGIA 72%</p></div>
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="Parametry katalogu"><div><b>09</b><span>NOWYCH UJĘĆ</span></div><div><b>12</b><span>ZAPISYWANYCH STYLÓW</span></div><div><b>03</b><span>UKŁADY STRONY</span></div><div><b>01</b><span>BOHATER PIKO</span></div></section>
 
     <section class="atlas section-shell" id="atlas" aria-labelledby="atlasTitle">
       <div class="atlas-copy reveal"><p class="eyebrow"><i></i> 04 / ATLAS</p><h2 id="atlasTitle">Zatrzymaj<br /><em>dowolny moment.</em></h2><p>Tu wszystkie sceny są widoczne jednocześnie. To kontrapunkt dla automatycznych pokazów: spokojna galeria z obrazami, które możesz otworzyć w pełnym kadrze.</p><button class="text-control" id="atlasShuffle" type="button">Przemieszaj układ <span>↻</span></button></div>
@@ -123,6 +135,11 @@
         <button class="atlas-tile tile-wide image-open reveal" data-photo="./assets/frame-02.jpg" data-caption="02 / TEATR — rekwizyty ustawione przez Piko." type="button"><img src="./assets/frame-02.jpg" width="1200" height="900" alt="Piko w papierowym teatrze" /><span>02 / TEATR <b>↗</b></span></button>
         <button class="atlas-tile tile-wide image-open reveal" data-photo="./assets/frame-05.jpg" data-caption="05 / SOCZEWKA — nowe spojrzenie na miniaturowy świat." type="button"><img src="./assets/frame-05.jpg" width="1200" height="900" alt="Piko patrzy przez soczewkę" /><span>05 / SOCZEWKA <b>↗</b></span></button>
       </div>
+    </section>
+
+    <section class="wave" id="wave" aria-labelledby="waveTitle">
+      <div class="wave-copy reveal"><p class="eyebrow"><i></i> 04.5 / FALA KOLORU</p><h2 id="waveTitle">Kolejny obraz<br />nadchodzi <em>sam.</em></h2><p>Drugi, niezależny pokaz działa natychmiast. Zatrzymaj go, wybierz kadr albo przejdź dalej — licznik i pasek prowadzą przez cztery nowe mini-historie.</p><div class="wave-actions"><button class="round-action" id="wavePrev" type="button" aria-label="Poprzedni kadr">←</button><button class="wave-toggle" id="waveToggle" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> PAUZA</button><button class="round-action" id="waveNext" type="button" aria-label="Następny kadr">→</button></div></div>
+      <div class="wave-stage reveal" id="waveStage" tabindex="0" aria-label="Automatyczny pokaz nowych kadrów Piko"><div class="wave-slides"><img class="active" src="./assets/plus-01.jpg" width="1200" height="900" alt="Piko uruchamia papierowy samolot ze światła" /><img src="./assets/plus-02.jpg" width="1200" height="900" alt="Piko przechodzi przez kolorowe portale" /><img src="./assets/plus-03.jpg" width="1200" height="900" alt="Piko maluje pogodę na chmurze" /><img src="./assets/plus-04.jpg" width="1200" height="900" alt="Piko tańczy z kryształowymi postaciami" /></div><div class="wave-shine"></div><div class="wave-meta"><span id="waveNumber">01</span><b id="waveTitleText">START ŚWIATŁA</b><i id="waveTime">AUTOPLAY</i></div><div class="wave-progress"><span id="waveProgress"></span></div><div class="wave-dots" role="tablist" aria-label="Wybór kadru fali"><button class="active" type="button" data-wave="0" aria-selected="true" aria-label="Kadr fali 1"></button><button type="button" data-wave="1" aria-selected="false" aria-label="Kadr fali 2"></button><button type="button" data-wave="2" aria-selected="false" aria-label="Kadr fali 3"></button><button type="button" data-wave="3" aria-selected="false" aria-label="Kadr fali 4"></button></div></div>
     </section>
 
     <section class="timeline" aria-labelledby="timelineTitle">
