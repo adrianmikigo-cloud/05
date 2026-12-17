@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#142260" />
+  <meta name="description" content="PIKO 07 — długi, interaktywny katalog scen i stylów animacji komputerowej." />
+  <title>PIKO 07 — Katalog ruchu</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="signal" data-layout="split">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="color-orb orb-one" aria-hidden="true"></div><div class="color-orb orb-two" aria-hidden="true"></div>
+
+  <aside class="style-panel" id="stylePanel" aria-label="Panel stylów i układów" aria-hidden="true">
+    <div class="panel-head"><div><p>PIKO / 07</p><h2>Stół<br /><em>reżysera.</em></h2></div><button class="panel-close" id="panelClose" type="button" aria-label="Zamknij panel stylów">×</button></div>
+    <div class="panel-block"><p class="panel-label">KOLOR I NASTRÓJ</p><div class="theme-options" role="group" aria-label="Wybierz profil kolorystyczny">
+      <button class="theme-option active" data-theme-choice="signal" type="button"><i></i><span>SYGNAŁ</span><b>koral / kobalt</b></button>
+      <button class="theme-option" data-theme-choice="ice" type="button"><i></i><span>LODOWY</span><b>błękit / mięta</b></button>
+      <button class="theme-option" data-theme-choice="mango" type="button"><i></i><span>MANGO</span><b>złoto / śliwka</b></button>
+      <button class="theme-option" data-theme-choice="moss" type="button"><i></i><span>MECH</span><b>zieleń / krem</b></button>
+      <button class="theme-option" data-theme-choice="dusk" type="button"><i></i><span>ZMIERZCH</span><b>fiolet / morela</b></button>
+      <button class="theme-option" data-theme-choice="pop" type="button"><i></i><span>POP</span><b>róż / limonka</b></button>
+      <button class="theme-option" data-theme-choice="ink" type="button"><i></i><span>ATRAMENT</span><b>granat / biel</b></button>
+      <button class="theme-option" data-theme-choice="mono" type="button"><i></i><span>MONO</span><b>czerń / kość</b></button>
+      <button class="theme-option" data-theme-choice="solar" type="button"><i></i><span>SOLARYS</span><b>słońce / błękit</b></button>
+      <button class="theme-option" data-theme-choice="lagoon" type="button"><i></i><span>LAGUNA</span><b>turkus / atrament</b></button>
+      <button class="theme-option" data-theme-choice="candy" type="button"><i></i><span>CANDY</span><b>malina / wanilia</b></button>
+      <button class="theme-option" data-theme-choice="clay" type="button"><i></i><span>GLINA</span><b>cegła / piasek</b></button>
+      <button class="theme-option" data-theme-choice="azure" type="button"><i></i><span>AZUR</span><b>niebo / atrament</b></button>
+      <button class="theme-option" data-theme-choice="lilac" type="button"><i></i><span>LILIA</span><b>lila / srebro</b></button>
+      <button class="theme-option" data-theme-choice="forest" type="button"><i></i><span>LASER</span><b>las / limonka</b></button>
+      <button class="theme-option" data-theme-choice="ember" type="button"><i></i><span>ŻAR</span><b>ogień / grafit</b></button>
+    </div></div>
+    <div class="panel-block"><p class="panel-label">UKŁAD KADRÓW</p><div class="layout-options" role="group" aria-label="Wybierz układ strony">
+      <button class="layout-option active" data-layout-choice="split" type="button"><i class="layout-split"></i><span>DWIE KOLUMNY</span></button>
+      <button class="layout-option" data-layout-choice="stack" type="button"><i class="layout-stack"></i><span>STOS</span></button>
+      <button class="layout-option" data-layout-choice="wide" type="button"><i class="layout-wide"></i><span>SZEROKI KADR</span></button>
+    </div></div>
+    <div class="panel-foot"><span id="panelStatus">SYGNAŁ / DWIE KOLUMNY</span><button id="resetStyles" type="button">RESETUJ USTAWIENIA ↺</button></div>
+  </aside>
+  <div class="panel-scrim" id="panelScrim" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="PIKO 07 — start">P<span>07</span></a>
+    <nav aria-label="Główna nawigacja"><a href="#radar">RADAR</a><a href="#shelf">PÓŁKA</a><a href="#lab">LAB</a><a href="#mix">MIKS</a><a href="#atlas">ATLAS</a><a href="#wave">FALA</a><a href="#finale">FINAŁ</a></nav>
+    <div class="header-actions"><button class="tiny-button" id="globalReplay" type="button" title="Odtwórz sekwencje" aria-label="Odtwórz sekwencje">↻</button><button class="tiny-button" id="motionToggle" type="button" title="Pauza ruchu" aria-label="Pauza ruchu" aria-pressed="false">Ⅱ</button><button class="style-trigger" id="styleTrigger" type="button" aria-controls="stylePanel" aria-expanded="false">STYLE <span>☰</span></button></div>
+  </header>
+
+  <main id="start">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><i></i> 07 / KATALOG RUCHU</p>
+        <h1 id="heroTitle">Dłużej.<br />Głębiej.<br /><em>Po swojemu.</em></h1>
+        <p class="lead">Siódmy rozdział nie kończy historii Piko — rozszerza ją o szufladę stylów, nowe ujęcia, montaż, półkę kadrów i laboratorium efektów. Każdy przełącznik zmienia coś naprawdę.</p>
+        <div class="hero-actions"><a class="primary" href="#radar">Wejdź do katalogu <b>↓</b></a><button class="text-control" id="introReplay" type="button">Powtórz wejście <span>↻</span></button></div>
+        <div class="hero-key"><span><b>05</b> NOWYCH UJĘĆ</span><span><b>08</b> PROFILI STYLU</span><span><b>03</b> UKŁADY</span></div>
+      </div>
+      <div class="hero-stage reveal">
+        <div class="hero-lines" aria-hidden="true"></div><div class="hero-slice slice-a" aria-hidden="true"></div><div class="hero-slice slice-b" aria-hidden="true"></div>
+        <div class="hero-deck" id="heroDeck" aria-label="Automatyczna sekwencja hero">
+          <img class="active" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko dyryguje kolorową orkiestrą kształtów" />
+          <img src="./assets/frame-02.jpg" width="1200" height="900" alt="Piko buduje mały papierowy teatr" />
+          <img src="./assets/frame-03.jpg" width="1200" height="900" alt="Piko siedzi na księżycu w kosmicznym ogrodzie" />
+          <img src="./assets/frame-04.jpg" width="1200" height="900" alt="Piko jedzie skuterem po świetlnej drodze" />
+          <img src="./assets/frame-05.jpg" width="1200" height="900" alt="Piko patrzy przez wielką soczewkę" />
+        </div>
+        <div class="hero-readout"><span id="heroCount">01 / 05</span><b id="heroCaption">DŹWIĘK KOLORU</b></div>
+        <button class="image-open" data-photo="./assets/frame-01.jpg" data-caption="01 / DŹWIĘK KOLORU — Piko prowadzi orkiestrę świetlnych kształtów." type="button" aria-label="Powiększ aktualny kadr hero">↗</button>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Wybór kadru hero"><button class="active" data-hero="0" type="button" aria-label="Kadr 1" aria-selected="true"></button><button data-hero="1" type="button" aria-label="Kadr 2" aria-selected="false"></button><button data-hero="2" type="button" aria-label="Kadr 3" aria-selected="false"></button><button data-hero="3" type="button" aria-label="Kadr 4" aria-selected="false"></button><button data-hero="4" type="button" aria-label="Kadr 5" aria-selected="false"></button></div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="Cechy katalogu"><div><span>PRZEŁĄCZ STYL</span><b>✦</b><span>PRZESUŃ KADR</span><b>✦</b><span>URUCHOM ŚWIATŁO</span><b>✦</b><span>OTWÓRZ ARCHIWUM</span><b>✦</b><span>PRZEŁĄCZ STYL</span><b>✦</b><span>PRZESUŃ KADR</span><b>✦</b></div></section>
+
+    <section class="radar section-shell" id="radar" aria-labelledby="radarTitle">
+      <div class="section-top reveal"><p class="eyebrow"><i></i> 01 / RADAR UJĘĆ</p><p>WYBIERZ SCENĘ · ZMIEŃ TON</p></div>
+      <div class="radar-grid">
+        <div class="radar-copy reveal"><h2 id="radarTitle">Każda scena<br />ma inny <em>impuls.</em></h2><p>Pięć nowych sytuacji Piko działa jak stacja wyboru. Karty zmieniają obraz, opis i widoczny akcent sceny, a na końcu wykonują wyraźne przejście.</p><div class="radar-tabs" role="tablist" aria-label="Sceny Piko">
+          <button class="active" data-radar="0" type="button" role="tab" aria-selected="true"><span>01</span> ORKIESTRA <i>↗</i></button>
+          <button data-radar="1" type="button" role="tab" aria-selected="false"><span>02</span> TEATR <i>↗</i></button>
+          <button data-radar="2" type="button" role="tab" aria-selected="false"><span>03</span> ORBITA <i>↗</i></button>
+          <button data-radar="3" type="button" role="tab" aria-selected="false"><span>04</span> TRASA <i>↗</i></button>
+          <button data-radar="4" type="button" role="tab" aria-selected="false"><span>05</span> SOCZEWKA <i>↗</i></button>
+        </div></div>
+        <div class="radar-frame reveal" id="radarFrame">
+          <img id="radarImage" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko dyryguje orkiestrą" />
+          <div class="radar-stamp"><span id="radarNumber">01</span><b id="radarName">DŹWIĘK KOLORU</b><p id="radarText">Piko układa rytm z lekkich, świecących obiektów.</p></div>
+          <button class="image-open" id="radarOpen" data-photo="./assets/frame-01.jpg" data-caption="01 / DŹWIĘK KOLORU" type="button" aria-label="Powiększ scenę z radaru">↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf" id="shelf" aria-labelledby="shelfTitle">
+      <div class="shelf-heading section-shell reveal"><div><p class="eyebrow"><i></i> 02 / PÓŁKA KADRÓW</p><h2 id="shelfTitle">Przeciągnij<br /><em>taśmę.</em></h2></div><div><p>Horyzontalna półka nie jest dekoracją. Można ją przesuwać gładzikiem, palcem, paskiem przewijania, strzałkami albo klawiaturą.</p><div class="rail-nav"><button id="railPrev" type="button" aria-label="Przesuń półkę w lewo">←</button><span><b id="railCount">01</b> / 05</span><button id="railNext" type="button" aria-label="Przesuń półkę w prawo">→</button></div></div></div>
+      <div class="scene-rail" id="sceneRail" tabindex="0" aria-label="Pozioma półka pięciu scen">
+        <article class="shelf-card card-yellow"><img src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko i orkiestra kolorów" /><div><span>01</span><h3>Orkiestra</h3><button class="image-open" data-photo="./assets/frame-01.jpg" data-caption="01 / ORKIESTRA — ruch zaczyna się od rytmu." type="button" aria-label="Powiększ Orkiestrę">↗</button></div></article>
+        <article class="shelf-card card-coral"><img src="./assets/frame-02.jpg" width="1200" height="900" alt="Piko buduje teatr" /><div><span>02</span><h3>Teatr</h3><button class="image-open" data-photo="./assets/frame-02.jpg" data-caption="02 / TEATR — małe rekwizyty, wielka scena." type="button" aria-label="Powiększ Teatr">↗</button></div></article>
+        <article class="shelf-card card-violet"><img src="./assets/frame-03.jpg" width="1200" height="900" alt="Piko na kosmicznym księżycu" /><div><span>03</span><h3>Orbita</h3><button class="image-open" data-photo="./assets/frame-03.jpg" data-caption="03 / ORBITA — cichy montaż kosmicznego ogrodu." type="button" aria-label="Powiększ Orbitę">↗</button></div></article>
+        <article class="shelf-card card-blue"><img src="./assets/frame-04.jpg" width="1200" height="900" alt="Piko jedzie na skuterze" /><div><span>04</span><h3>Trasa</h3><button class="image-open" data-photo="./assets/frame-04.jpg" data-caption="04 / TRASA — dynamiczny ruch na świetlnej drodze." type="button" aria-label="Powiększ Trasę">↗</button></div></article>
+        <article class="shelf-card card-mint"><img src="./assets/frame-05.jpg" width="1200" height="900" alt="Piko obserwuje krajobraz przez soczewkę" /><div><span>05</span><h3>Soczewka</h3><button class="image-open" data-photo="./assets/frame-05.jpg" data-caption="05 / SOCZEWKA — kierunek jest bliżej, niż wygląda." type="button" aria-label="Powiększ Soczewkę">↗</button></div></article>
+      </div>
+    </section>
+
+    <section class="lab section-shell" id="lab" aria-labelledby="labTitle">
+      <div class="lab-head reveal"><div><p class="eyebrow"><i></i> 03 / LABORATORIUM</p><h2 id="labTitle">Efekt nie czeka<br />na <em>przewinięcie.</em></h2></div><p>Uruchamiaj moduły pojedynczo lub kliknij pełną próbę. Każdy moduł przestawia scenę laboratorium: kolor, opis, światło oraz ruch warstw.</p></div>
+      <div class="lab-grid">
+        <div class="lab-stage reveal" id="labStage" data-effect="pulse">
+          <div class="lab-board"></div><div class="lab-disc lab-disc-one"></div><div class="lab-disc lab-disc-two"></div><div class="lab-beam"></div><div class="lab-dot dot-one"></div><div class="lab-dot dot-two"></div><div class="lab-dot dot-three"></div>
+          <img id="labImage" src="./assets/frame-05.jpg" width="1200" height="900" alt="Piko patrzy przez soczewkę" />
+          <div class="lab-overlay"><span id="labCode">01 / PULS</span><b id="labStatus">SYGNAŁ ŻYJE</b></div>
+        </div>
+        <div class="lab-controls reveal"><div class="effect-list" role="tablist" aria-label="Moduły efektów">
+          <button class="active" data-effect-choice="pulse" type="button"><span>01</span><b>Puls</b><i>światło</i></button>
+          <button data-effect-choice="orbit" type="button"><span>02</span><b>Orbita</b><i>trajektoria</i></button>
+          <button data-effect-choice="shutter" type="button"><span>03</span><b>Migawka</b><i>cięcie</i></button>
+          <button data-effect-choice="ribbon" type="button"><span>04</span><b>Wstęga</b><i>ślad</i></button>
+          <button data-effect-choice="bloom" type="button"><span>05</span><b>Bloom</b><i>kolor</i></button>
+          <button data-effect-choice="prism" type="button"><span>06</span><b>Pryzmat</b><i>rozszczepienie</i></button>
+          <button data-effect-choice="echo" type="button"><span>07</span><b>Echo</b><i>warstwy</i></button>
+          <button data-effect-choice="bend" type="button"><span>08</span><b>Flex</b><i>odchylenie</i></button>
+        </div><button class="primary run-all" id="runLab" type="button">Odtwórz próbę <b>↻</b></button><p id="labNotice" aria-live="polite">MODUŁ 01 GOTOWY / KLIKNIJ, ABY ZMIENIĆ</p></div>
+      </div>
+    </section>
+
+    <section class="chroma section-shell" id="mix" aria-labelledby="chromaTitle">
+      <div class="chroma-intro reveal"><div><p class="eyebrow"><i></i> 03.5 / MIKSER CHROMA</p><h2 id="chromaTitle">Dodaj więcej<br /><em>do światła.</em></h2></div><p>Nowy stół do mieszania scen działa w czasie rzeczywistym: wybierz jeden z czterech materiałów, ustaw energię i zobacz jak zmieniają się warstwy oraz kadr.</p></div>
+      <div class="chroma-layout">
+        <div class="chroma-stage reveal" id="chromaStage" data-chroma="flare" style="--energy:.72"><img id="chromaImage" src="./assets/plus-01.jpg" width="1200" height="900" alt="Piko uruchamia świetlny samolot" /><div class="chroma-rays"></div><div class="chroma-portal portal-one"></div><div class="chroma-portal portal-two"></div><div class="chroma-particle particle-one"></div><div class="chroma-particle particle-two"></div><div class="chroma-particle particle-three"></div><div class="chroma-readout"><span id="chromaCode">01 / FLARE</span><b id="chromaLabel">ŚWIATŁO STARTU</b></div></div>
+        <div class="chroma-console reveal"><p class="console-label">WYBIERZ MATERIAŁ</p><div class="chroma-buttons" role="tablist" aria-label="Tryby miksera chroma"><button class="active" type="button" data-chroma-choice="flare"><span>01</span> FLARE <i>samolot</i></button><button type="button" data-chroma-choice="gate"><span>02</span> BRAMA <i>portale</i></button><button type="button" data-chroma-choice="cloud"><span>03</span> CHMURA <i>pogoda</i></button><button type="button" data-chroma-choice="dance"><span>04</span> TANIEC <i>neon</i></button></div><label class="energy-control" for="energyRange"><span>ENERGIA SCENY</span><output id="energyOutput">72%</output><input id="energyRange" type="range" min="20" max="100" value="72" /></label><div class="spark-swatches" aria-label="Przełącz akcent koloru"><button class="active" type="button" data-spark="coral" aria-label="Koralowy akcent"></button><button type="button" data-spark="aqua" aria-label="Turkusowy akcent"></button><button type="button" data-spark="lemon" aria-label="Cytrynowy akcent"></button><button type="button" data-spark="violet" aria-label="Fioletowy akcent"></button></div><button class="primary" id="playChroma" type="button">Uruchom miks <b>↻</b></button><p id="chromaNotice" aria-live="polite">MATERIAŁ 01 ZAŁADOWANY / ENERGIA 72%</p></div>
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="Parametry katalogu"><div><b>14</b><span>NOWYCH UJĘĆ</span></div><div><b>16</b><span>ZAPISYWANYCH STYLÓW</span></div><div><b>03</b><span>UKŁADY STRONY</span></div><div><b>01</b><span>BOHATER PIKO</span></div></section>
+
+    <section class="atlas section-shell" id="atlas" aria-labelledby="atlasTitle">
+      <div class="atlas-copy reveal"><p class="eyebrow"><i></i> 04 / ATLAS</p><h2 id="atlasTitle">Zatrzymaj<br /><em>dowolny moment.</em></h2><p>Tu wszystkie sceny są widoczne jednocześnie. To kontrapunkt dla automatycznych pokazów: spokojna galeria z obrazami, które możesz otworzyć w pełnym kadrze.</p><button class="text-control" id="atlasShuffle" type="button">Przemieszaj układ <span>↻</span></button></div>
+      <div class="atlas-grid" id="atlasGrid">
+        <button class="atlas-tile tile-large image-open reveal" data-photo="./assets/frame-03.jpg" data-caption="03 / ORBITA — świetlny ogród po ciemnej stronie sceny." type="button"><img src="./assets/frame-03.jpg" width="1200" height="900" alt="Piko na kosmicznej orbicie" /><span>03 / ORBITA <b>↗</b></span></button>
+        <button class="atlas-tile image-open reveal" data-photo="./assets/frame-01.jpg" data-caption="01 / ORKIESTRA — kolor jako instrument." type="button"><img src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko prowadzi orkiestrę" /><span>01 / ORKIESTRA <b>↗</b></span></button>
+        <button class="atlas-tile image-open reveal" data-photo="./assets/frame-04.jpg" data-caption="04 / TRASA — elastyczna droga i przyspieszenie." type="button"><img src="./assets/frame-04.jpg" width="1200" height="900" alt="Piko na skuterze" /><span>04 / TRASA <b>↗</b></span></button>
+        <button class="atlas-tile tile-wide image-open reveal" data-photo="./assets/frame-02.jpg" data-caption="02 / TEATR — rekwizyty ustawione przez Piko." type="button"><img src="./assets/frame-02.jpg" width="1200" height="900" alt="Piko w papierowym teatrze" /><span>02 / TEATR <b>↗</b></span></button>
+        <button class="atlas-tile tile-wide image-open reveal" data-photo="./assets/frame-05.jpg" data-caption="05 / SOCZEWKA — nowe spojrzenie na miniaturowy świat." type="button"><img src="./assets/frame-05.jpg" width="1200" height="900" alt="Piko patrzy przez soczewkę" /><span>05 / SOCZEWKA <b>↗</b></span></button>
+        <button class="atlas-tile image-open reveal" data-photo="./assets/plus-05.jpg" data-caption="06 / PUZZLE — Piko domyka świetlną kompozycję." type="button"><img src="./assets/plus-05.jpg" width="1200" height="900" alt="Piko układa świecące puzzle" /><span>06 / PUZZLE <b>↗</b></span></button>
+        <button class="atlas-tile tile-tall image-open reveal" data-photo="./assets/plus-06.jpg" data-caption="07 / OBSERWATORIUM — kryształy na własnej orbicie." type="button"><img src="./assets/plus-06.jpg" width="1200" height="900" alt="Piko przy kalejdoskopowym obserwatorium" /><span>07 / OBSERWATORIUM <b>↗</b></span></button>
+        <button class="atlas-tile image-open reveal" data-photo="./assets/plus-07.jpg" data-caption="08 / KOMETA — świetlisty latawiec nad pastelowym wzgórzem." type="button"><img src="./assets/plus-07.jpg" width="1200" height="900" alt="Piko z latawcem kometą" /><span>08 / KOMETA <b>↗</b></span></button>
+        <button class="atlas-tile tile-wide image-open reveal" data-photo="./assets/plus-08.jpg" data-caption="09 / LAMPIONY — nocny most i ciepłe punkty światła." type="button"><img src="./assets/plus-08.jpg" width="1200" height="900" alt="Piko układa lampiony na moście" /><span>09 / LAMPIONY <b>↗</b></span></button>
+        <button class="atlas-tile tile-wide image-open reveal" data-photo="./assets/plus-09.jpg" data-caption="10 / HOVER — miękki tunel, pęd i świetlny ślad." type="button"><img src="./assets/plus-09.jpg" width="1200" height="900" alt="Piko na przezroczystym hoverboardzie" /><span>10 / HOVER <b>↗</b></span></button>
+      </div>
+    </section>
+
+    <section class="wave" id="wave" aria-labelledby="waveTitle">
+      <div class="wave-copy reveal"><p class="eyebrow"><i></i> 04.5 / FALA KOLORU</p><h2 id="waveTitle">Kolejny obraz<br />nadchodzi <em>sam.</em></h2><p>Drugi, niezależny pokaz działa natychmiast. Zatrzymaj go, wybierz kadr albo przejdź dalej — licznik i pasek prowadzą przez cztery nowe mini-historie.</p><div class="wave-actions"><button class="round-action" id="wavePrev" type="button" aria-label="Poprzedni kadr">←</button><button class="wave-toggle" id="waveToggle" type="button" aria-pressed="false"><span aria-hidden="true">Ⅱ</span> PAUZA</button><button class="round-action" id="waveNext" type="button" aria-label="Następny kadr">→</button></div></div>
+      <div class="wave-stage reveal" id="waveStage" tabindex="0" aria-label="Automatyczny pokaz nowych kadrów Piko"><div class="wave-slides"><img class="active" src="./assets/plus-01.jpg" width="1200" height="900" alt="Piko uruchamia papierowy samolot ze światła" /><img src="./assets/plus-02.jpg" width="1200" height="900" alt="Piko przechodzi przez kolorowe portale" /><img src="./assets/plus-03.jpg" width="1200" height="900" alt="Piko maluje pogodę na chmurze" /><img src="./assets/plus-04.jpg" width="1200" height="900" alt="Piko tańczy z kryształowymi postaciami" /></div><div class="wave-shine"></div><div class="wave-meta"><span id="waveNumber">01</span><b id="waveTitleText">START ŚWIATŁA</b><i id="waveTime">AUTOPLAY</i></div><div class="wave-progress"><span id="waveProgress"></span></div><div class="wave-dots" role="tablist" aria-label="Wybór kadru fali"><button class="active" type="button" data-wave="0" aria-selected="true" aria-label="Kadr fali 1"></button><button type="button" data-wave="1" aria-selected="false" aria-label="Kadr fali 2"></button><button type="button" data-wave="2" aria-selected="false" aria-label="Kadr fali 3"></button><button type="button" data-wave="3" aria-selected="false" aria-label="Kadr fali 4"></button></div></div>
+    </section>
+
+    <section class="timeline" aria-labelledby="timelineTitle">
+      <div class="timeline-copy reveal"><p class="eyebrow"><i></i> 05 / MIKRO-MONTAŻ</p><h2 id="timelineTitle">Pięć kroków<br />do <em>gotowego kadru.</em></h2><p>Wybierz stację ręcznie albo pozwól, by wskaźnik przeprowadził krótką, widoczną sekwencję. Każdy krok zmienia obraz i stan montażu.</p><div class="timeline-actions"><button class="primary light-primary" id="startTimeline" type="button">Odtwórz sekwencję <b>↻</b></button><button class="text-control light-text" id="stopTimeline" type="button">Zatrzymaj</button></div></div>
+      <div class="timeline-stage reveal" id="timelineStage"><img id="timelineImage" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko i kolorowa orkiestra" /><div class="timeline-glow"></div><div class="timeline-output"><span>MONTAŻ / <b id="timelineNumber">01</b></span><strong id="timelineLabel">ZBIERZ RYTM</strong><i id="timelineTime">00:00</i></div></div>
+      <ol class="timeline-stops" id="timelineStops">
+        <li class="active"><button data-stop="0" type="button"><span>00</span><b>RYTM</b><i></i></button></li><li><button data-stop="1" type="button"><span>03</span><b>FORMA</b><i></i></button></li><li><button data-stop="2" type="button"><span>06</span><b>GŁĘBIA</b><i></i></button></li><li><button data-stop="3" type="button"><span>09</span><b>PRĘDKOŚĆ</b><i></i></button></li><li><button data-stop="4" type="button"><span>12</span><b>PERSPEKTYWA</b><i></i></button></li>
+      </ol>
+    </section>
+
+    <section class="finale section-shell" id="finale"><div class="finale-copy reveal"><p class="eyebrow"><i></i> FINAŁ / OTWARTA SESJA</p><h2>Możesz wejść<br />w ten <em>kadr</em> ponownie.</h2><p>PIKO 07 jest samodzielną, długą demonstracją: lokalne kadry, CSS, JavaScript i zapamiętywane ustawienia bocznego panelu. Nic z poprzednich odsłon nie zostało zastąpione.</p><div><a class="primary" href="#start">Wróć do startu ↑</a><button class="text-control finale-replay" id="finaleReplay" type="button">Uruchom efekt <span>↻</span></button><a class="text-link" href="../06/">Otwórz PIKO 06 ↗</a></div></div><button class="finale-stamp reveal" id="finaleEffect" type="button" aria-label="Uruchom efekt Keep Moving"><span>KEEP</span><b>MOVING</b><i>07 / KLIKNIJ</i></button></section>
+  </main>
+
+  <footer><a href="#start" class="brand">P<span>07</span></a><p>PIKO 07 / AUTORSKI KATALOG RUCHU</p><a href="./README.md">OPIS PROJEKTU ↗</a></footer>
+  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Zamknij podgląd">×</button><img id="lightboxImage" src="" alt="" /><p id="lightboxCaption"></p></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1d33" />
+    <meta
+      name="description"
+      content="PrawoPDF — publiczny katalog aktów prawnych w PDF z wyszukiwarką, strukturą kodeksów i listą braków w bibliotece."
+    />
+    <title>PrawoPDF — katalog aktów prawnych</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#katalog">Przejdź do katalogu</a>
+
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="PrawoPDF — strona główna">
+        <span class="brand-mark" aria-hidden="true">§</span>
+        <span class="brand-copy"><strong>PrawoPDF</strong><small>Biblioteka aktów prawnych</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Nawigacja główna">
+        <a href="#katalog">Katalog</a>
+        <a href="#braki">Braki w bibliotece</a>
+        <a href="#jak-dodac">Jak dodać akt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">PUBLICZNA BAZA WIEDZY</p>
+          <h1 id="page-title">Prawo uporządkowane.<br /><em>Źródła pod ręką.</em></h1>
+          <p class="hero-lead">Katalog tekstów jednolitych, ich struktury i punktów startowych. Otwieraj źródłowe PDF-y, przeszukuj bibliotekę i sprawdzaj, których aktów jeszcze brakuje.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#katalog">Przeglądaj katalog <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#braki">Zobacz braki</a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="Ważna informacja">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <div>
+            <strong>Stan prawny z dokumentu</strong>
+            <p>Data na karcie pochodzi z tekstu jednolitego PDF. Przed wykorzystaniem przepisu należy zawsze zweryfikować jego aktualne brzmienie.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Stan biblioteki">
+        <article class="metric-card">
+          <span>Unikalne akty</span>
+          <strong id="metricActs">—</strong>
+          <small>teksty jednolite w katalogu</small>
+        </article>
+        <article class="metric-card">
+          <span>Pliki PDF</span>
+          <strong id="metricPdfs">—</strong>
+          <small>w tym zachowany duplikat</small>
+        </article>
+        <article class="metric-card">
+          <span>Dziedziny prawa</span>
+          <strong id="metricCategories">—</strong>
+          <small>kategorie początkowe</small>
+        </article>
+        <article class="metric-card metric-card-wide">
+          <span>Biblioteka na dziś</span>
+          <strong id="metricLatest">—</strong>
+          <small>najnowszy stan wskazany w udostępnionym PDF</small>
+        </article>
+      </section>
+
+      <section class="notice" aria-label="Zastrzeżenie prawne">
+        <span aria-hidden="true">⚠</span>
+        <p><b>Materiał ma charakter informacyjny.</b> Przed wykorzystaniem przepisu należy zweryfikować jego aktualne brzmienie, przepisy przejściowe oraz regulacje szczególne. Katalog nie stanowi porady prawnej.</p>
+      </section>
+
+      <section class="catalog-section" id="katalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ZASOBY BIBLIOTEKI</p>
+            <h2 id="catalog-title">Katalog kodeksów</h2>
+          </div>
+          <p class="section-intro">Wyszukuj po nazwie, skrócie, Dz.U., tagu, artykule albo nazwie części aktu.</p>
+        </div>
+
+        <div class="search-panel">
+          <label class="search-input" for="searchInput">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" autocomplete="off" placeholder="Np. KC, art. 471, spadki, Dz.U. 2026, egzekucja…" />
+          </label>
+          <div class="category-filters" id="categoryFilters" aria-label="Filtruj według dziedziny prawa"></div>
+        </div>
+
+        <div class="result-summary" aria-live="polite">
+          <p id="resultSummary">Ładowanie katalogu…</p>
+          <button class="text-button" id="clearSearch" type="button" hidden>Wyczyść filtry</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+        <div class="empty-results" id="emptyResults" hidden>
+          <span aria-hidden="true">⌁</span>
+          <h3>Brak pasujących aktów</h3>
+          <p>Spróbuj innej frazy, numeru artykułu albo wybierz wszystkie kategorie.</p>
+        </div>
+      </section>
+
+      <section class="coverage-section" id="braki" aria-labelledby="coverage-title">
+        <div class="section-heading section-heading-light">
+          <div>
+            <p class="eyebrow">PLAN ROZBUDOWY</p>
+            <h2 id="coverage-title">Braki w bibliotece</h2>
+          </div>
+          <p class="section-intro">Lista priorytetów do uzupełnienia. Statusy są częścią danych katalogowych i zmieniają się po dodaniu źródłowego PDF.</p>
+        </div>
+        <div class="status-legend" aria-label="Legenda statusów">
+          <span><i class="status-dot planned"></i> Planowany</span>
+          <span><i class="status-dot missing"></i> Brak w bibliotece</span>
+          <span><i class="status-dot added"></i> Dodany</span>
+        </div>
+        <div class="missing-columns" id="missingActs"></div>
+      </section>
+
+      <section class="how-section" id="jak-dodac" aria-labelledby="how-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ROZBUDOWA KATALOGU</p>
+            <h2 id="how-title">Jak dodać kolejny akt</h2>
+          </div>
+          <p class="section-intro">Biblioteka jest celowo oparta na jednym pliku danych — dzięki temu nie trzeba zmieniać wielu części strony.</p>
+        </div>
+        <ol class="steps-list">
+          <li><span>1</span><div><strong>Dodaj źródłowy PDF</strong><p>Umieść publiczny plik w katalogu <code>PrawoPDF/</code>. Nie zmieniaj nazwy już istniejących dokumentów.</p></div></li>
+          <li><span>2</span><div><strong>Uzupełnij jeden wpis danych</strong><p>Dodaj akt, metadane, tagi, strukturę i artykuły startowe w <code>PrawoPDF/data/acts.json</code>.</p></div></li>
+          <li><span>3</span><div><strong>Oznacz status planu</strong><p>Przenieś odpowiedni akt z listy braków do katalogu albo zmień jego status na „dodany”.</p></div></li>
+          <li><span>4</span><div><strong>Zweryfikuj źródło</strong><p>Sprawdź numer Dz.U., datę publikacji, stan prawny wskazany w PDF oraz przepisy przejściowe.</p></div></li>
+        </ol>
+        <div class="reference-links">
+          <a href="./INDEKS.md">Indeks dokumentów <span aria-hidden="true">→</span></a>
+          <a href="./MAPA_SPRAW.md">Mapa spraw <span aria-hidden="true">→</span></a>
+          <a href="./README.md">Instrukcja projektu <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>PrawoPDF</span>
+      <p>Publiczny katalog źródłowych aktów prawnych · Dane katalogowe: <span id="dataVersion">—</span></p>
+    </footer>
+
+    <dialog class="act-dialog" id="actDialog" aria-labelledby="dialogTitle">
+      <div class="dialog-content">
+        <button class="dialog-close" id="dialogClose" type="button" aria-label="Zamknij szczegóły">×</button>
+        <p class="eyebrow" id="dialogCategory">KODEKS</p>
+        <div class="dialog-title-row">
+          <h2 id="dialogTitle">Szczegóły aktu</h2>
+          <span class="code-badge" id="dialogCode">—</span>
+        </div>
+        <p class="dialog-description" id="dialogDescription"></p>
+        <dl class="metadata" id="dialogMetadata"></dl>
+        <div class="dialog-source" id="dialogSource"></div>
+        <section class="dialog-section">
+          <div class="dialog-section-heading"><h3>Struktura aktu</h3><span>spis orientacyjny</span></div>
+          <div class="structure-tree" id="dialogStructure"></div>
+        </section>
+        <section class="dialog-section">
+          <div class="dialog-section-heading"><h3>Artykuły startowe</h3><span>do dalszej lektury</span></div>
+          <div class="article-list" id="dialogArticles"></div>
+        </section>
+        <p class="dialog-disclaimer">Wskazane artykuły są punktami orientacyjnymi, a nie gotową oceną prawną. Należy przeczytać pełne brzmienie przepisu wraz z wyjątkami, przepisami przejściowymi i regulacjami powiązanymi.</p>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

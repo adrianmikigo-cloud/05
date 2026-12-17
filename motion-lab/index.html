@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0d12" />
+    <meta name="description" content="NEXUS — autorska demonstracja ośmiu interaktywnych layoutów technologicznej strony WWW." />
+    <title>NEXUS — 8 layoutów demonstracyjnych</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="pointer-light" id="pointerLight" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <div class="app" id="app" data-layout="floor">
+      <aside class="layout-sidebar" id="layoutSidebar" aria-label="Wybór layoutu">
+        <div class="sidebar-top">
+          <a class="brand" href="#top" aria-label="NEXUS — początek strony">
+            <span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>NEXUS</span>
+          </a>
+          <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Zamknij menu layoutów">×</button>
+        </div>
+
+        <div class="sidebar-copy">
+          <p class="sidebar-label">KIERUNKI WIZUALNE</p>
+          <p>Wybierz jeden z ośmiu układów. Ta sama treść, inna kompozycja, rytm i zachowanie sceny.</p>
+        </div>
+
+        <nav class="layout-list" aria-label="Osiem layoutów">
+          <button class="layout-option active" type="button" data-layout-choice="floor" aria-pressed="true"><span>01</span><b>Scena</b><small>plan i perspektywa</small></button>
+          <button class="layout-option" type="button" data-layout-choice="orbit" aria-pressed="false"><span>02</span><b>Orbita</b><small>ruch wokół środka</small></button>
+          <button class="layout-option" type="button" data-layout-choice="grid" aria-pressed="false"><span>03</span><b>Siatka</b><small>porządek modułów</small></button>
+          <button class="layout-option" type="button" data-layout-choice="split" aria-pressed="false"><span>04</span><b>Podział</b><small>kontrast dwóch stron</small></button>
+          <button class="layout-option" type="button" data-layout-choice="rail" aria-pressed="false"><span>05</span><b>Szyna</b><small>kierunek poziomy</small></button>
+          <button class="layout-option" type="button" data-layout-choice="stack" aria-pressed="false"><span>06</span><b>Warstwy</b><small>głębokość i kolejność</small></button>
+          <button class="layout-option" type="button" data-layout-choice="signal" aria-pressed="false"><span>07</span><b>Sygnał</b><small>impuls i połączenia</small></button>
+          <button class="layout-option" type="button" data-layout-choice="minimal" aria-pressed="false"><span>08</span><b>Minimum</b><small>spokojny fokus</small></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <span class="live-dot"></span>
+          <span id="sidebarStatus">Layout 01 aktywny</span>
+        </div>
+      </aside>
+
+      <div class="page-shell" id="top">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Otwórz menu layoutów" aria-expanded="false"><i></i><i></i><i></i></button>
+          <p class="topbar-path"><span>DEMO</span> / <b id="layoutPath">SCENA</b></p>
+          <div class="topbar-actions">
+            <button class="quiet-control" id="toggleMotion" type="button" aria-pressed="false"><span class="control-dot"></span>Pauza ruchu</button>
+            <a href="#layouts" class="topbar-link">O efektach <span aria-hidden="true">↘</span></a>
+          </div>
+        </header>
+
+        <main id="content">
+          <section class="hero">
+            <div class="hero-copy reveal">
+              <p class="eyebrow"><i></i> DEMONSTRACJA INTERFEJSU / 2026</p>
+              <h1>Każdy widok<br />ma swój <em>rytm.</em></h1>
+              <p class="hero-lead">Przykładowa, autorska strona prezentująca osiem kierunków layoutu. Zmieniaj kompozycję z menu bocznego i obserwuj, jak ta sama treść zyskuje inną hierarchię, dynamikę oraz charakter.</p>
+              <div class="hero-actions">
+                <a class="button primary" href="#layouts">Wybierz layout <span aria-hidden="true">↓</span></a>
+                <button class="button secondary" id="focusStage" type="button">Aktywuj scenę <span aria-hidden="true">↗</span></button>
+              </div>
+              <div class="hero-footnote"><span></span><p>Całość wykonana od podstaw: HTML, CSS i JavaScript. Bez zewnętrznych bibliotek, obrazów oraz fontów.</p></div>
+            </div>
+
+            <div class="stage reveal" id="stage" aria-label="Abstrakcyjna scena demonstracyjna reagująca na wybrany layout">
+              <div class="stage-info stage-info-a"><span>01</span><b>Wejście</b></div>
+              <div class="stage-info stage-info-b"><span>02</span><b>Porządek</b></div>
+              <div class="stage-info stage-info-c"><span>03</span><b>Efekt</b></div>
+              <div class="horizon"></div>
+              <div class="floor-grid"></div>
+              <div class="orbit-ring ring-one"></div>
+              <div class="orbit-ring ring-two"></div>
+              <div class="core"><i></i><span></span></div>
+              <div class="signal-line line-one"><i></i></div>
+              <div class="signal-line line-two"><i></i></div>
+              <div class="signal-line line-three"><i></i></div>
+              <article class="stage-node node-alpha"><span>A</span><b>Impuls</b><small>punkt startowy</small></article>
+              <article class="stage-node node-beta"><span>B</span><b>System</b><small>układ i relacje</small></article>
+              <article class="stage-node node-gamma"><span>C</span><b>Ruch</b><small>reakcja odbiorcy</small></article>
+              <div class="stage-caption" id="stageCaption">SCENA / perspektywa i głębia</div>
+            </div>
+          </section>
+
+          <section class="moving-strip" aria-label="Cechy strony demonstracyjnej">
+            <div class="moving-track">
+              <span>8 LAYOUTÓW <i>✦</i></span><span>ORYGINALNY KOD <i>✦</i></span><span>MIKROINTERAKCJE <i>✦</i></span><span>RESPONSYWNY UKŁAD <i>✦</i></span><span>8 LAYOUTÓW <i>✦</i></span><span>ORYGINALNY KOD <i>✦</i></span><span>MIKROINTERAKCJE <i>✦</i></span><span>RESPONSYWNY UKŁAD <i>✦</i></span>
+            </div>
+          </section>
+
+          <section class="layouts-section" id="layouts">
+            <div class="section-intro reveal">
+              <p class="eyebrow"><i></i> SYSTEM WIDOKÓW / 01</p>
+              <h2>Osiem układów.<br /><em>Jedna opowieść.</em></h2>
+              <p>Menu boczne nie zmienia wyłącznie koloru. Każdy wariant inaczej układa scenę, akcentuje relacje i kieruje wzrok na wybrany element.</p>
+            </div>
+            <div class="layout-cards">
+              <button class="layout-card reveal active" type="button" data-layout-card="floor"><span>01</span><b>Scena</b><small>perspektywa, obiekty i wspólny plan</small><i class="card-preview preview-floor"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="orbit"><span>02</span><b>Orbita</b><small>jeden środek i elementy krążące wokół</small><i class="card-preview preview-orbit"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="grid"><span>03</span><b>Siatka</b><small>modułowa struktura i czytelne pola</small><i class="card-preview preview-grid"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="split"><span>04</span><b>Podział</b><small>wyraźne napięcie pomiędzy dwiema strefami</small><i class="card-preview preview-split"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="rail"><span>05</span><b>Szyna</b><small>poziomy kierunek i kolejne punkty</small><i class="card-preview preview-rail"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="stack"><span>06</span><b>Warstwy</b><small>kolejność, przezroczystość i głębia</small><i class="card-preview preview-stack"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="signal"><span>07</span><b>Sygnał</b><small>impuls, energia i widoczne połączenia</small><i class="card-preview preview-signal"></i></button>
+              <button class="layout-card reveal" type="button" data-layout-card="minimal"><span>08</span><b>Minimum</b><small>cisza, margines i jeden główny punkt</small><i class="card-preview preview-minimal"></i></button>
+            </div>
+          </section>
+
+          <section class="sequence-section">
+            <div class="sequence-heading reveal">
+              <p class="eyebrow"><i></i> PRZEPŁYW / 02</p>
+              <h2>Trzy ruchy między<br />pierwszym spojrzeniem<br />a decyzją.</h2>
+            </div>
+            <div class="sequence-steps">
+              <article class="sequence-step reveal"><span>01</span><h3>Ustaw punkt ciężkości</h3><p>Nagłówek i scena mówią, co jest najważniejsze. Reszta treści ma wspierać ten pierwszy sygnał.</p></article>
+              <article class="sequence-step reveal"><span>02</span><h3>Pokaż relacje</h3><p>Linie, karty i odstępy wyjaśniają, które elementy należą do jednego procesu.</p></article>
+              <article class="sequence-step reveal"><span>03</span><h3>Daj odbiorcy wybór</h3><p>Osiem kierunków pozwala porównać charakter strony bez zmiany przekazu i treści.</p></article>
+            </div>
+          </section>
+
+          <section class="effects-section" id="about">
+            <div class="effects-panel reveal">
+              <p class="eyebrow"><i></i> EFEKTY / 03</p>
+              <h2>Ruch, który<br /><em>ma zadanie.</em></h2>
+              <p>Interakcje nie są dekoracją samą w sobie. Sugerują możliwość działania, prowadzą wzrok lub pokazują, że elementy należą do tego samego systemu.</p>
+              <button class="button primary" id="pulseAll" type="button">Pokaż efekty <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="effect-list reveal">
+              <article><span>01</span><div><b>Światło kursora</b><p>Subtelnie reaguje na ruch i tworzy poczucie głębi.</p></div></article>
+              <article><span>02</span><div><b>Scena 3D</b><p>Siatka, obiekty i połączenia zmieniają się z layoutem.</p></div></article>
+              <article><span>03</span><div><b>Ruch przy przewijaniu</b><p>Sekcje pojawiają się dopiero, gdy użytkownik do nich dociera.</p></div></article>
+              <article><span>04</span><div><b>Kontrola ruchu</b><p>Przycisk pozwala zatrzymać animacje, a strona szanuje preferencję ograniczonego ruchu.</p></div></article>
+            </div>
+          </section>
+
+          <section class="closing-section">
+            <div class="closing-copy reveal">
+              <p class="eyebrow"><i></i> AUTORSKA REALIZACJA / 04</p>
+              <h2>Kierunek wizualny<br />to dopiero początek.</h2>
+              <p>Ta demonstracja wykorzystuje ogólny język nowoczesnej strony technologicznej: ciemną scenę, silną typografię i systemowe przejścia. Nie kopiuje cudzej marki, tekstów, zasobów ani kodu.</p>
+              <a class="button secondary" href="#top">Na początek <span aria-hidden="true">↑</span></a>
+            </div>
+            <div class="facts reveal" aria-label="Cechy techniczne demonstracji">
+              <div><strong data-counter="8">0</strong><span>layoutów do wyboru</span></div>
+              <div><strong data-counter="0">0</strong><span>zewnętrznych bibliotek</span></div>
+              <div><strong data-counter="100">0</strong><span>autorskiego kodu</span></div>
+              <div><strong data-counter="1">0</strong><span>strona GitHub Pages</span></div>
+            </div>
+          </section>
+        </main>
+
+        <footer>
+          <a class="brand" href="#top"><span class="brand-glyph" aria-hidden="true"><i></i><i></i><i></i></span><span>NEXUS</span></a>
+          <p>Przykładowa strona demonstracyjna · layout <span id="footerLayout">01</span> / 08</p>
+          <a href="./README.md">Opis techniczny</a>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
