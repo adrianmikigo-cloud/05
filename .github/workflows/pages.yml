@@ -196,6 +196,16 @@ jobs:
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "warsaw-source/$site/." "$PAGES_ARTIFACT/$site/"
           done
+          # Restore static showcases previously served from the animation branch.
+          # These numbered pages are the GSAP / motion experiments and must ship
+          # with the main Pages artifact too (a Pages deploy replaces the whole site).
+          for site in 02 03 04 05-v5 06 07 motion-lab; do
+            mkdir -p "$PAGES_ARTIFACT/$site"
+            cp -R "$site/." "$PAGES_ARTIFACT/$site/"
+          done
+          mkdir -p "$PAGES_ARTIFACT/PrawoPDF" "$PAGES_ARTIFACT/InstrukcjePDF"
+          cp -R PrawoPDF/. "$PAGES_ARTIFACT/PrawoPDF/"
+          cp -R InstrukcjePDF/. "$PAGES_ARTIFACT/InstrukcjePDF/"
           # Publish the maintained modifier from this repository, not the read-only legacy checkout.
           mkdir -p "$PAGES_ARTIFACT/universal-website-modifier"
           cp -R universal-website-modifier/. "$PAGES_ARTIFACT/universal-website-modifier/"

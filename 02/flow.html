@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2476e8" />
+    <meta name="description" content="KOLOR 02 — podstrona Przepływ z błękitną, płynną sceną." />
+    <title>KOLOR 02 — przepływ</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-flow" data-page="flow">
+    <div class="page-wash" aria-hidden="true"></div>
+    <div class="page-transition" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="./index.html" aria-label="KOLOR 02, strona główna"><span aria-hidden="true">◒</span> KOLOR <b>02</b></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button>
+      <nav id="main-nav" aria-label="Główna nawigacja">
+        <a href="./index.html"><i></i> Światło</a>
+        <a class="active" href="./flow.html" aria-current="page"><i></i> Przepływ</a>
+        <a href="./bloom.html"><i></i> Rozkwit</a>
+        <a href="./prism.html"><i></i> Pryzmat</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero hero-flow">
+        <div class="flow-scene enter" aria-label="Abstrakcyjna animacja płynących fal">
+          <div class="water-orb orb-a"></div><div class="water-orb orb-b"></div><div class="water-orb orb-c"></div>
+          <svg class="wave-svg" viewBox="0 0 620 480" aria-hidden="true"><path d="M-35,285 C78,183 138,358 253,254 C359,158 459,260 658,92"/><path d="M-15,353 C104,259 186,452 323,325 C421,236 494,335 650,202"/><path d="M-40,188 C80,90 178,211 277,139 C391,56 476,156 666,37"/></svg>
+          <div class="flow-label label-a">wejście <b>01</b></div><div class="flow-label label-b">zmiana <b>02</b></div><div class="flow-label label-c">rytm <b>03</b></div>
+          <p>PRZEPŁYW / 02</p>
+        </div>
+        <div class="hero-copy enter">
+          <p class="kicker">02 / CHŁODNA GŁĘBIA</p>
+          <h1>Wszystko<br />jest <em>w drodze.</em></h1>
+          <p class="intro">Błękitny widok opiera się na ruchu warstw. Półprzezroczyste formy przepływają przez siebie, a miękkie fale prowadzą wzrok od jednego punktu do drugiego.</p>
+          <div class="actions"><a class="button button-light" href="./bloom.html">Otwórz rozkwit <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-toggle-motion>Wstrzymaj ruch</button></div>
+          <p class="tiny-note"><span></span> Efekt płynięcia działa w CSS; preferencja ograniczonego ruchu w systemie jest respektowana.</p>
+        </div>
+      </section>
+
+      <section class="flow-stats">
+        <div class="enter"><strong>03</strong><span>warstwy ruchu</span></div><div class="enter"><strong>∞</strong><span>miękkie połączenia</span></div><div class="enter"><strong>01</strong><span>spójny kierunek</span></div>
+      </section>
+
+      <section class="content-section flow-content">
+        <div class="section-heading enter"><p class="kicker">MECHANIKA PRZEPŁYWU</p><h2>Nie zatrzymuj<br />wzroku w <em>miejscu.</em></h2></div>
+        <div class="flow-notes">
+          <article class="note-card enter"><i>~</i><h3>Fala</h3><p>Linia nie musi wyznaczać sztywnej granicy. Może zamiast tego sugerować drogę i tempo.</p></article>
+          <article class="note-card enter"><i>○</i><h3>Przenikanie</h3><p>Przezroczyste plamy spotykają się i rozdzielają, dzięki czemu scena pozostaje lekka.</p></article>
+          <article class="note-card enter"><i>↗</i><h3>Kierunek</h3><p>Ruch wznosi się od lewej do prawej. To prosty sygnał przejścia do następnego etapu.</p></article>
+        </div>
+      </section>
+
+      <section class="next-panel flow-next enter"><div><p class="kicker">NASTĘPNY KOLOR</p><h2>Z głębi<br />w <em>rozkwit.</em></h2></div><a class="round-link" href="./bloom.html" aria-label="Przejdź do strony Rozkwit">→</a></section>
+    </main>
+
+    <footer><a class="wordmark" href="./index.html"><span aria-hidden="true">◒</span> KOLOR <b>02</b></a><p>Projekt demonstracyjny · 4 podstrony · HTML / CSS / JS</p><a href="#content">Na górę ↑</a></footer>
+    <script src="./app.js"></script>
+  </body>
+</html>

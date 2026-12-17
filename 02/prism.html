@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#33317e" />
+    <meta name="description" content="KOLOR 02 — podstrona Pryzmat z gradientem spektrum i efektem świetlnego przejścia." />
+    <title>KOLOR 02 — pryzmat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-prism" data-page="prism">
+    <div class="page-wash" aria-hidden="true"></div>
+    <div class="page-transition" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="./index.html" aria-label="KOLOR 02, strona główna"><span aria-hidden="true">◒</span> KOLOR <b>02</b></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button>
+      <nav id="main-nav" aria-label="Główna nawigacja">
+        <a href="./index.html"><i></i> Światło</a>
+        <a href="./flow.html"><i></i> Przepływ</a>
+        <a href="./bloom.html"><i></i> Rozkwit</a>
+        <a class="active" href="./prism.html" aria-current="page"><i></i> Pryzmat</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero hero-prism">
+        <div class="prism-scene enter" aria-label="Abstrakcyjna animacja pryzmatu dzielącego światło na kolory">
+          <div class="beam beam-in"></div><div class="prism-shape"></div><div class="beam beam-red"></div><div class="beam beam-yellow"></div><div class="beam beam-blue"></div>
+          <div class="prism-number">04</div><div class="prism-coordinates">x 44.01<br />y 12.72</div><p>PRYZMAT / 04</p>
+        </div>
+        <div class="hero-copy enter">
+          <p class="kicker">04 / SPEKTRUM</p>
+          <h1>Jeden promień.<br /><em>Wiele</em> kierunków.</h1>
+          <p class="intro">Ostatnia podstrona łączy pozostałe nastroje w jeden gradient. Pryzmat rozszczepia światło na osobne ścieżki, a to, co na początku było jednym kolorem, kończy się pełniejszym spektrum.</p>
+          <div class="actions"><a class="button button-prism" href="./index.html">Wróć do światła <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-toggle-motion>Wstrzymaj ruch</button></div>
+          <p class="tiny-note"><span></span> Efekt wykorzystuje wyłącznie warstwy CSS, gradienty i krótkie animacje.</p>
+        </div>
+      </section>
+
+      <section class="prism-grid-section">
+        <div class="section-heading enter"><p class="kicker">ZAMKNIĘCIE CYKLU</p><h2>Kolory rozdzielają<br />strony, ale łączy je <em>ruch.</em></h2></div>
+        <div class="prism-list">
+          <article class="prism-row enter"><span class="color-dot dot-sun"></span><b>Światło</b><p>Ciepły początek i promienista scena.</p><a href="./index.html">01 ↗</a></article>
+          <article class="prism-row enter"><span class="color-dot dot-flow"></span><b>Przepływ</b><p>Chłodne warstwy, fale oraz płynne kierunki.</p><a href="./flow.html">02 ↗</a></article>
+          <article class="prism-row enter"><span class="color-dot dot-bloom"></span><b>Rozkwit</b><p>Ekspresyjny kontrast, płatki i wyraźny rytm.</p><a href="./bloom.html">03 ↗</a></article>
+          <article class="prism-row enter"><span class="color-dot dot-prism"></span><b>Pryzmat</b><p>Światło podzielone na kilka niezależnych ścieżek.</p><a href="./prism.html">04 ↗</a></article>
+        </div>
+      </section>
+
+      <section class="next-panel prism-next enter"><div><p class="kicker">OD POCZĄTKU</p><h2>Jeszcze raz<br />w stronę <em>światła.</em></h2></div><a class="round-link" href="./index.html" aria-label="Wróć do strony Światło">→</a></section>
+    </main>
+
+    <footer><a class="wordmark" href="./index.html"><span aria-hidden="true">◒</span> KOLOR <b>02</b></a><p>Projekt demonstracyjny · 4 podstrony · HTML / CSS / JS</p><a href="#content">Na górę ↑</a></footer>
+    <script src="./app.js"></script>
+  </body>
+</html>
