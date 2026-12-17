@@ -1,31 +1,48 @@
-# Motion Lab — strona demonstracyjna
+# NEXUS — demonstracja 8 layoutów
 
-Autorska, statyczna strona demonstracyjna dostępna po publikacji pod:
+Autorska, statyczna strona demonstracyjna opublikowana pod adresem:
 
 ```text
 https://adrianmikigo-cloud.github.io/05/motion-lab/
 ```
 
-## Cel
+## Założenie
 
-Projekt jest prezentacją kierunku interfejsu inspirowanego współczesnymi technologicznymi landing page'ami. Nie kopiuje nazwy, tekstów, kodu, logo, obrazów ani zasobów zewnętrznej strony referencyjnej.
+Projekt korzysta z ogólnego kierunku współczesnego technologicznego landing page: ciemna scena, wyrazista typografia, cienkie połączenia, przestrzeń i subtelne interakcje. Nie wykorzystuje kodu, nazwy, logo, tekstów, obrazów ani innych zasobów strony referencyjnej.
+
+## Osiem layoutów
+
+Layout wybiera się z menu bocznego. Wybór zapisuje się lokalnie w przeglądarce (`localStorage`), więc przy kolejnym otwarciu strony zostaje aktywny ostatnio wybrany widok.
+
+1. **Scena** — perspektywiczny plan, obiekty i wspólna siatka.
+2. **Orbita** — elementy rozmieszczone wokół centralnego punktu.
+3. **Siatka** — struktura modułowa i geometryczny porządek.
+4. **Podział** — dwie kontrastujące strefy: treść i scena.
+5. **Szyna** — poziomy kierunek oraz kolejne punkty procesu.
+6. **Warstwy** — nakładające się płaszczyzny i widoczna głębia.
+7. **Sygnał** — mocniejsze impulsy, linie i ruch połączeń.
+8. **Minimum** — ograniczona liczba elementów i skupienie na jednym punkcie.
 
 ## Użyte efekty
 
-- **Poświata kursora** — łagodne światło za wskaźnikiem na urządzeniach z precyzyjnym kursorem.
-- **Wizualizacja sygnału** — CSS-owa siatka perspektywiczna, okręgi, połączenia i karty; reaguje na przesunięcie kursora.
-- **Animowane połączenia i pulsujące punkty** — budują wrażenie przepływu między elementami.
-- **Ticker** — płynnie przesuwający się pasek z cechami demonstracji.
-- **Ujawnianie sekcji przy przewijaniu** — `IntersectionObserver` dodaje klasę animującą widoczne elementy.
-- **Delikatny efekt 3D kart** — reakcja na położenie kursora w obrębie karty.
-- **Animowane liczniki** — uruchamiają się dopiero po wejściu do sekcji podsumowania.
-- **Przycisk „Pauza ruchu”** — umożliwia zatrzymanie animacji bez przeładowywania strony.
-- **Tryb ograniczonego ruchu** — strona respektuje ustawienie `prefers-reduced-motion` przeglądarki.
+- responsywne menu boczne z ośmioma wariantami;
+- scena CSS z siatką perspektywiczną, orbitami, kartami i animowanymi połączeniami;
+- poświata reagująca na pozycję kursora;
+- subtelne pochylenie sceny myszką;
+- płynne ujawnianie treści podczas przewijania przy użyciu `IntersectionObserver`;
+- animowany pasek z cechami demonstracji;
+- liczniki aktywowane po przewinięciu do sekcji podsumowania;
+- przycisk zatrzymywania oraz wznawiania animacji;
+- respektowanie systemowego ustawienia `prefers-reduced-motion`.
 
-## Technologia
+## Pliki
 
-- `index.html` — semantyczna struktura strony,
-- `styles.css` — układ, responsywność, efekty CSS i animacje,
-- `app.js` — mikrointerakcje, obserwacja przewijania i sterowanie ruchem.
+```text
+motion-lab/
+├── index.html   # struktura i treść
+├── styles.css   # osiem wariantów layoutu, ruch i responsywność
+├── app.js       # wybór layoutów i mikrointerakcje
+└── README.md    # opis projektu
+```
 
-Nie używa frameworków, bibliotek, fontów z CDN, obrazów ani zewnętrznych assetów. Nadaje się do publikacji jako zwykła strona statyczna GitHub Pages.
+Projekt nie używa frameworków, bibliotek, CDN-ów, obrazów ani zewnętrznych fontów. Jest publikowany przez istniejący workflow GitHub Pages jako zwykła strona statyczna.
