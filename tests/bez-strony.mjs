@@ -98,10 +98,47 @@ for (const t of ['templates/email-pierwszy-kontakt.md', 'templates/email-followu
   assert.ok(s.includes('{{demo_url}}'), `${t}: placeholder {{demo_url}}`);
 }
 
+// --- analiza rynkowa: Warszawa, mechanika, 50 warsztatów ---
+const an = JSON.parse(
+  fs.readFileSync(path.join(dir, 'analizy', 'warszawa-mechanik-50.json'), 'utf8'));
+assert.equal(an.meta.projekt, 'BEZ-STRONY');
+assert.equal(an.meta.typ, 'analiza-rynkowa');
+assert.match(an.meta.data, ISO, 'meta.data analizy ISO');
+assert.equal(an.firmy.length, 50, 'analiza ma dokładnie 50 firm');
+const WWW = new Set(['brak', 'jest', 'nieznany']);
+const widziane = new Set();
+let bezStrony = 0;
+let bezStronyZKontaktem = 0;
+for (const f of an.firmy) {
+  const opis = `firma #${f.lp ?? f.nazwa}`;
+  assert.ok(f.nazwa && f.adres, `${opis}: nazwa i adres (50 adresów)`);
+  assert.ok(WWW.has(f.www?.status), `${opis}: www.status w zbiorze`);
+  assert.ok(f.www?.sygnal, `${opis}: odnotowany sygnał www`);
+  assert.ok(Array.isArray(f.zrodla) && f.zrodla.length >= 1, `${opis}: min. 1 źródło`);
+  for (const z of f.zrodla) {
+    assert.match(z.url ?? '', /^https:\/\//, `${opis}: URL źródła po https`);
+    assert.match(z.pobrano ?? '', ISO, `${opis}: data pobrania ISO`);
+  }
+  const klucz = `${f.nazwa}|${f.adres}`;
+  assert.ok(!widziane.has(klucz), `${opis}: brak duplikatu nazwa+adres`);
+  widziane.add(klucz);
+  if (f.www.status === 'brak') {
+    bezStrony++;
+    if (f.kontakt?.telefon || f.kontakt?.email) bezStronyZKontaktem++;
+  }
+}
+assert.equal(an.statystyki.firm, 50, 'statystyki: liczba firm');
+assert.equal(an.statystyki.bez_strony, bezStrony, 'statystyki bez_strony zgodne z danymi');
+assert.equal(an.statystyki.bez_strony_z_kontaktem, bezStronyZKontaktem,
+  'statystyki bez_strony_z_kontaktem zgodne z danymi');
+assert.ok(bezStrony >= 20, 'w próbie min. 20 firm bez strony (potwierdzenie sygnału)');
+
 const zTelefonem = db.leady.filter((l) => l.kontakt?.telefon).length;
 const zMailem = db.leady.filter((l) => l.kontakt?.email).length;
 console.log(
   `OK — BEZ-STRONY: ${db.leady.length} leadów ` +
   `(${zTelefonem} z telefonem, ${zMailem} z e-mailem), ` +
-  `${db.meta.kampanie.length} kampania(e), schemat i szablony na miejscu.`
+  `${db.meta.kampanie.length} kampania(e), analiza: 50 firm ` +
+  `(${bezStrony} bez strony, ${bezStronyZKontaktem} z kontaktem), ` +
+  `schemat i szablony na miejscu.`
 );

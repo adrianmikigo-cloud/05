@@ -70,7 +70,13 @@ baza-firm.com.pl, dobrymechanik.pl, targeo, Facebook, wizytówki Google
   zobaczyliśmy). Nie spekuluj — jeśli sygnał niepewny, `strona.status =
   "nieznany"` i wróć do leada później.
 
-## Faza 3 — Baza leadów (`data/leads.json`)
+## Faza 3 — Baza leadów (`data/leads.json`) i analizy (`analizy/`)
+
+- `data/leads.json` — kwalifikowane leady (statusy, historia kontaktu),
+- `analizy/<rynek>.md` + `analizy/<rynek>.json` — pełne analizy rynku
+  (np. `analizy/warszawa-mechanik-50.md`: 50 warsztatów, statusy stron,
+  statystyki, lista leadów). Analiza to szeroki zrzut; do bazy trafiają
+  tylko firmy „bez strony + kontakt".
 
 Struktura rekordu:
 
@@ -134,8 +140,10 @@ Struktura rekordu:
 
 ## Pierwsza kampania (PoC)
 
-- Branża: mechanika samochodowa (z pokrewnymi: blacharstwo) — Warszawa,
-  dzielnica Targówek.
-- Data: 2026-12-17. Wynik: **7 leadów** bez strony WWW, z telefonem i/lub
-  e-mailem, z podwójną weryfikacją źródeł (`data/leads.json`).
+- Branża: mechanika samochodowa (z pokrewnymi: blacharstwo) — Warszawa.
+- Data: 2026-12-17. Wynik:
+  - **analiza 50 warsztatów** (`analizy/warszawa-mechanik-50.md`): 22 bez
+    strony WWW (44%), z czego 10 z kontaktem — reszta to martwe wizytówki,
+  - **10 leadów** w bazie (`data/leads.json`), wszystkie z telefonem i/lub
+    e-mailem, sygnał „bez strony" ze źródłami i datą.
 - Test integralności: `node tests/bez-strony.mjs`.

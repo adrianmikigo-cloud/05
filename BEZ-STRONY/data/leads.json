@@ -74,10 +74,15 @@
           "serwis": "panoramafirm.pl",
           "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,39a/a.b._auto-aeiryp_pad.html",
           "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Kontakt wyłącznie telefoniczny (stacjonarny). Sąsiad leada 001 — ta sama ulica.",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). W pkt.pl figuruje jako „A.B. Moto\" — ten sam adres i telefon. Kontakt wyłącznie telefoniczny (stacjonarny). Sąsiad leada 001 — ta sama ulica.",
       "kontakt_historia": []
     },
     {
@@ -132,10 +137,15 @@
           "serwis": "panoramafirm.pl",
           "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,niesulicka,19/ajk_integrale_sp._z_o.o.-ztlpsi_pad.html",
           "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
         }
       ],
       "status": "nowy",
-      "uwagi": "Sp. z o.o. z e-mailem firmowym (poczta.fm) — dobry kandytat na kontakt mailowy.",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym (poczta.fm) — dobry kandydat na kontakt mailowy.",
       "kontakt_historia": []
     },
     {
@@ -223,6 +233,93 @@
       ],
       "status": "nowy",
       "uwagi": "Komórka; kontakt telefoniczny.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-008",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Mat-Mar Mateusz Pawlik",
+      "branza": "blacharstwo i lakiernictwo samochodowe",
+      "miasto": "Warszawa",
+      "dzielnica": null,
+      "adres": "ul. Smoleńska 79A, Warszawa",
+      "kontakt": {
+        "telefon": "535 877 988",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Z analizy warszawa-mechanik-50 (poz. 8). Branża pokrewna — blacharstwo; komórka. Dzielnica do ustalenia.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-009",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "\"Matadero\" Majer Tomasz",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": null,
+      "adres": "ul. Wyspowa 2 lok. 90, Warszawa",
+      "kontakt": {
+        "telefon": "22 743 02 68",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Z analizy warszawa-mechanik-50 (poz. 9). Telefon stacjonarny. Dzielnica do ustalenia.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-010",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Aluauto Mariusz Steć",
+      "branza": "blacharstwo i lakiernictwo samochodowe",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Mechaników 5, Warszawa",
+      "kontakt": {
+        "telefon": "501 437 964",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Z analizy warszawa-mechanik-50 (poz. 10). Branża pokrewna — blacharstwo; komórka. Sąsiad Tomgasu (Mechaników 9, ze stroną) — kontrast w jednym punkcie.",
       "kontakt_historia": []
     }
   ]
