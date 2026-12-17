@@ -141,6 +141,10 @@ for (const [plik, tel] of [
   assert.ok(d.includes('maps.google.com/maps'), `${plik}: mapa Google`);
   assert.ok(d.includes('<form'), `${plik}: formularz kontaktowy`);
   assert.ok(d.includes('gsap'), `${plik}: animacje GSAP`);
+  assert.ok(/img\/[a-z-]+\.jpg/.test(d), `${plik}: lokalne zdjecia stokowe img/`);
+  const img = d.match(/img\/([a-z-]+\.jpg)/);
+  assert.ok(fs.existsSync(path.join(dir, path.dirname(plik), 'img', img[1])),
+    `${plik}: plik ${img[1]} istnieje`);
 }
 
 // --- SZKICE-TRESCI.md: gotowe copy dla firm przykladowych ---

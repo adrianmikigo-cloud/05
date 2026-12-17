@@ -117,6 +117,10 @@ zapytania dają szum — zawsze szukamy po konkretnej nazwie + adresie.
   oba katalogi są w `.gitignore`; **cudzych zdjęć nie commitujemy** do repo.
 - Na stronach demo: foto z katalogów tylko za zgodą właściciela lub z
   przypisaniem źródła; docelowo własne zdjęcia (sesja u klienta).
+- **Zdjęcia „stokowe" na demo** — najlepiej generować obrazy AI (jak
+  `demos/*/img/`): własne, bez praw osób trzecich, bezpieczne do
+  commitowania i publikacji. Zdjęć ze stoków/podglądów wyszukiwarki
+  NIE commitujemy (prawa autorskie).
 
 ## 8. Co mamy w tym momencie (inwentarz)
 

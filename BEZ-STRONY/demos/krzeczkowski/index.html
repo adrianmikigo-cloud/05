@@ -51,6 +51,14 @@
   .hero p{max-width:54ch;font-size:1.17rem;color:#495444;margin:24px 0 36px}
   .cta{display:flex;gap:14px;flex-wrap:wrap}
   .hero-cols{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
+  .hero-media{position:relative}
+  .hero-media > img{width:100%;height:430px;object-fit:cover;display:block;border:1px solid var(--line);box-shadow:0 26px 56px rgba(23,53,44,.18)}
+  .hero-media .years{position:absolute;left:-34px;bottom:-30px;margin:0;background:var(--cream)}
+  .band{position:relative}
+  .band-media{position:absolute;inset:0;background:url('img/chlodnica.jpg') center/cover;opacity:.15}
+  .band > .wrap{position:relative;z-index:2}
+  .map-fallback{margin-top:12px;font-size:.86rem;color:var(--muted)}
+  .map-fallback a{color:var(--copper);font-weight:600}
   .years{width:200px;height:200px;border-radius:50%;border:2px solid var(--copper);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-left:auto;background:rgba(255,255,255,.5)}
   .years .n{font-family:'Playfair Display';font-size:3.3rem;color:var(--green);line-height:1}
   .years .t{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--copper);font-weight:700;margin-top:8px}
@@ -129,6 +137,7 @@
     .hero-cols{grid-template-columns:1fr}
     .years{margin:10px 0 0}
     .spec,.timeline,.family,.contact{grid-template-columns:1fr}
+    .hero-media .years{left:12px;bottom:-24px}
     section{padding:62px 0}
   }
 </style>
@@ -164,10 +173,13 @@
         <a class="btn btn-c" href="tel:+48783967996">Kamil: 783 967 996</a>
       </div>
     </div>
-    <div class="years reveal">
-      <div class="n" data-count="20">20</div>
-      <div class="t">lat</div>
-      <div class="s">doświadczenia</div>
+    <div class="hero-media reveal">
+      <img src="img/hero.jpg" alt="Warsztat rodzinny — rzemiosło i doświadczenie">
+      <div class="years">
+        <div class="n" data-count="20">20</div>
+        <div class="t">lat</div>
+        <div class="s">doświadczenia</div>
+      </div>
     </div>
   </div>
 </div>
@@ -204,6 +216,7 @@
 </section>
 
 <section id="o-nas" class="band">
+  <div class="band-media"></div>
   <div class="wrap">
     <div class="reveal">
       <div class="sec-kicker">O firmie</div>
@@ -241,13 +254,14 @@
     </div>
     <div class="map-frame reveal" style="margin-top:44px">
       <iframe title="Mapa — Adam Krzeczkowski, ul. Radzymińska 206 Warszawa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=ul.%20Radzymi%C5%84ska%20206%2C%20Warszawa&t=m&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+        src="https://maps.google.com/maps?q=ul.%20Radzymi%C5%84ska%20206%2C%2003-674%20Warszawa%2C%20Polska&t=m&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"></iframe>
       <div class="map-card">
         <h3>Adam Krzeczkowski</h3>
         <p>ul. Radzymińska 206<br>03-674 Warszawa (Targówek)</p>
-        <a href="https://maps.google.com/maps?q=ul.+Radzymi%C5%84ska+206,+Warszawa" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
+        <a href="https://maps.google.com/maps?q=ul.+Radzymi%C5%84ska+206,+03-674+Warszawa,+Polska" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
       </div>
     </div>
+    <p class="map-fallback">Nie widzisz mapy? <a href="https://maps.google.com/maps?q=ul.+Radzymi%C5%84ska+206,+03-674+Warszawa,+Polska" target="_blank" rel="noopener">Otwórz w Google Maps →</a></p>
   </div>
 </section>
 
@@ -354,6 +368,15 @@
           onUpdate: () => { yearsN.textContent = Math.round(obj.v); }
         });
       }
+    });
+
+    // zdjecie hero + tlo chlodnicy (parallax)
+    gsap.from('.hero-media > img', {
+      opacity: 0, scale: 1.05, duration: 1.1, ease: 'power2.out', delay: .4
+    });
+    gsap.to('.band-media', {
+      yPercent: 12, ease: 'none',
+      scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: .7 }
     });
 
     // oś czasu: rysowanie linii + punkty

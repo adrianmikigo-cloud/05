@@ -79,6 +79,18 @@
   .step h3{font-size:1.12rem}
   .step p{color:var(--muted);margin-top:8px;font-size:.93rem}
 
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .hero-img{border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(15,23,38,.18)}
+  .hero-img img{width:100%;height:460px;object-fit:cover;display:block}
+  .banner{position:relative;border-radius:26px;overflow:hidden;height:340px}
+  .banner-img{position:absolute;inset:-18% 0;background-position:center;background-size:cover;will-change:transform}
+  .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,23,38,.8),rgba(14,23,38,.12))}
+  .banner .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 56px;color:#fff;max-width:640px}
+  .banner h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+  .banner p{margin:12px 0 22px;opacity:.92}
+  .map-fallback{margin-top:12px;font-size:.85rem;color:var(--muted)}
+  .map-fallback a{color:var(--blue);font-weight:600}
+
   /* mapa */
   .map-wrap{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 22px 48px rgba(15,23,38,.08)}
   .map-wrap iframe{width:100%;height:400px;border:0;display:block}
@@ -122,6 +134,8 @@
     .grid{grid-template-columns:1fr 1fr 1fr}
     .numbers{grid-template-columns:1fr;padding:36px}
     .steps,.contact{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-img img{height:320px}
   }
   @media(max-width:620px){ .grid{grid-template-columns:1fr 1fr} section{padding:60px 0} .cbox{padding:28px} }
   @media(max-width:430px){ .grid{grid-template-columns:1fr} }
@@ -146,7 +160,8 @@
 
 <div class="hero">
   <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
     <div class="pill">🚗 Warsztat samochodowy · Warszawa Targówek</div>
     <h1 id="hero-h1">Kompleksowa obsługa Twojego auta <span class="g">w jednym miejscu</span></h1>
     <p>Warsztat Dax Artura Wasilewskiego prowadzi kompleksową obsługę samochodów:
@@ -164,6 +179,8 @@
       <div class="chip">Klimatyzacja</div>
       <div class="chip">Pomoc drogowa</div>
     </div>
+    </div>
+    <div class="hero-img"><img src="img/hero.jpg" alt="Nowoczesny warsztat samochodowy"></div>
   </div>
 </div>
 
@@ -214,6 +231,19 @@
   </div>
 </section>
 
+<section class="soft" style="padding:0 0 84px">
+  <div class="wrap">
+    <div class="banner">
+      <div class="banner-img" style="background-image:url('img/auto.jpg')"></div>
+      <div class="inner">
+        <h2>Twój samochód zasługuje na dobry serwis</h2>
+        <p>10 zakresów usług, jeden adres, zero niespodzianek na rachunku.</p>
+        <a class="btn btn-p" href="tel:+48502419867">Umów wizytę · 502 419 867</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="mapa" class="soft" style="padding-bottom:0">
   <div class="wrap">
     <div class="sec reveal">
@@ -222,13 +252,14 @@
     </div>
     <div class="map-wrap reveal">
       <iframe title="Mapa — Warsztat Dax, ul. Kraśnicka 4/51 Warszawa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://maps.google.com/maps?q=ul.%20Kra%C5%9Bnicka%204%2C%20Warszawa&t=m&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+        src="https://maps.google.com/maps?q=ul.%20Kra%C5%9Bnicka%204%2C%2003-579%20Warszawa%2C%20Polska&t=m&z=17&hl=pl&ie=UTF8&iwloc=B&output=embed"></iframe>
       <div class="map-card">
         <h3>Warsztat Dax</h3>
         <p>ul. Kraśnicka 4/51<br>03-579 Warszawa (Targówek)</p>
-        <a href="https://maps.google.com/maps?q=ul.+Kra%C5%9Bnicka+4,+Warszawa" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
+        <a href="https://maps.google.com/maps?q=ul.+Kra%C5%9Bnicka+4,+03-579+Warszawa,+Polska" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
       </div>
     </div>
+    <p class="map-fallback">Nie widzisz mapy? <a href="https://maps.google.com/maps?q=ul.+Kra%C5%9Bnicka+4,+03-579+Warszawa,+Polska" target="_blank" rel="noopener">Otwórz w Google Maps →</a></p>
   </div>
 </section>
 
@@ -325,6 +356,15 @@
     // plywajace bloby + parallax
     gsap.to('.b1', { y: 46, x: -22, duration: 7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     gsap.to('.b2', { y: -38, x: 26, duration: 8.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+
+    // zdjecie hero + baner z autem
+    gsap.from('.hero-img', {
+      opacity: 0, x: 46, scale: .96, duration: 1, ease: 'power3.out', delay: .35
+    });
+    gsap.fromTo('.banner-img', { yPercent: -12 }, {
+      yPercent: 12, ease: 'none',
+      scrollTrigger: { trigger: '.banner', start: 'top bottom', end: 'bottom top', scrub: .6 }
+    });
     gsap.to('.blob', {
       yPercent: 24, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .8 }
