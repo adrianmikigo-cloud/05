@@ -11,6 +11,7 @@ const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
 const layoutButtons = [...document.querySelectorAll('[data-layout-choice]')];
 const logoButtons = [...document.querySelectorAll('[data-logo-choice]')];
 const logoVisibility = document.getElementById('logoVisibility');
+const logoJump = document.getElementById('logoJump');
 const headerStudioLogo = document.getElementById('headerStudioLogo');
 const heroImages = [...document.querySelectorAll('#heroDeck img')];
 const heroDots = [...document.querySelectorAll('[data-hero]')];
@@ -174,6 +175,7 @@ themeButtons.forEach((button) => button.addEventListener('click', () => selectTh
 layoutButtons.forEach((button) => button.addEventListener('click', () => selectLayout(button.dataset.layoutChoice)));
 logoButtons.forEach((button) => button.addEventListener('click', () => selectLogo(button.dataset.logoChoice)));
 logoVisibility.addEventListener('change', () => setLogoVisibility(logoVisibility.checked));
+logoJump.addEventListener('click', () => document.getElementById('logoPicker').scrollIntoView({ behavior:'smooth', block:'start' }));
 styleTrigger.addEventListener('click', openPanel); panelClose.addEventListener('click', closePanel); panelScrim.addEventListener('click', closePanel);
 document.getElementById('resetStyles').addEventListener('click', () => { selectTheme('signal'); selectLayout('split'); selectLogo('natan-01-pulse'); setLogoVisibility(true); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && stylePanel.classList.contains('open')) closePanel(); });
