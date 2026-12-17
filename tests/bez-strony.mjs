@@ -29,6 +29,10 @@ for (const f of [
   'ZBIERANIE.md',
   'LISTA.md',
   'SZKICE-TRESCI.md',
+  'demos/index.html',
+  'demos/alemar/index.html',
+  'demos/dax/index.html',
+  'demos/krzeczkowski/index.html',
   'data/leads.json',
   'templates/email-pierwszy-kontakt.md',
   'templates/email-followup.md',
@@ -122,6 +126,18 @@ assert.ok(alemar?.galeria?.length === 3, 'Alemar: galeria 3 zdjęć z karty pkt.
 assert.ok(alemar?.dane_rejestrowe?.nip, 'Alemar: NIP z karty pkt.pl');
 assert.ok(alemar?.social?.google_maps?.startsWith('https://maps.google.com/'),
   'Alemar: link Google My Business');
+
+// --- demos: trzy strony roznicowane stylowo ---
+for (const [plik, tel] of [
+  ['demos/alemar/index.html', '513 226 047'],
+  ['demos/dax/index.html', '502 419 867'],
+  ['demos/krzeczkowski/index.html', '607 081 490'],
+]) {
+  const d = fs.readFileSync(path.join(dir, plik), 'utf8');
+  assert.ok(d.includes('tel:+48'), `${plik}: link telefoniczny`);
+  assert.ok(d.includes(tel), `${plik}: numer ${tel}`);
+  assert.ok(d.includes('Demo robocze'), `${plik}: notka demo robocze`);
+}
 
 // --- SZKICE-TRESCI.md: gotowe copy dla firm przykladowych ---
 const szkice = fs.readFileSync(path.join(dir, 'SZKICE-TRESCI.md'), 'utf8');

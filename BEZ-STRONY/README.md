@@ -45,6 +45,10 @@ baza-firm.com.pl, dobrymechanik.pl, targeo, Facebook, wizytówki Google
 >
 > **Gotowe teksty na stronę** (szkice treści — Alemar, Dax, Krzeczkowski
 > + szablon): **`BEZ-STRONY/SZKICE-TRESCI.md`**.
+>
+> **Trzy strony demo** (trzy różne style — industrialny / nowoczesny /
+> rzemieślniczy): **`BEZ-STRONY/demos/`** — `alemar/`, `dax/`,
+> `krzeczkowski/` + `index.html` z nawigacją.
 
 **Sygnały „firma bez strony":**
 
