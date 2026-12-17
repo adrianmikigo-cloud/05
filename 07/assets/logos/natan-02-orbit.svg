@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Natan Studio Orbit logo">
+  <circle cx="90" cy="74" r="48" fill="none" stroke="#23488c" stroke-width="9"/><ellipse cx="90" cy="74" rx="72" ry="27" fill="none" stroke="#f17a69" stroke-width="7" transform="rotate(-25 90 74)"/><circle cx="145" cy="47" r="10" fill="#ffd95a"/>
+  <text x="90" y="82" text-anchor="middle" fill="#23488c" font-family="Arial,Helvetica,sans-serif" font-size="37" font-weight="800" letter-spacing="-3">NS</text><text x="90" y="147" text-anchor="middle" fill="#23488c" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="800" letter-spacing="3">NATAN</text><text x="90" y="167" text-anchor="middle" fill="#f17a69" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="3">STUDIO</text>
+</svg>

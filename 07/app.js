@@ -9,6 +9,9 @@ const panelScrim = document.getElementById('panelScrim');
 const panelStatus = document.getElementById('panelStatus');
 const themeButtons = [...document.querySelectorAll('[data-theme-choice]')];
 const layoutButtons = [...document.querySelectorAll('[data-layout-choice]')];
+const logoButtons = [...document.querySelectorAll('[data-logo-choice]')];
+const logoVisibility = document.getElementById('logoVisibility');
+const headerStudioLogo = document.getElementById('headerStudioLogo');
 const heroImages = [...document.querySelectorAll('#heroDeck img')];
 const heroDots = [...document.querySelectorAll('[data-hero]')];
 const heroCount = document.getElementById('heroCount');
@@ -138,6 +141,29 @@ function selectLayout(layout) {
   localStorage.setItem('piko-07-layout', layout);
   updatePanelStatus();
 }
+const logoTargets = [...document.querySelectorAll('.hero-stage,.radar-frame,.shelf-card,.lab-stage,.chroma-stage,.atlas-tile,.wave-stage,.timeline-stage')];
+function logoSource(name) { return `./assets/logos/${name}.svg`; }
+function refreshLogoEffect() {
+  body.classList.remove('logo-refresh'); void body.offsetWidth; body.classList.add('logo-refresh');
+  window.setTimeout(() => body.classList.remove('logo-refresh'), 820);
+}
+function selectLogo(name) {
+  const source = logoSource(name);
+  logoButtons.forEach((button) => button.classList.toggle('active', button.dataset.logoChoice === name));
+  headerStudioLogo.src = source;
+  logoTargets.forEach((target) => {
+    let overlay = target.querySelector('.scene-brand-overlay');
+    if (!overlay) {
+      overlay = document.createElement('img'); overlay.className = 'scene-brand-overlay'; overlay.alt = ''; overlay.setAttribute('aria-hidden','true'); target.appendChild(overlay);
+    }
+    overlay.src = source;
+  });
+  localStorage.setItem('piko-07-logo', name);
+  refreshLogoEffect();
+}
+function setLogoVisibility(visible) {
+  body.classList.toggle('logos-hidden', !visible); logoVisibility.checked = visible; localStorage.setItem('piko-07-logo-visible', String(visible));
+}
 function openPanel() {
   stylePanel.classList.add('open'); panelScrim.classList.add('visible'); stylePanel.setAttribute('aria-hidden','false'); styleTrigger.setAttribute('aria-expanded','true');
 }
@@ -146,8 +172,10 @@ function closePanel() {
 }
 themeButtons.forEach((button) => button.addEventListener('click', () => selectTheme(button.dataset.themeChoice)));
 layoutButtons.forEach((button) => button.addEventListener('click', () => selectLayout(button.dataset.layoutChoice)));
+logoButtons.forEach((button) => button.addEventListener('click', () => selectLogo(button.dataset.logoChoice)));
+logoVisibility.addEventListener('change', () => setLogoVisibility(logoVisibility.checked));
 styleTrigger.addEventListener('click', openPanel); panelClose.addEventListener('click', closePanel); panelScrim.addEventListener('click', closePanel);
-document.getElementById('resetStyles').addEventListener('click', () => { selectTheme('signal'); selectLayout('split'); });
+document.getElementById('resetStyles').addEventListener('click', () => { selectTheme('signal'); selectLayout('split'); selectLogo('natan-01-pulse'); setLogoVisibility(true); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && stylePanel.classList.contains('open')) closePanel(); });
 
 function showHero(index) {
@@ -321,5 +349,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { win
 
 selectTheme(localStorage.getItem('piko-07-theme') || 'signal');
 selectLayout(localStorage.getItem('piko-07-layout') || 'split');
+selectLogo(localStorage.getItem('piko-07-logo') || 'natan-01-pulse');
+setLogoVisibility(localStorage.getItem('piko-07-logo-visible') !== 'false');
 showWave(0);
 if (localStorage.getItem('piko-07-motion-paused') === 'true') setMotion(true); else { scheduleHero(); scheduleWave(); }

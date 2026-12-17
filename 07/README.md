@@ -12,6 +12,7 @@
 - klasyczny atlas obrazów z lightboxem i przełączanym układem,
 - 12-sekundowy mikro-montaż z pięcioma stacjami i ręcznym wyborem etapu,
 - boczny panel **STYLE**: szesnaście zapamiętywanych profili kolorystycznych oraz trzy przełączane układy strony,
+- dziesięć autorskich, transparentnych logo SVG **Natan Studio** (wersje poziome, kwadratowe i wielowarstwowe), z wyborem aktywnego znaku i opcją wyświetlania go na kadrach, galeriach oraz aktywnych scenach,
 - mikser CHROMA z czterema materiałami, suwakiem energii, akcentami kolorów i odtwarzaniem pełnego miksu,
 - drugi automatyczny pokaz „Fala koloru” z pauzą, kropkami, strzałkami i klawiaturą,
 - globalna kontrola pauzy i odtwarzania oraz ręcznie uruchamiany efekt `KEEP MOVING` w finale.
