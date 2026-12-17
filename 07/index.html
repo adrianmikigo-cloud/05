@@ -156,14 +156,19 @@
     </section>
 
     <section class="timeline film-sequence" id="film" aria-labelledby="timelineTitle">
-      <div class="timeline-copy reveal"><p class="eyebrow"><i></i> 05 / OPOWIEŚĆ FILMOWA</p><h2 id="timelineTitle">Osiem kadrów.<br /><em>Jedna historia.</em></h2><p>Włącz sekwencję: kadry wskakują jak w montażu filmowym, a polskie napisy pojawiają się na dole, linia po linii. Możesz też wybrać scenę z taśmy.</p><div class="timeline-actions"><button class="primary light-primary" id="startTimeline" type="button">Odtwórz film <b>▶</b></button><button class="text-control light-text" id="stopTimeline" type="button">Pauza</button></div><p class="film-hint">8 UJĘĆ · NAPISY NA ŻYWO · OK. 30 SEKUND</p></div>
-      <div class="timeline-stage reveal" id="timelineStage" aria-label="Film Piko — osiem animowanych kadrów">
-        <img id="timelineImage" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko i kolorowa orkiestra" />
-        <div class="timeline-glow"></div>
-        <div class="film-topline"><span>PIKO PICTURES</span><span>07 <i>·</i> SHORT STORY</span></div>
-        <div class="timeline-output"><span>SCENA <b id="timelineNumber">01</b><i id="timelineTime">00:00</i></span><strong id="timelineLabel">ZBIERZ RYTM</strong><div class="film-subtitles"><small>NAPISY PL</small><p id="timelineSubtitle" aria-live="polite">Światło zapala się. Piko słyszy rytm ukryty w kolorach.</p></div></div>
-        <div class="film-controls"><button id="timelinePrev" type="button" aria-label="Poprzedni kadr filmu">←</button><button id="timelineNext" type="button" aria-label="Następny kadr filmu">→</button><span><b id="filmProgress">01</b> / 08</span></div>
-        <div class="film-progress"><i id="filmProgressBar"></i></div>
+      <div class="timeline-copy film-intro reveal"><p class="eyebrow"><i></i> 05 / PIKO PICTURES</p><h2 id="timelineTitle">Osiem kadrów. <em>Jedna historia.</em></h2><p>Uruchom pokaz pełnoekranowy. Zdjęcie zmienia się jak film, a opowieść pojawia się bezpośrednio pod kadrem.</p><div class="timeline-actions"><button class="primary light-primary" id="startTimeline" type="button">Odtwórz film <b>▶</b></button><button class="text-control light-text" id="stopTimeline" type="button">Pauza</button><span class="film-hint">8 UJĘĆ · NAPISY PL · 30 SEK.</span></div></div>
+      <div class="film-viewer reveal">
+        <div class="timeline-stage" id="timelineStage" aria-label="Film Piko — osiem animowanych kadrów">
+          <img id="timelineImage" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko i kolorowa orkiestra" />
+          <div class="film-topline"><span>PIKO PICTURES</span><span>07 <i>·</i> SHORT STORY</span></div>
+          <div class="film-controls"><button id="timelinePrev" type="button" aria-label="Poprzedni kadr filmu">←</button><button id="timelineNext" type="button" aria-label="Następny kadr filmu">→</button><span><b id="filmProgress">01</b> / 08</span></div>
+          <div class="film-progress"><i id="filmProgressBar"></i></div>
+        </div>
+        <div class="film-caption" aria-live="polite">
+          <div class="film-caption-meta"><span>SCENA <b id="timelineNumber">01</b></span><time id="timelineTime">00:00</time></div>
+          <h3 id="timelineLabel">ŚWIATŁO / START</h3>
+          <div class="film-subtitles"><small>NAPISY PL</small><p id="timelineSubtitle">Światło zapala się. Piko słyszy rytm ukryty w kolorach.</p></div>
+        </div>
       </div>
       <ol class="timeline-stops" id="timelineStops" aria-label="Wybór kadru filmu">
         <li class="active"><button data-stop="0" type="button"><span>00:00</span><b>START</b><i></i></button></li><li><button data-stop="1" type="button"><span>00:04</span><b>TEATR</b><i></i></button></li><li><button data-stop="2" type="button"><span>00:08</span><b>ORBITA</b><i></i></button></li><li><button data-stop="3" type="button"><span>00:12</span><b>TRASA</b><i></i></button></li><li><button data-stop="4" type="button"><span>00:16</span><b>SOCZEWKA</b><i></i></button></li><li><button data-stop="5" type="button"><span>00:20</span><b>PORTALE</b><i></i></button></li><li><button data-stop="6" type="button"><span>00:24</span><b>PUZZLE</b><i></i></button></li><li><button data-stop="7" type="button"><span>00:28</span><b>FINAŁ</b><i></i></button></li>
