@@ -11,11 +11,15 @@
         "branza": "mechanika samochodowa",
         "miasto": "Warszawa",
         "dzielnica": "Targówek",
-        "zrodla_glowne": ["panoramafirm.pl", "pkt.pl"],
+        "zrodla_glowne": [
+          "panoramafirm.pl",
+          "pkt.pl"
+        ],
         "sygnal": "Panorama Firm: szara ikona www (brak strony); pkt.pl: brak linku www przy telefonie",
         "uwagi": "PoC schematu BEZ-STRONY — leady bez strony WWW, wzbogacone z kart katalogów (NIP/REGON/KRS, rok założenia, GMB, galerie)"
       }
-    ]
+    ],
+    "oferty_uzupelnione": "2026-12-17"
   },
   "leady": [
     {
@@ -26,6 +30,24 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Łodygowa 43, 03-687 Warszawa",
+      "oferta": {
+        "profil": "Warsztat samochodowy i wulkanizacja — naprawy bieżące, diagnostyka komputerowa i wykrywanie usterek, mechanika i elektronika pojazdowa, silniki benzynowe, diesla i hybrydy",
+        "uslugi": [
+          "naprawa rozrządów",
+          "naprawa układów hamulcowych",
+          "naprawa układów zawieszenia",
+          "naprawa układów kierowniczych",
+          "montaż i serwis instalacji LPG",
+          "montaż i serwis klimatyzacji",
+          "napełnianie i odgrzybianie klimatyzacji",
+          "regeneracja pomp ABS",
+          "wulkanizacja, wymiana opon, wyważanie kół",
+          "wymiana olejów, filtrów i płynów eksploatacyjnych",
+          "diagnostyka komputerowa"
+        ],
+        "zrodlo_opisu": "pkt.pl — sekcja „Oferta\" (tekst własny właściciela)",
+        "opis_wlasny": true
+      },
       "kontakt": {
         "telefon": "513 226 047",
         "email": "marek.slodkowicz@gmail.com"
@@ -85,6 +107,22 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Łodygowa 39A, 03-687 Warszawa",
+      "oferta": {
+        "profil": "Stacja obsługi / mechanika pojazdowa",
+        "uslugi": [
+          "diagnostyka samochodowa",
+          "geometria kół",
+          "naprawa silników i turbosprężarek",
+          "naprawa skrzyń biegów (automatyczne i manualne)",
+          "naprawa układów: hamulcowego, kierowniczego, chłodzenia, wydechowego, napędowego",
+          "regeneracje: koła dwumasowego, maglownicy, pompowtryskiwaczy, pomp, sprzęgła",
+          "montaż haka holowniczego i bagażników dachowych",
+          "spawanie tłumików",
+          "czyszczenie przepustnicy, przepływomierza, układu paliwowego"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "(22) 427 44 14",
         "email": null
@@ -126,6 +164,16 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Radzymińska 206, 03-674 Warszawa",
+      "oferta": {
+        "profil": "Blacharstwo samochodowe i naprawa chłodnic; rodzinna firma chłodnicza „chłodnice-klima\" — chłodnice, klimatyzacja",
+        "uslugi": [
+          "blacharstwo samochodowe",
+          "naprawa i regeneracja chłodnic",
+          "serwis klimatyzacji samochodowej"
+        ],
+        "zrodlo_opisu": "nazwa firmy + branża pkt.pl „Samochody - chłodnice\" + opis na chlodnica.pl",
+        "opis_wlasny": true
+      },
       "kontakt": {
         "telefon": "607 081 490",
         "email": "chlodnice-klima@wp.pl"
@@ -174,6 +222,22 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Niesulicka 19, 03-873 Warszawa",
+      "oferta": {
+        "profil": "Stacja obsługi / mechanika pojazdowa",
+        "uslugi": [
+          "diagnostyka samochodowa",
+          "geometria kół",
+          "naprawa silników i turbosprężarek",
+          "naprawa skrzyń biegów (automatyczne i manualne)",
+          "naprawa układów: hamulcowego, kierowniczego, chłodzenia, wydechowego, napędowego",
+          "regeneracje: koła dwumasowego, maglownicy, pompowtryskiwaczy, pomp, sprzęgła",
+          "montaż haka holowniczego i bagażników dachowych",
+          "spawanie tłumików",
+          "czyszczenie przepustnicy, przepływomierza, układu paliwowego"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "732 185 238",
         "email": "ajk.integrale@poczta.fm"
@@ -218,6 +282,14 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Łodygowa 27, 03-688 Warszawa",
+      "oferta": {
+        "profil": "Warsztat samochodowy — mechanika pojazdowa; brak opisu oferty w katalogach (zakres do ustalenia przy kontakcie)",
+        "uslugi": [
+          "mechanika pojazdowa (zakres do potwierdzenia)"
+        ],
+        "zrodlo_opisu": "PF/pkt.pl — sama branża; katalogi nie mają opisu",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "694 776 358",
         "email": null
@@ -264,6 +336,23 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Kraśnicka 4/51, 03-579 Warszawa",
+      "oferta": {
+        "profil": "Pełny warsztat samochodowy (wizytówka w sieci MaXserwis)",
+        "uslugi": [
+          "mechanika",
+          "elektryka samochodowa",
+          "układ hamulcowy",
+          "układ wydechowy",
+          "zawieszenie",
+          "klimatyzacja",
+          "ogumienie",
+          "blacharstwo i lakiernictwo",
+          "pomoc drogowa",
+          "myjnia"
+        ],
+        "zrodlo_opisu": "maxserwis.com.pl — profil warsztatu (opis własny w sieci)",
+        "opis_wlasny": true
+      },
       "kontakt": {
         "telefon": "502 419 867",
         "email": "artur.wasilewski85@o2.pl"
@@ -305,6 +394,14 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Oszmiańska 13, 03-503 Warszawa",
+      "oferta": {
+        "profil": "Warsztat samochodowy (ASO — serwis obsługi); brak opisu oferty w katalogach (zakres do ustalenia przy kontakcie)",
+        "uslugi": [
+          "mechanika pojazdowa (zakres do potwierdzenia)"
+        ],
+        "zrodlo_opisu": "PF — sama branża; katalogi nie mają opisu",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "602 777 314",
         "email": null
@@ -339,6 +436,18 @@
       "miasto": "Warszawa",
       "dzielnica": null,
       "adres": "ul. Smoleńska 79A, Warszawa",
+      "oferta": {
+        "profil": "Blacharstwo i lakiernictwo samochodowe — samochody osobowe",
+        "uslugi": [
+          "naprawa i wymiana elementów nadwozia (błotniki, drzwi, dach, progi, zderzaki, lusterka, reflektory)",
+          "usuwanie wgnieceń po gradobiciu",
+          "lakierowanie elementów (błotniki, dachy, drzwi, klapy, maski, zderzaki)",
+          "malowanie całego samochodu",
+          "zaprawki lakiernicze"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "535 877 988",
         "email": null
@@ -375,6 +484,22 @@
       "miasto": "Warszawa",
       "dzielnica": null,
       "adres": "ul. Wyspowa 2 lok. 90, Warszawa",
+      "oferta": {
+        "profil": "Stacja obsługi / mechanika pojazdowa",
+        "uslugi": [
+          "diagnostyka samochodowa",
+          "geometria kół",
+          "naprawa silników i turbosprężarek",
+          "naprawa skrzyń biegów (automatyczne i manualne)",
+          "naprawa układów: hamulcowego, kierowniczego, chłodzenia, wydechowego, napędowego",
+          "regeneracje: koła dwumasowego, maglownicy, pompowtryskiwaczy, pomp, sprzęgła",
+          "montaż haka holowniczego i bagażników dachowych",
+          "spawanie tłumików",
+          "czyszczenie przepustnicy, przepływomierza, układu paliwowego"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "22 743 02 68",
         "email": null
@@ -411,6 +536,18 @@
       "miasto": "Warszawa",
       "dzielnica": "Targówek",
       "adres": "ul. Mechaników 5, Warszawa",
+      "oferta": {
+        "profil": "Blacharstwo i lakiernictwo samochodowe — samochody osobowe",
+        "uslugi": [
+          "naprawa i wymiana elementów nadwozia (błotniki, drzwi, dach, progi, zderzaki, lusterka, reflektory)",
+          "usuwanie wgnieceń po gradobiciu",
+          "lakierowanie elementów (błotniki, dachy, drzwi, klapy, maski, zderzaki)",
+          "malowanie całego samochodu",
+          "zaprawki lakiernicze"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
       "kontakt": {
         "telefon": "501 437 964",
         "email": null

@@ -109,6 +109,11 @@ for (const l of db.leady) {
   if (l.dane_rejestrowe?.nip) {
     assert.match(l.dane_rejestrowe.nip, /^\d{10}$/, `${opis}: NIP ma 10 cyfr`);
   }
+  // oferta: krotki opis "co robi" + lista uslug (katalogi / zrodla wlasne)
+  assert.ok(l.oferta?.profil && l.oferta.profil.length > 10, `${opis}: oferta.profil`);
+  assert.ok(Array.isArray(l.oferta.uslugi) && l.oferta.uslugi.length >= 1,
+    `${opis}: oferta.uslugi`);
+  assert.ok(typeof l.oferta.opis_wlasny === 'boolean', `${opis}: oferta.opis_wlasny`);
 }
 const alemar = db.leady.find((l) => l.id === 'waw-targowek-001');
 assert.ok(alemar?.galeria?.length === 3, 'Alemar: galeria 3 zdjęć z karty pkt.pl');

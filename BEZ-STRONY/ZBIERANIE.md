@@ -86,10 +86,17 @@ zapytania dają szum — zawsze szukamy po konkretnej nazwie + adresie.
   Alltop pod dwoma adresami.
 - **Status prawny spółki** — Aleo pokazało „AJK Integrale… **w likwidacji**";
   przed kontaktem weryfikować w KRS/CEIDG (nowe pole do zbierania!).
-- **Martwe wizytówki** — 12 z 22 firm bez strony nie ma żadnego kontaktu
+- **Martwe wizytówki** — 12 z 21 firm bez strony nie ma żadnego kontaktu
   w katalogu (patrz `analizy/warszawa-mechanik-50.md`).
 - **Przycięte zrzuty** — pełne dane (np. domeny, telefony) wymagają wejścia
   na kartę firmy, nie sam listing.
+- **„Zakres działalności" to nie zawsze oferta firmy** — na pkt.pl firmy
+  z listingu kategorii mają IDENTYCZNĄ, standardową listę usług (mechanika:
+  A.B. Moto = AJK = Matadero…; blach/lakier: Mat-Mar = Aluauto…). Opis
+  napisany przez firmę siedzi w sekcjach „Oferta"/„O firmie" (Alemar —
+  tekst własny z LPG/klimatyzacją; Dax — profil MaXserwis; Krzeczkowski —
+  chlodnica.pl). Przy pisaniu strony: listy kategorii = punkt wyjścia,
+  tekst własny = wiążący.
 
 ## 6. Rekomendowany pipeline ściągania (jeden lead = 5 kroków)
 
