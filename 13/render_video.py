@@ -30,16 +30,16 @@ FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 
 # Texts and image framing are intentionally kept in the same order as index.html.
 SLIDES = [
-    ("comedy-01.jpg", "To miał być zwykły wtorek. I zupełnie zwyczajne śniadanie.", 0.50),
-    ("comedy-01.jpg", "Piko obiecał sobie tylko jedno. Dzisiaj nie dotykam czerwonego przycisku.", 0.68),
-    ("comedy-01.jpg", "O osmej zero jeden przycisk sam mrugnął. Piko uznał to za zaproszenie.", 0.68),
-    ("comedy-02.jpg", "Maszyna nie zrobiła kawy. Zrobiła dwa rogaliki i bardzo dużo konfetti.", 0.50),
-    ("comedy-02.jpg", "Lampa zaczęła klaskać. Krzesło ogłosiło, że od tej chwili jest pilotem.", 0.44),
-    ("comedy-02.jpg", "Piko szukał przycisku stop. Znalazł za to przycisk jeszcze więcej.", 0.44),
-    ("comedy-02.jpg", "Po trzech minutach cały pokój tańczył. Nawet zegar spóźniał się z radości.", 0.44),
-    ("comedy-03.jpg", "Awaryjny komunikat powiedział: proszę zachować spokój. I podał Piko balonik.", 0.50),
-    ("comedy-03.jpg", "Wtedy Piko zrozumiał. To nie była awaria. To była niespodzianka.", 0.50),
-    ("comedy-03.jpg", "Wieczorem zapisał nową zasadę. Jutro zwykły wtorek. Chyba że znowu zamruga przycisk.", 0.50),
+    ("frame-01-breakfast.jpg", "To miał być zwykły wtorek. I zupełnie zwyczajne śniadanie.", 0.50),
+    ("frame-02-promise.jpg", "Piko obiecał sobie tylko jedno. Dzisiaj nie dotykam czerwonego przycisku.", 0.50),
+    ("frame-03-button-blinks.jpg", "O ósmej zero jeden przycisk sam mrugnął. Piko uznał to za zaproszenie.", 0.50),
+    ("frame-04-croissant-confetti.jpg", "Maszyna nie zrobiła kawy. Zrobiła dwa rogaliki i bardzo dużo konfetti.", 0.50),
+    ("frame-05-clapping-lamp-chair.jpg", "Lampa zaczęła klaskać. Krzesło ogłosiło, że od tej chwili jest pilotem.", 0.50),
+    ("frame-06-more-button.jpg", "Piko szukał przycisku stop. Znalazł za to przycisk jeszcze więcej.", 0.50),
+    ("frame-07-dancing-room.jpg", "Po trzech minutach cały pokój tańczył. Nawet zegar spóźniał się z radości.", 0.50),
+    ("frame-08-emergency-balloon.jpg", "Awaryjny komunikat powiedział: proszę zachować spokój. I podał Piko balonik.", 0.50),
+    ("frame-09-surprise.jpg", "Wtedy Piko zrozumiał. To nie była awaria. To była niespodzianka.", 0.50),
+    ("frame-10-new-rule.jpg", "Wieczorem zapisał nową zasadę. Jutro zwykły wtorek. Chyba że znowu zamruga przycisk.", 0.50),
 ]
 
 CORAL = (255, 125, 104, 210)
@@ -77,9 +77,9 @@ def subtitle_overlay(index: int, text: str) -> Image.Image:
     """Create the clean, white, no-panel film subtitle used in version 13."""
     image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    font = ImageFont.truetype(str(require_font()), 54)
-    lines = wrap_text(draw, text, font, 1_110)
-    line_height = 72
+    font = ImageFont.truetype(str(require_font()), 64)
+    lines = wrap_text(draw, text, font, 1_360)
+    line_height = 82
     total_height = line_height * len(lines)
     y = HEIGHT - 126 - total_height
     for line in lines:

@@ -1,6 +1,10 @@
 # KINEMATIC STUDIO 13 — fullscreen z prostymi napisami
 
-`13/` zachowuje ten sam pełnoekranowy pokaz komedii, obrazy, animację i dziesięć kwestii lektora co wersja 12. Wprowadza prostszą wersję napisów filmowych.
+`13/` to pełnoekranowy pokaz komedii z dziesięcioma odrębnymi ilustracjami dopasowanymi do kolejnych kwestii lektora i prostymi napisami filmowymi.
+
+## Dziesięć unikalnych kadrów
+
+Każda z dziesięciu kwestii ma własną ilustrację panoramiczną: śniadanie, obietnicę, mrugający przycisk, rogaliki z konfetti, klaszczącą lampę, poszukiwanie stopu, taniec, balonik, niespodziankę i finałową zasadę. Grafiki zachowują wspólny styl plastelinowej animacji poklatkowej.
 
 ## Zwykła czcionka filmowa
 
@@ -10,7 +14,7 @@ Napisy używają wyłącznie lokalnego, systemowego stosu:
 Arial → Helvetica → sans-serif
 ```
 
-To zwykły, uniwersalny krój znany z czytelnych napisów filmowych. Tekst jest biały, lekko podniesiony nad dolną krawędź kadru, ma normalną grubość i pojedynczy delikatny cień potrzebny wyłącznie do czytania na jasnych scenach. Nie ma obrysu, efektu rozciągnięcia, panelu, ramki ani dekoracyjnych warstw.
+To zwykły, uniwersalny krój znany z czytelnych napisów filmowych. Tekst jest biały, lekko podniesiony nad dolną krawędź kadru i ma normalną grubość. Zwiększyłem jego rozmiar na dużych ekranach i telefonach; pojedynczy, delikatny cień pomaga czytać napisy na jasnych scenach. Nie ma obrysu, efektu rozciągnięcia, panelu, ramki ani dekoracyjnych warstw.
 
 ## Odtwarzanie
 
