@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "projekt": "BEZ-STRONY",
+    "typ": "baza-leadow",
+    "wersja": 1,
+    "generowane": "2026-12-17",
+    "kampanie": [
+      {
+        "id": "waw-mechanika-2026-12",
+        "branza": "mechanika samochodowa",
+        "miasto": "Warszawa",
+        "dzielnica": "Targówek",
+        "zrodla_glowne": ["panoramafirm.pl", "pkt.pl"],
+        "sygnal": "Panorama Firm: szara ikona www (brak strony); pkt.pl: brak linku www przy telefonie",
+        "uwagi": "PoC schematu BEZ-STRONY — pierwsza partia leadów bez strony WWW"
+      }
+    ]
+  },
+  "leady": [
+    {
+      "id": "waw-targowek-001",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Alemar Auto Serwis i Wulkanizacja Marek Słodkowicz",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 43, 03-687 Warszawa",
+      "kontakt": {
+        "telefon": "513 226 047",
+        "email": "marek.slodkowicz@gmail.com"
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www; pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,43/alemar_auto_serwis_i_wulkanizacja_marek_slodkowicz-shmeiw_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/alemar-auto-serwis-i-wulkanizacja-marek-slodkowicz-7605489",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-002",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "A.B. Auto",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 39A, 03-687 Warszawa",
+      "kontakt": {
+        "telefon": "(22) 427 44 14",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www i szary e-mail (brak strony i e-maila)"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,39a/a.b._auto-aeiryp_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Kontakt wyłącznie telefoniczny (stacjonarny). Sąsiad leada 001 — ta sama ulica.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-003",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic",
+      "branza": "blacharstwo i lakiernictwo samochodowe",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Radzymińska 206, 03-674 Warszawa",
+      "kontakt": {
+        "telefon": "607 081 490",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,radzymi%C5%84ska,206/adam_krzeczkowski_blacharstwo_samochodowe_naprawa_chlodnic-zihmjo_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Branża pokrewna (blacharstwo/naprawa chłodnic) — ta sama grupa docelowa co mechanika; komórka.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-004",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "AJK Integrale Sp. z o.o.",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Niesulicka 19, 03-873 Warszawa",
+      "kontakt": {
+        "telefon": "732 185 238",
+        "email": "ajk.integrale@poczta.fm"
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www; aktywny telefon i e-mail"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,niesulicka,19/ajk_integrale_sp._z_o.o.-ztlpsi_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Sp. z o.o. z e-mailem firmowym (poczta.fm) — dobry kandytat na kontakt mailowy.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-005",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Andrzej Kanabus",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 27, 03-688 Warszawa",
+      "kontakt": {
+        "telefon": "694 776 358",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,27/andrzej_kanabus-zsxxsk_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Jednoosobowa działalność, komórka. Trzeci lead przy ul. Łodygowej — można zaplanować wizytę handlową w jednym rejonie.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-006",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Artur Wasilewski \"Dax\"",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Kraśnicka 4/51, 03-579 Warszawa",
+      "kontakt": {
+        "telefon": "502 419 867",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,kra%C5%9Bnicka,4_51/artur_wasilewski_dax-anfsyj_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Komórka; kontakt telefoniczny.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-007",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "ASO Witek Witold Jankowski",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Oszmiańska 13, 03-503 Warszawa",
+      "kontakt": {
+        "telefon": "602 777 314",
+        "email": null
+      },
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www i szary e-mail"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,oszmia%C5%84ska,13/aso_witek_witold_jankowski-zajpfx_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Komórka; kontakt telefoniczny.",
+      "kontakt_historia": []
+    }
+  ]
+}
