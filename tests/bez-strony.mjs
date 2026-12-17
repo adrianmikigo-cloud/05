@@ -26,6 +26,7 @@ const EMAIL = /^\S+@\S+\.\S+$/;
 // --- schemat: pliki projektu ---
 for (const f of [
   'README.md',
+  'ZBIERANIE.md',
   'data/leads.json',
   'templates/email-pierwszy-kontakt.md',
   'templates/email-followup.md',
@@ -89,6 +90,33 @@ for (const l of db.leady) {
 
   assert.ok(LEJAK.has(l.status), `${opis}: status lejka w zbiorze`);
   assert.ok(Array.isArray(l.kontakt_historia), `${opis}: kontakt_historia to tablica`);
+}
+
+// --- wzbogacenie leadów: dane rejestrowe, social, galerie zdjęć ---
+for (const l of db.leady) {
+  const opis = `lead ${l.id}`;
+  if (l.galeria !== undefined) {
+    assert.ok(Array.isArray(l.galeria) && l.galeria.length >= 1,
+      `${opis}: galeria to niepusta tablica`);
+    for (const g of l.galeria) {
+      assert.match(g.url ?? '', /^https:\/\//, `${opis}: URL zdjęcia po https`);
+      assert.ok(g.opis && g.zrodlo, `${opis}: zdjęcie ma opis i źródło`);
+    }
+  }
+  if (l.dane_rejestrowe?.nip) {
+    assert.match(l.dane_rejestrowe.nip, /^\d{10}$/, `${opis}: NIP ma 10 cyfr`);
+  }
+}
+const alemar = db.leady.find((l) => l.id === 'waw-targowek-001');
+assert.ok(alemar?.galeria?.length === 3, 'Alemar: galeria 3 zdjęć z karty pkt.pl');
+assert.ok(alemar?.dane_rejestrowe?.nip, 'Alemar: NIP z karty pkt.pl');
+assert.ok(alemar?.social?.google_maps?.startsWith('https://maps.google.com/'),
+  'Alemar: link Google My Business');
+
+// --- ZBIERANIE.md: audyt ściągania informacji i zdjęć ---
+const zbieranie = fs.readFileSync(path.join(dir, 'ZBIERANIE.md'), 'utf8');
+for (const slowo of ['image_search', 'NIP', 'Galeria', 'Google My Business']) {
+  assert.ok(zbieranie.includes(slowo), `ZBIERANIE.md opisuje: ${slowo}`);
 }
 
 // --- szablony oferty mają placeholdery pod personalizację ---

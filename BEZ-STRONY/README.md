@@ -36,6 +36,10 @@ Kalendarz → Drive). Pierwsza kampania: **mechanicy z Warszawy**
 baza-firm.com.pl, dobrymechanik.pl, targeo, Facebook, wizytówki Google
 (widoczne w wynikach `web_search`).
 
+> Pełny audyt ściągania — co daje karta katalogu (NIP, REGON, oferta,
+> galeria zdjęć, Google My Business), skąd brać **prawdziwe zdjęcia** i na
+> jakie pułapki uważać: **`BEZ-STRONY/ZBIERANIE.md`**.
+
 **Sygnały „firma bez strony":**
 
 - **Panorama Firm** — karta firmy ma **szarą** ikonkę `www` (niebieska ikona

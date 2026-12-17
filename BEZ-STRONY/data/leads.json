@@ -29,6 +29,31 @@
         "telefon": "513 226 047",
         "email": "marek.slodkowicz@gmail.com"
       },
+      "dane_rejestrowe": {
+        "nip": "7712816776",
+        "regon": "383772310",
+        "rok_zalozenia": 2019
+      },
+      "social": {
+        "google_maps": "https://maps.google.com/maps?cid=17341388956204578937"
+      },
+      "galeria": [
+        {
+          "url": "https://cdn.pkt.pl/BYD26/48081612/9/1_BYD26_48081612_9_.jpg",
+          "opis": "naprawa samochodów",
+          "zrodlo": "pkt.pl"
+        },
+        {
+          "url": "https://cdn.pkt.pl/BYD26/48081612/9/2_BYD26_48081612_9_.jpg",
+          "opis": "serwis olejowy",
+          "zrodlo": "pkt.pl"
+        },
+        {
+          "url": "https://cdn.pkt.pl/BYD26/48081612/9/3_BYD26_48081612_9_.jpg",
+          "opis": "wymiana kół",
+          "zrodlo": "pkt.pl"
+        }
+      ],
       "strona": {
         "status": "brak",
         "url": null,
@@ -48,7 +73,7 @@
         }
       ],
       "status": "nowy",
-      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy.",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy. Wzbogacony z karty pkt.pl: NIP/REGON, GMB, galeria 3 zdjęć (warsztat, serwis olejowy, wymiana kół) — wzorzec ściągania (patrz ZBIERANIE.md).",
       "kontakt_historia": []
     },
     {
@@ -145,7 +170,7 @@
         }
       ],
       "status": "nowy",
-      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym (poczta.fm) — dobry kandydat na kontakt mailowy.",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym (poczta.fm) — dobry kandydat na kontakt mailowy. SYGNAŁ (Aleo, 2026-12-17): wpis „w likwidacji\" — zweryfikować w KRS przed kontaktem.",
       "kontakt_historia": []
     },
     {
