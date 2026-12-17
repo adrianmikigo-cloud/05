@@ -1,6 +1,7 @@
 const header = document.querySelector('.site-header');
 const menuToggle = document.querySelector('.menu-toggle');
 const motionButtons = document.querySelectorAll('[data-motion]');
+const replayAllButton = document.getElementById('replayAll');
 const cursorHalo = document.getElementById('cursorHalo');
 const lightbox = document.getElementById('lightbox');
 const lightboxImage = document.getElementById('lightboxImage');
@@ -14,23 +15,20 @@ const parallaxPhoto = document.getElementById('parallaxPhoto');
 function setMotion(paused) {
   document.body.classList.toggle('motion-paused', paused);
   motionButtons.forEach((button) => {
-    button.textContent = paused ? 'Wznów ruch' : (button.classList.contains('quiet-button') ? 'Wznów animacje' : 'Pauza ruchu');
+    const quiet = button.classList.contains('quiet-button');
+    button.textContent = paused ? (quiet ? 'Wznów animacje' : 'Wznów ruch') : (quiet ? 'Zatrzymaj animacje' : 'Pauza ruchu');
     button.setAttribute('aria-pressed', String(paused));
   });
   localStorage.setItem('frame-04-motion-paused', String(paused));
 }
 
 if (localStorage.getItem('frame-04-motion-paused') === 'true') setMotion(true);
-
-motionButtons.forEach((button) => button.addEventListener('click', () => {
-  setMotion(!document.body.classList.contains('motion-paused'));
-}));
+motionButtons.forEach((button) => button.addEventListener('click', () => setMotion(!document.body.classList.contains('motion-paused'))));
 
 menuToggle.addEventListener('click', () => {
   const open = header.classList.toggle('nav-open');
   menuToggle.setAttribute('aria-expanded', String(open));
 });
-
 document.querySelectorAll('#main-nav a').forEach((link) => link.addEventListener('click', () => {
   header.classList.remove('nav-open');
   menuToggle.setAttribute('aria-expanded', 'false');
@@ -65,9 +63,7 @@ if (window.matchMedia('(pointer: fine)').matches) {
     const y = (event.clientY - bounds.top) / bounds.height - .5;
     parallaxPhoto.querySelector('img').style.transform = `scale(1.16) translate(${x * -2.8}%, ${y * -2.8}%)`;
   });
-  parallaxPhoto.addEventListener('pointerleave', () => {
-    parallaxPhoto.querySelector('img').style.transform = '';
-  });
+  parallaxPhoto.addEventListener('pointerleave', () => { parallaxPhoto.querySelector('img').style.transform = ''; });
 }
 
 function openLightbox(figure) {
@@ -76,18 +72,60 @@ function openLightbox(figure) {
   lightboxCaption.textContent = figure.dataset.caption;
   lightbox.showModal();
 }
-
-document.querySelectorAll('[data-photo] .open-photo').forEach((button) => {
-  button.addEventListener('click', () => openLightbox(button.closest('[data-photo]')));
-});
-
+document.querySelectorAll('[data-photo] .open-photo').forEach((button) => button.addEventListener('click', () => openLightbox(button.closest('[data-photo]'))));
 lightboxClose.addEventListener('click', () => lightbox.close());
-lightbox.addEventListener('click', (event) => {
-  if (event.target === lightbox) lightbox.close();
-});
+lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+
+function replayFade() {
+  if (document.body.classList.contains('motion-paused')) setMotion(false);
+  switchFrame.classList.remove('alt');
+  switchState.textContent = 'A';
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      switchFrame.classList.add('alt');
+      switchState.textContent = 'B';
+      window.setTimeout(() => {
+        switchFrame.classList.remove('alt');
+        switchState.textContent = 'A';
+      }, 1300);
+    });
+  });
+}
 
 switchButton.addEventListener('click', () => {
   const isAlt = switchFrame.classList.toggle('alt');
   switchButton.setAttribute('aria-pressed', String(isAlt));
   switchState.textContent = isAlt ? 'B' : 'A';
+});
+
+const effects = {
+  hero: { element: document.querySelector('.hero-image'), className: 'replay-hero', duration: 1600 },
+  halo: { element: document.querySelector('.pointer-spot'), className: 'replay-halo', duration: 1400 },
+  crop: { element: document.querySelector('.crop-shift').closest('.photo-card'), className: 'replay-crop', duration: 1350 },
+  curtain: { element: document.querySelector('.color-curtain').closest('.photo-card'), className: 'replay-curtain', duration: 1250 },
+  mask: { element: document.querySelector('.mask-reveal').closest('.photo-card'), className: 'replay-mask', duration: 1350 },
+  cascade: { element: document.querySelector('.sequence-a'), className: 'replay-cascade', duration: 1200 },
+  film: { element: document.querySelector('.sequence-b'), className: 'replay-film', duration: 2900 },
+  depth: { element: parallaxPhoto, className: 'replay-depth', duration: 1500 },
+};
+
+function replayEffect(name) {
+  if (name === 'fade') {
+    replayFade();
+    return;
+  }
+  const effect = effects[name];
+  if (!effect) return;
+  if (document.body.classList.contains('motion-paused')) setMotion(false);
+  effect.element.classList.remove(effect.className);
+  void effect.element.offsetWidth;
+  effect.element.classList.add(effect.className);
+  window.setTimeout(() => effect.element.classList.remove(effect.className), effect.duration);
+}
+
+document.querySelectorAll('[data-replay]').forEach((button) => button.addEventListener('click', () => replayEffect(button.dataset.replay)));
+replayAllButton.addEventListener('click', () => {
+  ['hero', 'halo', 'crop', 'curtain', 'mask', 'cascade', 'film', 'fade', 'depth'].forEach((name, index) => {
+    window.setTimeout(() => replayEffect(name), index * 115);
+  });
 });

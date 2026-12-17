@@ -27,6 +27,8 @@ Wszystkie fotografie są pokazane w jednym formacie **4:3** z użyciem `object-f
 
 Dodatkowo strona ma lekkie wejścia elementów przy przewijaniu, mobilne menu i przycisk zatrzymywania ruchu. Wybór zatrzymania jest zapamiętywany lokalnie. Wszystkie animacje respektują `prefers-reduced-motion`.
 
+Nawigacja pozostaje stale widoczna u góry strony, a każdy efekt ma własny przycisk **odtworzenia animacji**. Jest także kontrolka **„Odtwórz wszystko”** uruchamiająca pełny zestaw demonstracji ponownie.
+
 ## Zdjęcia
 
 Cztery zdjęcia demonstracyjne przedstawiające kolorową, minimalistyczną architekturę pochodzą z wyników Pexels. Zostały zapisane lokalnie w obniżonej rozdzielczości i służą wyłącznie jako przykładowe kadry demonstracyjne.
