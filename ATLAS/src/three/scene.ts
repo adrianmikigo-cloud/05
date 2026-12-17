@@ -408,8 +408,12 @@ export class GlbCarScene {
     this.paintFinishT = this.paintFinish;
 
     // —— renderer ——
-    this.renderer = new T.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Mobile GPUs can run out of framebuffer memory with 2× DPR + MSAA/HDR.
+    // Keep desktop quality, but use a lower render scale and disable default MSAA
+    // on touch devices; postprocessing chooses a mobile-safe render target too.
+    const mobile = window.matchMedia("(pointer: coarse), (max-width: 760px)").matches;
+    this.renderer = new T.WebGLRenderer({ antialias: !mobile, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 2));
     this.renderer.outputColorSpace = T.SRGBColorSpace;
     this.renderer.toneMapping = T.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
