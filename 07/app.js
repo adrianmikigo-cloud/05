@@ -48,6 +48,11 @@ const timelineImage = document.getElementById('timelineImage');
 const timelineNumber = document.getElementById('timelineNumber');
 const timelineLabel = document.getElementById('timelineLabel');
 const timelineTime = document.getElementById('timelineTime');
+const timelineSubtitle = document.getElementById('timelineSubtitle');
+const filmProgress = document.getElementById('filmProgress');
+const filmProgressBar = document.getElementById('filmProgressBar');
+const timelinePrev = document.getElementById('timelinePrev');
+const timelineNext = document.getElementById('timelineNext');
 const timelineStops = [...document.querySelectorAll('#timelineStops [data-stop]')];
 const startTimeline = document.getElementById('startTimeline');
 const stopTimeline = document.getElementById('stopTimeline');
@@ -102,11 +107,14 @@ const waveScenes = [
   { title:'RYTM NEONU', image:'./assets/plus-04.jpg' },
 ];
 const timelineScenes = [
-  { image:'./assets/frame-01.jpg', label:'ZBIERZ RYTM', time:'00:00' },
-  { image:'./assets/frame-02.jpg', label:'USTAW FORMĘ', time:'00:03' },
-  { image:'./assets/frame-03.jpg', label:'DODAJ GŁĘBIĘ', time:'00:06' },
-  { image:'./assets/frame-04.jpg', label:'PODKRĘĆ PRĘDKOŚĆ', time:'00:09' },
-  { image:'./assets/frame-05.jpg', label:'ZMIEŃ PERSPEKTYWĘ', time:'00:12' },
+  { image:'./assets/frame-01.jpg', label:'ŚWIATŁO / START', time:'00:00', subtitle:'Światło zapala się. Piko słyszy rytm ukryty w kolorach.' },
+  { image:'./assets/frame-02.jpg', label:'TEATR / FORMA', time:'00:04', subtitle:'Z papieru wyrasta mały teatr. Każdy detal czeka na swój moment.' },
+  { image:'./assets/frame-03.jpg', label:'ORBITA / CISZA', time:'00:08', subtitle:'Za kurtyną otwiera się orbita. Cisza też potrafi opowiadać.' },
+  { image:'./assets/frame-04.jpg', label:'TRASA / RUCH', time:'00:12', subtitle:'Piko rusza w drogę, a świetlna linia wskazuje kierunek.' },
+  { image:'./assets/frame-05.jpg', label:'SOCZEWKA / ODKRYCIE', time:'00:16', subtitle:'Przez wielką soczewkę zwykły kadr zmienia się w cały świat.' },
+  { image:'./assets/plus-02.jpg', label:'PORTALE / PRZEJŚCIE', time:'00:20', subtitle:'Portale otwierają się jeden po drugim. Historia nabiera tempa.' },
+  { image:'./assets/plus-05.jpg', label:'PUZZLE / ROZWIĄZANIE', time:'00:24', subtitle:'Światło składa się w całość. Ostatni element wskakuje na miejsce.' },
+  { image:'./assets/plus-09.jpg', label:'FINAŁ / DALEJ', time:'00:28', subtitle:'Piko znika w tunelu. To koniec tego filmu — i początek następnej przygody.' },
 ];
 const themeNames = { signal:'SYGNAŁ', ice:'LODOWY', mango:'MANGO', moss:'MECH', dusk:'ZMIERZCH', pop:'POP', ink:'ATRAMENT', mono:'MONO', solar:'SOLARYS', lagoon:'LAGUNA', candy:'CANDY', clay:'GLINA', azure:'AZUR', lilac:'LILIA', forest:'LASER', ember:'ŻAR' };
 const layoutNames = { split:'DWIE KOLUMNY', stack:'STOS', wide:'SZEROKI KADR' };
@@ -119,6 +127,9 @@ let wavePaused = false;
 let labTimers = [];
 let timelineTimers = [];
 let timelinePlaying = false;
+let timelineIndex = 0;
+let filmSequenceTimer = 0;
+let subtitleTimer = 0;
 let motionPaused = false;
 
 function updatePanelStatus() {
@@ -259,25 +270,79 @@ atlasShuffle.addEventListener('click', () => {
   atlasShuffle.innerHTML = atlasGrid.classList.contains('shuffled') ? 'Przywróć układ <span>↺</span>' : 'Przemieszaj układ <span>↻</span>';
 });
 
-function clearTimelineTimers() { timelineTimers.forEach((timer) => window.clearTimeout(timer)); timelineTimers = []; }
-function showTimeline(index) {
-  const current = (index + timelineScenes.length) % timelineScenes.length;
-  const scene = timelineScenes[current];
-  timelineStops.forEach((button, buttonIndex) => button.closest('li').classList.toggle('active', buttonIndex === current));
-  timelineStage.classList.remove('changing'); void timelineStage.offsetWidth; timelineStage.classList.add('changing');
-  timelineImage.src = scene.image; timelineImage.alt = scene.label; timelineNumber.textContent = String(current + 1).padStart(2,'0'); timelineLabel.textContent = scene.label; timelineTime.textContent = scene.time;
-  timelineTimers.push(window.setTimeout(() => timelineStage.classList.remove('changing'), 800));
+function clearTimelineTimers() {
+  timelineTimers.forEach((timer) => window.clearTimeout(timer));
+  timelineTimers = [];
+  window.clearTimeout(filmSequenceTimer);
 }
-function stopTimelineSequence() { clearTimelineTimers(); timelinePlaying = false; timelineStage.classList.remove('is-playing'); }
+function typeFilmSubtitle(text) {
+  window.clearInterval(subtitleTimer);
+  timelineSubtitle.textContent = '';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timelineSubtitle.textContent = text;
+    return;
+  }
+  let cursor = 0;
+  subtitleTimer = window.setInterval(() => {
+    cursor += 1;
+    timelineSubtitle.textContent = text.slice(0, cursor);
+    if (cursor >= text.length) window.clearInterval(subtitleTimer);
+  }, 28);
+}
+function showTimeline(index) {
+  timelineIndex = (index + timelineScenes.length) % timelineScenes.length;
+  const scene = timelineScenes[timelineIndex];
+  timelineStops.forEach((button, buttonIndex) => {
+    const active = buttonIndex === timelineIndex;
+    button.closest('li').classList.toggle('active', active);
+    button.setAttribute('aria-current', active ? 'step' : 'false');
+  });
+  timelineStage.classList.remove('changing'); void timelineStage.offsetWidth; timelineStage.classList.add('changing');
+  timelineImage.src = scene.image;
+  timelineImage.alt = scene.label;
+  timelineNumber.textContent = String(timelineIndex + 1).padStart(2,'0');
+  timelineLabel.textContent = scene.label;
+  timelineTime.textContent = scene.time;
+  filmProgress.textContent = String(timelineIndex + 1).padStart(2,'0');
+  filmProgressBar.style.width = `${((timelineIndex + 1) / timelineScenes.length) * 100}%`;
+  typeFilmSubtitle(scene.subtitle);
+  timelineTimers.push(window.setTimeout(() => timelineStage.classList.remove('changing'), 850));
+}
+function stopTimelineSequence() {
+  clearTimelineTimers();
+  timelinePlaying = false;
+  timelineStage.classList.remove('is-playing');
+  startTimeline.setAttribute('aria-pressed','false');
+  startTimeline.innerHTML = 'Wznów film <b>▶</b>';
+}
+function scheduleFilmFrame() {
+  filmSequenceTimer = window.setTimeout(() => {
+    if (timelineIndex >= timelineScenes.length - 1) {
+      stopTimelineSequence();
+      return;
+    }
+    showTimeline(timelineIndex + 1);
+    scheduleFilmFrame();
+  }, 3800);
+}
 function startTimelineSequence() {
   if (motionPaused) setMotion(false);
-  stopTimelineSequence(); timelinePlaying = true; timelineStage.classList.add('is-playing');
-  showTimeline(0);
-  timelineScenes.slice(1).forEach((_,index) => timelineTimers.push(window.setTimeout(() => showTimeline(index + 1), (index + 1) * 2400)));
-  timelineTimers.push(window.setTimeout(() => { timelinePlaying = false; timelineStage.classList.remove('is-playing'); timelineTime.textContent = '00:12'; }, 12000));
+  if (timelinePlaying) return;
+  if (timelineIndex >= timelineScenes.length - 1) showTimeline(0);
+  timelinePlaying = true;
+  timelineStage.classList.add('is-playing');
+  startTimeline.setAttribute('aria-pressed','true');
+  startTimeline.innerHTML = 'Film leci… <b>▶</b>';
+  scheduleFilmFrame();
 }
-timelineStops.forEach((button) => button.addEventListener('click', () => { stopTimelineSequence(); showTimeline(Number(button.dataset.stop)); }));
-startTimeline.addEventListener('click', startTimelineSequence); stopTimeline.addEventListener('click', stopTimelineSequence);
+timelineStops.forEach((button) => button.addEventListener('click', () => {
+  stopTimelineSequence();
+  showTimeline(Number(button.dataset.stop));
+}));
+timelinePrev.addEventListener('click', () => { stopTimelineSequence(); showTimeline(timelineIndex - 1); });
+timelineNext.addEventListener('click', () => { stopTimelineSequence(); showTimeline(timelineIndex + 1); });
+startTimeline.addEventListener('click', startTimelineSequence);
+stopTimeline.addEventListener('click', stopTimelineSequence);
 
 function openLightbox(button) {
   lightboxImage.src = button.dataset.photo;

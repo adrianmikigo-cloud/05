@@ -1,0 +1,175 @@
+/* PIKO 07 — film sequence / subtitle experience */
+.film-sequence {
+  grid-template-columns: .72fr 1.28fr;
+  min-height: 0;
+  padding-bottom: 26px;
+}
+.film-sequence .timeline-stage {
+  align-self: center;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255,255,255,.15);
+  background: #10172c;
+  box-shadow: 0 24px 80px rgba(0,0,0,.32);
+}
+.film-sequence .timeline-stage::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  border-top: clamp(16px,2vw,28px) solid rgba(3,7,19,.62);
+  border-bottom: clamp(16px,2vw,28px) solid rgba(3,7,19,.62);
+  pointer-events: none;
+}
+.film-sequence .timeline-stage::after {
+  z-index: 1;
+  background: linear-gradient(180deg,rgba(5,8,20,.38),transparent 22%,transparent 48%,rgba(5,8,20,.7));
+}
+.film-topline {
+  position: absolute;
+  z-index: 3;
+  top: 19px;
+  right: 23px;
+  left: 23px;
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.82);
+  font: 700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing: .13em;
+  text-shadow: 0 1px 5px #000;
+}
+.film-topline i { color: var(--accent-2); font-style: normal; }
+.film-sequence .timeline-glow { z-index: 2; }
+.film-sequence .timeline-output {
+  z-index: 3;
+  right: 22px;
+  bottom: 88px;
+  left: 22px;
+}
+.film-sequence .timeline-output > span { display: flex; align-items: center; gap: 7px; }
+.film-sequence .timeline-output > span i { position: static; margin-left: auto; }
+.film-sequence .timeline-output > strong {
+  margin-top: 5px;
+  font-size: clamp(25px,3vw,38px);
+  letter-spacing: -.045em;
+}
+.film-subtitles {
+  width: min(100%, 700px);
+  margin-top: 10px;
+  text-align: center;
+  text-shadow: 0 2px 6px #000;
+}
+.film-subtitles small {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: var(--accent-2);
+  font: 700 8px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing: .14em;
+}
+.film-subtitles p {
+  min-height: 2.65em;
+  margin: 0;
+  padding: 5px 12px;
+  border-radius: 3px;
+  background: rgba(4,7,18,.65);
+  color: #fff;
+  font-size: clamp(12px,1.35vw,16px);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.film-controls {
+  position: absolute;
+  z-index: 4;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font: 700 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing: .08em;
+}
+.film-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(5,8,20,.46);
+  font-size: 17px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.film-controls button:hover { color: var(--deep); background: var(--accent-2); }
+.film-controls span { margin-left: 5px; text-shadow: 0 1px 4px #000; }
+.film-controls span b { color: var(--accent-2); }
+.film-progress {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: rgba(255,255,255,.24);
+}
+.film-progress i {
+  display: block;
+  width: 12.5%;
+  height: 100%;
+  background: var(--accent-2);
+  box-shadow: 0 0 16px var(--accent-2);
+  transition: width .55s var(--ease);
+}
+.film-hint {
+  color: var(--accent-2) !important;
+  font: 700 9px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace !important;
+  letter-spacing: .12em;
+}
+.film-sequence .timeline-stops {
+  position: relative;
+  grid-column: 1 / -1;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  justify-content: flex-start;
+  overflow-x: auto;
+  padding: 18px clamp(20px,5vw,72px) 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-2) rgba(255,255,255,.12);
+}
+.film-sequence .timeline-stops li { flex: 1 0 112px; max-width: none; }
+.film-sequence .timeline-stops button { min-height: 57px; }
+.film-sequence .timeline-stops button[aria-current="step"] { color: #fff; }
+.film-sequence .timeline-stops button:focus-visible,
+.film-controls button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.film-sequence .timeline-stage.is-playing img { animation: filmCut 3.8s ease both; }
+.film-sequence .timeline-stage.is-playing .timeline-glow { animation-duration: .72s; }
+@keyframes filmCut {
+  0% { opacity: .35; transform: scale(1.055); filter: saturate(1.25) contrast(1.06); }
+  18% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); filter: none; }
+}
+@media (max-width:1050px) {
+  .film-sequence { grid-template-columns: 1fr; }
+  .film-sequence .timeline-stage { width: 100%; min-height: 0; aspect-ratio: 16 / 10; }
+  .film-sequence .timeline-stops { grid-column: 1; margin-top: 0; padding: 18px 24px 4px; background: transparent; }
+}
+@media (max-width:700px) {
+  .film-sequence { padding-bottom: 18px; }
+  .film-sequence .timeline-stage { aspect-ratio: 4 / 3; min-height: 380px; }
+  .film-sequence .timeline-copy { padding: 66px 22px 34px; }
+  .film-sequence .timeline-output { right: 12px; bottom: 81px; left: 12px; }
+  .film-sequence .timeline-output > strong { font-size: 25px; }
+  .film-subtitles { margin-top: 7px; }
+  .film-subtitles p { min-height: 3.2em; padding: 5px 8px; font-size: 12px; }
+  .film-controls { right: 12px; bottom: 13px; gap: 6px; }
+  .film-controls button { width: 32px; height: 32px; }
+  .film-topline { top: 16px; right: 13px; left: 13px; font-size: 8px; }
+  .film-sequence .timeline-stops { padding-right: 17px; padding-left: 17px; }
+  .film-sequence .timeline-stops li { flex-basis: 100px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .film-sequence .timeline-stage.is-playing img { animation: none; }
+}
