@@ -35,6 +35,12 @@ CARDS = [
         'Wszystkie strony opublikowane pod /05/ — projekty, podstrony, galerie.',
     ),
     (
+        'moje-strony',
+        'Katalog',
+        'MOJE STRONY',
+        'Wszystkie działające strony i wersje projektów, z linkami aktualizowanymi po wdrożeniu.',
+    ),
+    (
         'galeria-grafik',
         'Grafiki',
         'GALERIA GRAFIK',
