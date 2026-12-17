@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111b" />
+  <meta name="description" content="Kinematic Studio 08 — powolna opowieść z kadrami, tekstem i lokalnym lektorem." />
+  <title>KINEMATIC STUDIO / 08</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-performance="balanced">
+  <div class="film-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#start" aria-label="KINEMATIC STUDIO — początek">KINEMATIC <b>STUDIO</b></a>
+    <nav aria-label="Nawigacja strony">
+      <a href="#start">KADR</a>
+      <a href="#notes">NOTATKI</a>
+      <a href="#sequence">SEKWENCJA</a>
+    </nav>
+    <p class="reel-id"><span></span> ROLKA 08 / WOLNO</p>
+  </header>
+
+  <main id="start">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> KINEMATIC STUDIO / POKÓJ MONTAŻOWY</p>
+        <h1 id="heroTitle">Daj obrazowi<br /><em>czas.</em></h1>
+        <p class="lead">Trzy kadry, jeden spokojny oddech. Ten mini-film działa wolniej niż zwykły slider: światło zostaje w obrazie, tekst ma czas wybrzmieć, a głos prowadzi historię bez pośpiechu.</p>
+        <div class="hero-actions">
+          <button class="primary" id="playFilm" type="button"><span class="play-icon">▶</span><span>ODTWÓRZ FILM Z LEKTOREM</span></button>
+          <button class="text-button" id="pauseFilm" type="button" aria-pressed="false"><span>Ⅱ</span> ZATRZYMAJ KADR</button>
+        </div>
+        <dl class="slow-specs" aria-label="Parametry sekwencji">
+          <div><dt>11 s</dt><dd>na jeden kadr</dd></div>
+          <div><dt>4.8 s</dt><dd>na zmianę tekstu</dd></div>
+          <div><dt>∞</dt><dd>powrót do początku</dd></div>
+        </dl>
+      </div>
+
+      <div class="reel-shell" aria-label="Odtwarzacz filmowej sekwencji">
+        <div class="reel">
+          <div class="reel-matte" aria-hidden="true"></div>
+          <figure class="shot is-active" data-shot="0">
+            <img src="./assets/kinematic-01.jpg" alt="Niebieska postać w studiu filmowym trzyma przezroczystą ramę przed papierowym tłem." />
+          </figure>
+          <figure class="shot" data-shot="1">
+            <img src="./assets/kinematic-02.jpg" alt="Niebieska postać przechodzi wolno przez długi korytarz ze smugą słońca na podłodze." />
+          </figure>
+          <figure class="shot" data-shot="2">
+            <img src="./assets/kinematic-03.jpg" alt="Niebieska postać ogląda trzy zawieszone świetlne ekrany na ciemnej scenie." />
+          </figure>
+          <div class="reel-tint" aria-hidden="true"></div>
+          <div class="frame-markers" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="timecode"><span id="timecode">00:00:00:08</span><span>16 MM / PL</span></div>
+          <div class="reel-copy" aria-live="polite">
+            <p class="caption is-active" data-caption="0"><span>01 / USTAWIENIE</span>Najpierw<br />zostaw <em>światło.</em></p>
+            <p class="caption" data-caption="1"><span>02 / PRZEJŚCIE</span>Potem pozwól<br />mu <em>przejść.</em></p>
+            <p class="caption" data-caption="2"><span>03 / ODCIEŃ</span>Na końcu<br />posłuchaj <em>koloru.</em></p>
+          </div>
+          <button class="reel-next" id="nextShot" type="button" aria-label="Przejdź do kolejnego kadru"><span>→</span><small>NASTĘPNY<br />KADR</small></button>
+        </div>
+
+        <section class="voice-console" aria-label="Sterowanie lektorem">
+          <div class="voice-label"><span class="voice-dot" id="voiceDot"></span><div><b id="voiceState">LEKTOR / GOTOWY</b><small>ORYGINALNY GŁOS FILMOWY / PL</small></div></div>
+          <label class="volume"><span>GŁOŚNOŚĆ</span><input id="volume" type="range" min="0" max="1" step="0.05" value="0.82" aria-label="Głośność lektora" /></label>
+          <button class="sound-button" id="muteVoice" type="button" aria-pressed="false">DŹWIĘK: WŁ.</button>
+        </section>
+        <audio id="voiceover" preload="metadata" loop>
+          <source src="./assets/kinematic-voiceover.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notesTitle">
+      <div class="section-intro">
+        <p class="eyebrow"><i></i> ZASADA POWOLNEGO MONTAŻU</p>
+        <h2 id="notesTitle">Nie każda zmiana<br />musi <em>krzyczeć.</em></h2>
+      </div>
+      <div class="note-list">
+        <article class="note-card"><span>01</span><h3>Oddech</h3><p>Kadr trwa jedenaście sekund. To wystarczająco długo, by wzrok zauważył fakturę, światło i gest.</p></article>
+        <article class="note-card"><span>02</span><h3>Przestrzeń</h3><p>Tekst pojawia się miękko i nie konkuruje z obrazem. Czyta się go w tempie narracji, nie reklamy.</p></article>
+        <article class="note-card"><span>03</span><h3>Głos</h3><p>Lektor uruchamia się świadomie z przyciskiem filmu. Możesz ściszyć go, wyciszyć albo zostać przy samych kadrach.</p></article>
+      </div>
+    </section>
+
+    <section class="sequence" id="sequence" aria-labelledby="sequenceTitle">
+      <div class="sequence-head">
+        <p class="eyebrow"><i></i> KARTA SEKWENCJI / 03 UJĘCIA</p>
+        <h2 id="sequenceTitle">Wybierz moment.<br /><em>Nie przyspieszaj go.</em></h2>
+      </div>
+      <ol class="sequence-list">
+        <li><button type="button" class="sequence-item is-current" data-select-shot="0"><span>01</span><b>USTAWIENIE ŚWIATŁA</b><i>00:00 — 00:11</i><em>Wybierz</em></button></li>
+        <li><button type="button" class="sequence-item" data-select-shot="1"><span>02</span><b>KORYTARZ I RUCH</b><i>00:11 — 00:22</i><em>Wybierz</em></button></li>
+        <li><button type="button" class="sequence-item" data-select-shot="2"><span>03</span><b>TRZY ODCIENIE</b><i>00:22 — 00:33</i><em>Wybierz</em></button></li>
+      </ol>
+      <div class="sequence-footer"><span></span><p>POWOLNY MONTAGE MODE / <b id="footerStatus">KADR ZATRZYMANY</b></p><a href="#start">DO POCZĄTKU ↑</a></div>
+    </section>
+  </main>
+
+  <footer><a class="wordmark" href="#start">KINEMATIC <b>STUDIO</b></a><p>08 / AUTORSKA SEKWENCJA KADRÓW I GŁOSU</p><a href="./README.md">O PROJEKCIE ↗</a></footer>
+  <script src="./app.js"></script>
+  <script src="./motion-profile.js"></script>
+</body>
+</html>
