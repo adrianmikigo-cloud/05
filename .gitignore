@@ -1,5 +1,7 @@
 node_modules/
 dist/
+.render-venv/
+13/output/
 .DS_Store
 *.local
 *.tsbuildinfo
