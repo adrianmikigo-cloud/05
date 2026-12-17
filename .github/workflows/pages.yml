@@ -233,6 +233,9 @@ jobs:
           # KINEMATIC STUDIO 12 — fullscreen comedy with transparent film subtitles.
           mkdir -p "$PAGES_ARTIFACT/12"
           cp -R 12/. "$PAGES_ARTIFACT/12/"
+          # KINEMATIC STUDIO 13 — fullscreen comedy with plain system film subtitles.
+          mkdir -p "$PAGES_ARTIFACT/13"
+          cp -R 13/. "$PAGES_ARTIFACT/13/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,

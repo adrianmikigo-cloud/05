@@ -41,6 +41,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 10 — Wtorek z konfetti* | `10/` | LABORATORIUM | Jasna komedia: dziesięć oddzielnych kadrów, lokalny lektor, czytelny tekst i obrazy bez przyciemniania |
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 11 — Wtorek z konfetti fullscreen* | `11/` | LABORATORIUM | Wersja pełnoekranowa: po wyborze profilu i starcie pokazuje wyłącznie animację oraz aktualny tekst lektora na obrazie |
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 12 — Wtorek z konfetti / napisy filmowe* | `12/` | LABORATORIUM | Pełnoekranowa komedia z białymi napisami filmowymi nakładanymi bez panelu bezpośrednio na animację |
+| **KINEMATIC STUDIO** | *KINEMATIC STUDIO 13 — Wtorek z konfetti / proste napisy* | `13/` | LABORATORIUM | Pełnoekranowa wersja z białymi napisami w prostym, systemowym kroju Arial bez ozdobnych efektów |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
