@@ -11,19 +11,63 @@ const switchButton = document.getElementById('photoSwitch');
 const switchFrame = document.getElementById('switchFrame');
 const switchState = document.getElementById('switchState');
 const parallaxPhoto = document.getElementById('parallaxPhoto');
+const styleToggle = document.getElementById('styleToggle');
+const styleDrawer = document.getElementById('styleDrawer');
+const styleClose = document.getElementById('styleClose');
+const drawerBackdrop = document.getElementById('drawerBackdrop');
+const replayStudioButton = document.getElementById('replayStudio');
 
 function setMotion(paused) {
   document.body.classList.toggle('motion-paused', paused);
   motionButtons.forEach((button) => {
-    const quiet = button.classList.contains('quiet-button');
-    button.textContent = paused ? (quiet ? 'Wznów animacje' : 'Wznów ruch') : (quiet ? 'Zatrzymaj animacje' : 'Pauza ruchu');
+    const iconOnly = button.classList.contains('header-icon') || button.classList.contains('icon-pause');
+    if (iconOnly) {
+      button.textContent = paused ? '▶' : 'Ⅱ';
+      button.title = paused ? 'Wznów ruch' : 'Pauza ruchu';
+      button.setAttribute('aria-label', button.title);
+    } else {
+      button.textContent = paused ? 'Wznów animacje' : 'Zatrzymaj animacje';
+    }
     button.setAttribute('aria-pressed', String(paused));
   });
   localStorage.setItem('frame-04-motion-paused', String(paused));
 }
 
+function openDrawer() {
+  document.body.classList.add('drawer-open');
+  styleToggle.setAttribute('aria-expanded', 'true');
+}
+function closeDrawer() {
+  document.body.classList.remove('drawer-open');
+  styleToggle.setAttribute('aria-expanded', 'false');
+}
+
+function selectStyle(style) {
+  document.body.dataset.style = style;
+  document.querySelectorAll('[data-style-choice]').forEach((button) => {
+    const active = button.dataset.styleChoice === style;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  localStorage.setItem('frame-04-style', style);
+}
+
+const savedStyle = localStorage.getItem('frame-04-style') || 'coral';
+selectStyle(savedStyle);
 if (localStorage.getItem('frame-04-motion-paused') === 'true') setMotion(true);
+
 motionButtons.forEach((button) => button.addEventListener('click', () => setMotion(!document.body.classList.contains('motion-paused'))));
+styleToggle.addEventListener('click', () => document.body.classList.contains('drawer-open') ? closeDrawer() : openDrawer());
+styleClose.addEventListener('click', closeDrawer);
+drawerBackdrop.addEventListener('click', closeDrawer);
+document.querySelectorAll('[data-style-choice]').forEach((button) => button.addEventListener('click', () => {
+  selectStyle(button.dataset.styleChoice);
+  closeDrawer();
+}));
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeDrawer();
+});
 
 menuToggle.addEventListener('click', () => {
   const open = header.classList.toggle('nav-open');
@@ -91,7 +135,6 @@ function replayFade() {
     });
   });
 }
-
 switchButton.addEventListener('click', () => {
   const isAlt = switchFrame.classList.toggle('alt');
   switchButton.setAttribute('aria-pressed', String(isAlt));
@@ -109,13 +152,19 @@ const effects = {
   depth: { element: parallaxPhoto, className: 'replay-depth', duration: 1500 },
 };
 
-function replayEffect(name) {
-  if (name === 'fade') {
-    replayFade();
-    return;
-  }
-  const effect = effects[name];
-  if (!effect) return;
+const studioEffects = {
+  scan: { element: document.querySelector('.effect-scan'), className: 'replay-scan', duration: 1600 },
+  shutter: { element: document.querySelector('.effect-shutter'), className: 'replay-shutter', duration: 1250 },
+  duotone: { element: document.querySelector('.effect-duotone'), className: 'replay-duotone', duration: 1950 },
+  flip: { element: document.querySelector('.effect-flip'), className: 'replay-flip', duration: 1500 },
+  focus: { element: document.querySelector('.effect-focus'), className: 'replay-focus', duration: 1950 },
+  outline: { element: document.querySelector('.effect-outline'), className: 'replay-outline', duration: 1450 },
+  flash: { element: document.querySelector('.effect-flash'), className: 'replay-flash', duration: 1250 },
+  orbit: { element: document.querySelector('.effect-orbit'), className: 'replay-orbit', duration: 2850 },
+};
+
+function restartAnimation(effect) {
+  if (!effect?.element) return;
   if (document.body.classList.contains('motion-paused')) setMotion(false);
   effect.element.classList.remove(effect.className);
   void effect.element.offsetWidth;
@@ -123,9 +172,20 @@ function replayEffect(name) {
   window.setTimeout(() => effect.element.classList.remove(effect.className), effect.duration);
 }
 
+function replayEffect(name) {
+  if (name === 'fade') return replayFade();
+  restartAnimation(effects[name]);
+}
+function replayStudioEffect(name) { restartAnimation(studioEffects[name]); }
+
 document.querySelectorAll('[data-replay]').forEach((button) => button.addEventListener('click', () => replayEffect(button.dataset.replay)));
+document.querySelectorAll('[data-lab-replay]').forEach((button) => button.addEventListener('click', () => replayStudioEffect(button.dataset.labReplay)));
+
 replayAllButton.addEventListener('click', () => {
-  ['hero', 'halo', 'crop', 'curtain', 'mask', 'cascade', 'film', 'fade', 'depth'].forEach((name, index) => {
-    window.setTimeout(() => replayEffect(name), index * 115);
+  [...Object.keys(effects), 'fade', ...Object.keys(studioEffects)].forEach((name, index) => {
+    window.setTimeout(() => name in studioEffects ? replayStudioEffect(name) : replayEffect(name), index * 115);
   });
+});
+replayStudioButton.addEventListener('click', () => {
+  Object.keys(studioEffects).forEach((name, index) => window.setTimeout(() => replayStudioEffect(name), index * 105));
 });
