@@ -206,6 +206,9 @@ jobs:
           mkdir -p "$PAGES_ARTIFACT/PrawoPDF" "$PAGES_ARTIFACT/InstrukcjePDF"
           cp -R PrawoPDF/. "$PAGES_ARTIFACT/PrawoPDF/"
           cp -R InstrukcjePDF/. "$PAGES_ARTIFACT/InstrukcjePDF/"
+          # MOJE STRONY — live catalog driven by the generated Pages manifest.
+          mkdir -p "$PAGES_ARTIFACT/moje-strony"
+          cp -R moje-strony/. "$PAGES_ARTIFACT/moje-strony/"
           # Publish the maintained modifier from this repository, not the read-only legacy checkout.
           mkdir -p "$PAGES_ARTIFACT/universal-website-modifier"
           cp -R universal-website-modifier/. "$PAGES_ARTIFACT/universal-website-modifier/"
