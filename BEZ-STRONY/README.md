@@ -158,12 +158,29 @@ Struktura rekordu:
 5. **Skala:** gdy baza urośnie (setki leadów), trzymaj ją w arkuszu Google
    Drive (prywatnie), a w repo zostaw schemat, szablony i okresowy eksport.
 
+## Status kampanii (2026-12-17)
+
+- **AJK Integrale** — weryfikacja KRS: spółka **w likwidacji** (KRS 0000672079,
+  uchwała o rozwiązaniu 13.04.2022) → status `nieaktualny`, wyłączony z kampanii.
+- **Drafty ofert (Gmail)** — przygotowane, **nie wysłane** (czekają na akceptację
+  użytkownika, zgodnie z zasadą draft → akceptacja → `send_draft`):
+  - Alemar → `marek.slodkowicz@gmail.com` (draft `r3674357375871362280`),
+  - Krzeczkowski → `chlodnice-klima@wp.pl` (draft `r6863573884600151169`),
+  - Dax → `artur.wasilewski85@o2.pl` (draft `r2593707179202305064`).
+- **Demo w ofertach** — na razie tymczasowe demo z Pages
+  (`/05/bez-strony-demo/alemar/`, `/dax/`, `/krzeczkowski/`, meta `noindex`).
+  Publikacja na Vercel nie powiodła się: obecny token Vercel odrzuca zapis
+  („Access denied" — brak uprawnień do utworzenia projektu/deploymentu).
+- Po akceptacji draftu: `send_draft`, wpis do `kontakt_historia[]`, przypomnienie
+  w Kalendarzu na +5–7 dni (max 1 follow-up).
+
 ## Pierwsza kampania (PoC)
 
 - Branża: mechanika samochodowa (z pokrewnymi: blacharstwo) — Warszawa.
 - Data: 2026-12-17. Wynik:
-  - **analiza 50 warsztatów** (`analizy/warszawa-mechanik-50.md`): 22 bez
-    strony WWW (44%), z czego 10 z kontaktem — reszta to martwe wizytówki,
+  - **analiza 50 warsztatów** (`analizy/warszawa-mechanik-50.md`): 21 bez
+    strony WWW (42%), z czego 9 z kontaktem — reszta to martwe wizytówki,
   - **10 leadów** w bazie (`data/leads.json`), wszystkie z telefonem i/lub
-    e-mailem, sygnał „bez strony" ze źródłami i datą.
+    e-mailem, sygnał „bez strony" ze źródłami i datą (po weryfikacji:
+    9 aktywnych + AJK Integrale `nieaktualny` — spółka w likwidacji).
 - Test integralności: `node tests/bez-strony.mjs`.

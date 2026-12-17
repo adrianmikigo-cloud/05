@@ -17,7 +17,7 @@
 | 1 | **Alemar** Auto Serwis i Wulkanizacja (M. Słodkowicz) | ul. Łodygowa 43, Targówek | 513 226 047 · marek.slodkowicz@gmail.com | 7712816776 (2019) | brak | **3 + GMB** ✅ |
 | 2 | **A.B. Auto / A.B. Moto** | ul. Łodygowa 39A, Targówek | (22) 427 44 14 | 7162508695 (2012) | brak | brak |
 | 3 | **Adam Krzeczkowski** (blacharstwo, naprawa chłodnic) | ul. Radzymińska 206, Targówek | 607 081 490 · chlodnice-klima@wp.pl | 7621259324 (2006) | ⚠️ chlodnica.pl (wspólna) | brak |
-| 4 | **AJK Integrale** Sp. z o.o. | ul. Niesulicka 19, Targówek | 732 185 238 · ajk.integrale@poczta.fm | 5242827467 · KRS 0000672079 (2017) | brak | brak |
+| 4 | ~~**AJK Integrale** Sp. z o.o.~~ ❌ W LIKWIDACJI | ul. Niesulicka 19, Targówek | 732 185 238 · ajk.integrale@poczta.fm | 5242827467 · KRS 0000672079 (2017) | brak | brak |
 | 5 | **Andrzej Kanabus** | ul. Łodygowa 27, Targówek | 694 776 358 | 9511442413 (1997) | brak | brak |
 | 6 | **Artur Wasilewski „Dax"** | ul. Kraśnicka 4/51, Targówek | 502 419 867 · artur.wasilewski85@o2.pl | 1132488772 | ⚠️ tylko profil MaXserwis | brak |
 | 7 | **ASO Witek** (W. Jankowski) | ul. Oszmiańska 13, Bródno | 602 777 314 | 5241201518 | brak | brak |
@@ -85,13 +85,13 @@ lista usług z kategorii pkt.pl (wskazuje profil, ale NIE jest napisana przez fi
 - **Argument:** 20 lat firmy na jednej, cudzej domenie — oferta: **profesjonalna strona własna** z pełną ofertą (blacharstwo + chłodnice + klimatyzacja). Godziny: Pn–Pt 08:00–16:30.
 - **Status leada:** zweryfikowany (kwalifikacja zmieniona z „bez strony" po znalezieniu chlodnica.pl).
 
-### 4. AJK Integrale Sp. z o.o. ⚠️
+### 4. AJK Integrale Sp. z o.o. ❌ WYKLUCZONY
 - **Adres:** ul. Niesulicka 19, 03-873 Warszawa (Targówek)
 - **Kontakt:** 732 185 238 · ajk.integrale@poczta.fm
 - **Rejestr:** NIP 5242827467 · REGON 36697116000000 · **KRS 0000672079** · od **2017**
 - **Co robi:** diagnostyka, geometria kół · silniki i turbosprężarki · skrzynie biegów · układy hamulcowy/kierowniczy/chłodzenia/wydechowy/napędowy · regeneracje (dwumas, maglownica, wtryski, pompy, sprzęgło) · haki i bagażniki dachowe · spawanie tłumików
 - **Strona:** brak · **Foto:** brak (w badaniach tylko medal „Orły Motoryzacji 2018")
-- **🚩 UWAGA:** wpis Aleo mówi **„w likwidacji"** — przed kontaktem sprawdzić KRS; jeśli likwidacja faktyczna, wyłączyć z kampanii.
+- **❌ STATUS (weryfikacja KRS 2026-12-17):** spółka **W LIKWIDACJI** — KRS 0000672079, nazwa „AJK INTEGRALE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ W LIKWIDACJI", uchwała o rozwiązaniu 13.04.2022, wpis obowiązuje od 23.08.2023 (źródło: rejestr.io/krs/672079). **Status leada: `nieaktualny` — wyłączony z kampanii, bez kontaktu.**
 
 ### 5. Andrzej Kanabus
 - **Adres:** ul. Łodygowa 27, 03-688 Warszawa (Targówek)
@@ -144,6 +144,24 @@ lista usług z kategorii pkt.pl (wskazuje profil, ale NIE jest napisana przez fi
 
 ---
 
+## Stan kontaktu (2026-12-17)
+
+| Lead | E-mail | Demo | Status | Co dalej |
+|---|---|---|---|---|
+| 1. Alemar | marek.slodkowicz@gmail.com | [demo/alemar/](https://adrianmikigo-cloud.github.io/05/bez-strony-demo/alemar/) | **draft w Gmailu** (czeka na akceptację) | akceptacja → `send_draft`, potem follow-up +5–7 dni |
+| 3. Krzeczkowski | chlodnice-klima@wp.pl | [demo/krzeczkowski/](https://adrianmikigo-cloud.github.io/05/bez-strony-demo/krzeczkowski/) | **draft w Gmailu** (czeka na akceptację) | akceptacja → `send_draft`, potem follow-up +5–7 dni |
+| 6. Dax | artur.wasilewski85@o2.pl | [demo/dax/](https://adrianmikigo-cloud.github.io/05/bez-strony-demo/dax/) | **draft w Gmailu** (czeka na akceptację) | akceptacja → `send_draft`, potem follow-up +5–7 dni |
+
+Zasada z README: **draft → akceptacja użytkownika → wysyłka**. Żaden e-mail nie
+został wysłany. Drafty są też zapisane w `data/leads.json` → `kontakt_historia[]`
+(`gmail_draft_id`) i `demo_url`.
+
+Demo stoją tymczasowo na Pages pod `/05/bez-strony-demo/` (meta `noindex`) —
+docelowo Vercel; obecny token Vercel odrzuca zapis (brak uprawnień), więc na
+razie link w ofercie wskazuje demo z Pages.
+
+---
+
 ## Co dalej (proponowana kolejność kontaktu)
 
 1. **Alemar** — najgorętszy lead (opinie 5.0, GMB, 3 foto, e-mail) — demo na bazie jego własnych zdjęć.
@@ -152,9 +170,9 @@ lista usług z kategorii pkt.pl (wskazuje profil, ale NIE jest napisana przez fi
 4. **Dax** — przejęcie tożsamości spod marki MaXserwis.
 5. **Aluauto / Matadero / A.B. Moto / ASO Witek** — standardowa oferta.
 6. **Krzeczkowski** — oferta przebudowy chlodnica.pl (po potwierdzeniu, czyja to domena).
-7. **AJK** — ❗ dopiero po weryfikacji KRS (sygnał „w likwidacji").
+7. ~~AJK~~ — ❌ **wyłączony**: KRS potwierdza likwidację spółki (status `nieaktualny`).
 
-**Bloki i ryzyka:** AJK — likwidacja; Kanabus — rozbieżność kodu pocztowego;
+**Bloki i ryzyka:** AJK — likwidacja (rozstrzygnięta: wyłączony); Kanabus — rozbieżność kodu pocztowego;
 Mat-Mar/Matadero — dzielnica nieustalona; zdjęcia 9/10 leadów trzeba zrobić
 u klienta (katalogi puste).
 
