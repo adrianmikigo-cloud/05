@@ -22,6 +22,9 @@
   a{color:inherit}
   .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
+  /* pasek postępu scrolla */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:100}
+
   /* ---------- header ---------- */
   header{position:sticky;top:0;z-index:50;background:rgba(20,22,27,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .bar{display:flex;align-items:center;justify-content:space-between;height:70px}
@@ -30,7 +33,7 @@
   nav{display:flex;gap:26px;font-size:.83rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
   nav a{color:var(--muted);text-decoration:none;transition:color .2s}
   nav a:hover{color:var(--accent)}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:4px;font-weight:700;text-decoration:none;font-size:.95rem;transition:transform .15s, box-shadow .15s, background .2s}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:4px;font-weight:700;text-decoration:none;font-size:.95rem;transition:transform .15s, box-shadow .15s, background .2s;will-change:transform}
   .btn-p{background:var(--accent);color:#14161b;box-shadow:0 8px 22px rgba(255,140,26,.28)}
   .btn-p:hover{transform:translateY(-2px);background:var(--accent2)}
   .btn-o{border:2px solid var(--accent);color:var(--accent)}
@@ -40,11 +43,13 @@
   /* ---------- hero ---------- */
   .hero{position:relative;padding:96px 0 72px;background:
     repeating-linear-gradient(115deg, transparent 0 90px, rgba(255,140,26,.045) 90px 92px),
-    radial-gradient(900px 500px at 85% -10%, rgba(255,140,26,.16), transparent 60%), var(--bg)}
+    radial-gradient(900px 500px at 85% -10%, rgba(255,140,26,.16), transparent 60%), var(--bg);overflow:hidden}
   .hero .kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Oswald';letter-spacing:.22em;font-size:.82rem;color:var(--accent);margin-bottom:18px}
   .hero .kicker::before{content:"";width:38px;height:3px;background:var(--accent)}
   .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:14ch}
   .hero h1 em{font-style:normal;color:var(--accent);position:relative}
+  .hero .word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+  .hero .word > span{display:inline-block}
   .hero p.lead{max-width:52ch;color:#c7ccd4;font-size:1.13rem;margin:22px 0 32px}
   .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
   .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
@@ -53,9 +58,8 @@
 
   /* ---------- marquee ---------- */
   .marquee{background:var(--accent);color:#14161b;overflow:hidden;white-space:nowrap;padding:15px 0;transform:rotate(-1deg) scale(1.02);margin:10px 0}
-  .marquee .track{display:inline-block;animation:slide 26s linear infinite;font-family:'Oswald';font-size:1.18rem;font-weight:600;letter-spacing:.14em}
+  .marquee .track{display:inline-block;font-family:'Oswald';font-size:1.18rem;font-weight:600;letter-spacing:.14em;will-change:transform}
   .marquee .track span{margin:0 26px}
-  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* ---------- sekcje ---------- */
   section{padding:88px 0}
@@ -64,7 +68,6 @@
   .sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem)}
   .sec-head p{color:var(--muted);max-width:60ch;margin-top:12px}
 
-  /* o nas */
   .about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
   .about p{color:#c7ccd4;margin-bottom:16px}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -72,7 +75,6 @@
   .stat .v{font-family:'Oswald';font-size:2.1rem;color:var(--accent)}
   .stat .l{color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.1em}
 
-  /* usługi */
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{background:var(--surface);border:1px solid var(--line);padding:26px 22px;transition:transform .22s, border-color .22s, box-shadow .22s;position:relative;overflow:hidden}
   .card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width .3s}
@@ -83,33 +85,47 @@
   .card h3{font-size:1.02rem;letter-spacing:.05em}
   .card p{color:var(--muted);font-size:.9rem;margin-top:8px}
 
-  /* LPG */
   .lpg{background:linear-gradient(135deg,#2a1d0c,#1c2027 60%);border:1px solid rgba(255,140,26,.35);border-radius:6px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .lpg h2{color:var(--accent2)}
   .lpg ul{list-style:none;margin-top:20px}
   .lpg li{padding:10px 0 10px 30px;position:relative;color:#d8dce2;border-bottom:1px dashed rgba(255,255,255,.12)}
   .lpg li::before{content:"▸";position:absolute;left:4px;color:var(--accent)}
 
-  /* dlaczego */
   .why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .why .card{border-left:4px solid var(--accent)}
 
-  /* galeria */
   .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .gal figure{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-  .gal img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .5s;filter:saturate(1.05)}
-  .gal figure:hover img{transform:scale(1.07)}
+  .gal img{width:100%;height:260px;object-fit:cover;display:block;filter:saturate(1.05);will-change:transform}
   .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(10,11,14,.92));font-family:'Oswald';letter-spacing:.12em;text-transform:uppercase;font-size:.82rem}
   .gal .src{margin-top:14px;color:var(--muted);font-size:.82rem}
 
-  /* kontakt */
-  .contact{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+  /* ---------- mapa ---------- */
+  .map-\boxed{position:relative;border:1px solid var(--line);overflow:hidden;border-radius:6px}
+  .map-box iframe{width:100%;height:380px;border:0;display:block;filter:grayscale(1) invert(.92) contrast(.88)}
+  .map-card{position:absolute;top:18px;left:18px;background:rgba(20,22,27,.94);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 22px;max-width:300px}
+  .map-card h3{font-size:1.02rem}
+  .map-card p{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .map-card a{color:var(--accent);font-weight:600;text-decoration:none;font-size:.88rem}
+
+  /* ---------- formularz ---------- */
+  .contact{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
   .tel-big{font-family:'Oswald';font-size:clamp(2.1rem,4.6vw,3.1rem);color:var(--accent);text-decoration:none;display:inline-block;transition:transform .15s}
   .tel-big:hover{transform:scale(1.03)}
   .c-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:#c7ccd4}
   .c-row b{color:var(--text);min-width:110px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
-  .hours{background:var(--surface2);padding:26px;border:1px solid var(--line)}
-  .hours h3{margin-bottom:14px;font-size:1.05rem}
+  .hours{background:var(--surface2);padding:26px;border:1px solid var(--line);margin-top:22px}
+
+  form .field{margin-bottom:18px}
+  form label{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:8px}
+  form input, form textarea{width:100%;background:var(--surface2);border:1px solid var(--line);color:var(--text);padding:13px 15px;border-radius:4px;font:inherit;font-size:.96rem;transition:border-color .2s, box-shadow .2s}
+  form input:focus, form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,140,26,.16)}
+  form textarea{min-height:120px;resize:vertical}
+  .rodo{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:6px 0 18px}
+  .rodo input{width:16px;height:16px;margin-top:3px;accent-color:var(--accent)}
+  .form-note{font-size:.78rem;color:var(--muted);margin-top:12px}
+  .form-ok{display:none;background:rgba(255,140,26,.12);border:1px solid rgba(255,140,26,.45);padding:16px;border-radius:4px;margin-top:14px;font-weight:600;color:var(--accent2)}
+  .form-ok.show{display:block}
 
   footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.84rem}
   footer .demo{background:rgba(255,140,26,.1);border:1px solid rgba(255,140,26,.3);padding:12px 16px;border-radius:4px;margin-bottom:18px;color:#d9b98c}
@@ -129,6 +145,8 @@
 </head>
 <body>
 
+<div id="progress"></div>
+
 <header>
   <div class="wrap bar">
     <div class="logo">ALEMAR<span>.</span></div>
@@ -145,7 +163,7 @@
 <div class="hero">
   <div class="wrap">
     <div class="kicker">Warsztat samochodowy · Targówek · od 2019</div>
-    <h1>Twój warsztat na Targówku — <em>mechanika, wulkanizacja, LPG</em></h1>
+    <h1 id="hero-h1">Twój warsztat na Targówku — <em>mechanika, wulkanizacja, LPG</em></h1>
     <p class="lead">Alemar Auto Serwis i Wulkanizacja to warsztat założony przez
     Marka Słodkowicza. Naprawiamy auta osobowe — od diagnostyki i mechaniki,
     przez elektronikę, po wulkanizację i instalacje LPG. Benzyna, diesel i hybrydy.</p>
@@ -163,7 +181,7 @@
 </div>
 
 <div class="marquee" aria-hidden="true">
-  <div class="track">
+  <div class="track" id="marquee-track">
     <span>MECHANIKA</span><span>✦</span><span>WULKANIZACJA</span><span>✦</span><span>INSTALACJE LPG</span><span>✦</span><span>KLIMATYZACJA</span><span>✦</span><span>DIAGNOSTYKA</span><span>✦</span><span>SERWIS OLEJOWY</span><span>✦</span>
     <span>MECHANIKA</span><span>✦</span><span>WULKANIZACJA</span><span>✦</span><span>INSTALACJE LPG</span><span>✦</span><span>KLIMATYZACJA</span><span>✦</span><span>DIAGNOSTYKA</span><span>✦</span><span>SERWIS OLEJOWY</span><span>✦</span>
   </div>
@@ -185,10 +203,10 @@
       benzynowymi, wysokoprężnymi oraz hybrydowymi.</p>
     </div>
     <div class="stats reveal">
-      <div class="stat"><div class="v">2019</div><div class="l">rok założenia</div></div>
-      <div class="stat"><div class="v">5,0</div><div class="l">ocena klientów</div></div>
-      <div class="stat"><div class="v">3</div><div class="l">rodzaje silników</div></div>
-      <div class="stat"><div class="v">8+</div><div class="l">zakresów usług</div></div>
+      <div class="stat"><div class="v" data-count="2019" data-plain="1">2019</div><div class="l">rok założenia</div></div>
+      <div class="stat"><div class="v" data-count="5" data-decimals="1">5,0</div><div class="l">ocena klientów</div></div>
+      <div class="stat"><div class="v" data-count="3">3</div><div class="l">rodzaje silników</div></div>
+      <div class="stat"><div class="v" data-count="8" data-suffix="+">8+</div><div class="l">zakresów usług</div></div>
     </div>
   </div>
 </section>
@@ -261,19 +279,37 @@
       <h2>Zobacz warsztat</h2>
     </div>
     <div class="gal reveal">
-      <figure><img loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/1_BYD26_48081612_9_.jpg" alt="Naprawa samochodów w warsztacie Alemar"><figcaption>Naprawa samochodów</figcaption></figure>
-      <figure><img loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/2_BYD26_48081612_9_.jpg" alt="Serwis olejowy — Alemar"><figcaption>Serwis olejowy</figcaption></figure>
-      <figure><img loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/3_BYD26_48081612_9_.jpg" alt="Wymiana kół — Alemar"><figcaption>Wymiana kół</figcaption></figure>
+      <figure><img class="gal-img" loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/1_BYD26_48081612_9_.jpg" alt="Naprawa samochodów w warsztacie Alemar"><figcaption>Naprawa samochodów</figcaption></figure>
+      <figure><img class="gal-img" loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/2_BYD26_48081612_9_.jpg" alt="Serwis olejowy — Alemar"><figcaption>Serwis olejowy</figcaption></figure>
+      <figure><img class="gal-img" loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/3_BYD26_48081612_9_.jpg" alt="Wymiana kół — Alemar"><figcaption>Wymiana kół</figcaption></figure>
     </div>
     <p class="src">Zdjęcia robocze z katalogu pkt.pl (za wiedzą właściciela — do podmiany po sesji zdjęciowej).</p>
   </div>
 </section>
 
-<section id="kontakt" style="padding-top:0">
+<section id="mapa" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">06 — DOJAZD</div>
+      <h2>Znajdź nas</h2>
+    </div>
+    <div class="map-box reveal">
+      <iframe title="Mapa — Alemar, ul. Łodygowa 43 Warszawa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=ul.%20%C5%81odygowa%2043%2C%20Warszawa&t=m&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+      <div class="map-card">
+        <h3>Alemar Auto Serwis</h3>
+        <p>ul. Łodygowa 43<br>03-687 Warszawa (Targówek)</p>
+        <a href="https://maps.google.com/maps?q=ul.+%C5%81odygowa+43,+Warszawa" target="_blank" rel="noopener">Otwórz w Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
   <div class="wrap">
     <div class="contact reveal">
       <div>
-        <div class="num" style="font-family:'Oswald';color:var(--accent);letter-spacing:.28em;font-size:.82rem;margin-bottom:10px">06 — KONTAKT</div>
+        <div class="num" style="font-family:'Oswald';color:var(--accent);letter-spacing:.28em;font-size:.82rem;margin-bottom:10px">07 — KONTAKT</div>
         <h2 style="font-size:2rem;margin-bottom:18px">Umów wizytę</h2>
         <a class="tel-big" href="tel:+48513226047">513 226 047</a>
         <div style="margin:22px 0 8px">
@@ -282,13 +318,39 @@
           <div class="c-row"><b>Właściciel</b><span>Marek Słodkowicz</span></div>
           <div class="c-row"><b>Wizytówka</b><span><a href="https://maps.google.com/maps?cid=17341388956204578937" target="_blank" rel="noopener" style="color:var(--accent)">Google Maps →</a></span></div>
         </div>
+        <div class="hours">
+          <h3 style="font-family:'Oswald';font-size:1.05rem">Godziny otwarcia</h3>
+          <div class="c-row"><b>Pon.–Pt.</b><span>[godziny — uzupełnić z GMB]</span></div>
+          <div class="c-row"><b>Sobota</b><span>[godziny — uzupełnić z GMB]</span></div>
+          <div class="c-row"><b>Niedziela</b><span>zamknięte</span></div>
+        </div>
       </div>
-      <div class="hours">
-        <h3>Godziny otwarcia</h3>
-        <div class="c-row"><b>Pon.–Pt.</b><span>[godziny — uzupełnić z GMB]</span></div>
-        <div class="c-row"><b>Sobota</b><span>[godziny — uzupełnić z GMB]</span></div>
-        <div class="c-row"><b>Niedziela</b><span>zamknięte</span></div>
-        <a class="btn btn-p" style="margin-top:22px;width:100%;justify-content:center" href="tel:+48513226047">📞 Zadzwoń teraz</a>
+      <div>
+        <h3 style="font-family:'Oswald';font-size:1.25rem;margin-bottom:6px">Napisz do nas</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:20px">Wypełnij formularz — odpiszemy lub oddzwonimy.</p>
+        <form id="form-kontakt" novalidate>
+          <div class="field">
+            <label for="f-imie">Imię i nazwisko *</label>
+            <input id="f-imie" name="imie" type="text" required autocomplete="name" placeholder="Jan Kowalski">
+          </div>
+          <div class="field">
+            <label for="f-telefon">Telefon *</label>
+            <input id="f-telefon" name="telefon" type="tel" required autocomplete="tel" placeholder="500 000 000">
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="jan@przyklad.pl">
+          </div>
+          <div class="field">
+            <label for="f-wiadomosc">Wiadomość *</label>
+            <textarea id="f-wiadomosc" name="wiadomosc" required placeholder="Opisz krótko sprawę — model auta, usterka, preferowany termin…"></textarea>
+          </div>
+          <label class="rodo"><input type="checkbox" name="zgoda" required>
+            <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania (RODO). *</span></label>
+          <button class="btn btn-p" type="submit" style="width:100%;justify-content:center;cursor:pointer;border:0">Wyślij zapytanie →</button>
+          <div class="form-ok" id="form-ok">✅ Dziękujemy! Otwieramy Twojego klienta pocztowego — wyślij gotową wiadomość. (W wersji produkcyjnej formularz wysyła na serwer.)</div>
+          <p class="form-note">Formularz demonstracyjny — wysyłka przez program pocztowy. Przed publikacją podłączyć backend (np. Formspree) i politykę prywatności.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -301,11 +363,103 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+  // fallback: scroll-reveal dziala bez GSAP
   const io = new IntersectionObserver((es) => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // pasek postepu (bez GSAP tez)
+  addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progress').style.width =
+      (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+  }, { passive: true });
+
+  // ---------- GSAP (jesli CDN dziala) ----------
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // hero: slowane wejscie naglowka
+    const h1 = document.getElementById('hero-h1');
+    const words = h1.innerHTML.split(/(<em>.*?<\/em>)/s).flatMap(part =>
+      part.startsWith('<em>')
+        ? [`<em class="word"><span>${part.slice(4, -5)}</span></em>`]
+        : part.trim().split(/\s+/).filter(Boolean).map(w => `<span class="word"><span>${w}</span></span>`));
+    h1.innerHTML = words.join(' ');
+    gsap.from('#hero-h1 .word > span', {
+      yPercent: 110, duration: .9, ease: 'power4.out', stagger: .06, delay: .15
+    });
+    gsap.from('.hero .kicker, .hero .lead, .hero .cta, .hero .badge', {
+      opacity: 0, y: 26, duration: .8, ease: 'power3.out', stagger: .09, delay: .55
+    });
+
+    // marquee: nieskonczona petla GSAP
+    const track = document.getElementById('marquee-track');
+    if (track) {
+      gsap.to(track, { xPercent: -50, ease: 'none', duration: 26, repeat: -1 });
+    }
+
+    // liczniki w statystykach
+    document.querySelectorAll('.stat .v[data-count]').forEach(el => {
+      const end = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals || 0);
+      const suffix = el.dataset.suffix || '';
+      const plain = el.dataset.plain === '1';
+      const obj = { v: plain ? end - 40 : 0 };
+      ScrollTrigger.create({
+        trigger: el, start: 'top 88%', once: true,
+        onEnter: () => gsap.to(obj, {
+          v: end, duration: plain ? 1.4 : 1.1, ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = (plain ? Math.round(obj.v)
+              : obj.v.toFixed(dec).replace('.', ',')) + suffix;
+          }
+        })
+      });
+    });
+
+    // parallax zdjec w galerii
+    gsap.utils.toArray('.gal-img').forEach(img => {
+      gsap.fromTo(img, { scale: 1.18 }, {
+        scale: 1, ease: 'none',
+        scrollTrigger: { trigger: img, start: 'top 92%', end: 'bottom 40%', scrub: .6 }
+      });
+    });
+
+    // przyciski z efektem magnesu
+    document.querySelectorAll('.btn').forEach(btn => {
+      const xTo = gsap.quickTo(btn, 'x', { duration: .35, ease: 'power3' });
+      const yTo = gsap.quickTo(btn, 'y', { duration: .35, ease: 'power3' });
+      btn.addEventListener('mousemove', e => {
+        const r = btn.getBoundingClientRect();
+        xTo((e.clientX - r.left - r.width / 2) * .18);
+        yTo((e.clientY - r.top - r.height / 2) * .3);
+      });
+      btn.addEventListener('mouseleave', () => { xTo(0); yTo(0); });
+    });
+  }
+
+  // ---------- formularz ----------
+  document.getElementById('form-kontakt').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    const d = new FormData(f);
+    const body =
+      `Imię i nazwisko: ${d.get('imie')}\n` +
+      `Telefon: ${d.get('telefon')}\n` +
+      `E-mail: ${d.get('email') || '—'}\n\n` +
+      `${d.get('wiadomosc')}`;
+    document.getElementById('form-ok').classList.add('show');
+    window.location.href =
+      'mailto:marek.slodkowicz@gmail.com' +
+      '?subject=' + encodeURIComponent('Zapytanie ze strony — ' + d.get('imie')) +
+      '&body=' + encodeURIComponent(body);
+  });
 </script>
 </body>
 </html>
