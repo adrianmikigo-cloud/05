@@ -19,7 +19,9 @@
         "uwagi": "PoC schematu BEZ-STRONY — leady bez strony WWW, wzbogacone z kart katalogów (NIP/REGON/KRS, rok założenia, GMB, galerie)"
       }
     ],
-    "oferty_uzupelnione": "2026-12-17"
+    "oferty_uzupelnione": "2026-12-17",
+    "drafty_przygotowane": "2026-12-17",
+    "drafty_uwaga": "3 drafty w Gmailu (Alemar, Krzeczkowski, Dax) — wysyłka dopiero po akceptacji użytkownika (send_draft)"
   },
   "leady": [
     {
@@ -97,7 +99,22 @@
       ],
       "status": "nowy",
       "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy. WZORZEC wzbogacenia: NIP/REGON, GMB, galeria 3 zdjęć z opisami, gotowa oferta z karty.",
-      "kontakt_historia": []
+      "kontakt_historia": [
+        {
+          "data": "2026-12-17",
+          "kanal": "gmail",
+          "kierunek": "draft",
+          "temat": "Strona WWW — gotowa propozycja",
+          "do": "marek.slodkowicz@gmail.com",
+          "demo_url": "https://adrianmikigo-cloud.github.io/05/bez-strony-demo/alemar/",
+          "gmail_draft_id": "r3674357375871362280",
+          "gmail_message_id": "1a2840dc2e456e61",
+          "status": "oczekuje na akceptację właściciela — NIE wysłano",
+          "szablon": "templates/email-pierwszy-kontakt.md"
+        }
+      ],
+      "demo_url": "https://adrianmikigo-cloud.github.io/05/bez-strony-demo/alemar/",
+      "demo_nota": "Demo robocze na GitHub Pages (/05/bez-strony-demo/, meta noindex) — test; docelowo Vercel"
     },
     {
       "id": "waw-targowek-002",
@@ -212,7 +229,22 @@
       ],
       "status": "zweryfikowany",
       "uwagi": "KWALIFIKACJA ZMIENIONA przy weryfikacji: firma MA stronę chlodnica.pl (prawdopodobnie wspólna, rodzinna firma chłodnicza — drugi kontakt: Kamil 783 967 996). Nie jest to lead „bez strony\", ale cel pod ofertę profesjonalnej strony WŁASNEJ (domena nie zawiera nazwy firmy, brak oferty/blacharstwa na stronie). Drugi e-mail: smartb@wp.pl. Godziny: Pn–Pt 08:00–16:30.",
-      "kontakt_historia": []
+      "kontakt_historia": [
+        {
+          "data": "2026-12-17",
+          "kanal": "gmail",
+          "kierunek": "draft",
+          "temat": "Strona WWW — gotowa propozycja",
+          "do": "chlodnice-klima@wp.pl",
+          "demo_url": "https://adrianmikigo-cloud.github.io/05/bez-strony-demo/krzeczkowski/",
+          "gmail_draft_id": "r6863573884600151169",
+          "gmail_message_id": "1a2840dd2a562c49",
+          "status": "oczekuje na akceptację właściciela — NIE wysłano",
+          "szablon": "templates/email-pierwszy-kontakt.md"
+        }
+      ],
+      "demo_url": "https://adrianmikigo-cloud.github.io/05/bez-strony-demo/krzeczkowski/",
+      "demo_nota": "Demo robocze na GitHub Pages (/05/bez-strony-demo/, meta noindex) — test; docelowo Vercel"
     },
     {
       "id": "waw-targowek-004",
@@ -268,11 +300,22 @@
           "serwis": "pkt.pl",
           "url": "https://www.pkt.pl/firma/ajk-integrale-sp-z-o-o-6912181",
           "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "rejestr.io (KRS)",
+          "url": "https://rejestr.io/krs/672079/ajk-integrale",
+          "pobrano": "2026-12-17"
         }
       ],
-      "status": "nowy",
-      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym. SYGNAŁ (Aleo): wpis „w likwidacji\" — zweryfikować w KRS przed kontaktem; jeśli likwidacja faktyczna, wyłączyć z kampanii. Foto: brak. Bonus z badań: laureat „Orły Motoryzacji 2018\".",
-      "kontakt_historia": []
+      "status": "nieaktualny",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym. WERYFIKACJA KRS (2026-12-17): spółka W LIKWIDACJI (uchwała o rozwiązaniu 13.04.2022, wpis od 23.08.2023) → WYKLUCZONY z kampanii. Foto: brak. Bonus z badań: laureat „Orły Motoryzacji 2018\".",
+      "kontakt_historia": [],
+      "status_prawny": {
+        "stan": "w likwidacji",
+        "zrodlo": "https://rejestr.io/krs/672079/ajk-integrale",
+        "sprawdzone": "2026-12-17",
+        "uwagi": "KRS 0000672079: nazwa „AJK INTEGRALE SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ W LIKWIDACJI”, uchwała o rozwiązaniu 13.04.2022, wpis obowiązuje od 23.08.2023"
+      }
     },
     {
       "id": "waw-targowek-005",
@@ -384,7 +427,22 @@
       ],
       "status": "nowy",
       "uwagi": "WERYFIKACJA dodała e-mail (artur.wasilewski85@o2.pl) i profil MaXserwis. Nadal lead: brak własnej strony (tylko wizytówka w sieci franczyzowej). Oferta z karty MaXserwis: mechanika, elektryka, hamulce, wydech, zawieszenie, klimatyzacja, ogumienie, blacharstwo/lakiernictwo, pomoc drogowa, myjnia. Godziny: Pn–Pt 08:00–18:00 (sobota: rozbieżność źródeł 08:00–15:00 / nieczynne).",
-      "kontakt_historia": []
+      "kontakt_historia": [
+        {
+          "data": "2026-12-17",
+          "kanal": "gmail",
+          "kierunek": "draft",
+          "temat": "Strona WWW — gotowa propozycja",
+          "do": "artur.wasilewski85@o2.pl",
+          "demo_url": "https://adrianmikigo-cloud.github.io/05/bez-strony-demo/dax/",
+          "gmail_draft_id": "r2593707179202305064",
+          "gmail_message_id": "1a2840dcb75528ab",
+          "status": "oczekuje na akceptację właściciela — NIE wysłano",
+          "szablon": "templates/email-pierwszy-kontakt.md"
+        }
+      ],
+      "demo_url": "https://adrianmikigo-cloud.github.io/05/bez-strony-demo/dax/",
+      "demo_nota": "Demo robocze na GitHub Pages (/05/bez-strony-demo/, meta noindex) — test; docelowo Vercel"
     },
     {
       "id": "waw-targowek-007",
