@@ -221,6 +221,9 @@ jobs:
           # KINEMATIC STUDIO 08 — slow frame-based sequence with local voiceover.
           mkdir -p "$PAGES_ARTIFACT/08"
           cp -R 08/. "$PAGES_ARTIFACT/08/"
+          # KINEMATIC STUDIO 09 — ten-shot thriller trailer with local voice segments.
+          mkdir -p "$PAGES_ARTIFACT/09"
+          cp -R 09/. "$PAGES_ARTIFACT/09/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,

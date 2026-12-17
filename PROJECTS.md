@@ -37,6 +37,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **PIKO MOTION 06** | *PIKO MOTION 06 — stacja kadrów* | `06/` | LABORATORIUM | Niezależna galeria pięciu nowych ujęć Piko: automatyczny pokaz, przewijana taśma, atlas i odtwarzalna pętla |
 | **PIKO 07** | *PIKO 07 — katalog ruchu* | `07/` | LABORATORIUM | Długa, niezależna odsłona z czternastoma nowymi scenami, panelem szesnastu stylów, trzema układami i dziesięcioma transparentnymi logo Natan Studio nakładanymi na galerie oraz animacje |
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 08 — powolna sekwencja* | `08/` | LABORATORIUM | Trzy autorskie kadry z bardzo powolnymi przejściami, tekstem i lokalnym lektorem sterowanym przez użytkownika |
+| **KINEMATIC STUDIO** | *KINEMATIC STUDIO 09 — SIGNAL* | `09/` | LABORATORIUM | Szybki thriller-trailer: dziesięć kadrów, dziesięć tekstów, dziesięć segmentów głosu i sterowanie filmem |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |
