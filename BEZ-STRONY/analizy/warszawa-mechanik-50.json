@@ -1,0 +1,1299 @@
+{
+  "meta": {
+    "projekt": "BEZ-STRONY",
+    "typ": "analiza-rynkowa",
+    "tytul": "Mechanika samochodowa, Warszawa — 50 warsztatów",
+    "kampania": "waw-mechanika-2026-12",
+    "data": "2026-12-17",
+    "metoda": "Listingu katalogów pkt.pl i Panorama Firm; sygnały „bez strony\": szara ikona www (PF), brak linku www przy telefonie (pkt.pl). Wiersze „nieznany\" wymagają weryfikacji ręcznej.",
+    "zrodla": [
+      {
+        "serwis": "panoramafirm.pl",
+        "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek"
+      },
+      {
+        "serwis": "pkt.pl",
+        "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek"
+      },
+      {
+        "serwis": "pkt.pl",
+        "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-bemowo"
+      },
+      {
+        "serwis": "panoramafirm.pl",
+        "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa"
+      },
+      {
+        "serwis": "panoramafirm.pl",
+        "url": "https://panoramafirm.pl/warsztat_samochodowy/mazowieckie,,warszawa"
+      },
+      {
+        "serwis": "dobrymechanik.pl",
+        "url": "https://dobrymechanik.pl/mechanicy/warszawa/"
+      },
+      {
+        "serwis": "baza-firm.com.pl",
+        "url": "https://www.baza-firm.com.pl/Warsztaty-samochodowe-autoryzowane-serwisy/Warszawa/"
+      },
+      {
+        "serwis": "pkt.pl",
+        "url": "https://www.pkt.pl/firma/cartech-s-c-mechanika-pojazdowa-1342166"
+      },
+      {
+        "serwis": "pkt.pl",
+        "url": "https://www.pkt.pl/firma/coolcar-autoserwis-sp-z-o-o-mechanika-samochodowa-4174880"
+      },
+      {
+        "serwis": "pkt.pl",
+        "url": "https://pkt.pl/firma/pietrzak-arnold-automechanika-120158302"
+      }
+    ]
+  },
+  "statystyki": {
+    "firm": 50,
+    "bez_strony": 21,
+    "ze_strona": 20,
+    "do_weryfikacji": 9,
+    "bez_strony_z_kontaktem": 9,
+    "bez_strony_bez_kontaktu": 12,
+    "wg_dzielnic": {
+      "Targówek": 32,
+      "(nie podano)": 6,
+      "Bemowo": 3,
+      "Włochy": 1,
+      "Mokotów": 1,
+      "Wilanów": 2,
+      "Wesoła": 1,
+      "Wawer": 2,
+      "Praga-Południe": 1,
+      "Ochota": 1
+    }
+  },
+  "firmy": [
+    {
+      "lp": 1,
+      "nazwa": "Alemar Auto Serwis i Wulkanizacja Marek Słodkowicz",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 43, 03-687 Warszawa",
+      "kontakt": {
+        "telefon": "513 226 047",
+        "email": "marek.slodkowicz@gmail.com"
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Podwójnie zweryfikowany; 5.0 (9 opinii) pkt.pl"
+    },
+    {
+      "lp": 2,
+      "nazwa": "A.B. Auto (A.B. Moto)",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 39A, 03-687 Warszawa",
+      "kontakt": {
+        "telefon": "(22) 427 44 14",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Podwójnie zweryfikowany; dwie nazwy w katalogach (A.B. Auto / A.B. Moto), ten sam adres i telefon"
+    },
+    {
+      "lp": 3,
+      "nazwa": "Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic",
+      "dzielnica": "Targówek",
+      "adres": "ul. Radzymińska 206, 03-674 Warszawa",
+      "kontakt": {
+        "telefon": "607 081 490",
+        "email": "chlodnice-klima@wp.pl"
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.chlodnica.pl/",
+        "sygnal": "Weryfikacja 2026-12-17: chlodnica.pl — ten sam NIP 7621259324, adres i telefon (wspólna strona rodzinna chłodnice-klima)"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Branża pokrewna (blacharstwo)"
+    },
+    {
+      "lp": 4,
+      "nazwa": "AJK Integrale Sp. z o.o.",
+      "dzielnica": "Targówek",
+      "adres": "ul. Niesulicka 19, 03-873 Warszawa",
+      "kontakt": {
+        "telefon": "732 185 238",
+        "email": "ajk.integrale@poczta.fm"
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Podwójnie zweryfikowany"
+    },
+    {
+      "lp": 5,
+      "nazwa": "Andrzej Kanabus",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 27, 03-688 Warszawa",
+      "kontakt": {
+        "telefon": "694 776 358",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Trzeci warsztat przy ul. Łodygowej — rejon pod wizytę handlową"
+    },
+    {
+      "lp": 6,
+      "nazwa": "Artur Wasilewski \"Dax\"",
+      "dzielnica": "Targówek",
+      "adres": "ul. Kraśnicka 4/51, 03-579 Warszawa",
+      "kontakt": {
+        "telefon": "502 419 867",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 7,
+      "nazwa": "ASO Witek Witold Jankowski",
+      "dzielnica": "Targówek",
+      "adres": "ul. Oszmiańska 13, 03-503 Warszawa",
+      "kontakt": {
+        "telefon": "602 777 314",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 8,
+      "nazwa": "Mat-Mar Mateusz Pawlik",
+      "dzielnica": null,
+      "adres": "ul. Smoleńska 79A, Warszawa",
+      "kontakt": {
+        "telefon": "535 877 988",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "pkt.pl: karta bez linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Blacharstwo i lakiernictwo"
+    },
+    {
+      "lp": 9,
+      "nazwa": "\"Matadero\" Majer Tomasz",
+      "dzielnica": null,
+      "adres": "ul. Wyspowa 2 lok. 90, Warszawa",
+      "kontakt": {
+        "telefon": "22 743 02 68",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "pkt.pl: karta bez linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 10,
+      "nazwa": "Aluauto Mariusz Steć",
+      "dzielnica": "Targówek",
+      "adres": "ul. Mechaników 5, Warszawa",
+      "kontakt": {
+        "telefon": "501 437 964",
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "pkt.pl: karta bez linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Blacharstwo i lakiernictwo"
+    },
+    {
+      "lp": 11,
+      "nazwa": "Adel Car Company Sp. z o.o.",
+      "dzielnica": "Targówek",
+      "adres": "ul. Szklana 3/5, 03-790 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www, szary telefon/e-mail; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak jakichkolwiek danych kontaktowych w katalogu"
+    },
+    {
+      "lp": 12,
+      "nazwa": "Adk Sp. z o.o.",
+      "dzielnica": "Targówek",
+      "adres": "ul. Barkocińska 15 lok. 29, 03-543 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 13,
+      "nazwa": "Ag Auto Szachmuradian Aram Szachmuradian",
+      "dzielnica": "Targówek",
+      "adres": "ul. Myszyniecka 8, 03-374 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 14,
+      "nazwa": "\"An Mar\" s.c. PHU Świątecki Marek Konarski Andrzej",
+      "dzielnica": "Targówek",
+      "adres": "ul. Wojskowa 11, 03-599 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 15,
+      "nazwa": "Aliaksandr Poka Maxalt",
+      "dzielnica": "Targówek",
+      "adres": "ul. Lewinowska 41B, 03-684 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Ten sam adres co wpis PF „Anatoli Poka Mix Auto Pro\" — możliwe zdublowanie wizytówki"
+    },
+    {
+      "lp": 16,
+      "nazwa": "Apt Car System Sp. z o.o.",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 22, 03-687 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 17,
+      "nazwa": "Aras Sp. z o.o.",
+      "dzielnica": "Targówek",
+      "adres": "ul. Bajeczna 7, 03-681 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 18,
+      "nazwa": "Arshak Gharibyan Autoline Service",
+      "dzielnica": "Targówek",
+      "adres": "ul. Jórskiego 43, 03-593 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 19,
+      "nazwa": "Artur Jeliński Artauto",
+      "dzielnica": "Targówek",
+      "adres": "ul. Ostródzka 30, 03-289 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 20,
+      "nazwa": "At Motoklinika Andrzej Kur",
+      "dzielnica": "Targówek",
+      "adres": "ul. Nieświeska 52a, 03-867 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "PF: szara ikona www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 21,
+      "nazwa": "Abubkr Mustafa Mohammed Almaki",
+      "dzielnica": "Targówek",
+      "adres": "ul. Krasnobrodzka 13 lok. 21, Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "pkt.pl: karta bez linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 22,
+      "nazwa": "\"ASTHIK\" Sp. z o.o.",
+      "dzielnica": "Bemowo",
+      "adres": "ul. Powstańców Śląskich 69A, Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "brak",
+        "url": null,
+        "sygnal": "pkt.pl: karta bez linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-bemowo",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Brak kontaktu w katalogu"
+    },
+    {
+      "lp": 23,
+      "nazwa": "Robert Lech Mechanika pojazdowa",
+      "dzielnica": "Włochy",
+      "adres": "ul. Parowcowa 8, 02-445 Warszawa",
+      "kontakt": {
+        "telefon": "22 863 93 19",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.mechanikapojazdowa.eu/",
+        "sygnal": "PF: niebieska ikona www z linkiem; pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 24,
+      "nazwa": "Centrum Mechaniki Pojazdowej Wojciech Borkowski",
+      "dzielnica": "Targówek",
+      "adres": "ul. Świdnicka 4, 03-509 Warszawa",
+      "kontakt": {
+        "telefon": "504 069 980",
+        "email": "wojtek5060@wp.pl"
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://mechanik-borkowski.pl/",
+        "sygnal": "PF: niebieska ikona www; pkt.pl: link www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 25,
+      "nazwa": "Usa-Cars Serwis Samochodów Amerykańskich",
+      "dzielnica": "Targówek",
+      "adres": "ul. Ogrodnicza 9, 03-605 Warszawa",
+      "kontakt": {
+        "telefon": "22 678 94 44",
+        "email": "usacarsberus@op.pl"
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.usacars.auto.pl/",
+        "sygnal": "PF: niebieska ikona www; pkt.pl: link www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 26,
+      "nazwa": "4performance Adam Burcewicz",
+      "dzielnica": "Targówek",
+      "adres": "ul. Jeleniogórska 8 lok. 66, 03-891 Warszawa",
+      "kontakt": {
+        "telefon": "789 170 933",
+        "email": "adam.burcewicz@wp.pl"
+      },
+      "www": {
+        "status": "jest",
+        "url": "http://www.4performance.waw.pl/",
+        "sygnal": "PF: niebieska ikona www z linkiem"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Rozbieżność źródeł: karta pkt.pl bez linku www, PF z linkiem — przyjęto „jest\""
+    },
+    {
+      "lp": 27,
+      "nazwa": "Auto-Rosołowski Bartłomiej Rosołowski",
+      "dzielnica": "Targówek",
+      "adres": "ul. Wojskowa 11, 03-599 Warszawa",
+      "kontakt": {
+        "telefon": "510 610 810",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.rosolowski.com.pl/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 28,
+      "nazwa": "Krzysztof Szczepański Wulkanizacja, Wymiana Opon, Naprawa Opon",
+      "dzielnica": null,
+      "adres": "ul. Bukowiecka 9, Warszawa",
+      "kontakt": {
+        "telefon": "504 999 043",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.oponylisia.pl/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Wulkanizacja (branża pokrewna)"
+    },
+    {
+      "lp": 29,
+      "nazwa": "Tomgas Tomasz Makowski",
+      "dzielnica": "Targówek",
+      "adres": "ul. Mechaników 9, Warszawa",
+      "kontakt": {
+        "telefon": "791 561 959",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.tomgas.pl/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Instalacje LPG (branża pokrewna)"
+    },
+    {
+      "lp": 30,
+      "nazwa": "\"Le-Cars\" Leszek Krupa",
+      "dzielnica": null,
+      "adres": "ul. św. Hieronima 9 lok. 15, Warszawa",
+      "kontakt": {
+        "telefon": "604 203 526",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://lecars.net/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Blacharstwo i lakiernictwo"
+    },
+    {
+      "lp": 31,
+      "nazwa": "Abcar Warsztat Samochodowy A. Bieranowski",
+      "dzielnica": "Targówek",
+      "adres": "ul. Myszyniecka 5 lok. 7, Warszawa",
+      "kontakt": {
+        "telefon": "22 675 99 02",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.abcar.bosch-service.pl/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Bosch Service"
+    },
+    {
+      "lp": 32,
+      "nazwa": "Algo Performance Service Sp. z o.o.",
+      "dzielnica": "Targówek",
+      "adres": "ul. Horodelska 30, Warszawa",
+      "kontakt": {
+        "telefon": "507 808 605",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://algoservice.eu/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 33,
+      "nazwa": "Alltop Bartłomiej Grudny",
+      "dzielnica": "Targówek",
+      "adres": "ul. Niedotrzymska 1 lok. 1, 03-795 Warszawa",
+      "kontakt": {
+        "telefon": "22 675 62 60",
+        "email": "alltop@alltop.pl"
+      },
+      "www": {
+        "status": "jest",
+        "url": "http://www.alltop.pl/",
+        "sygnal": "PF: niebieska ikona www z linkiem"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Osobny wpis pkt.pl „Alltop Auto Instalacje Gazowe\" (Chodecka 1D) bez linku www — do weryfikacji"
+    },
+    {
+      "lp": 34,
+      "nazwa": "\"Arka\" s.c. Auto Kuźnia",
+      "dzielnica": "Targówek",
+      "adres": "ul. Żarnowiecka 6, 03-631 Warszawa",
+      "kontakt": {
+        "telefon": "509 409 227",
+        "email": "firma@autokuznia.pl"
+      },
+      "www": {
+        "status": "jest",
+        "url": "http://www.autokuznia.pl/",
+        "sygnal": "PF: niebieska ikona www z linkiem"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 35,
+      "nazwa": "A.S.O. Wysockiego Robert Cabaj Peugeot",
+      "dzielnica": "Targówek",
+      "adres": "ul. Wysockiego 27, 03-371 Warszawa",
+      "kontakt": {
+        "telefon": "(22) 814 02 24",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "http://skuteryrc.pl/",
+        "sygnal": "PF: niebieska ikona www z linkiem"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 36,
+      "nazwa": "PS Auto-Service Paweł Stankiewicz",
+      "dzielnica": "Bemowo",
+      "adres": "ul. Górczewska 225, 01-459 Warszawa",
+      "kontakt": {
+        "telefon": "790 798 005",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.psauto-service.pl/",
+        "sygnal": "pkt.pl: link www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-bemowo",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztat_samochodowy/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 37,
+      "nazwa": "Bo-Ro s.c.",
+      "dzielnica": "Mokotów",
+      "adres": "ul. Bartycka 116, Warszawa",
+      "kontakt": {
+        "telefon": "501 087 797",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.bo-ro.pl/",
+        "sygnal": "PF: niebieska ikona www z linkiem"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa,targ%C3%B3wek",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://pkt.pl/firma/pietrzak-arnold-automechanika-120158302",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 38,
+      "nazwa": "Arnold Pietrzak Automechanika",
+      "dzielnica": "Wilanów",
+      "adres": "ul. Statkowskiego 25, 02-979 Warszawa",
+      "kontakt": {
+        "telefon": "697 249 380",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.arni.mechanik.pl/",
+        "sygnal": "pkt.pl: link www na karcie firmy"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://pkt.pl/firma/pietrzak-arnold-automechanika-120158302",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 39,
+      "nazwa": "Master-Tech",
+      "dzielnica": "Wilanów",
+      "adres": "ul. Wał Zawadowski 99, 02-986 Warszawa",
+      "kontakt": {
+        "telefon": "604 416 633",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://autoserwis-mastertech.pl/",
+        "sygnal": "Panorama Firm: link www w wynikach wyszukiwania"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztat_samochodowy/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 40,
+      "nazwa": "Abira Adamska J.",
+      "dzielnica": null,
+      "adres": "ul. Szczotkarska 43a, Warszawa",
+      "kontakt": {
+        "telefon": "22 665 40 37",
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": null,
+        "sygnal": "pkt.pl: link www przy telefonie (adres domeny przycięty w zrzucie)"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/szukaj/mechanika-samochodowa/warszawa-dzielnica-bemowo",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": "Domena do uzupełnienia"
+    },
+    {
+      "lp": 41,
+      "nazwa": "MWM Auto Serwis",
+      "dzielnica": "Targówek",
+      "adres": "ul. Lisia 27, 03-678 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "PF: wiersz listingu bez rozstrzygającego sygnału www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 42,
+      "nazwa": "Auto Karaś Krzysztof Karasiński",
+      "dzielnica": "Targówek",
+      "adres": "ul. Płońska 13a, 03-683 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "PF: wiersz listingu bez rozstrzygającego sygnału www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 43,
+      "nazwa": "Mechanika Pojazdowa Sławomir Krakowski",
+      "dzielnica": null,
+      "adres": "ul. Boryny 11a, Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "pkt.pl: wiersz „w okolicy\" bez pola www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/cartech-s-c-mechanika-pojazdowa-1342166",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 44,
+      "nazwa": "Artkar Artur Frelek",
+      "dzielnica": "Targówek",
+      "adres": "ul. Kobylańska 68, Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "pkt.pl: wiersz „w okolicy\" bez pola www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/coolcar-autoserwis-sp-z-o-o-mechanika-samochodowa-4174880",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 45,
+      "nazwa": "Zdzisław Nielipiński Blacharstwo i mechanika pojazdowa",
+      "dzielnica": "Wesoła",
+      "adres": "ul. Wschodnia (d. Wesoła) 21A, Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "pkt.pl: wiersz „w okolicy\" bez pola www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/coolcar-autoserwis-sp-z-o-o-mechanika-samochodowa-4174880",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 46,
+      "nazwa": "Amg Auto Mechanika Giziński",
+      "dzielnica": "Wawer",
+      "adres": "ul. Wydawnicza 70, 04-601 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "pkt.pl: wiersz „w okolicy\" bez pola www"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://pkt.pl/firma/pietrzak-arnold-automechanika-120158302",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 47,
+      "nazwa": "Maciej Fogiel Mechanika pojazdowa",
+      "dzielnica": "Praga-Południe",
+      "adres": "ul. Mlądzka 17, 04-136 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "jest",
+        "url": "https://www.fogielauto.pl/",
+        "sygnal": "Weryfikacja 2026-12-17: link www.fogielauto.pl na karcie pkt.pl (polecane oferty)"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztaty_samochodowe/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 48,
+      "nazwa": "Cartech s.c. Mechanika pojazdowa",
+      "dzielnica": "Ochota",
+      "adres": "ul. Raszyńska 16, 02-026 Warszawa",
+      "kontakt": {
+        "telefon": "22 823 44 19",
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "pkt.pl: karta firmy — www w opisie niepotwierdzone"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/cartech-s-c-mechanika-pojazdowa-1342166",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 49,
+      "nazwa": "AUTOLIZAK",
+      "dzielnica": "Bemowo",
+      "adres": "ul. Połczyńska 114, 01-304 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "PF/dobrymechanik: opis bez pola www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztat_samochodowy/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "dobrymechanik.pl",
+          "url": "https://dobrymechanik.pl/mechanicy/warszawa/",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    },
+    {
+      "lp": 50,
+      "nazwa": "Automaty Wawer",
+      "dzielnica": "Wawer",
+      "adres": "ul. Widoczna 41, 04-647 Warszawa",
+      "kontakt": {
+        "telefon": null,
+        "email": null
+      },
+      "www": {
+        "status": "nieznany",
+        "url": null,
+        "sygnal": "PF: opis listingu bez pola www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/warsztat_samochodowy/mazowieckie,,warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "uwagi": null
+    }
+  ]
+}

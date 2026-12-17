@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Blacharstwo samochodowe i naprawa chłodnic — Warszawa Targówek | Adam Krzeczkowski</title>
+<meta name="description" content="Blacharstwo samochodowe, naprawa i regeneracja chłodnic oraz serwis klimatyzacji na Targówku (ul. Radzymińska 206). Firma od 2006 roku. Tel. 607 081 490.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#17352c; --green2:#234c3f; --cream:#f7f2e7; --cream2:#efe7d4;
+    --copper:#b4713d; --copper2:#d2925c; --ink:#22301f; --muted:#6d7a6b;
+    --line:#ddd3bd;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:'Source Sans 3',Georgia,serif;line-height:1.72}
+  h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.22}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(247,242,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{font-family:'Playfair Display';font-size:1.28rem;font-weight:700;color:var(--green)}
+  .logo small{display:block;font-family:'Source Sans 3';font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--copper);font-weight:600}
+  nav{display:flex;gap:28px;font-size:.95rem;font-weight:600}
+  nav a{color:var(--green);text-decoration:none;position:relative}
+  nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--copper);transition:width .25s}
+  nav a:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;font-weight:700;text-decoration:none;font-size:.95rem;transition:all .2s}
+  .btn-p{background:var(--green);color:var(--cream);border:2px solid var(--green)}
+  .btn-p:hover{background:var(--green2);transform:translateY(-2px)}
+  .btn-c{border:2px solid var(--copper);color:var(--copper)}
+  .btn-c:hover{background:var(--copper);color:#fff}
+  .btn-s{padding:10px 20px;font-size:.86rem}
+
+  /* hero */
+  .hero{position:relative;padding:104px 0 92px;background:
+    radial-gradient(720px 420px at 88% 12%, rgba(180,113,61,.13), transparent 62%),
+    var(--cream)}
+  .hero .rule{width:74px;height:3px;background:var(--copper);margin-bottom:26px}
+  .hero .kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--copper);margin-bottom:16px}
+  .hero h1{font-size:clamp(2.35rem,5.6vw,4.05rem);color:var(--green);max-width:16ch}
+  .hero h1 em{font-style:italic;color:var(--copper)}
+  .hero p{max-width:54ch;font-size:1.17rem;color:#495444;margin:24px 0 36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-cols{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:center}
+  .years{width:200px;height:200px;border-radius:50%;border:2px solid var(--copper);display:flex;flex-direction:column;align-items:center;justify-content:center;margin-left:auto;background:rgba(255,255,255,.5)}
+  .years .n{font-family:'Playfair Display';font-size:3.3rem;color:var(--green);line-height:1}
+  .years .t{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;color:var(--copper);font-weight:700;margin-top:8px}
+  .years .s{font-size:.85rem;color:var(--muted);margin-top:4px}
+
+  section{padding:86px 0}
+  .band{background:var(--green);color:var(--cream)}
+  .band .sec-kicker{color:var(--copper2)}
+  .band h2{color:var(--cream)}
+  .sec-kicker{letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;font-weight:700;color:var(--copper);margin-bottom:14px}
+  .sec-title{font-size:clamp(1.95rem,4vw,2.75rem);color:var(--green);max-width:22ch}
+  .band .sec-title{color:var(--cream)}
+  .sec-lead{color:var(--muted);max-width:58ch;margin-top:16px;font-size:1.06rem}
+  .band .sec-lead{color:#cfd8c9}
+
+  /* specjalizacje */
+  .spec{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+  .sp{background:#fff;border:1px solid var(--line);padding:38px 32px;position:relative;transition:transform .25s, box-shadow .25s}
+  .sp:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(23,53,44,.13)}
+  .sp .n{font-family:'Playfair Display';font-size:1.15rem;color:var(--copper);letter-spacing:.18em}
+  .sp h3{font-size:1.42rem;color:var(--green);margin:12px 0 12px}
+  .sp p{color:var(--muted);font-size:1rem}
+  .sp::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--copper),transparent)}
+
+  /* oś czasu */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px}
+  .tl{border-top:2px solid var(--copper2);padding-top:22px}
+  .tl .y{font-family:'Playfair Display';font-size:1.9rem;color:var(--copper2)}
+  .tl h3{color:var(--cream);font-size:1.18rem;margin:8px 0 8px}
+  .tl p{color:#cfd8c9;font-size:.97rem}
+  .family{margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .fcard{background:rgba(247,242,231,.08);border:1px solid rgba(247,242,231,.22);padding:30px}
+  .fcard h3{color:var(--cream);font-size:1.25rem}
+  .fcard .role{color:var(--copper2);letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;font-weight:700;margin-bottom:8px}
+  .fcard a{color:var(--cream);text-decoration:none;font-weight:600;border-bottom:1px solid var(--copper2)}
+  .fcard p{color:#cfd8c9;margin-top:10px}
+
+  /* kontakt */
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
+  .c\boxed{background:#fff;border:1px solid var(--line);padding:42px}
+  .cbox h3{color:var(--green);font-size:1.45rem;margin-bottom:18px}
+  .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eae1cd;font-size:1.02rem}
+  .row b{min-width:108px;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:700;padding-top:3px}
+  .row a{color:var(--green);font-weight:600;text-decoration:none;border-bottom:1px solid var(--copper2)}
+  .tel-big{font-family:'Playfair Display';font-size:clamp(1.95rem,4.2vw,2.75rem);color:var(--green);text-decoration:none;display:inline-block;transition:color .2s}
+  .tel-big:hover{color:var(--copper)}
+  .tel-sub{color:var(--muted);font-size:.95rem;margin-top:4px}
+
+  footer{background:var(--cream2);border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.88rem}
+  .demo{background:#fff;border:1px solid var(--copper2);border-left:4px solid var(--copper);padding:13px 17px;margin-bottom:18px;color:#7c5227}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav{display:none}
+    .hero-cols{grid-template-columns:1fr}
+    .years{margin:10px 0 0}
+    .spec,.timeline,.family,.contact{grid-template-columns:1fr}
+    section{padding:62px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">Adam Krzeczkowski<small>Blacharstwo · Chłodnice · Klimatyzacja</small></div>
+    <nav>
+      <a href="#specjalizacje">Specjalizacje</a>
+      <a href="#o-nas">O firmie</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-p btn-s" href="tel:+48607081490">607 081 490</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-cols">
+    <div>
+      <div class="rule"></div>
+      <div class="kicker">Warszawa Targówek · od 2006 roku</div>
+      <h1>Blacharstwo, <em>chłodnice</em> i klimatyzacja</h1>
+      <p>Firma rodzinna z Targówka z <b>20-letnim doświadczeniem</b>. Naprawiamy
+      chłodnice, zajmujemy się blacharstwem samochodowym i serwisem
+      klimatyzacji — przy ul. Radzymińskiej 206.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="tel:+48607081490">📞 Adam: 607 081 490</a>
+        <a class="btn btn-c" href="tel:+48783967996">Kamil: 783 967 996</a>
+      </div>
+    </div>
+    <div class="years reveal">
+      <div class="n">20</div>
+      <div class="t">lat</div>
+      <div class="s">doświadczenia</div>
+    </div>
+  </div>
+</div>
+
+<section id="specjalizacje">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-kicker">Specjalizacje</div>
+      <h2 class="sec-title">Trzy rzeczy, które robimy dobrze</h2>
+      <p class="sec-lead">Zamiast „wszystkiego po trochu” — konkretne
+      specjalizacje dopracowane przez lata pracy w terenie.</p>
+    </div>
+    <div class="spec">
+      <div class="sp reveal">
+        <div class="n">— 01</div>
+        <h3>Blacharstwo samochodowe</h3>
+        <p>Naprawy blacharskie nadwozia — przywracamy autu kształt i
+        bezpieczeństwo po drobnych i poważniejszych uszkodzeniach.</p>
+      </div>
+      <div class="sp reveal">
+        <div class="n">— 02</div>
+        <h3>Naprawa i regeneracja chłodnic</h3>
+        <p>Serce firmy. Nieszczelna chłodnica, przegrzewający się silnik?
+        Naprawiamy i regenerujemy chłodnice — szybko i skutecznie.</p>
+      </div>
+      <div class="sp reveal">
+        <div class="n">— 03</div>
+        <h3>Serwis klimatyzacji</h3>
+        <p>Napełnianie, odgrzybianie i naprawy klimatyzacji — żeby w kabinie
+        było chłodno latem i zdrowo przez cały rok.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="o-nas" class="band">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-kicker">O firmie</div>
+      <h2 class="sec-title">Rodzinna firma, która działa od 2006 roku</h2>
+      <p class="sec-lead">Przy ul. Radzymińskiej 206 pracują Adam i Kamil
+      Krzeczkowski. Dwie dekady doświadczenia, stali klienci z okolicy
+      i jedna zasada: mówimy wprost, co jest do zrobienia.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><div class="y">2006</div><h3>Początek</h3><p>Powstaje firma Adama Krzeczkowskiego — blacharstwo i naprawa chłodnic na Targówku.</p></div>
+      <div class="tl reveal"><div class="y">20 lat</div><h3>Doświadczenie</h3><p>Dwie dekady napraw, tysiące chłodnic i setki aut przywróconych do stanu po usterce.</p></div>
+      <div class="tl reveal"><div class="y">Dziś</div><h3>Firma rodzinna</h3><p>Adam i Kamil — blacharstwo, chłodnice i klimatyzacja pod jednym adresem.</p></div>
+    </div>
+    <div class="family">
+      <div class="fcard reveal">
+        <div class="role">Blacharstwo · chłodnice</div>
+        <h3>Adam Krzeczkowski</h3>
+        <p>☎ <a href="tel:+48607081490">607 081 490</a> · ✉ <a href="mailto:smartb@wp.pl">smartb@wp.pl</a></p>
+      </div>
+      <div class="fcard reveal">
+        <div class="role">Serwis · klimatyzacja</div>
+        <h3>Kamil Krzeczkowski</h3>
+        <p>☎ <a href="tel:+48783967996">783 967 996</a> · ✉ <a href="mailto:chlodnice-klima@wp.pl">chlodnice-klima@wp.pl</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-kicker">Kontakt</div>
+      <h2 class="sec-title">Odwiedź nas lub zadzwoń</h2>
+      <p class="sec-lead">Najszybciej załatwimy sprawę telefonicznie —
+      opisz usterkę, powiemy co dalej.</p>
+    </div>
+    <div class="contact">
+      <div class="cbox reveal">
+        <h3>Dane kontaktowe</h3>
+        <a class="tel-big" href="tel:+48607081490">607 081 490</a>
+        <div class="tel-sub">Adam Krzeczkowski · tel. rezerwowy: <a href="tel:+48783967996" style="color:var(--copper);font-weight:600">783 967 996</a> (Kamil)</div>
+        <div style="margin-top:22px">
+          <div class="row"><b>Adres</b><span>ul. Radzymińska 206, 03-674 Warszawa (Targówek)</span></div>
+          <div class="row"><b>E-mail</b><span><a href="mailto:chlodnice-klima@wp.pl">chlodnice-klima@wp.pl</a> · <a href="mailto:smartb@wp.pl">smartb@wp.pl</a></span></div>
+          <div class="row"><b>Od</b><span>2006 roku · NIP 7621259324</span></div>
+        </div>
+        <a class="btn btn-p" style="margin-top:26px" href="tel:+48607081490">📞 Zadzwoń do Adama</a>
+      </div>
+      <div class="cbox reveal" style="background:var(--cream2)">
+        <h3>Godziny otwarcia</h3>
+        <div class="row"><b>Pon.–Pt.</b><span>08:00 – 16:30</span></div>
+        <div class="row"><b>Sobota</b><span>08:00 – 12:00 (do potwierdzenia telefonicznie)</span></div>
+        <div class="row"><b>Niedziela</b><span>zamknięte</span></div>
+        <p style="margin-top:22px;color:var(--muted)">Przy większych naprawach blacharskich warto
+        umówić się wcześniej — przygotujemy stanowisko i wycenę.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="demo">🔧 <b>Demo robocze</b> — strona przygotowana na bazie szkicu treści (BEZ-STRONY/SZKICE-TRESCI.md). Dane do weryfikacji z właścicielami przed publikacją.</div>
+    <div>Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic · NIP 7621259324 · REGON 012717266 · ul. Radzymińska 206, Warszawa</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

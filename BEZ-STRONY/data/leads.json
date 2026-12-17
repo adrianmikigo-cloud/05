@@ -1,0 +1,580 @@
+{
+  "meta": {
+    "projekt": "BEZ-STRONY",
+    "typ": "baza-leadow",
+    "wersja": 2,
+    "generowane": "2026-12-17",
+    "wzbogacone": "2026-12-17",
+    "kampanie": [
+      {
+        "id": "waw-mechanika-2026-12",
+        "branza": "mechanika samochodowa",
+        "miasto": "Warszawa",
+        "dzielnica": "Targówek",
+        "zrodla_glowne": [
+          "panoramafirm.pl",
+          "pkt.pl"
+        ],
+        "sygnal": "Panorama Firm: szara ikona www (brak strony); pkt.pl: brak linku www przy telefonie",
+        "uwagi": "PoC schematu BEZ-STRONY — leady bez strony WWW, wzbogacone z kart katalogów (NIP/REGON/KRS, rok założenia, GMB, galerie)"
+      }
+    ],
+    "oferty_uzupelnione": "2026-12-17"
+  },
+  "leady": [
+    {
+      "id": "waw-targowek-001",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Alemar Auto Serwis i Wulkanizacja Marek Słodkowicz",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 43, 03-687 Warszawa",
+      "oferta": {
+        "profil": "Warsztat samochodowy i wulkanizacja — naprawy bieżące, diagnostyka komputerowa i wykrywanie usterek, mechanika i elektronika pojazdowa, silniki benzynowe, diesla i hybrydy",
+        "uslugi": [
+          "naprawa rozrządów",
+          "naprawa układów hamulcowych",
+          "naprawa układów zawieszenia",
+          "naprawa układów kierowniczych",
+          "montaż i serwis instalacji LPG",
+          "montaż i serwis klimatyzacji",
+          "napełnianie i odgrzybianie klimatyzacji",
+          "regeneracja pomp ABS",
+          "wulkanizacja, wymiana opon, wyważanie kół",
+          "wymiana olejów, filtrów i płynów eksploatacyjnych",
+          "diagnostyka komputerowa"
+        ],
+        "zrodlo_opisu": "pkt.pl — sekcja „Oferta\" (tekst własny właściciela)",
+        "opis_wlasny": true
+      },
+      "kontakt": {
+        "telefon": "513 226 047",
+        "email": "marek.slodkowicz@gmail.com"
+      },
+      "dane_rejestrowe": {
+        "nip": "7712816776",
+        "regon": "383772310",
+        "rok_zalozenia": 2019
+      },
+      "social": {
+        "google_maps": "https://maps.google.com/maps?cid=17341388956204578937"
+      },
+      "galeria": [
+        {
+          "url": "https://cdn.pkt.pl/BYD26/48081612/9/1_BYD26_48081612_9_.jpg",
+          "opis": "naprawa samochodów",
+          "zrodlo": "pkt.pl"
+        },
+        {
+          "url": "https://cdn.pkt.pl/BYD26/48081612/9/2_BYD26_48081612_9_.jpg",
+          "opis": "serwis olejowy",
+          "zrodlo": "pkt.pl"
+        },
+        {
+          "url": "https://cdn.pkt.pl/BYD26/48081612/9/3_BYD26_48081612_9_.jpg",
+          "opis": "wymiana kół",
+          "zrodlo": "pkt.pl"
+        }
+      ],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "Panorama Firm: szara ikona www; pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,43/alemar_auto_serwis_i_wulkanizacja_marek_slodkowicz-shmeiw_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/alemar-auto-serwis-i-wulkanizacja-marek-slodkowicz-7605489",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). 5.0 (9 opinii) na pkt.pl, świeże opinie 12/2026; nowa wizytówka PF (logo 2026-11). Diagnostyka komputerowa, hybrydy. WZORZEC wzbogacenia: NIP/REGON, GMB, galeria 3 zdjęć z opisami, gotowa oferta z karty.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-002",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "A.B. Auto (A.B. Moto)",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 39A, 03-687 Warszawa",
+      "oferta": {
+        "profil": "Stacja obsługi / mechanika pojazdowa",
+        "uslugi": [
+          "diagnostyka samochodowa",
+          "geometria kół",
+          "naprawa silników i turbosprężarek",
+          "naprawa skrzyń biegów (automatyczne i manualne)",
+          "naprawa układów: hamulcowego, kierowniczego, chłodzenia, wydechowego, napędowego",
+          "regeneracje: koła dwumasowego, maglownicy, pompowtryskiwaczy, pomp, sprzęgła",
+          "montaż haka holowniczego i bagażników dachowych",
+          "spawanie tłumików",
+          "czyszczenie przepustnicy, przepływomierza, układu paliwowego"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "(22) 427 44 14",
+        "email": null
+      },
+      "dane_rejestrowe": {
+        "nip": "7162508695",
+        "regon": "146071521",
+        "rok_zalozenia": 2012
+      },
+      "social": {},
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,39a/a.b._auto-aeiryp_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/a-b-moto-4406942",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). W pkt.pl figuruje jako „A.B. Moto\" — ten sam adres i telefon. Kontakt wyłącznie telefoniczny (stacjonarny). Foto: brak w katalogach — do zrobienia. Sąsiad leada 001 — ta sama ulica.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-003",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Adam Krzeczkowski Blacharstwo Samochodowe Naprawa Chłodnic",
+      "branza": "blacharstwo, naprawa chłodnic",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Radzymińska 206, 03-674 Warszawa",
+      "oferta": {
+        "profil": "Blacharstwo samochodowe i naprawa chłodnic; rodzinna firma chłodnicza „chłodnice-klima\" — chłodnice, klimatyzacja",
+        "uslugi": [
+          "blacharstwo samochodowe",
+          "naprawa i regeneracja chłodnic",
+          "serwis klimatyzacji samochodowej"
+        ],
+        "zrodlo_opisu": "nazwa firmy + branża pkt.pl „Samochody - chłodnice\" + opis na chlodnica.pl",
+        "opis_wlasny": true
+      },
+      "kontakt": {
+        "telefon": "607 081 490",
+        "email": "chlodnice-klima@wp.pl"
+      },
+      "dane_rejestrowe": {
+        "nip": "7621259324",
+        "regon": "012717266",
+        "rok_zalozenia": 2006
+      },
+      "social": {
+        "strona_wspolna": "https://www.chlodnica.pl/"
+      },
+      "galeria": [],
+      "strona": {
+        "status": "dziala",
+        "url": "https://www.chlodnica.pl/",
+        "sprawdzone": "2026-12-17",
+        "sygnal": "WERYFIKACJA: chlodnica.pl — formularz kontaktowy, ten sam NIP 7621259324, adres i telefon (Adam +48 607 081 490; Kamil +48 783 967 996)"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,radzymi%C5%84ska,206/adam_krzeczkowski_blacharstwo_samochodowe_naprawa_chlodnic-zihmjo_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/adam-krzeczkowski-blacharstwo-samochodowe-naprawa-chlodnic-1748658",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "chlodnica.pl",
+          "url": "https://www.chlodnica.pl/kontakt/",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "zweryfikowany",
+      "uwagi": "KWALIFIKACJA ZMIENIONA przy weryfikacji: firma MA stronę chlodnica.pl (prawdopodobnie wspólna, rodzinna firma chłodnicza — drugi kontakt: Kamil 783 967 996). Nie jest to lead „bez strony\", ale cel pod ofertę profesjonalnej strony WŁASNEJ (domena nie zawiera nazwy firmy, brak oferty/blacharstwa na stronie). Drugi e-mail: smartb@wp.pl. Godziny: Pn–Pt 08:00–16:30.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-004",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "AJK Integrale Sp. z o.o.",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Niesulicka 19, 03-873 Warszawa",
+      "oferta": {
+        "profil": "Stacja obsługi / mechanika pojazdowa",
+        "uslugi": [
+          "diagnostyka samochodowa",
+          "geometria kół",
+          "naprawa silników i turbosprężarek",
+          "naprawa skrzyń biegów (automatyczne i manualne)",
+          "naprawa układów: hamulcowego, kierowniczego, chłodzenia, wydechowego, napędowego",
+          "regeneracje: koła dwumasowego, maglownicy, pompowtryskiwaczy, pomp, sprzęgła",
+          "montaż haka holowniczego i bagażników dachowych",
+          "spawanie tłumików",
+          "czyszczenie przepustnicy, przepływomierza, układu paliwowego"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "732 185 238",
+        "email": "ajk.integrale@poczta.fm"
+      },
+      "dane_rejestrowe": {
+        "nip": "5242827467",
+        "regon": "36697116000000",
+        "krs": "0000672079",
+        "rok_zalozenia": 2017
+      },
+      "social": {
+        "aleo": "https://aleo.com/pl/firma/ajk-integrale-spolka-z-ograniczona-odpowiedzialnoscia-w-likwidacji"
+      },
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "PF: szara ikona www; pkt.pl: brak linku www"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,niesulicka,19/ajk_integrale_sp._z_o.o.-ztlpsi_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/ajk-integrale-sp-z-o-o-6912181",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Podwójnie zweryfikowany (PF + pkt.pl). Sp. z o.o. z e-mailem firmowym. SYGNAŁ (Aleo): wpis „w likwidacji\" — zweryfikować w KRS przed kontaktem; jeśli likwidacja faktyczna, wyłączyć z kampanii. Foto: brak. Bonus z badań: laureat „Orły Motoryzacji 2018\".",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-005",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Andrzej Kanabus",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Łodygowa 27, 03-688 Warszawa",
+      "oferta": {
+        "profil": "Warsztat samochodowy — mechanika pojazdowa; brak opisu oferty w katalogach (zakres do ustalenia przy kontakcie)",
+        "uslugi": [
+          "mechanika pojazdowa (zakres do potwierdzenia)"
+        ],
+        "zrodlo_opisu": "PF/pkt.pl — sama branża; katalogi nie mają opisu",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "694 776 358",
+        "email": null
+      },
+      "dane_rejestrowe": {
+        "nip": "9511442413",
+        "regon": "012728583",
+        "rok_zalozenia": 1997,
+        "forma": "indywidualna działalność gospodarcza",
+        "status": "aktywny",
+        "vat": "czynny"
+      },
+      "social": {
+        "aleo": "https://aleo.com/pl/firma/andrzej-kanabus-warszawa"
+      },
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "PF: szara ikona www; brak wyników własnej domeny w weryfikacji"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,%C5%82odygowa,27/andrzej_kanabus-zsxxsk_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "aleo.com",
+          "url": "https://aleo.com/pl/firma/andrzej-kanabus-warszawa",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Firma od 1997 r. (IDG, VAT czynny) — doświadczony gracz bez strony. Rozbieżność danych: kod 03-687 (Aleo) vs 03-688 (PF) — potwierdzić przy kontakcie. Foto: brak. Trzeci lead przy ul. Łodygowej.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-006",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Artur Wasilewski \"Dax\"",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Kraśnicka 4/51, 03-579 Warszawa",
+      "oferta": {
+        "profil": "Pełny warsztat samochodowy (wizytówka w sieci MaXserwis)",
+        "uslugi": [
+          "mechanika",
+          "elektryka samochodowa",
+          "układ hamulcowy",
+          "układ wydechowy",
+          "zawieszenie",
+          "klimatyzacja",
+          "ogumienie",
+          "blacharstwo i lakiernictwo",
+          "pomoc drogowa",
+          "myjnia"
+        ],
+        "zrodlo_opisu": "maxserwis.com.pl — profil warsztatu (opis własny w sieci)",
+        "opis_wlasny": true
+      },
+      "kontakt": {
+        "telefon": "502 419 867",
+        "email": "artur.wasilewski85@o2.pl"
+      },
+      "dane_rejestrowe": {
+        "nip": "1132488772"
+      },
+      "social": {
+        "maxserwis": "https://maxserwis.com.pl/warsztat/dax-artur-wasilewski/"
+      },
+      "galeria": [],
+      "strona": {
+        "status": "tylko-social",
+        "url": "https://maxserwis.com.pl/warsztat/dax-artur-wasilewski/",
+        "sprawdzone": "2026-12-17",
+        "sygnal": "WERYFIKACJA: brak własnej domeny; profil w sieci MaXserwis (wizytówka z ofertą i kontaktem)"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,kra%C5%9Bnicka,4_51/artur_wasilewski_dax-anfsyj_pad.html",
+          "pobrano": "2026-12-17"
+        },
+        {
+          "serwis": "maxserwis.com.pl",
+          "url": "https://maxserwis.com.pl/warsztat/dax-artur-wasilewski/",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "WERYFIKACJA dodała e-mail (artur.wasilewski85@o2.pl) i profil MaXserwis. Nadal lead: brak własnej strony (tylko wizytówka w sieci franczyzowej). Oferta z karty MaXserwis: mechanika, elektryka, hamulce, wydech, zawieszenie, klimatyzacja, ogumienie, blacharstwo/lakiernictwo, pomoc drogowa, myjnia. Godziny: Pn–Pt 08:00–18:00 (sobota: rozbieżność źródeł 08:00–15:00 / nieczynne).",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-007",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "ASO Witek Witold Jankowski",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Oszmiańska 13, 03-503 Warszawa",
+      "oferta": {
+        "profil": "Warsztat samochodowy (ASO — serwis obsługi); brak opisu oferty w katalogach (zakres do ustalenia przy kontakcie)",
+        "uslugi": [
+          "mechanika pojazdowa (zakres do potwierdzenia)"
+        ],
+        "zrodlo_opisu": "PF — sama branża; katalogi nie mają opisu",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "602 777 314",
+        "email": null
+      },
+      "dane_rejestrowe": {
+        "nip": "5241201518"
+      },
+      "social": {},
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "PF: szara ikona www; image_search: 0 wyników — firma bez śladu zdjęciowego"
+      },
+      "zrodla": [
+        {
+          "serwis": "panoramafirm.pl",
+          "url": "https://panoramafirm.pl/mazowieckie,,warszawa,targ%C3%B3wek,oszmia%C5%84ska,13/aso_witek_witold_jankowski-zajpfx_pad.html",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "NIP z karty PF. Zero śladów w sieci poza katalogami (brak foto, brak domeny, brak social) — klasyczny lead „analogowy\"; kontakt telefoniczny. GPS z PF: 52.26799N, 21.04316E.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-008",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Mat-Mar Mateusz Pawlik",
+      "branza": "blacharstwo i lakiernictwo samochodowe",
+      "miasto": "Warszawa",
+      "dzielnica": null,
+      "adres": "ul. Smoleńska 79A, Warszawa",
+      "oferta": {
+        "profil": "Blacharstwo i lakiernictwo samochodowe — samochody osobowe",
+        "uslugi": [
+          "naprawa i wymiana elementów nadwozia (błotniki, drzwi, dach, progi, zderzaki, lusterka, reflektory)",
+          "usuwanie wgnieceń po gradobiciu",
+          "lakierowanie elementów (błotniki, dachy, drzwi, klapy, maski, zderzaki)",
+          "malowanie całego samochodu",
+          "zaprawki lakiernicze"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "535 877 988",
+        "email": null
+      },
+      "dane_rejestrowe": {
+        "nip": "5243071818",
+        "regon": "544579852",
+        "rok_zalozenia": 2026
+      },
+      "social": {},
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/mat-mar-mateusz-pawlik-10035654",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "FIRMA NOWA (założona 2026) — idealny moment na stronę startową od pierwszego dnia. Z karty: pełen zakres blacharstwa/lakiernictwa (gotowy content). Foto: brak. Dzielnica do ustalenia.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-009",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "\"Matadero\" Majer Tomasz",
+      "branza": "mechanika samochodowa",
+      "miasto": "Warszawa",
+      "dzielnica": null,
+      "adres": "ul. Wyspowa 2 lok. 90, Warszawa",
+      "oferta": {
+        "profil": "Stacja obsługi / mechanika pojazdowa",
+        "uslugi": [
+          "diagnostyka samochodowa",
+          "geometria kół",
+          "naprawa silników i turbosprężarek",
+          "naprawa skrzyń biegów (automatyczne i manualne)",
+          "naprawa układów: hamulcowego, kierowniczego, chłodzenia, wydechowego, napędowego",
+          "regeneracje: koła dwumasowego, maglownicy, pompowtryskiwaczy, pomp, sprzęgła",
+          "montaż haka holowniczego i bagażników dachowych",
+          "spawanie tłumików",
+          "czyszczenie przepustnicy, przepływomierza, układu paliwowego"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "22 743 02 68",
+        "email": null
+      },
+      "dane_rejestrowe": {
+        "nip": "5211318747",
+        "regon": "017262215",
+        "rok_zalozenia": 2017
+      },
+      "social": {},
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/matadero-majer-tomasz-3656852",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Od 2017 r., telefon stacjonarny. Z karty: pełen zakres mechaniki (gotowy content). Foto: brak. Dzielnica do ustalenia.",
+      "kontakt_historia": []
+    },
+    {
+      "id": "waw-targowek-010",
+      "kampania": "waw-mechanika-2026-12",
+      "nazwa": "Aluauto Mariusz Steć",
+      "branza": "blacharstwo i lakiernictwo samochodowe",
+      "miasto": "Warszawa",
+      "dzielnica": "Targówek",
+      "adres": "ul. Mechaników 5, Warszawa",
+      "oferta": {
+        "profil": "Blacharstwo i lakiernictwo samochodowe — samochody osobowe",
+        "uslugi": [
+          "naprawa i wymiana elementów nadwozia (błotniki, drzwi, dach, progi, zderzaki, lusterka, reflektory)",
+          "usuwanie wgnieceń po gradobiciu",
+          "lakierowanie elementów (błotniki, dachy, drzwi, klapy, maski, zderzaki)",
+          "malowanie całego samochodu",
+          "zaprawki lakiernicze"
+        ],
+        "zrodlo_opisu": "pkt.pl — „Zakres działalności\" (lista kategorii, nie tekst właściciela)",
+        "opis_wlasny": false
+      },
+      "kontakt": {
+        "telefon": "501 437 964",
+        "email": null
+      },
+      "dane_rejestrowe": {
+        "nip": "8231216974",
+        "regon": "360394721",
+        "rok_zalozenia": 2015
+      },
+      "social": {},
+      "galeria": [],
+      "strona": {
+        "status": "brak",
+        "url": null,
+        "sprawdzone": "2026-12-17",
+        "sygnal": "pkt.pl: karta bez linku www przy telefonie"
+      },
+      "zrodla": [
+        {
+          "serwis": "pkt.pl",
+          "url": "https://www.pkt.pl/firma/aluauto-mariusz-stec-6875986",
+          "pobrano": "2026-12-17"
+        }
+      ],
+      "status": "nowy",
+      "uwagi": "Od 2015 r. Z karty: pełen zakres blacharstwa/lakiernictwa (gotowy content). Foto: brak. Sąsiad Tomgasu (Mechaników 9, ze stroną) — kontrast w jednym punkcie.",
+      "kontakt_historia": []
+    }
+  ]
+}

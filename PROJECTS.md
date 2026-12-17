@@ -35,6 +35,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **AUDI ATLAS** | *Atlas 3D Audi R8* | `ATLAS/` | 3D / WIZUALIZACJA | Interaktywny atlas 3D Audi R8: 94 części, rozkładanka, lakier, X-ray, siatka, matcap, studia i pokaz automatyczny |
 | **SMAX** | *Instrukcja Ford Galaxy / S-MAX* | `SMAX/` | NARZĘDZIA | Przeszukiwarka instrukcji obsługi (PDF 304 strony) z analizą problemów |
 | **AUTO** | *Awarie samochodowe i jak działa auto* | `AUTO/` | NARZĘDZIA | Kody OBD-II (9 533), objaw → kroki diagnozy (99), opis układów, katalog projektów |
+| **BEZ STRONY** | *Firmy bez strony WWW — schemat pozyskiwania* | `BEZ-STRONY/` | LEADGEN | Schemat: research → weryfikacja → baza leadów → oferta → demo → follow-up; analiza: 50 warsztatów Warszawa (22 bez strony, 10 leadów) |
 
 ## Indeks stron na Pages
 
@@ -115,3 +116,27 @@ spójność modelu, manifestu, dekodera, źródeł efektów i tabeli 94 nazw pil
 `node scripts/verify-model.mjs` (test główny: `node tests/atlas.mjs`).
 W CI `pages.yml` buduje `ATLAS/` z `BASE=/05/ATLAS/`, kopiuje `ATLAS/dist/.` do artefaktu
 i sprawdza obecność modelu, dekodera, manifestu oraz kafelka ATLAS na stronie głównej.
+
+## BEZ STRONY — firmy bez strony WWW (schemat lead-gen)
+
+`BEZ-STRONY/` to powtarzalny schemat znajdowania firm **bez własnej strony
+internetowej** i prowadzenia oferty jej zrobienia — z użyciem narzędzi sesji
+(internet → GitHub → Gmail → Vercel → Kalendarz → Drive):
+
+- **research** (`web_search` + `fetch_page` po katalogach firm: Panorama Firm,
+  pkt.pl, Aleo, Cylex…), sygnały „bez strony": szara ikona `www` w Panoramie
+  Firm, brak linku `www` przy telefonie w pkt.pl, w wynikach wyszukiwarki
+  tylko katalogi/Facebook,
+- **weryfikacja** w drugim źródle + data sprawdzenia,
+- **baza leadów** (`BEZ-STRONY/data/leads.json`: statusy `nowy` →
+  `zweryfikowany` → `skontaktowany` → `follow-up` → `oferta` →
+  `klient`/`odrzucony`/`nieaktualny`, źródła z URL i datą),
+- **oferta** (Gmail: draft → akceptacja → wysyłka; szablony w
+  `BEZ-STRONY/templates/`, cykl 1 wiadomość + 1 follow-up),
+- **demo** (Vercel — link w ofercie), **follow-up** (Kalendarz, 5–7 dni).
+
+Zasady (RODO, zakres danych, „nie na Pages") w `BEZ-STRONY/README.md` —
+projekt **nie jest** publikowany na GitHub Pages (dane kontaktowe leadów).
+Pierwsza analiza (2026-12-17, `BEZ-STRONY/analizy/warszawa-mechanik-50.md`):
+50 warsztatów w Warszawie — 22 bez strony WWW (44%), 10 z nich z kontaktem
+trafiło do bazy jako gotowe leady. Test integralności: `node tests/bez-strony.mjs`.

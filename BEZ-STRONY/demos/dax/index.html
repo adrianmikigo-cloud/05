@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dax — warsztat samochodowy Warszawa Targówek | mechanika, elektryka, blacharstwo</title>
+<meta name="description" content="Kompleksowy warsztat samochodowy na Targówku (ul. Kraśnicka 4/51): mechanika, elektryka, hamulce, zawieszenie, klimatyzacja, blacharstwo i lakiernictwo, pomoc drogowa. Umów wizytę: 502 419 867.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --soft:#f4f7fb; --ink:#0e1726; --muted:#5b6b80;
+    --blue:#2563eb; --cyan:#06b6d4; --line:#e3eaf3;
+    --grad:linear-gradient(120deg,#2563eb,#06b6d4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;line-height:1.7}
+  h1,h2,h3{line-height:1.2;font-weight:800}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* header — glass */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);display:inline-block;margin-left:2px}
+  nav{display:flex;gap:28px;font-size:.92rem;font-weight:600}
+  nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--blue)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:14px;font-weight:700;text-decoration:none;font-size:.97rem;transition:transform .18s, box-shadow .18s}
+  .btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.32)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(37,99,235,.4)}
+  .btn-s{padding:11px 22px;font-size:.88rem;border-radius:12px}
+  .btn-g{background:#fff;color:var(--blue);border:2px solid var(--line)}
+  .btn-g:hover{border-color:var(--blue)}
+
+  /* hero */
+  .hero{position:relative;padding:92px 0 84px;overflow:hidden;background:var(--soft)}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
+  .b1{width:480px;height:480px;background:#bfdbfe;top:-160px;right:-80px}
+  .b2{width:380px;height:380px;background:#a5f3fc;bottom:-160px;left:-90px}
+  .hero .wrap{position:relative}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 18px;font-size:.85rem;font-weight:600;color:var(--blue);margin-bottom:22px}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.9rem);letter-spacing:-.02em;max-width:17ch}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{max-width:54ch;color:var(--muted);font-size:1.14rem;margin:22px 0 34px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:100px;padding:9px 18px;font-size:.87rem;font-weight:600;box-shadow:0 4px 14px rgba(15,23,38,.05)}
+  .chip::before{content:"✓";color:var(--blue);margin-right:8px;font-weight:800}
+
+  /* pasy */
+  section{padding:84px 0}
+  .soft{background:var(--soft)}
+  .sec{max-width:640px;margin-bottom:48px}
+  .sec .tag{display:inline-block;background:#eaf1fe;color:var(--blue);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:8px;margin-bottom:16px}
+  .sec h2{font-size:clamp(1.85rem,3.8vw,2.6rem);letter-spacing:-.02em}
+  .sec p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+
+  /* usługi */
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px;transition:transform .22s, box-shadow .22s, border-color .22s}
+  .card:hover{transform:translateY(-7px);box-shadow:0 22px 44px rgba(15,23,38,.1);border-color:#bcd3fb}
+  .ic{width:52px;height:52px;border-radius:14px;background:#eaf1fe;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .ic svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.02rem;font-weight:700}
+  .card p{color:var(--muted);font-size:.88rem;margin-top:7px}
+
+  /* liczby */
+  .numbers{background:var(--grad);border-radius:26px;padding:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;color:#fff;text-align:center}
+  .numbers .v{font-size:3rem;font-weight:800;letter-spacing:-.03em}
+  .numbers .l{opacity:.85;font-weight:600;margin-top:6px}
+
+  /* kroki */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;position:relative}
+  .step .n{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:18px}
+  .step h3{font-size:1.12rem}
+  .step p{color:var(--muted);margin-top:8px;font-size:.93rem}
+
+  /* kontakt */
+  .contact{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+  .cbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px}
+  .cbox.dark{background:#0e1726;color:#fff;border-color:#0e1726}
+  .tel-big{font-size:clamp(2rem,4.4vw,2.9rem);font-weight:800;letter-spacing:-.02em;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .cbox.dark .tel-big{background:none;-webkit-text-fill-color:#7dd3fc;color:#7dd3fc}
+  .row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.97rem}
+  .cbox.dark .row{border-color:rgba(255,255,255,.12)}
+  .row b{min-width:112px;font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .cbox.dark .row b{color:#8fa3bb}
+  .row a{color:var(--blue);text-decoration:none;font-weight:600}
+  .cbox.dark .row a{color:#7dd3fc}
+
+  footer{padding:36px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+  .demo{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:13px 17px;margin-bottom:18px;color:#9a5b13}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    nav{display:none}
+    .grid{grid-template-columns:1fr 1fr 1fr}
+    .numbers{grid-template-columns:1fr;padding:36px}
+    .steps,.contact{grid-template-columns:1fr}
+  }
+  @media(max-width:620px){ .grid{grid-template-columns:1fr 1fr} section{padding:60px 0} .cbox{padding:28px} }
+  @media(max-width:430px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">Dax<span class="dot"></span></div>
+    <nav>
+      <a href="#uslugi">Usługi</a>
+      <a href="#jak">Jak działamy</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-p btn-s" href="tel:+48502419867">502 419 867</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="pill">🚗 Warsztat samochodowy · Warszawa Targówek</div>
+    <h1>Kompleksowa obsługa Twojego auta <span class="g">w jednym miejscu</span></h1>
+    <p>Warsztat Dax Artura Wasilewskiego prowadzi kompleksową obsługę samochodów:
+    od bieżących napraw, przez klimatyzację i ogumienie, po blacharstwo,
+    lakiernictwo i pomoc drogową. Mechanika, elektryka i więcej — przy
+    ul. Kraśnickiej 4/51.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="tel:+48502419867">Umów wizytę · 502 419 867</a>
+      <a class="btn btn-g" href="mailto:artur.wasilewski85@o2.pl">✉️ artur.wasilewski85@o2.pl</a>
+    </div>
+    <div class="chips">
+      <div class="chip">Mechanika</div>
+      <div class="chip">Elektryka</div>
+      <div class="chip">Blacharstwo i lakiernictwo</div>
+      <div class="chip">Klimatyzacja</div>
+      <div class="chip">Pomoc drogowa</div>
+    </div>
+  </div>
+</div>
+
+<section id="uslugi">
+  <div class="wrap">
+    <div class="sec reveal">
+      <div class="tag">Oferta</div>
+      <h2>10 zakresów — jeden warsztat</h2>
+      <p>Nie musisz jeździć po mieście. Hamulce, klimatyzacja, blacha po
+      stłuczce? Zrobimy to u siebie.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg></div><h3>Mechanika</h3><p>Naprawy bieżące i główne.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Elektryka</h3><p>Diagnostyka i naprawy instalacji.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><h3>Hamulce</h3><p>Wymiana i naprawy układu.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14c2-4 4-6 8-6s6 2 8 6M4 14v4h16v-4"/></svg></div><h3>Wydech</h3><p>Serwis układu wydechowego.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M7 12a5 5 0 0 1 10 0M4 17h16"/></svg></div><h3>Zawieszenie</h3><p>Amortyzatory, elementy zawieszenia.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Klimatyzacja</h3><p>Serwis, napełnianie, odgrzybianie.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>Ogumienie</h3><p>Wymiana i naprawy opon.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></svg></div><h3>Blacharstwo</h3><p>Naprawy powypadkowe nadwozia.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12h8M12 5v14"/></svg></div><h3>Lakiernictwo</h3><p>Lakierowanie elementów i aut.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17l2-9h10l2 9M8 8V5h8v3"/></svg></div><h3>Pomoc drogowa</h3><p>Auto pomoc, gdy coś się stanie.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft" style="padding-top:0;padding-bottom:0">
+  <div class="wrap" style="padding-block:84px">
+    <div class="numbers reveal">
+      <div><div class="v">10</div><div class="l">zakresów usług w jednym miejscu</div></div>
+      <div><div class="v">5 dni</div><div class="l">w tygodniu · pon.–pt. 08:00–18:00</div></div>
+      <div><div class="v">1 adres</div><div class="l">ul. Kraśnicka 4/51, Targówek</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="jak">
+  <div class="wrap">
+    <div class="sec reveal">
+      <div class="tag">Jak działamy</div>
+      <h2>Prosto i bez niespodzianek</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Dzwonisz</h3><p>Krótka rozmowa o usterce — umawiamy dogodny termin.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>Diagnoza</h3><p>Sprawdzamy auto i mówimy wprost, co trzeba zrobić — i ile to będzie kosztować.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Naprawa</h3><p>Robimy swoje. Odbierasz sprawne auto i wracasz na drogę.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt" class="soft">
+  <div class="wrap">
+    <div class="sec reveal">
+      <div class="tag">Kontakt</div>
+      <h2>Umów wizytę</h2>
+    </div>
+    <div class="contact">
+      <div class="cbox reveal">
+        <a class="tel-big" href="tel:+48502419867">502 419 867</a>
+        <div style="margin-top:22px">
+          <div class="row"><b>Adres</b><span>ul. Kraśnicka 4/51, 03-579 Warszawa (Targówek)</span></div>
+          <div class="row"><b>E-mail</b><a href="mailto:artur.wasilewski85@o2.pl">artur.wasilewski85@o2.pl</a></div>
+          <div class="row"><b>Właściciel</b><span>Artur Wasilewski</span></div>
+        </div>
+        <a class="btn btn-p" style="margin-top:26px" href="tel:+48502419867">📞 Zadzwoń i umów termin</a>
+      </div>
+      <div class="cbox dark reveal">
+        <h3 style="font-size:1.25rem;margin-bottom:8px">Godziny otwarcia</h3>
+        <div class="row"><b>Pon.–Pt.</b><span>08:00 – 18:00</span></div>
+        <div class="row"><b>Sobota</b><span>08:00 – 15:00 (do potwierdzenia)</span></div>
+        <div class="row"><b>Niedziela</b><span>zamknięte</span></div>
+        <p style="margin-top:22px;color:#8fa3bb;font-size:.9rem">Warsztat Dax · mechanika, elektryka, blacharstwo,
+        lakiernictwo, klimatyzacja, ogumienie, pomoc drogowa i myjnia — wszystko przy Kraśnickiej.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="demo">🚗 <b>Demo robocze</b> — strona przygotowana na bazie szkicu treści (BEZ-STRONY/SZKICE-TRESCI.md). Dane do weryfikacji z właścicielem przed publikacją.</div>
+    <div>Warsztat Dax Artur Wasilewski · NIP 1132488772 · ul. Kraśnicka 4/51, Warszawa</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

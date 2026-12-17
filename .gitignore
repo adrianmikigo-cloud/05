@@ -3,3 +3,7 @@ dist/
 .DS_Store
 *.local
 *.tsbuildinfo
+
+# Zdjęcia i media z sieci (prawa autorskie — nie commitujemy)
+image-search/
+BEZ-STRONY/media/

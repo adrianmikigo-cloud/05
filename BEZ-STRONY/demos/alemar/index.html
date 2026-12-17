@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Alemar — warsztat samochodowy i wulkanizacja Warszawa Targówek</title>
+<meta name="description" content="Warsztat samochodowy i wulkanizacja na Targówku (ul. Łodygowa 43). Diagnostyka komputerowa, mechanika i elektronika, hybrydy, montaż i serwis LPG, klimatyzacja. Zadzwoń: 513 226 047.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14161b; --surface:#1c2027; --surface2:#232833;
+    --accent:#ff8c1a; --accent2:#ffb648; --text:#f2f3f5; --muted:#9aa2af;
+    --line:rgba(255,255,255,.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+  h1,h2,h3,.disp{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.12}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(20,22,27,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:'Oswald';font-size:1.55rem;font-weight:700;letter-spacing:.06em}
+  .logo span{color:var(--accent)}
+  nav{display:flex;gap:26px;font-size:.83rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+  nav a:hover{color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:4px;font-weight:700;text-decoration:none;font-size:.95rem;transition:transform .15s, box-shadow .15s, background .2s}
+  .btn-p{background:var(--accent);color:#14161b;box-shadow:0 8px 22px rgba(255,140,26,.28)}
+  .btn-p:hover{transform:translateY(-2px);background:var(--accent2)}
+  .btn-o{border:2px solid var(--accent);color:var(--accent)}
+  .btn-o:hover{background:rgba(255,140,26,.12)}
+  .btn-s{padding:11px 20px;font-size:.85rem}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:96px 0 72px;background:
+    repeating-linear-gradient(115deg, transparent 0 90px, rgba(255,140,26,.045) 90px 92px),
+    radial-gradient(900px 500px at 85% -10%, rgba(255,140,26,.16), transparent 60%), var(--bg)}
+  .hero .kicker{display:inline-flex;align-items:center;gap:10px;font-family:'Oswald';letter-spacing:.22em;font-size:.82rem;color:var(--accent);margin-bottom:18px}
+  .hero .kicker::before{content:"";width:38px;height:3px;background:var(--accent)}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.4rem);max-width:14ch}
+  .hero h1 em{font-style:normal;color:var(--accent);position:relative}
+  .hero p.lead{max-width:52ch;color:#c7ccd4;font-size:1.13rem;margin:22px 0 32px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:38px}
+  .badge{background:var(--surface);border:1px solid var(--line);padding:10px 18px;border-radius:100px;font-size:.88rem;font-weight:600}
+  .badge b{color:var(--accent)}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--accent);color:#14161b;overflow:hidden;white-space:nowrap;padding:15px 0;transform:rotate(-1deg) scale(1.02);margin:10px 0}
+  .marquee .track{display:inline-block;animation:slide 26s linear infinite;font-family:'Oswald';font-size:1.18rem;font-weight:600;letter-spacing:.14em}
+  .marquee .track span{margin:0 26px}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- sekcje ---------- */
+  section{padding:88px 0}
+  .sec-head{margin-bottom:46px}
+  .sec-head .num{font-family:'Oswald';color:var(--accent);letter-spacing:.28em;font-size:.82rem;margin-bottom:10px}
+  .sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+  .sec-head p{color:var(--muted);max-width:60ch;margin-top:12px}
+
+  /* o nas */
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  .about p{color:#c7ccd4;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:22px}
+  .stat .v{font-family:'Oswald';font-size:2.1rem;color:var(--accent)}
+  .stat .l{color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.1em}
+
+  /* usługi */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--surface);border:1px solid var(--line);padding:26px 22px;transition:transform .22s, border-color .22s, box-shadow .22s;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent);transition:width .3s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,140,26,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .card:hover::after{width:100%}
+  .card .ic{width:46px;height:46px;border-radius:8px;background:rgba(255,140,26,.13);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .card .ic svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.02rem;letter-spacing:.05em}
+  .card p{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+  /* LPG */
+  .lpg{background:linear-gradient(135deg,#2a1d0c,#1c2027 60%);border:1px solid rgba(255,140,26,.35);border-radius:6px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .lpg h2{color:var(--accent2)}
+  .lpg ul{list-style:none;margin-top:20px}
+  .lpg li{padding:10px 0 10px 30px;position:relative;color:#d8dce2;border-bottom:1px dashed rgba(255,255,255,.12)}
+  .lpg li::before{content:"▸";position:absolute;left:4px;color:var(--accent)}
+
+  /* dlaczego */
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .why .card{border-left:4px solid var(--accent)}
+
+  /* galeria */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .gal figure{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .gal img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .5s;filter:saturate(1.05)}
+  .gal figure:hover img{transform:scale(1.07)}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:linear-gradient(transparent,rgba(10,11,14,.92));font-family:'Oswald';letter-spacing:.12em;text-transform:uppercase;font-size:.82rem}
+  .gal .src{margin-top:14px;color:var(--muted);font-size:.82rem}
+
+  /* kontakt */
+  .contact{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+  .tel-big{font-family:'Oswald';font-size:clamp(2.1rem,4.6vw,3.1rem);color:var(--accent);text-decoration:none;display:inline-block;transition:transform .15s}
+  .tel-big:hover{transform:scale(1.03)}
+  .c-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:#c7ccd4}
+  .c-row b{color:var(--text);min-width:110px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+  .hours{background:var(--surface2);padding:26px;border:1px solid var(--line)}
+  .hours h3{margin-bottom:14px;font-size:1.05rem}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.84rem}
+  footer .demo{background:rgba(255,140,26,.1);border:1px solid rgba(255,140,26,.3);padding:12px 16px;border-radius:4px;margin-bottom:18px;color:#d9b98c}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav{display:none}
+    .about,.lpg,.contact{grid-template-columns:1fr}
+    .grid,.why{grid-template-columns:1fr 1fr}
+    .gal{grid-template-columns:1fr}
+    section{padding:64px 0}
+  }
+  @media(max-width:560px){ .grid,.why,.stats{grid-template-columns:1fr} .lpg,.contact{padding:30px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">ALEMAR<span>.</span></div>
+    <nav>
+      <a href="#uslugi">Usługi</a>
+      <a href="#lpg">LPG</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-p btn-s" href="tel:+48513226047">513 226 047</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Warsztat samochodowy · Targówek · od 2019</div>
+    <h1>Twój warsztat na Targówku — <em>mechanika, wulkanizacja, LPG</em></h1>
+    <p class="lead">Alemar Auto Serwis i Wulkanizacja to warsztat założony przez
+    Marka Słodkowicza. Naprawiamy auta osobowe — od diagnostyki i mechaniki,
+    przez elektronikę, po wulkanizację i instalacje LPG. Benzyna, diesel i hybrydy.</p>
+    <div class="cta">
+      <a class="btn btn-p" href="tel:+48513226047">📞 Zadzwoń: 513 226 047</a>
+      <a class="btn btn-o" href="mailto:marek.slodkowicz@gmail.com">✉️ marek.slodkowicz@gmail.com</a>
+    </div>
+    <div class="badges">
+      <div class="badge">⭐ <b>5,0 / 5</b> · 9 opinii</div>
+      <div class="badge">🔧 Diagnostyka <b>komputerowa</b></div>
+      <div class="badge">⚡ <b>Hybrydy</b> · benzyna · diesel</div>
+      <div class="badge">📍 ul. Łodygowa 43</div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>MECHANIKA</span><span>✦</span><span>WULKANIZACJA</span><span>✦</span><span>INSTALACJE LPG</span><span>✦</span><span>KLIMATYZACJA</span><span>✦</span><span>DIAGNOSTYKA</span><span>✦</span><span>SERWIS OLEJOWY</span><span>✦</span>
+    <span>MECHANIKA</span><span>✦</span><span>WULKANIZACJA</span><span>✦</span><span>INSTALACJE LPG</span><span>✦</span><span>KLIMATYZACJA</span><span>✦</span><span>DIAGNOSTYKA</span><span>✦</span><span>SERWIS OLEJOWY</span><span>✦</span>
+  </div>
+</div>
+
+<section id="o-nas">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="sec-head">
+        <div class="num">01 — O NAS</div>
+        <h2>Naprawiamy auta. Dokładnie.</h2>
+      </div>
+      <p>Nasz warsztat mieści się w Warszawie, przy ul. Łodygowej 43 — i tutaj
+      naprawiamy auta osobowe. Działamy od 2019 roku, dokładając starań, by
+      samochody naszych klientów były w dobrym stanie technicznym.</p>
+      <p>Wykonujemy naprawy bieżące, zajmujemy się diagnostyką komputerową
+      i wykrywaniem usterek. Znamy się dobrze zarówno na <b>mechanice, jak i
+      elektronice pojazdowej</b> — a awarie eliminujemy w autach z silnikami
+      benzynowymi, wysokoprężnymi oraz hybrydowymi.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="v">2019</div><div class="l">rok założenia</div></div>
+      <div class="stat"><div class="v">5,0</div><div class="l">ocena klientów</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">rodzaje silników</div></div>
+      <div class="stat"><div class="v">8+</div><div class="l">zakresów usług</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="uslugi" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">02 — OFERTA</div>
+      <h2>Co robimy</h2>
+      <p>Kompleksowa obsługa aut osobowych — wszystko w jednym warsztacie.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div><h3>Diagnostyka komputerowa</h3><p>Wykrywanie usterek — zanim zapłacisz za naprawę.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.6 2.6"/></svg></div><h3>Mechanika i elektronika</h3><p>Naprawy bieżące oraz podzespołów: rozrządy, hamulce, zawieszenie, układ kierowniczy.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 2v4h6V2M9 18h6"/></svg></div><h3>Instalacje LPG</h3><p>Montaż i serwis — patrz sekcja LPG poniżej.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Klimatyzacja</h3><p>Montaż i serwis, napełnianie i odgrzybianie.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div><h3>Wulkanizacja i opony</h3><p>Wymiana opon, wyważanie kół, pełen zakres usług wulkanizacyjnych.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v6M8 6l4 3 4-3"/><path d="M5 14h14l-2 7H7l-2-7z"/></svg></div><h3>Serwis olejowy</h3><p>Wymiana olejów, filtrów i płynów eksploatacyjnych.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div><h3>Regeneracja pomp ABS</h3><p>Przywracamy pełną sprawność układu.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17h18M5 17l2-9h10l2 9M8 8V5h8v3"/></svg></div><h3>Naprawy bieżące</h3><p>Szybko, sprawnie, bez naciągania na zbędne naprawy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="lpg">
+  <div class="wrap">
+    <div class="lpg reveal">
+      <div>
+        <div class="num" style="font-family:'Oswald';color:var(--accent2);letter-spacing:.28em;font-size:.82rem;margin-bottom:10px">03 — SPECJALIZACJA</div>
+        <h2>Instalacje LPG — montaż i serwis</h2>
+        <p style="color:#d8dce2;margin-top:18px">Wykonane przez nas systemy charakteryzują się wysoką szczelnością,
+        stabilnością parametrów pracy oraz odpowiednim dopasowaniem do konstrukcji
+        i specyfiki silnika. Istotne znaczenie ma dla nas dobór podzespołów —
+        reduktora, wtryskiwaczy gazowych, sterownika i przewodów — tak, by
+        zapewnić precyzyjne dawkowanie paliwa w różnych warunkach eksploatacyjnych.</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem;color:var(--accent2)">Serwis instalacji LPG obejmuje:</h3>
+        <ul>
+          <li>kontrolę szczelności układu gazowego,</li>
+          <li>sprawdzenie stanu przewodów, połączeń i mocowań,</li>
+          <li>kontrolę reduktora ciśnienia i jego parametrów pracy,</li>
+          <li>diagnostykę sterownika instalacji LPG,</li>
+          <li>czyszczenie wtryskiwaczy gazowych.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dlaczego" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">04 — DLACZEGO MY</div>
+      <h2>Argumenty</h2>
+    </div>
+    <div class="why">
+      <div class="card reveal"><h3>⭐ Ocena 5,0 / 5</h3><p>9 opinii, najnowsza z grudnia 2026. Klienci wracają.</p></div>
+      <div class="card reveal"><h3>Hybrydy? Nie problem.</h3><p>Diagnostyka i naprawy benzyny, diesla i hybryd.</p></div>
+      <div class="card reveal"><h3>LPG od A do Z</h3><p>Montaż i serwis w jednym miejscu — bez pośredników.</p></div>
+      <div class="card reveal"><h3>Tu, na Targówku</h3><p>Od 2019 roku przy ul. Łodygowej 43 — blisko i po sąsiedzku.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="num">05 — GALERIA</div>
+      <h2>Zobacz warsztat</h2>
+    </div>
+    <div class="gal reveal">
+      <figure><img loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/1_BYD26_48081612_9_.jpg" alt="Naprawa samochodów w warsztacie Alemar"><figcaption>Naprawa samochodów</figcaption></figure>
+      <figure><img loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/2_BYD26_48081612_9_.jpg" alt="Serwis olejowy — Alemar"><figcaption>Serwis olejowy</figcaption></figure>
+      <figure><img loading="lazy" src="https://cdn.pkt.pl/BYD26/48081612/9/3_BYD26_48081612_9_.jpg" alt="Wymiana kół — Alemar"><figcaption>Wymiana kół</figcaption></figure>
+    </div>
+    <p class="src">Zdjęcia robocze z katalogu pkt.pl (za wiedzą właściciela — do podmiany po sesji zdjęciowej).</p>
+  </div>
+</section>
+
+<section id="kontakt" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <div class="num" style="font-family:'Oswald';color:var(--accent);letter-spacing:.28em;font-size:.82rem;margin-bottom:10px">06 — KONTAKT</div>
+        <h2 style="font-size:2rem;margin-bottom:18px">Umów wizytę</h2>
+        <a class="tel-big" href="tel:+48513226047">513 226 047</a>
+        <div style="margin:22px 0 8px">
+          <div class="c-row"><b>Adres</b><span>ul. Łodygowa 43, 03-687 Warszawa (Targówek)</span></div>
+          <div class="c-row"><b>E-mail</b><span>marek.slodkowicz@gmail.com</span></div>
+          <div class="c-row"><b>Właściciel</b><span>Marek Słodkowicz</span></div>
+          <div class="c-row"><b>Wizytówka</b><span><a href="https://maps.google.com/maps?cid=17341388956204578937" target="_blank" rel="noopener" style="color:var(--accent)">Google Maps →</a></span></div>
+        </div>
+      </div>
+      <div class="hours">
+        <h3>Godziny otwarcia</h3>
+        <div class="c-row"><b>Pon.–Pt.</b><span>[godziny — uzupełnić z GMB]</span></div>
+        <div class="c-row"><b>Sobota</b><span>[godziny — uzupełnić z GMB]</span></div>
+        <div class="c-row"><b>Niedziela</b><span>zamknięte</span></div>
+        <a class="btn btn-p" style="margin-top:22px;width:100%;justify-content:center" href="tel:+48513226047">📞 Zadzwoń teraz</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="demo">🔧 <b>Demo robocze</b> — strona przygotowana na bazie szkicu treści (BEZ-STRONY/SZKICE-TRESCI.md). Dane kontaktowe do weryfikacji z właścicielem przed publikacją. Zdjęcia: materiały katalogowe pkt.pl.</div>
+    <div>Alemar Auto Serwis i Wulkanizacja Marek Słodkowicz · NIP 7712816776 · REGON 383772310 · ul. Łodygowa 43, Warszawa</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
