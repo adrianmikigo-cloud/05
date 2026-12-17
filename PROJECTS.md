@@ -39,6 +39,7 @@ muszą działać latami, więc nazwa folderu jest częścią umowy, nie ozdobą.
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 08 — powolna sekwencja* | `08/` | LABORATORIUM | Trzy autorskie kadry z bardzo powolnymi przejściami, tekstem i lokalnym lektorem sterowanym przez użytkownika |
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 09 — SIGNAL* | `09/` | LABORATORIUM | Szybki thriller-trailer: dziesięć kadrów, dziesięć tekstów, dziesięć segmentów głosu i sterowanie filmem |
 | **KINEMATIC STUDIO** | *KINEMATIC STUDIO 10 — Wtorek z konfetti* | `10/` | LABORATORIUM | Jasna komedia: dziesięć oddzielnych kadrów, lokalny lektor, czytelny tekst i obrazy bez przyciemniania |
+| **KINEMATIC STUDIO** | *KINEMATIC STUDIO 11 — Wtorek z konfetti fullscreen* | `11/` | LABORATORIUM | Wersja pełnoekranowa: po wyborze profilu i starcie pokazuje wyłącznie animację oraz aktualny tekst lektora na obrazie |
 | **XDZAPER** | *XDZAPER — galeria* | `XDZAPER-galeria/` | — | Galeria kanałów, czat i mini-gry |
 | **REKSIO PROMS** | *Reksio Proms* | `ReksioProms/` | — | Galeria i materiały promocyjne |
 | **FRIGHT WORLD** | *Fright World* | `FrightWorld/` | — | Identyfikacja wizualna marki horroru |

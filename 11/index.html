@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff0b4" />
+  <meta name="description" content="Kinematic Studio 11 — komedia na pełnym ekranie z lektorem i tekstem na obrazie." />
+  <title>KINEMATIC STUDIO / 11</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-performance="balanced">
+  <main class="experience" id="experience" aria-label="Komedia na pełnym ekranie">
+    <h1 class="sr-only">Piko i wtorek z konfetti</h1>
+    <section class="stage" id="stage" aria-live="polite" aria-label="Komedia zatrzymana na pierwszym kadrze">
+      <article class="slide breakfast is-active" data-slide="0"><img src="./assets/comedy-01.jpg" alt="Piko ze śniadaniem przy miętowej maszynie z czerwonym przyciskiem." /><span class="dots" aria-hidden="true"></span><p class="story-text">To miał być zwykły wtorek. I zupełnie zwyczajne śniadanie.</p></article>
+      <article class="slide promise" data-slide="1"><img src="./assets/comedy-01.jpg" alt="Piko patrzy na mały czerwony przycisk." /><span class="ribbon" aria-hidden="true"></span><p class="story-text">Piko obiecał sobie tylko jedno. Dzisiaj nie dotykam czerwonego przycisku.</p></article>
+      <article class="slide blink" data-slide="2"><img src="./assets/comedy-01.jpg" alt="Czerwony przycisk mruga na miętowej maszynie." /><span class="blink-ring" aria-hidden="true"></span><p class="story-text">O osmej zero jeden przycisk sam mrugnął. Piko uznał to za zaproszenie.</p></article>
+      <article class="slide confetti" data-slide="3"><img src="./assets/comedy-02.jpg" alt="Maszyna wyrzuca rogaliki i kolorowe konfetti, a Piko reaguje radośnie." /><span class="confetti-cloud" aria-hidden="true"></span><p class="story-text">Maszyna nie zrobiła kawy. Zrobiła dwa rogaliki i bardzo dużo konfetti.</p></article>
+      <article class="slide lamp" data-slide="4"><img src="./assets/comedy-02.jpg" alt="Piko przy kolorowej maszynie w jasnym studiu." /><span class="clap" aria-hidden="true">✦ ✦ ✦</span><p class="story-text">Lampa zaczęła klaskać. Krzesło ogłosiło, że od tej chwili jest pilotem.</p></article>
+      <article class="slide more" data-slide="5"><img src="./assets/comedy-02.jpg" alt="Wesoła maszyna działa przy Piko." /><span class="more-sign" aria-hidden="true">+</span><p class="story-text">Piko szukał przycisku stop. Znalazł za to przycisk jeszcze więcej.</p></article>
+      <article class="slide dance" data-slide="6"><img src="./assets/comedy-02.jpg" alt="Konfetti wiruje nad Piko i maszyną." /><span class="wave-line" aria-hidden="true"></span><p class="story-text">Po trzech minutach cały pokój tańczył. Nawet zegar spóźniał się z radości.</p></article>
+      <article class="slide balloon" data-slide="7"><img src="./assets/comedy-03.jpg" alt="Piko w pastelowym studiu z konfetti." /><span class="balloons" aria-hidden="true"><i></i><i></i><i></i></span><p class="story-text">Awaryjny komunikat powiedział: proszę zachować spokój. I podał Piko balonik.</p></article>
+      <article class="slide surprise" data-slide="8"><img src="./assets/comedy-03.jpg" alt="Uśmiechnięty Piko wśród kolorowego konfetti." /><span class="burst" aria-hidden="true"></span><p class="story-text">Wtedy Piko zrozumiał. To nie była awaria. To była niespodzianka.</p></article>
+      <article class="slide rule" data-slide="9"><img src="./assets/comedy-03.jpg" alt="Piko trzyma pustą kartkę w jasnym studio." /><span class="checkmark" aria-hidden="true">✓</span><p class="story-text">Wieczorem zapisał nową zasadę. Jutro zwykły wtorek. Chyba że znowu zamruga przycisk.</p></article>
+    </section>
+
+    <section class="launch" id="launch" aria-label="Start komedii">
+      <p class="launch-note" id="launchNote">WYBIERZ NAJPIERW TRYB RUCHU</p>
+      <button id="startComedy" type="button" disabled>START KOMEDII<br /><span>PEŁNY EKRAN + LEKTOR</span></button>
+      <p class="launch-hint">Po starcie zostanie tylko obraz i tekst narracji. Aby wyjść z pełnego ekranu, użyj klawisza Escape.</p>
+    </section>
+  </main>
+
+  <div class="audio-bank" aria-hidden="true"><audio data-voice="0" preload="metadata" src="./assets/voice-01.mp3"></audio><audio data-voice="1" preload="metadata" src="./assets/voice-02.mp3"></audio><audio data-voice="2" preload="metadata" src="./assets/voice-03.mp3"></audio><audio data-voice="3" preload="metadata" src="./assets/voice-04.mp3"></audio><audio data-voice="4" preload="metadata" src="./assets/voice-05.mp3"></audio><audio data-voice="5" preload="metadata" src="./assets/voice-06.mp3"></audio><audio data-voice="6" preload="metadata" src="./assets/voice-07.mp3"></audio><audio data-voice="7" preload="metadata" src="./assets/voice-08.mp3"></audio><audio data-voice="8" preload="metadata" src="./assets/voice-09.mp3"></audio><audio data-voice="9" preload="metadata" src="./assets/voice-10.mp3"></audio></div>
+  <script src="./app.js"></script>
+  <script src="./motion-profile.js"></script>
+</body>
+</html>

@@ -227,6 +227,9 @@ jobs:
           # KINEMATIC STUDIO 10 — bright ten-shot comedy with local voice segments.
           mkdir -p "$PAGES_ARTIFACT/10"
           cp -R 10/. "$PAGES_ARTIFACT/10/"
+          # KINEMATIC STUDIO 11 — fullscreen comedy with on-image narration only.
+          mkdir -p "$PAGES_ARTIFACT/11"
+          cp -R 11/. "$PAGES_ARTIFACT/11/"
           # REKSIO PROMS — independent static gallery of promotional graphics.
           mkdir -p "$PAGES_ARTIFACT/ReksioProms"
           # character / face reference sheets live in ReksioProms/plansze — publish ALL of it,
