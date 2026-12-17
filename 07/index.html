@@ -7,6 +7,7 @@
   <meta name="description" content="PIKO 07 — długi, interaktywny katalog scen i stylów animacji komputerowej." />
   <title>PIKO 07 — Katalog ruchu</title>
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./film.css" />
 </head>
 <body data-theme="signal" data-layout="split">
   <div class="grain" aria-hidden="true"></div>
@@ -154,11 +155,18 @@
       <div class="wave-stage reveal" id="waveStage" tabindex="0" aria-label="Automatyczny pokaz nowych kadrów Piko"><div class="wave-slides"><img class="active" src="./assets/plus-01.jpg" width="1200" height="900" alt="Piko uruchamia papierowy samolot ze światła" /><img src="./assets/plus-02.jpg" width="1200" height="900" alt="Piko przechodzi przez kolorowe portale" /><img src="./assets/plus-03.jpg" width="1200" height="900" alt="Piko maluje pogodę na chmurze" /><img src="./assets/plus-04.jpg" width="1200" height="900" alt="Piko tańczy z kryształowymi postaciami" /></div><div class="wave-shine"></div><div class="wave-meta"><span id="waveNumber">01</span><b id="waveTitleText">START ŚWIATŁA</b><i id="waveTime">AUTOPLAY</i></div><div class="wave-progress"><span id="waveProgress"></span></div><div class="wave-dots" role="tablist" aria-label="Wybór kadru fali"><button class="active" type="button" data-wave="0" aria-selected="true" aria-label="Kadr fali 1"></button><button type="button" data-wave="1" aria-selected="false" aria-label="Kadr fali 2"></button><button type="button" data-wave="2" aria-selected="false" aria-label="Kadr fali 3"></button><button type="button" data-wave="3" aria-selected="false" aria-label="Kadr fali 4"></button></div></div>
     </section>
 
-    <section class="timeline" aria-labelledby="timelineTitle">
-      <div class="timeline-copy reveal"><p class="eyebrow"><i></i> 05 / MIKRO-MONTAŻ</p><h2 id="timelineTitle">Pięć kroków<br />do <em>gotowego kadru.</em></h2><p>Wybierz stację ręcznie albo pozwól, by wskaźnik przeprowadził krótką, widoczną sekwencję. Każdy krok zmienia obraz i stan montażu.</p><div class="timeline-actions"><button class="primary light-primary" id="startTimeline" type="button">Odtwórz sekwencję <b>↻</b></button><button class="text-control light-text" id="stopTimeline" type="button">Zatrzymaj</button></div></div>
-      <div class="timeline-stage reveal" id="timelineStage"><img id="timelineImage" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko i kolorowa orkiestra" /><div class="timeline-glow"></div><div class="timeline-output"><span>MONTAŻ / <b id="timelineNumber">01</b></span><strong id="timelineLabel">ZBIERZ RYTM</strong><i id="timelineTime">00:00</i></div></div>
-      <ol class="timeline-stops" id="timelineStops">
-        <li class="active"><button data-stop="0" type="button"><span>00</span><b>RYTM</b><i></i></button></li><li><button data-stop="1" type="button"><span>03</span><b>FORMA</b><i></i></button></li><li><button data-stop="2" type="button"><span>06</span><b>GŁĘBIA</b><i></i></button></li><li><button data-stop="3" type="button"><span>09</span><b>PRĘDKOŚĆ</b><i></i></button></li><li><button data-stop="4" type="button"><span>12</span><b>PERSPEKTYWA</b><i></i></button></li>
+    <section class="timeline film-sequence" id="film" aria-labelledby="timelineTitle">
+      <div class="timeline-copy reveal"><p class="eyebrow"><i></i> 05 / OPOWIEŚĆ FILMOWA</p><h2 id="timelineTitle">Osiem kadrów.<br /><em>Jedna historia.</em></h2><p>Włącz sekwencję: kadry wskakują jak w montażu filmowym, a polskie napisy pojawiają się na dole, linia po linii. Możesz też wybrać scenę z taśmy.</p><div class="timeline-actions"><button class="primary light-primary" id="startTimeline" type="button">Odtwórz film <b>▶</b></button><button class="text-control light-text" id="stopTimeline" type="button">Pauza</button></div><p class="film-hint">8 UJĘĆ · NAPISY NA ŻYWO · OK. 30 SEKUND</p></div>
+      <div class="timeline-stage reveal" id="timelineStage" aria-label="Film Piko — osiem animowanych kadrów">
+        <img id="timelineImage" src="./assets/frame-01.jpg" width="1200" height="900" alt="Piko i kolorowa orkiestra" />
+        <div class="timeline-glow"></div>
+        <div class="film-topline"><span>PIKO PICTURES</span><span>07 <i>·</i> SHORT STORY</span></div>
+        <div class="timeline-output"><span>SCENA <b id="timelineNumber">01</b><i id="timelineTime">00:00</i></span><strong id="timelineLabel">ZBIERZ RYTM</strong><div class="film-subtitles"><small>NAPISY PL</small><p id="timelineSubtitle" aria-live="polite">Światło zapala się. Piko słyszy rytm ukryty w kolorach.</p></div></div>
+        <div class="film-controls"><button id="timelinePrev" type="button" aria-label="Poprzedni kadr filmu">←</button><button id="timelineNext" type="button" aria-label="Następny kadr filmu">→</button><span><b id="filmProgress">01</b> / 08</span></div>
+        <div class="film-progress"><i id="filmProgressBar"></i></div>
+      </div>
+      <ol class="timeline-stops" id="timelineStops" aria-label="Wybór kadru filmu">
+        <li class="active"><button data-stop="0" type="button"><span>00:00</span><b>START</b><i></i></button></li><li><button data-stop="1" type="button"><span>00:04</span><b>TEATR</b><i></i></button></li><li><button data-stop="2" type="button"><span>00:08</span><b>ORBITA</b><i></i></button></li><li><button data-stop="3" type="button"><span>00:12</span><b>TRASA</b><i></i></button></li><li><button data-stop="4" type="button"><span>00:16</span><b>SOCZEWKA</b><i></i></button></li><li><button data-stop="5" type="button"><span>00:20</span><b>PORTALE</b><i></i></button></li><li><button data-stop="6" type="button"><span>00:24</span><b>PUZZLE</b><i></i></button></li><li><button data-stop="7" type="button"><span>00:28</span><b>FINAŁ</b><i></i></button></li>
       </ol>
     </section>
 
