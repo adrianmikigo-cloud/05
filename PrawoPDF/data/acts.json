@@ -1,0 +1,506 @@
+{
+  "library": {
+    "title": "PrawoPDF",
+    "subtitle": "Publiczna biblioteka aktów prawnych",
+    "description": "Katalog źródłowych tekstów jednolitych z podstawową strukturą, wyszukiwarką i listą aktów rekomendowanych do uzupełnienia.",
+    "dataVersion": "1.0",
+    "preparedOn": "2026-12-15"
+  },
+  "categories": [
+    {
+      "id": "civil",
+      "name": "Prawo cywilne",
+      "description": "Umowy, własność, odpowiedzialność, spadki i ochrona dóbr osobistych."
+    },
+    {
+      "id": "family",
+      "name": "Prawo rodzinne",
+      "description": "Małżeństwo, dzieci, alimenty, opieka i kuratela."
+    },
+    {
+      "id": "procedure",
+      "name": "Postępowania",
+      "description": "Postępowanie przed sądem, zabezpieczenie i egzekucja."
+    },
+    {
+      "id": "business",
+      "name": "Prawo gospodarcze",
+      "description": "Spółki handlowe, wspólnicy, organy oraz reorganizacje."
+    },
+    {
+      "id": "criminal",
+      "name": "Prawo karne",
+      "description": "Zasady odpowiedzialności karnej, przestępstwa i sankcje."
+    }
+  ],
+  "acts": [
+    {
+      "id": "ksh-2024-18",
+      "title": "Kodeks spółek handlowych",
+      "shortName": "KSH",
+      "journal": "Dz.U. 2024 poz. 18",
+      "publicationDate": "2024-01-05",
+      "legalStateDate": "2023-12-05",
+      "legalStateNote": "Tekst jednolity uwzględnia zmiany wynikające z przepisów ogłoszonych przed 5 grudnia 2023 r.",
+      "categoryId": "business",
+      "tags": ["spółki", "przedsiębiorcy", "wspólnicy", "zarząd", "reorganizacje"],
+      "description": "Reguluje tworzenie, funkcjonowanie, reorganizację i ustanie spółek handlowych.",
+      "status": "available",
+      "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+      "files": [
+        {
+          "file": "D20240018.pdf",
+          "role": "primary",
+          "pages": 169
+        }
+      ],
+      "structure": [
+        {
+          "title": "Tytuł I — Przepisy ogólne",
+          "range": "art. 1–21",
+          "summary": "Zakres kodeksu, pojęcia ustawowe, firma, spółka w organizacji i zasady wspólne.",
+          "children": [
+            {"title": "Dział I — Przepisy wspólne", "range": "art. 1–7"},
+            {"title": "Dział II — Spółki osobowe", "range": "przepisy ogólne"},
+            {"title": "Dział III — Spółki kapitałowe", "range": "przepisy ogólne"}
+          ]
+        },
+        {
+          "title": "Tytuł II — Spółki osobowe",
+          "range": "art. 22–150",
+          "summary": "Spółka jawna, partnerska, komandytowa i komandytowo-akcyjna.",
+          "children": [
+            {"title": "Spółka jawna", "range": "art. 22 i nast."},
+            {"title": "Spółka partnerska", "range": "art. 86 i nast."},
+            {"title": "Spółka komandytowa", "range": "art. 102 i nast."},
+            {"title": "Spółka komandytowo-akcyjna", "range": "art. 125 i nast."}
+          ]
+        },
+        {
+          "title": "Tytuł III — Spółki kapitałowe",
+          "range": "art. 151–490",
+          "summary": "Spółka z ograniczoną odpowiedzialnością, prosta spółka akcyjna i spółka akcyjna.",
+          "children": [
+            {"title": "Spółka z ograniczoną odpowiedzialnością", "range": "art. 151 i nast."},
+            {"title": "Prosta spółka akcyjna", "range": "art. 300¹ i nast."},
+            {"title": "Spółka akcyjna", "range": "art. 301 i nast."}
+          ]
+        },
+        {
+          "title": "Tytuł IV — Łączenie, podział i przekształcanie spółek",
+          "range": "art. 491 i nast.",
+          "summary": "Reorganizacje krajowe i transgraniczne oraz ochrona wspólników i wierzycieli."
+        },
+        {
+          "title": "Tytuł V — Przepisy karne",
+          "range": "przepisy końcowe kodeksu",
+          "summary": "Wybrane czyny zagrożone odpowiedzialnością przewidzianą w kodeksie."
+        }
+      ],
+      "startingArticles": [
+        {"citation": "art. 1", "topic": "zakres Kodeksu spółek handlowych"},
+        {"citation": "art. 4", "topic": "pojęcia ustawowe"},
+        {"citation": "art. 11 i nast.", "topic": "spółka w organizacji"},
+        {"citation": "art. 22 i nast.", "topic": "spółka jawna"},
+        {"citation": "art. 151 i nast.", "topic": "spółka z o.o."},
+        {"citation": "art. 300¹ i nast.", "topic": "prosta spółka akcyjna"},
+        {"citation": "art. 301 i nast.", "topic": "spółka akcyjna"},
+        {"citation": "art. 491 i nast.", "topic": "łączenie, podział i przekształcenie"}
+      ]
+    },
+    {
+      "id": "kro-2026-236",
+      "title": "Kodeks rodzinny i opiekuńczy",
+      "shortName": "KRO",
+      "journal": "Dz.U. 2026 poz. 236",
+      "publicationDate": "2026-02-27",
+      "legalStateDate": "2026-02-19",
+      "legalStateNote": "Tekst jednolity uwzględnia zmiany wynikające z przepisów ogłoszonych przed 19 lutego 2026 r.",
+      "categoryId": "family",
+      "tags": ["rodzina", "małżeństwo", "dziecko", "alimenty", "opieka"],
+      "description": "Reguluje małżeństwo, stosunki majątkowe małżonków, relacje rodzice–dzieci, alimenty, opiekę i kuratelę.",
+      "status": "available",
+      "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+      "files": [
+        {
+          "file": "D20260236.pdf",
+          "role": "primary",
+          "pages": 31
+        }
+      ],
+      "structure": [
+        {
+          "title": "Tytuł I — Małżeństwo",
+          "range": "art. 1–61⁶",
+          "summary": "Zawarcie małżeństwa, prawa i obowiązki małżonków, majątek, rozwód i separacja.",
+          "children": [
+            {"title": "Zawarcie małżeństwa", "range": "art. 1 i nast."},
+            {"title": "Prawa i obowiązki małżonków", "range": "art. 23 i nast."},
+            {"title": "Małżeńskie ustroje majątkowe", "range": "art. 31 i nast."},
+            {"title": "Rozwód i separacja", "range": "art. 56 i nast.; art. 61¹ i nast."}
+          ]
+        },
+        {
+          "title": "Tytuł II — Pokrewieństwo",
+          "range": "art. 62–144",
+          "summary": "Pochodzenie dziecka, stosunki rodzice–dzieci, władza rodzicielska, kontakty i alimenty.",
+          "children": [
+            {"title": "Władza rodzicielska", "range": "art. 92 i nast."},
+            {"title": "Kontakty z dzieckiem", "range": "art. 113 i nast."},
+            {"title": "Obowiązek alimentacyjny", "range": "art. 128 i nast."}
+          ]
+        },
+        {
+          "title": "Tytuł III — Opieka i kuratela",
+          "range": "art. 145 i nast.",
+          "summary": "Opieka nad małoletnim lub ubezwłasnowolnionym oraz kuratela."
+        }
+      ],
+      "startingArticles": [
+        {"citation": "art. 23", "topic": "prawa i obowiązki małżonków"},
+        {"citation": "art. 31 i nast.", "topic": "ustawowa wspólność majątkowa"},
+        {"citation": "art. 56 i nast.", "topic": "rozwód"},
+        {"citation": "art. 60", "topic": "alimenty po rozwodzie"},
+        {"citation": "art. 92 i nast.", "topic": "władza rodzicielska"},
+        {"citation": "art. 113 i nast.", "topic": "kontakty z dzieckiem"},
+        {"citation": "art. 128 i nast.", "topic": "obowiązek alimentacyjny"},
+        {"citation": "art. 133", "topic": "alimenty wobec dziecka"},
+        {"citation": "art. 135", "topic": "zakres świadczeń alimentacyjnych"}
+      ]
+    },
+    {
+      "id": "kpc-2026-468",
+      "title": "Kodeks postępowania cywilnego",
+      "shortName": "KPC",
+      "journal": "Dz.U. 2026 poz. 468",
+      "publicationDate": "2026-04-07",
+      "legalStateDate": "2026-03-24",
+      "legalStateNote": "Stan prawny na dzień 24 marca 2026 r.",
+      "categoryId": "procedure",
+      "tags": ["sąd", "pozew", "dowody", "zabezpieczenie", "egzekucja"],
+      "description": "Określa tryb rozpoznawania spraw cywilnych, postępowanie dowodowe, zabezpieczenie i egzekucję.",
+      "status": "available",
+      "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+      "files": [
+        {
+          "file": "D20260468.pdf",
+          "role": "primary",
+          "pages": 276
+        }
+      ],
+      "structure": [
+        {
+          "title": "Część pierwsza — Postępowanie rozpoznawcze",
+          "range": "przepisy ogólne i postępowania odrębne",
+          "summary": "Właściwość sądu, strony, pisma procesowe, dowody, rozprawa, orzeczenia i środki zaskarżenia.",
+          "children": [
+            {"title": "Księga pierwsza — Proces", "range": "m.in. pozew, dowody, wyrok, apelacja"},
+            {"title": "Księga druga — Postępowanie nieprocesowe", "range": "sprawy rozpoznawane poza procesem"},
+            {"title": "Postępowania odrębne", "range": "m.in. sprawy gospodarcze, rodzinne i pracownicze"}
+          ]
+        },
+        {
+          "title": "Część druga — Postępowanie zabezpieczające",
+          "range": "art. 730 i nast.",
+          "summary": "Zabezpieczenie roszczeń przed zakończeniem sprawy lub w jej toku."
+        },
+        {
+          "title": "Część trzecia — Postępowanie egzekucyjne",
+          "range": "art. 758 i nast.",
+          "summary": "Tytuły wykonawcze, wszczęcie i prowadzenie egzekucji oraz środki ochrony stron."
+        },
+        {
+          "title": "Część czwarta — Przepisy z zakresu międzynarodowego postępowania cywilnego",
+          "range": "przepisy szczególne",
+          "summary": "Jurysdykcja krajowa oraz wybrane sprawy transgraniczne."
+        }
+      ],
+      "startingArticles": [
+        {"citation": "art. 3", "topic": "obowiązki stron i uczestników"},
+        {"citation": "art. 6", "topic": "przeciwdziałanie przewlekłości"},
+        {"citation": "art. 126 i nast.", "topic": "wymogi pism procesowych"},
+        {"citation": "art. 187", "topic": "wymogi pozwu"},
+        {"citation": "art. 227 i nast.", "topic": "postępowanie dowodowe"},
+        {"citation": "art. 730 i nast.", "topic": "zabezpieczenie"},
+        {"citation": "art. 767 i nast.", "topic": "skarga na czynności komornika"},
+        {"citation": "art. 777", "topic": "tytuły egzekucyjne"},
+        {"citation": "art. 840 i nast.", "topic": "powództwo przeciwegzekucyjne"}
+      ]
+    },
+    {
+      "id": "kc-2026-795",
+      "title": "Kodeks cywilny",
+      "shortName": "KC",
+      "journal": "Dz.U. 2026 poz. 795",
+      "publicationDate": "2026-06-17",
+      "legalStateDate": "2026-05-19",
+      "legalStateNote": "Stan prawny na dzień 19 maja 2026 r.",
+      "categoryId": "civil",
+      "tags": ["umowy", "własność", "zobowiązania", "spadki", "dobra osobiste"],
+      "description": "Podstawowy akt prawa prywatnego: osoby, czynności prawne, własność, zobowiązania i spadki.",
+      "status": "available",
+      "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+      "files": [
+        {
+          "file": "D20260795.pdf",
+          "role": "primary",
+          "pages": 119
+        },
+        {
+          "file": "D2026000079501.pdf",
+          "role": "duplicate",
+          "pages": 119,
+          "note": "Identyczna kopia binarna zachowana w katalogu źródłowym."
+        }
+      ],
+      "structure": [
+        {
+          "title": "Księga pierwsza — Część ogólna",
+          "range": "art. 1–125",
+          "summary": "Osoby, zdolność prawna, czynności prawne, przedstawicielstwo i przedawnienie.",
+          "children": [
+            {"title": "Osoby", "range": "m.in. zdolność prawna i dobra osobiste"},
+            {"title": "Czynności prawne", "range": "oświadczenia woli, forma, pełnomocnictwo"},
+            {"title": "Przedawnienie roszczeń", "range": "art. 117 i nast."}
+          ]
+        },
+        {
+          "title": "Księga druga — Własność i inne prawa rzeczowe",
+          "range": "art. 126–352",
+          "summary": "Własność, posiadanie, użytkowanie wieczyste, ograniczone prawa rzeczowe i służebności."
+        },
+        {
+          "title": "Księga trzecia — Zobowiązania",
+          "range": "art. 353 i nast.",
+          "summary": "Wykonanie zobowiązań, odpowiedzialność, umowy nazwane, sprzedaż, najem, zlecenie i inne stosunki obligacyjne.",
+          "children": [
+            {"title": "Zobowiązania w ogólności", "range": "m.in. wykonanie, niewykonanie, potrącenie"},
+            {"title": "Umowy", "range": "m.in. sprzedaż, najem, dzieło, zlecenie"}
+          ]
+        },
+        {
+          "title": "Księga czwarta — Spadki",
+          "range": "art. 922 i nast.",
+          "summary": "Dziedziczenie ustawowe i testamentowe, zachowek oraz przyjęcie albo odrzucenie spadku."
+        }
+      ],
+      "startingArticles": [
+        {"citation": "art. 5", "topic": "zakaz nadużycia prawa"},
+        {"citation": "art. 6", "topic": "ciężar dowodu"},
+        {"citation": "art. 23–24", "topic": "dobra osobiste"},
+        {"citation": "art. 118 i nast.", "topic": "przedawnienie"},
+        {"citation": "art. 353¹", "topic": "swoboda umów"},
+        {"citation": "art. 415 i nast.", "topic": "odpowiedzialność deliktowa"},
+        {"citation": "art. 471 i nast.", "topic": "odpowiedzialność kontraktowa"},
+        {"citation": "art. 922 i nast.", "topic": "spadek"},
+        {"citation": "art. 1015 i nast.", "topic": "przyjęcie lub odrzucenie spadku"}
+      ]
+    },
+    {
+      "id": "kk-2026-1342",
+      "title": "Kodeks karny",
+      "shortName": "KK",
+      "journal": "Dz.U. 2026 poz. 1342",
+      "publicationDate": "2026-10-16",
+      "legalStateDate": "2026-09-27",
+      "legalStateNote": "Stan prawny na dzień 27 września 2026 r.",
+      "categoryId": "criminal",
+      "tags": ["przestępstwa", "kary", "odpowiedzialność", "sankcje"],
+      "description": "Określa zasady odpowiedzialności karnej, kary i środki karne oraz typy przestępstw.",
+      "status": "available",
+      "source": "Dziennik Ustaw Rzeczypospolitej Polskiej",
+      "files": [
+        {
+          "file": "D20261342.pdf",
+          "role": "primary",
+          "pages": 78
+        }
+      ],
+      "structure": [
+        {
+          "title": "Część ogólna",
+          "range": "art. 1–116",
+          "summary": "Zasady odpowiedzialności, formy popełnienia przestępstwa, kary, środki karne i dyrektywy wymiaru kary.",
+          "children": [
+            {"title": "Zasady odpowiedzialności karnej", "range": "m.in. art. 1–31"},
+            {"title": "Kary, środki karne i środki zabezpieczające", "range": "przepisy części ogólnej"},
+            {"title": "Powrót do przestępstwa i wymiar kary", "range": "przepisy części ogólnej"}
+          ]
+        },
+        {
+          "title": "Część szczególna",
+          "range": "art. 117–316",
+          "summary": "Typy przestępstw przeciwko pokojowi, życiu, zdrowiu, wolności, rodzinie, mieniu i innym dobrom prawnym.",
+          "children": [
+            {"title": "Przestępstwa przeciwko życiu i zdrowiu", "range": "m.in. art. 148 i nast."},
+            {"title": "Przestępstwa przeciwko rodzinie i opiece", "range": "m.in. art. 207"},
+            {"title": "Przestępstwa przeciwko mieniu", "range": "m.in. art. 278, 286, 288"}
+          ]
+        },
+        {
+          "title": "Część wojskowa",
+          "range": "art. 317 i nast.",
+          "summary": "Przepisy dotyczące żołnierzy i przestępstw wojskowych."
+        }
+      ],
+      "startingArticles": [
+        {"citation": "art. 1", "topic": "zasada odpowiedzialności karnej"},
+        {"citation": "art. 7", "topic": "zbrodnia i występek"},
+        {"citation": "art. 10", "topic": "wiek sprawcy"},
+        {"citation": "art. 25", "topic": "obrona konieczna"},
+        {"citation": "art. 31", "topic": "niepoczytalność"},
+        {"citation": "art. 53", "topic": "dyrektywy wymiaru kary"},
+        {"citation": "art. 115", "topic": "objaśnienia wyrażeń ustawowych"},
+        {"citation": "art. 148", "topic": "zabójstwo"},
+        {"citation": "art. 278", "topic": "kradzież"},
+        {"citation": "art. 286", "topic": "oszustwo"}
+      ]
+    }
+  ],
+  "missingActs": [
+    {
+      "id": "kpk",
+      "title": "Kodeks postępowania karnego",
+      "shortName": "KPK",
+      "type": "Kodeks",
+      "priority": 1,
+      "status": "planned",
+      "description": "Procedura postępowania karnego, uprawnienia uczestników i tok sprawy."
+    },
+    {
+      "id": "kpa",
+      "title": "Kodeks postępowania administracyjnego",
+      "shortName": "KPA",
+      "type": "Kodeks",
+      "priority": 1,
+      "status": "planned",
+      "description": "Postępowanie przed organami administracji, decyzje, odwołania i terminy."
+    },
+    {
+      "id": "kp",
+      "title": "Kodeks pracy",
+      "shortName": "KP",
+      "type": "Kodeks",
+      "priority": 1,
+      "status": "planned",
+      "description": "Stosunek pracy, czas pracy, urlopy, wynagrodzenie i obowiązki stron."
+    },
+    {
+      "id": "kw",
+      "title": "Kodeks wykroczeń",
+      "shortName": "KW",
+      "type": "Kodeks",
+      "priority": 2,
+      "status": "missing",
+      "description": "Czyny stanowiące wykroczenia i przewidziane za nie sankcje."
+    },
+    {
+      "id": "kpw",
+      "title": "Kodeks postępowania w sprawach o wykroczenia",
+      "shortName": "KPW",
+      "type": "Kodeks",
+      "priority": 2,
+      "status": "missing",
+      "description": "Procedura prowadzenia spraw o wykroczenia."
+    },
+    {
+      "id": "kkw",
+      "title": "Kodeks karny wykonawczy",
+      "shortName": "KKW",
+      "type": "Kodeks",
+      "priority": 2,
+      "status": "missing",
+      "description": "Wykonywanie kar, środków karnych i środków zabezpieczających."
+    },
+    {
+      "id": "ordynacja-podatkowa",
+      "title": "Ordynacja podatkowa",
+      "shortName": "OP",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Postępowanie podatkowe, zobowiązania, terminy i obowiązki podatników."
+    },
+    {
+      "id": "prawo-przedsiebiorcow",
+      "title": "Prawo przedsiębiorców",
+      "shortName": "PP",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Podstawowe zasady wykonywania działalności gospodarczej."
+    },
+    {
+      "id": "ustawa-krs",
+      "title": "Ustawa o Krajowym Rejestrze Sądowym",
+      "shortName": "KRS",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Rejestr przedsiębiorców, wpisy i obowiązki rejestrowe."
+    },
+    {
+      "id": "kw-hypoteka",
+      "title": "Ustawa o księgach wieczystych i hipotece",
+      "shortName": "KWUH",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Księgi wieczyste, hipoteka i rękojmia wiary publicznej ksiąg wieczystych."
+    },
+    {
+      "id": "prawo-budowlane",
+      "title": "Prawo budowlane",
+      "shortName": "PB",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Proces budowlany, uczestnicy procesu i obowiązki inwestora."
+    },
+    {
+      "id": "ochrona-lokatorow",
+      "title": "Ustawa o ochronie praw lokatorów",
+      "shortName": "OPL",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Najem lokali, prawa lokatorów i zasady podwyższania czynszu."
+    },
+    {
+      "id": "koszty-sadowe",
+      "title": "Ustawa o kosztach sądowych w sprawach cywilnych",
+      "shortName": "UKSC",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Opłaty sądowe, wydatki i zwolnienie od kosztów w sprawach cywilnych."
+    },
+    {
+      "id": "komornicy",
+      "title": "Ustawa o komornikach sądowych",
+      "shortName": "UKS",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Status komornika i zasady wykonywania czynności komorniczych."
+    },
+    {
+      "id": "ochrona-danych",
+      "title": "Ustawa o ochronie danych osobowych",
+      "shortName": "UODO",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Krajowe przepisy uzupełniające ochronę danych osobowych."
+    },
+    {
+      "id": "prawa-konsumenta",
+      "title": "Ustawa o prawach konsumenta",
+      "shortName": "UPK",
+      "type": "Ustawa",
+      "priority": 3,
+      "status": "missing",
+      "description": "Prawa konsumenta w umowach, w tym zawieranych na odległość."
+    }
+  ]
+}

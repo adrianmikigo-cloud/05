@@ -6,6 +6,7 @@
 // drugiego łańcucha renderowania.
 import {
   HalfFloatType,
+  UnsignedByteType,
   Vector2,
   WebGLRenderTarget,
   type Camera,
@@ -29,9 +30,14 @@ export interface PostStage {
 }
 
 export function createPostStage(renderer: WebGLRenderer, scene: Scene, camera: Camera): PostStage {
-  // Bufor HDR (półpłynący float) z 4× MSAA — bloom liczy się na wartościach > 1,
-  // a krawędzie pozostają gładkie również wtedy, gdy render idzie przez kompozytor.
-  const target = new WebGLRenderTarget(2, 2, { type: HalfFloatType, samples: 4 });
+  // Pełne HDR + 4× MSAA wygląda najlepiej na desktopie, ale jest kosztowne
+  // i bywa nieobsługiwane przez mobilne GPU. Na Androidzie używamy gwarantowanego
+  // bufora 8-bitowego bez MSAA; limit DPR w rendererze ogranicza zużycie pamięci.
+  const mobile = window.matchMedia("(pointer: coarse), (max-width: 760px)").matches;
+  const target = new WebGLRenderTarget(2, 2, {
+    type: mobile ? UnsignedByteType : HalfFloatType,
+    samples: mobile ? 0 : 4,
+  });
   const composer = new EffectComposer(renderer, target);
   composer.setPixelRatio(renderer.getPixelRatio());
 

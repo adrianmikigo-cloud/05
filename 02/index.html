@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff774e" />
+    <meta name="description" content="KOLOR 02 — kolorowa, wielostronicowa demonstracja przejść i efektów interfejsu." />
+    <title>KOLOR 02 — światło</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-sun" data-page="sun">
+    <div class="page-wash" aria-hidden="true"></div>
+    <div class="page-transition" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <header class="site-header">
+      <a class="wordmark" href="./index.html" aria-label="KOLOR 02, strona główna"><span aria-hidden="true">◒</span> KOLOR <b>02</b></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span></span></button>
+      <nav id="main-nav" aria-label="Główna nawigacja">
+        <a class="active" href="./index.html" aria-current="page"><i></i> Światło</a>
+        <a href="./flow.html"><i></i> Przepływ</a>
+        <a href="./bloom.html"><i></i> Rozkwit</a>
+        <a href="./prism.html"><i></i> Pryzmat</a>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero hero-sun">
+        <div class="hero-copy enter">
+          <p class="kicker">01 / CIEPŁY START</p>
+          <h1>Światło<br />robi <em>miejsce.</em></h1>
+          <p class="intro">Pierwszy widok jest jasny, ciepły i bezpośredni. Koral, morela oraz promienie w tle nadają stronie energię, a lekki ruch przypomina o zmianie pory dnia.</p>
+          <div class="actions">
+            <a class="button button-dark" href="./flow.html">Przejdź do przepływu <span aria-hidden="true">→</span></a>
+            <button class="text-button" type="button" data-toggle-motion>Wstrzymaj ruch</button>
+          </div>
+          <p class="tiny-note"><span></span> Przejścia między podstronami mają formę krótkiego przenikania koloru.</p>
+        </div>
+        <div class="sun-scene enter" aria-label="Abstrakcyjna animacja światła">
+          <div class="sun-rays"></div>
+          <div class="big-sun"><i></i><i></i><i></i></div>
+          <div class="sun-tag tag-top">06:42 <b>początek</b></div>
+          <div class="sun-tag tag-bottom"><b>ciepło</b> / 26°</div>
+          <div class="sun-line"></div>
+          <p>ŚWIATŁO / 01</p>
+        </div>
+      </section>
+
+      <section class="idea-band">
+        <p>Jedna witryna. <em>Cztery nastroje.</em> Cztery odrębne kolory i efekty.</p>
+        <span aria-hidden="true">✳</span>
+      </section>
+
+      <section class="content-section sun-content">
+        <div class="section-heading enter">
+          <p class="kicker">CO TWORZY TEN WIDOK</p>
+          <h2>Barwa prowadzi,<br />ruch <em>oddycha.</em></h2>
+        </div>
+        <div class="sun-cards">
+          <article class="feature-card enter"><span>01</span><h3>Koralowy start</h3><p>Duża plama światła od razu buduje nastrój, zanim użytkownik przeczyta pierwszy akapit.</p></article>
+          <article class="feature-card enter"><span>02</span><h3>Powolne promienie</h3><p>Obracający się detal dodaje życia, ale nie utrudnia odbioru treści ani nawigacji.</p></article>
+          <article class="feature-card enter"><span>03</span><h3>Miękkie przejście</h3><p>Link do kolejnej podstrony uruchamia krótką warstwę koloru zamiast gwałtownej zmiany ekranu.</p></article>
+        </div>
+      </section>
+
+      <section class="next-panel sun-next enter">
+        <div><p class="kicker">NASTĘPNY KOLOR</p><h2>Z ciepła<br />w <em>głębię.</em></h2></div>
+        <a class="round-link" href="./flow.html" aria-label="Przejdź do strony Przepływ">→</a>
+      </section>
+    </main>
+
+    <footer><a class="wordmark" href="./index.html"><span aria-hidden="true">◒</span> KOLOR <b>02</b></a><p>Projekt demonstracyjny · 4 podstrony · HTML / CSS / JS</p><a href="#content">Na górę ↑</a></footer>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -2,7 +2,7 @@ name: Deploy MY AI UNIVERSE alongside WARSAW MAP
 
 on:
   push:
-    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/8a5745e0-05, arena/65d52ea7-05]
+    branches: [main, arena/1f320c25-05, arena/c6ee5907-05, arena/eedc2955-05, arena/839346ae-05, arena/5f1ea6fb-05, arena/8a5745e0-05, arena/65d52ea7-05, arena/20a6c882-05]
   workflow_dispatch:
 
 permissions:
@@ -196,6 +196,19 @@ jobs:
             mkdir -p "$PAGES_ARTIFACT/$site"
             cp -R "warsaw-source/$site/." "$PAGES_ARTIFACT/$site/"
           done
+          # Restore static showcases previously served from the animation branch.
+          # These numbered pages are the GSAP / motion experiments and must ship
+          # with the main Pages artifact too (a Pages deploy replaces the whole site).
+          for site in 02 03 04 05-v5 06 07 motion-lab; do
+            mkdir -p "$PAGES_ARTIFACT/$site"
+            cp -R "$site/." "$PAGES_ARTIFACT/$site/"
+          done
+          mkdir -p "$PAGES_ARTIFACT/PrawoPDF" "$PAGES_ARTIFACT/InstrukcjePDF"
+          cp -R PrawoPDF/. "$PAGES_ARTIFACT/PrawoPDF/"
+          cp -R InstrukcjePDF/. "$PAGES_ARTIFACT/InstrukcjePDF/"
+          # MOJE STRONY — live catalog driven by the generated Pages manifest.
+          mkdir -p "$PAGES_ARTIFACT/moje-strony"
+          cp -R moje-strony/. "$PAGES_ARTIFACT/moje-strony/"
           # Publish the maintained modifier from this repository, not the read-only legacy checkout.
           mkdir -p "$PAGES_ARTIFACT/universal-website-modifier"
           cp -R universal-website-modifier/. "$PAGES_ARTIFACT/universal-website-modifier/"

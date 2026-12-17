@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ec5b34" />
+    <meta name="description" content="FRAME 04.5 — długa, fotograficzna demonstracja osiemnastu efektów ruchu, przejść obrazów i ośmiu stylów układu." />
+    <title>FRAME 04.5 — fotografia w ruchu</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-transition" aria-hidden="true"></div>
+    <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+    <a class="skip-link" href="#content">Przejdź do treści</a>
+
+    <header class="site-header" id="top">
+      <a class="brand brand-mark" href="#top" aria-label="FRAME 04 — początek strony">F</a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menu <i></i></button>
+      <nav id="main-nav" aria-label="Nawigacja strony">
+        <a href="#top">Start</a>
+        <a href="#gallery">Kadry</a>
+        <a href="#motion">Ruch</a>
+        <a href="#lab">Laboratorium</a>
+        <a href="#studio">Wersja 0.5</a>
+      </nav>
+      <div class="header-controls">
+        <button class="header-icon style-toggle" id="styleToggle" type="button" aria-controls="styleDrawer" aria-expanded="false" title="Otwórz style, kolory i układy" aria-label="Otwórz style, kolory i układy">◐</button>
+        <button class="header-icon" id="replayAll" type="button" title="Odtwórz wszystkie animacje" aria-label="Odtwórz wszystkie animacje">↻</button>
+        <button class="header-icon" type="button" aria-pressed="false" data-motion title="Pauza ruchu" aria-label="Pauza ruchu">Ⅱ</button>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <aside class="style-drawer" id="styleDrawer" aria-label="Zmiana układu, kolorów i stylu">
+      <div class="drawer-heading"><div><p class="eyebrow">STYLE / UKŁADY</p><h2>Wybierz<br />profil.</h2></div><button id="styleClose" type="button" aria-label="Zamknij menu stylów">×</button></div>
+      <p class="drawer-note">Osiem wariantów zmienia akcenty, tło, kształt kart oraz rytm siatki. Wybór zostaje zapamiętany w przeglądarce.</p>
+      <div class="style-options" role="group" aria-label="Osiem profilów wizualnych">
+        <button class="style-option active" data-style-choice="coral" type="button" aria-pressed="true"><i></i><span><b>Koral</b><small>redakcja i ciepło</small></span><em>01</em></button>
+        <button class="style-option" data-style-choice="ocean" type="button" aria-pressed="false"><i></i><span><b>Ocean</b><small>chłodny przepływ</small></span><em>02</em></button>
+        <button class="style-option" data-style-choice="lime" type="button" aria-pressed="false"><i></i><span><b>Limonka</b><small>ostry moduł</small></span><em>03</em></button>
+        <button class="style-option" data-style-choice="plum" type="button" aria-pressed="false"><i></i><span><b>Śliwka</b><small>miękki rytm</small></span><em>04</em></button>
+        <button class="style-option" data-style-choice="solar" type="button" aria-pressed="false"><i></i><span><b>Słońce</b><small>mocny kontrast</small></span><em>05</em></button>
+        <button class="style-option" data-style-choice="ink" type="button" aria-pressed="false"><i></i><span><b>Atrament</b><small>nocny układ</small></span><em>06</em></button>
+        <button class="style-option" data-style-choice="prism" type="button" aria-pressed="false"><i></i><span><b>Pryzmat</b><small>spektrum barw</small></span><em>07</em></button>
+        <button class="style-option" data-style-choice="mono" type="button" aria-pressed="false"><i></i><span><b>Mono</b><small>spokojny fokus</small></span><em>08</em></button>
+      </div>
+    </aside>
+
+    <main id="content">
+      <section class="hero">
+        <div class="hero-copy reveal"><p class="eyebrow">FOTOGRAFIA / RUCH / 04</p><h1>Obraz, który<br />ma <em>ciąg dalszy.</em></h1><p class="lead">Długa strona demonstracyjna z lokalnymi zdjęciami stockowymi w jednolitym formacie. Każdy kadr działa jak nośnik innego efektu: odsłonięcia, powiększenia, warstwy koloru, przejścia oraz reakcji na kursor.</p><div class="actions"><a class="button" href="#gallery">Odkryj dziesięć efektów <span>↓</span></a><button class="replay-button" type="button" data-replay="hero">↻ Odtwórz odsłonięcie</button><button class="quiet-button icon-pause" type="button" data-motion title="Pauza ruchu" aria-label="Pauza ruchu">Ⅱ</button></div><p class="microcopy">Zdjęcia demonstracyjne są ujednolicone przez format 4:3 i wspólną, minimalistyczną estetykę architektoniczną.</p></div>
+        <figure class="hero-image reveal photo-frame" data-photo="assets/frame-02.jpg" data-caption="Kadr 01 — odsłonięcie i powolne przesunięcie">
+          <img src="./assets/frame-02.jpg" width="500" height="750" alt="Pomarańczowe i jasne ściany budynków na tle błękitnego nieba" />
+          <figcaption><span>01—02</span> ODSŁONIĘCIE / POWOLNY PAN</figcaption>
+          <button class="open-photo" type="button" aria-label="Powiększ zdjęcie: Kadr 01 — odsłonięcie i powolne przesunięcie">+</button>
+        </figure>
+      </section>
+
+      <section class="count-band" aria-label="Podsumowanie efektów"><div><strong>18</strong><span>efektów ze zdjęciami w FRAME 04</span></div><div><strong>28</strong><span>efektów łącznie z atlasem 03</span></div><div><strong>04</strong><span>lokalne kadry stockowe</span></div><div><strong>4:3</strong><span>jeden format ekspozycji</span></div></section>
+
+      <section class="gallery-section" id="gallery">
+        <div class="section-copy reveal"><p class="eyebrow">EFEKTY 01—04 / GALERIA</p><h2>Ten sam format.<br /><em>Inna reakcja.</em></h2><p>Każdy obraz ma identyczne proporcje w interfejsie, ale otrzymuje inną formę ruchu. Dzięki temu galeria pozostaje spójna, a użytkownik widzi różne sposoby ożywiania fotografii.</p></div>
+        <div class="photo-grid">
+          <figure class="photo-card reveal lift-card" data-photo="assets/frame-01.jpg" data-caption="Kadr 02 — halo kursora i lekki tilt"><div class="image-wrap pointer-spot"><img src="./assets/frame-01.jpg" width="500" height="333" alt="Żółta i pomarańczowa bryła budynku pod błękitnym niebem" /></div><figcaption><span>03</span><b>Halo kursora</b><p>Światło podąża za wskaźnikiem w obrębie kadru.</p><button class="replay-button small" type="button" data-replay="halo">↻ Pokaż halo</button></figcaption><button class="open-photo" type="button" aria-label="Powiększ Kadr 02">+</button></figure>
+          <figure class="photo-card reveal lift-card" data-photo="assets/frame-03.jpg" data-caption="Kadr 03 — przesunięcie kadru i karta unosząca się"><div class="image-wrap crop-shift"><img src="./assets/frame-03.jpg" width="500" height="333" alt="Pomarańczowe, geometryczne bryły budynków na tle błękitnego nieba" /></div><figcaption><span>04</span><b>Zmiana kadru</b><p>Obraz przesuwa się, gdy karta lekko unosi się nad tłem.</p><button class="replay-button small" type="button" data-replay="crop">↻ Odtwórz kadr</button></figcaption><button class="open-photo" type="button" aria-label="Powiększ Kadr 03">+</button></figure>
+          <figure class="photo-card reveal lift-card" data-photo="assets/frame-04.jpg" data-caption="Kadr 04 — kolorowa zasłona i ujęcie warstwowe"><div class="image-wrap color-curtain"><img src="./assets/frame-04.jpg" width="500" height="333" alt="Pomarańczowa i biała minimalistyczna architektura pod błękitnym niebem" /></div><figcaption><span>05</span><b>Kurtyna koloru</b><p>Warstwa barwy otwiera zdjęcie od lewej strony.</p><button class="replay-button small" type="button" data-replay="curtain">↻ Uruchom kurtynę</button></figcaption><button class="open-photo" type="button" aria-label="Powiększ Kadr 04">+</button></figure>
+          <figure class="photo-card reveal lift-card" data-photo="assets/frame-02.jpg" data-caption="Kadr 05 — otwarcie maski i stopniowe wejście"><div class="image-wrap mask-reveal"><img src="./assets/frame-02.jpg" width="500" height="333" alt="Pomarańczowa i jasna elewacja budynku pod czystym niebem" /></div><figcaption><span>06</span><b>Maska przewijania</b><p>Zdjęcie jest odsłaniane przy wejściu elementu w pole widzenia.</p><button class="replay-button small" type="button" data-replay="mask">↻ Odtwórz maskę</button></figcaption><button class="open-photo" type="button" aria-label="Powiększ Kadr 05">+</button></figure>
+        </div>
+      </section>
+
+      <section class="sequence-section" id="motion">
+        <div class="sequence-title reveal"><p class="eyebrow">EFEKTY 07—08 / SEKWENCJA</p><h2>Zdjęcia mogą<br />opowiadać <em>kolejno.</em></h2></div>
+        <div class="sequence-track">
+          <article class="sequence-card sequence-a reveal"><div class="sequence-image"><img src="./assets/frame-01.jpg" width="500" height="333" alt="Kolorowe bryły na tle nieba" /></div><span>07</span><h3>Wejście kaskadowe</h3><p>Karty nie pojawiają się wszystkie naraz. Każda wchodzi z niewielkim przesunięciem, tworząc czytelną kolejność.</p><button class="replay-button" type="button" data-replay="cascade">↻ Uruchom wejście</button></article>
+          <article class="sequence-card sequence-b reveal"><div class="sequence-image"><img src="./assets/frame-03.jpg" width="500" height="333" alt="Pomarańczowa architektura w minimalistycznym ujęciu" /></div><span>08</span><h3>Pas filmowy</h3><p>Obrazy przesuwają się w długim, poziomym rytmie, podobnym do fragmentu taśmy filmowej.</p><button class="replay-button" type="button" data-replay="film">↻ Odtwórz pas</button></article>
+        </div>
+      </section>
+
+      <section class="switch-section" id="lab">
+        <div class="switch-copy reveal"><p class="eyebrow">EFEKT 09 / PRZENIKANIE</p><h2>Jedna rama.<br /><em>Dwa</em> stany.</h2><p>Przycisk pozwala przełączać dwa zdjęcia w tej samej ramie. Obrazy nie zmieniają rozmiaru — następuje jedynie łagodne przenikanie koloru i kompozycji.</p><div class="switch-actions"><button id="photoSwitch" class="button" type="button" aria-pressed="false">Przełącz kadr <span>↔</span></button><button class="replay-button" type="button" data-replay="fade">↻ Odtwórz przenikanie</button></div></div>
+        <div class="switch-frame reveal" id="switchFrame"><img class="switch-image image-one" src="./assets/frame-03.jpg" width="500" height="333" alt="Pomarańczowe ściany budynków pod niebem" /><img class="switch-image image-two" src="./assets/frame-01.jpg" width="500" height="333" alt="Kolorowe geometryczne ściany budynków" /><p>STAN <b id="switchState">A</b> / B</p></div>
+      </section>
+
+      <section class="immersive-section">
+        <div class="immersive-image reveal parallax-photo" id="parallaxPhoto" data-photo="assets/frame-04.jpg" data-caption="Kadr 06 — pełny widok zdjęcia w podświetlanej ramie"><img src="./assets/frame-04.jpg" width="500" height="333" alt="Pomarańczowa i biała architektura o geometrycznych kształtach" /><div class="immersive-overlay"><p class="eyebrow">EFEKT 10 / RAMA PEŁNEGO WIDOKU</p><h2>Wejdź<br />w <em>kadr.</em></h2><span>Porusz kursorem po zdjęciu</span><button class="replay-button light" type="button" data-replay="depth">↻ Odtwórz głębię</button></div><button class="open-photo" type="button" aria-label="Powiększ zdjęcie pełnego widoku">+</button></div>
+      </section>
+
+      <section class="motion-studio" id="studio">
+        <div class="studio-intro reveal"><p class="eyebrow">WERSJA 0.5 / EFEKTY 11—18</p><h2>Jeszcze osiem<br /><em>sposobów</em> na kadr.</h2><p>Nowa, wydłużona część FRAME 04. Wszystkie karty zachowują format 4:3 i używają tych samych lokalnych zdjęć, ale każdy efekt inaczej pracuje z warstwą, światłem, ruchem albo geometrią.</p><button class="replay-button" id="replayStudio" type="button">↻ Odtwórz część 0.5</button></div>
+        <div class="studio-grid">
+          <article class="lab-effect effect-scan reveal" data-photo="assets/frame-01.jpg" data-caption="Efekt 11 — świetlny skan"><div class="lab-visual"><img src="./assets/frame-01.jpg" width="500" height="333" alt="Kolorowe budynki na tle błękitnego nieba" /><i class="scan-line"></i></div><span>11</span><h3>Skan światła</h3><p>Wąska linia przebiega przez powierzchnię fotografii.</p><button class="replay-button small" type="button" data-lab-replay="scan">↻ Uruchom skan</button><button class="open-photo" type="button" aria-label="Powiększ efekt skanu">+</button></article>
+          <article class="lab-effect effect-shutter reveal" data-photo="assets/frame-02.jpg" data-caption="Efekt 12 — migawka z czterech części"><div class="lab-visual"><img src="./assets/frame-02.jpg" width="500" height="333" alt="Pomarańczowa i jasna architektura pod niebem" /><i class="shutter s-one"></i><i class="shutter s-two"></i><i class="shutter s-three"></i><i class="shutter s-four"></i></div><span>12</span><h3>Migawka</h3><p>Cztery płaszczyzny otwierają obraz jak aparat.</p><button class="replay-button small" type="button" data-lab-replay="shutter">↻ Otwórz migawkę</button><button class="open-photo" type="button" aria-label="Powiększ efekt migawki">+</button></article>
+          <article class="lab-effect effect-duotone reveal" data-photo="assets/frame-03.jpg" data-caption="Efekt 13 — pulsujący duotone"><div class="lab-visual"><img src="./assets/frame-03.jpg" width="500" height="333" alt="Pomarańczowe geometryczne bryły budynków" /><i class="duo-layer"></i></div><span>13</span><h3>Duotone</h3><p>Kolorowa warstwa przesuwa ton obrazu od błękitu do koralu.</p><button class="replay-button small" type="button" data-lab-replay="duotone">↻ Zmień ton</button><button class="open-photo" type="button" aria-label="Powiększ efekt duotone">+</button></article>
+          <article class="lab-effect effect-flip reveal" data-photo="assets/frame-04.jpg" data-caption="Efekt 14 — przewracana karta"><div class="lab-visual flip-visual"><img src="./assets/frame-04.jpg" width="500" height="333" alt="Pomarańczowa i biała architektura" /><i class="flip-face">FRAME<br /><b>04</b></i></div><span>14</span><h3>Obrót karty</h3><p>Przód zdjęcia i tylna etykieta zmieniają się w osi głębi.</p><button class="replay-button small" type="button" data-lab-replay="flip">↻ Obróć kartę</button><button class="open-photo" type="button" aria-label="Powiększ efekt obrotu">+</button></article>
+          <article class="lab-effect effect-focus reveal" data-photo="assets/frame-02.jpg" data-caption="Efekt 15 — pierścień fokusu"><div class="lab-visual"><img src="./assets/frame-02.jpg" width="500" height="333" alt="Jasne ściany budynków z pomarańczową elewacją" /><i class="focus-ring"></i></div><span>15</span><h3>Fokus</h3><p>Pierścień skupia uwagę na wybranym fragmencie kadru.</p><button class="replay-button small" type="button" data-lab-replay="focus">↻ Ustaw fokus</button><button class="open-photo" type="button" aria-label="Powiększ efekt fokusu">+</button></article>
+          <article class="lab-effect effect-outline reveal" data-photo="assets/frame-01.jpg" data-caption="Efekt 16 — rysowana rama"><div class="lab-visual"><img src="./assets/frame-01.jpg" width="500" height="333" alt="Minimalistyczne kolorowe ściany budynków" /><i class="draw-frame"></i></div><span>16</span><h3>Rysowana rama</h3><p>Obrys przechodzi wokół obrazu i domyka kompozycję.</p><button class="replay-button small" type="button" data-lab-replay="outline">↻ Narysuj ramę</button><button class="open-photo" type="button" aria-label="Powiększ efekt ramy">+</button></article>
+          <article class="lab-effect effect-flash reveal" data-photo="assets/frame-04.jpg" data-caption="Efekt 17 — błysk ekspozycji"><div class="lab-visual"><img src="./assets/frame-04.jpg" width="500" height="333" alt="Geometryczna architektura z pomarańczową ścianą" /><i class="flash-layer"></i></div><span>17</span><h3>Błysk</h3><p>Krótka ekspozycja rozświetla fotografię i wraca do naturalnej barwy.</p><button class="replay-button small" type="button" data-lab-replay="flash">↻ Wywołaj błysk</button><button class="open-photo" type="button" aria-label="Powiększ efekt błysku">+</button></article>
+          <article class="lab-effect effect-orbit reveal" data-photo="assets/frame-03.jpg" data-caption="Efekt 18 — punkt na orbicie"><div class="lab-visual"><img src="./assets/frame-03.jpg" width="500" height="333" alt="Pomarańczowa minimalistyczna architektura" /><i class="orbit-track"></i><i class="orbit-dot"></i></div><span>18</span><h3>Orbita</h3><p>Punkt obiega wybrany fragment obrazu i oznacza jego środek ciężkości.</p><button class="replay-button small" type="button" data-lab-replay="orbit">↻ Uruchom orbitę</button><button class="open-photo" type="button" aria-label="Powiększ efekt orbity">+</button></article>
+        </div>
+      </section>
+
+      <section class="closing-section reveal"><p class="eyebrow">FRAME 04.5 / PODSUMOWANIE</p><h2>Dwadzieścia osiem efektów.<br /><em>Jedna</em> biblioteka możliwości.</h2><p>Projekt 04.5 dodaje osiem fotograficznych efektów do dziesięciu animacji z katalogu 03 i dziesięciu pierwotnych efektów FRAME 04. Zdjęcia pozostają małe i lokalne, a ich format oraz styl są spójne w całej stronie.</p><a class="button" href="#top">Wróć na początek <span>↑</span></a></section>
+    </main>
+
+    <footer><a class="brand" href="#top"><span aria-hidden="true">▣</span> FRAME <b>04</b></a><p>Zdjęcia demonstracyjne: Pexels · lokalne kopie w jednym formacie prezentacji</p><a href="./README.md">Opis efektów</a></footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Powiększone zdjęcie"><button class="lightbox-close" type="button" aria-label="Zamknij podgląd">×</button><img id="lightboxImage" src="" alt="" /><p id="lightboxCaption"></p></dialog>
+    <script src="./app.js"></script>
+  </body>
+</html>
