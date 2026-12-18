@@ -101,12 +101,17 @@ No API keys or secrets are committed.
 ### REKSIO PROMS
 
 The independent promotional graphics gallery is published at
-`https://adrianmikigo-cloud.github.io/05/ReksioProms/`. Its static page and
-images live in `ReksioProms/`; to add a graphic, place it in
-`ReksioProms/grafiki/` and add a card to `ReksioProms/index.html`. The Pages
-workflow copies the directory into the existing site without changing its root.
-The ten Full HD images were upscaled from AI-generated images; generated details
-can differ from the original photographs.
+`https://adrianmikigo-cloud.github.io/05/ReksioProms/`. Its static pages and
+images live in `ReksioProms/`; the Pages workflow copies the whole directory into
+the existing site without changing its root. The three team pages are:
+
+- `https://adrianmikigo-cloud.github.io/05/ReksioProms/klub.html` — about the team
+- `https://adrianmikigo-cloud.github.io/05/ReksioProms/trening.html` — training approach
+- `https://adrianmikigo-cloud.github.io/05/ReksioProms/wspolpraca.html` — partnerships
+
+To add a gallery graphic, place it in `ReksioProms/grafiki/` and add a card to
+`ReksioProms/index.html`. The ten Full HD images were upscaled from AI-generated
+images; generated details can differ from the original photographs.
 
 ### LISTA STRON (indeks wszystkich stron)
 
